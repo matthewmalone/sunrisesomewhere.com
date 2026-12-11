@@ -51,7 +51,7 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=45a4a8761b">
+    <link rel="stylesheet" href="site.css?v=1bc9e9fc37">
     <style>
         .mp-fair-row { cursor: pointer; }
         /* Meeting planner page: only what Bootstrap's classes and site.css do not cover */
@@ -407,15 +407,11 @@
 
     <section id="share" class="d-print-none">
         <h2 class="border-top pt-4 mt-5">Share</h2>
-        <div class="calc-row mt-3">
-            <label for="title">Event title<span class="calc-hint">For calendar exports</span></label>
-            <input type="text" class="form-control" id="title" value="Team meeting" maxlength="120">
-        </div>
         <div class="d-flex flex-wrap gap-2 my-3">
             <button type="button" class="btn btn-primary" id="copyLink" data-host-only>Copy link</button>
-            <button type="button" class="btn btn-outline-primary" id="icsBtn">Add meeting to calendar (.ics)</button>
+            <button type="button" class="btn btn-outline-primary" id="icsBtn">Add to calendar (.ics)</button>
             <div class="dropdown">
-                <button type="button" class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Add meeting to online calendar</button>
+                <button type="button" class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Online calendar</button>
                 <ul class="dropdown-menu">
                     <li><a class="dropdown-item" id="gcal" href="#" target="_blank" rel="noopener">Google Calendar</a></li>
                     <li><a class="dropdown-item" id="o365" href="#" target="_blank" rel="noopener">Outlook, Microsoft 365</a></li>
@@ -464,9 +460,9 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-data.js?v=45a4a8761b"></script>
-<script src="planner-data.js?v=45a4a8761b"></script>
-<script src="planner-zones.js?v=45a4a8761b"></script>
+<script src="city-data.js?v=1bc9e9fc37"></script>
+<script src="planner-data.js?v=1bc9e9fc37"></script>
+<script src="planner-zones.js?v=1bc9e9fc37"></script>
 <script>
 /* World Meeting Planner. Plain JavaScript; time zone rules come from the browser's Intl API (IANA database).
    Instants are held in milliseconds UTC. The first location is the reference: its local day sets the planner columns.
@@ -679,7 +675,7 @@
         }).filter(Boolean);
         if (!locs.length) { return null; }
         var w = (q.get('w') || '9-17').split('-');
-        return { locs: locs, t: Date.parse(q.get('t') || ''), dur: +q.get('d'), ws: +w[0], we: +w[1], h12: q.get('c') !== '24', title: q.get('n') || '', zones: q.get('z') !== '0', shared: true };
+        return { locs: locs, t: Date.parse(q.get('t') || ''), dur: +q.get('d'), ws: +w[0], we: +w[1], h12: q.get('c') !== '24', zones: q.get('z') !== '0', shared: true };
     }
     function shareLink() {
         var q = new URLSearchParams();
@@ -688,12 +684,11 @@
         q.set('d', state.dur);
         q.set('w', state.ws + '-' + state.we);
         q.set('c', state.h12 ? '12' : '24');
-        q.set('n', state.title);
         q.set('z', state.zones ? '1' : '0');                   /* the map's time zone lines too */
         return location.origin + location.pathname + '?' + q.toString();
     }
     function save() {
-        try { localStorage.setItem(KEY, JSON.stringify({ locs: state.locs, t: state.t, dur: state.dur, ws: state.ws, we: state.we, h12: state.h12, title: state.title, zones: state.zones })); } catch (e) { /* storage unavailable */ }
+        try { localStorage.setItem(KEY, JSON.stringify({ locs: state.locs, t: state.t, dur: state.dur, ws: state.ws, we: state.we, h12: state.h12, zones: state.zones })); } catch (e) { /* storage unavailable */ }
     }
     function load() {
         var s = SANDBOX ? null : fromQuery();
@@ -1253,7 +1248,7 @@
         var works, ref = state.locs[0], pa = parts(ref.tz, state.t), pb = parts(ref.tz, state.t + state.dur * MIN), N = state.locs.length;
         works = state.locs.filter(function (l) { return worstTier(l, state.t, state.t + state.dur * MIN) === 'work'; }).length;
         $('barValue').textContent = fDay(pa) + ', ' + fTime(pa) + ' to ' + fTime(pb) + ' ' + ref.name + ', ' + works + ' of ' + N + ' in working hours';
-        $('printSummary').textContent = (state.title ? state.title + ': ' : '') + fDayLong(pa) + ', ' + fTime(pa) + ' to ' + fTime(pb) + ' ' + ref.name + ' time (' + fDur(state.dur) + '). ' +
+        $('printSummary').textContent = fDayLong(pa) + ', ' + fTime(pa) + ' to ' + fTime(pb) + ' ' + ref.name + ' time (' + fDur(state.dur) + '). ' +
             'Working hours ' + fHour(state.ws) + ' to ' + fHour(state.we) + '. ' + works + ' of ' + N + ' locations in working hours.';
     }
 
@@ -1336,7 +1331,6 @@
     }
     function renderShare() {
         var a = state.t, b = a + state.dur * MIN, title = state.title || 'Meeting', text = eventText(), enc = encodeURIComponent;
-        if (document.activeElement !== $('title')) { $('title').value = state.title; }
         $('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + enc(title) + '&dates=' + utcStamp(a) + '/' + utcStamp(b) + '&details=' + enc(text);
         var outlook = '/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=' + enc(title) + '&startdt=' + enc(new Date(a).toISOString()) +
             '&enddt=' + enc(new Date(b).toISOString()) + '&body=' + enc(text);
@@ -1540,7 +1534,6 @@
     $('zonesOn').addEventListener('change', function () { state.zones = this.checked; renderMap(); save(); });
 
     /* share and export */
-    $('title').addEventListener('input', function () { state.title = this.value; renderShare(); save(); });
     function copy(text, msg) {
         function fallback() {
             var ta = document.createElement('textarea'), ok = false;
@@ -1592,7 +1585,7 @@
         c.textBaseline = 'middle';
         c.fillStyle = css.getPropertyValue('--bs-emphasis-color').trim() || '#000000';
         c.font = '600 17px ' + font;
-        c.fillText((state.title ? state.title + ': ' : '') + $('mapTime').textContent, 2, head / 2);
+        c.fillText($('mapTime').textContent, 2, head / 2);
         c.drawImage(cv, 0, head, W, H);
         c.fillStyle = css.getPropertyValue('--bs-secondary-color').trim() || '#666666';
         c.font = '11px ' + font;
@@ -1671,7 +1664,7 @@
         state.we = hrs[1];
         state.dur = [15, 30, 45, 60, 90, 120, 180, 240, 300, 360, 420, 480, 540, 600, 660, 720].indexOf(+saved.dur) >= 0 ? +saved.dur : 60;
         state.h12 = saved.h12 !== false;
-        state.title = typeof saved.title === 'string' && saved.title ? saved.title.slice(0, 120) : 'Team meeting';
+        state.title = 'Meeting';                                     /* a plain title; it is renamed in the calendar app */
         state.zones = saved.zones !== false;
     }
     $('zonesOn').checked = state.zones;
@@ -1680,8 +1673,8 @@
     scrollGrid();
 })();
 </script>
-<script src="calculators.js?v=45a4a8761b"></script>
-<script src="site.js?v=45a4a8761b"></script>
+<script src="calculators.js?v=1bc9e9fc37"></script>
+<script src="site.js?v=1bc9e9fc37"></script>
 
 </body>
 </html>
