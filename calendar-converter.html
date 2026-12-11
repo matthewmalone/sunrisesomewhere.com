@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9WG7BFZ"></script>
+<script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hijri, Hebrew and Chinese Calendar Converter – Sunrise Somewhere</title>
+    <meta name="description" content="Convert dates between the Gregorian calendar and the Islamic Hijri, Hebrew, Chinese, Persian, Japanese era, Thai Buddhist and other calendars, both ways.">
+    <meta name="author" content="Matthew Malone">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.sunrisesomewhere.com/calendar-converter.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sunrise Somewhere">
+    <meta property="og:title" content="Hijri, Hebrew and Chinese Calendar Converter – Sunrise Somewhere">
+    <meta property="og:description" content="Convert dates between the Gregorian calendar and the Islamic Hijri, Hebrew, Chinese, Persian, Japanese era, Thai Buddhist and other calendars, both ways.">
+    <meta property="og:url" content="https://www.sunrisesomewhere.com/calendar-converter.html">
+    <meta property="og:image" content="https://www.sunrisesomewhere.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sunrise Somewhere: World time, sun and sky calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hijri, Hebrew and Chinese Calendar Converter – Sunrise Somewhere">
+    <meta name="twitter:description" content="Convert dates between the Gregorian calendar and the Islamic Hijri, Hebrew, Chinese, Persian, Japanese era, Thai Buddhist and other calendars, both ways.">
+    <meta name="twitter:image" content="https://www.sunrisesomewhere.com/og-image.png">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='0.5' y='0.5' width='31' height='31' rx='7.5' fill='%23ffffff' stroke='%23dee2e6'/%3E%3Cpath d='M9.5 20a6.5 6.5 0 0 1 13 0z' fill='%23ff8a1f'/%3E%3Cpath d='M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51' stroke='%23ff8a1f' stroke-width='1.9' stroke-linecap='round'/%3E%3Cpath d='M4.5 22.6h23' stroke='%231c2f55' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/calendar-converter.html#app", "name": "Calendar Converter", "url": "https://www.sunrisesomewhere.com/calendar-converter.html", "description": "Convert dates between the Gregorian calendar and the Islamic Hijri, Hebrew, Chinese, Persian, Japanese era, Thai Buddhist and other calendars, both ways.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-10", "dateModified": "2026-12-10", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Calendar Converter", "item": "https://www.sunrisesomewhere.com/calendar-converter.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="sky.css">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+    <span class="ms-auto small fw-semibold text-truncate calc-num" id="topClock"></span>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.5 20a6.5 6.5 0 0 1 13 0z" fill="#ff8a1f"/><path d="M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51" stroke="#ff8a1f" stroke-width="1.9" stroke-linecap="round"/><path d="M4.5 22.6h23" stroke="#1c2f55" stroke-width="1.9" stroke-linecap="round"/></svg>Sunrise Somewhere</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#calendar-converter">Calendar Converter</a>
+        <a href="#convert">Convert to Gregorian</a>
+        <a href="#how">How It Works</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="calendar-converter">
+        <h1 class="mb-3">Calendar Converter</h1>
+        <p>Convert any date to the Islamic (Hijri), Hebrew, Chinese, Persian, Japanese, Thai Buddhist and Indian calendars. Convert from those calendars back to the Gregorian calendar too.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <form id="calcForm" autocomplete="off" novalidate>
+        <div class="sm-plate">
+            <dl class="sm-facts sm-4" id="facts"></dl>
+            <div class="calc-row px-0">
+                <label for="cvDate">Gregorian date<span class="calc-hint">From the year 1800 to 2200</span></label>
+                <div class="d-flex gap-2"><input type="date" class="form-control" id="cvDate" min="1800-01-01" max="2200-12-31" required><button type="button" class="btn btn-outline-secondary" id="cvTodayBtn">Today</button></div>
+            </div>
+            <div class="table-responsive mt-2" tabindex="0" role="region" aria-label="The date in other calendars">
+                <table class="table table-sm align-middle mb-0 sm-table" id="calTable"></table>
+            </div>
+        </div>
+        </form>
+    </section>
+
+
+    <section id="convert">
+        <h2 class="border-top pt-4 mt-5">Convert to the Gregorian Calendar</h2>
+        <div class="calc-row">
+            <label for="cvCal">Calendar</label>
+            <select class="form-select" id="cvCal"></select>
+        </div>
+        <div class="calc-row">
+            <label for="cvYear">Year<span class="calc-hint" id="cvYearHint"></span></label>
+            <div class="d-flex gap-2">
+                <select class="form-select w-auto" id="cvEra" aria-label="Era" hidden></select>
+                <input type="number" class="form-control" id="cvYear" inputmode="numeric" step="1">
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="cvMonth">Month</label>
+            <select class="form-select" id="cvMonth"></select>
+        </div>
+        <div class="calc-row">
+            <label for="cvDay">Day</label>
+            <select class="form-select" id="cvDay"></select>
+        </div>
+        <div class="dc-answer mt-3" id="cvOut" aria-live="polite"></div>
+    </section>
+
+    <section id="how">
+        <h2 class="border-top pt-4 mt-5">How It Works</h2>
+        <ul class="mb-0">
+            <li>The Islamic calendar here is the Umm al-Qura calendar of Saudi Arabia. The date used locally can differ by a day where months start with the sighting of the new moon.</li>
+            <li>The Hebrew, Chinese and Persian calendars follow their own rules for leap months and years.</li>
+            <li>A day in the Islamic and Hebrew calendars starts at sunset, so the evening before shows the next date.</li>
+            <li>Dates come from the calendars built into your browser.</li>
+        </ul>
+    </section>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink" data-host-only>Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="copyText">Copy results</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page on the same date.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="calendar.html">Calendar</a><span class="text-body-secondary">Printable calendars and planners with moon phases, seasons and clock changes.</span></li>
+            <li><a href="moon-phases.html">Moon Phases</a><span class="text-body-secondary">Moon phase today, moonrise and moonset, and a moon calendar for any month.</span></li>
+            <li><a href="unix-timestamp-converter.html">Unix Timestamp Converter</a><span class="text-body-secondary">Convert Unix timestamps to dates and back, in seconds or milliseconds.</span></li>
+            <li><a href="week-number-of-the-year.html">Week Number of the Year</a><span class="text-body-secondary">The ISO week number and day of the year for any date.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" data-source="#calTable" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#calendar-converter" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        Published <time datetime="2026-12-10">10 December 2026</time><br>
+        Calendars come from your browser (Unicode CLDR and ICU). Chinese months are checked against the new moon (Meeus, Astronomical Algorithms).<br>
+        &copy; 2026 Sunrise Somewhere. All rights reserved.
+    </footer>
+
+</main>
+
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
+<script src="sky-core.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Calendar Converter: a date in other calendars, and back again. The calendars come from the browser's own data
+   (Unicode CLDR and ICU). Chinese month starts are checked against the new moon. Shared code: sky-core.js. */
+(function () {
+    'use strict';
+    var S = window.SKY, $ = S.$, esc = S.esc, pad = S.pad, KEY = 'worldTime.calconv.v1', DAYMS = 86400000;
+    var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    function dn(y, m, d) { return Math.round(S.UTC(y, m - 1, d) / DAYMS); }
+    function ymd(n) { var t = new Date(n * DAYMS); return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate(), wd: t.getUTCDay() }; }
+    function parse(v) { var m = /^(\d{4,})-(\d{2})-(\d{2})$/.exec(v || ''); if (!m) { return null; } var n = dn(+m[1], +m[2], +m[3]), p = ymd(n); return p.m === +m[2] && p.d === +m[3] ? n : null; }
+    function iso(n) { var p = ymd(n); return p.y + '-' + pad(p.m) + '-' + pad(p.d); }
+    function today() { var t = new Date(); return dn(t.getFullYear(), t.getMonth() + 1, t.getDate()); }
+    function long(n) { var p = ymd(n); return DAYS[p.wd] + ' ' + p.d + ' ' + MONTHS[p.m - 1] + ' ' + p.y; }
+    var cur = today(), lastText = '';
+    function setDate(n) {
+        if (n === null || ymd(n).y < 1800 || ymd(n).y > 2200) { $('cvDate').classList.add('is-invalid'); return; }
+        $('cvDate').classList.remove('is-invalid');
+        cur = n; $('cvDate').value = iso(n);
+        renderCals();
+        lastText = long(n) + '\n' + CALS.filter(function (c) { return calOk(c[0]); }).map(function (c) { return c[1] + ': ' + calText(c[0], n); }).join('\n');
+        saveConv();
+    }
+    function saveConv() { try { localStorage.setItem(KEY, JSON.stringify({ d: iso(cur), cal: cv.cal, cy: cv.year, cm: cv.months[cv.month] ? cv.months[cv.month].name : '', cd: cv.day, ce: cv.era })); } catch (e) { /* storage unavailable */ } }
+
+    /* ── Other calendars, from the browser's own calendar data ── */
+    var CALS = [
+        ['islamic-umalqura', 'Islamic (Hijri)', 'Umm al-Qura, as used in Saudi Arabia. Where months start with a sighting of the new moon, the date can differ by a day. The day begins at sunset.'],
+        ['hebrew', 'Hebrew', 'The day begins at sunset on the evening before.'],
+        ['chinese', 'Chinese', 'Months begin at the new moon in China. Some years have a leap month.'],
+        ['persian', 'Persian (Solar Hijri)', 'The year begins at Nowruz, the March equinox. Used in Iran and Afghanistan.'],
+        ['japanese', 'Japanese era', 'Gregorian months, with the year of the era.'],
+        ['buddhist', 'Thai Buddhist era', 'Gregorian months, with years counted from 543 BC.'],
+        ['indian', 'Indian national (Saka)', 'The official civil calendar of India.'],
+        ['ethiopic', 'Ethiopian', 'Twelve months of 30 days, then a short thirteenth month.'],
+        ['roc', 'Republic of China (Minguo)', 'Used in Taiwan. Year 1 is 1912.']
+    ];
+    var STEMS = ['jia', 'yi', 'bing', 'ding', 'wu', 'ji', 'geng', 'xin', 'ren', 'gui'], BRANCHES = ['zi', 'chou', 'yin', 'mao', 'chen', 'si', 'wu', 'wei', 'shen', 'you', 'xu', 'hai'];
+    var ANIMALS = ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig'];
+    var ERAS = [['Meiji', 1868], ['Taisho', 1912], ['Showa', 1926], ['Heisei', 1989], ['Reiwa', 2019]];
+    var fmts = {};
+    function calOk(c) { try { return new Intl.DateTimeFormat('en-u-ca-' + c, { timeZone: 'UTC' }).resolvedOptions().calendar === c; } catch (e) { return false; } }
+    function cparts(c, n) {
+        var f = fmts[c] || (fmts[c] = new Intl.DateTimeFormat('en-u-ca-' + c, { timeZone: 'UTC', year: 'numeric', month: c === 'chinese' ? 'numeric' : 'long', day: 'numeric', era: 'long' }));
+        var o = {};
+        f.formatToParts(new Date(n * DAYMS)).forEach(function (x) { o[x.type] = x.value; });
+        o.y = +(o.relatedYear || o.year);
+        return c === 'chinese' ? chineseFix(n, o) : o;
+    }
+    function chMonth(m) { var leap = /bis/.test(m), k = /\d+/.exec(m); return (leap ? 'Leap month ' : 'Month ') + (k ? +k[0] : m); }
+    /* New moons (Meeus, Astronomical Algorithms, chapter 49). The Chinese month starts on the day of the new moon in Beijing time.
+       Browsers sometimes put that day one day out when the new moon is close to midnight, so the Chinese dates are checked against it. */
+    var NMT = [[-0.40720, 0, 1, 0, 0], [0.17241, 1, 0, 0, 1], [0.01608, 0, 2, 0, 0], [0.01039, 0, 0, 2, 0], [0.00739, -1, 1, 0, 1], [-0.00514, 1, 1, 0, 1], [0.00208, 2, 0, 0, 2],
+        [-0.00111, 0, 1, -2, 0], [-0.00057, 0, 1, 2, 0], [0.00056, 1, 2, 0, 1], [-0.00042, 0, 3, 0, 0], [0.00042, 1, 0, 2, 1], [0.00038, 1, 0, -2, 1], [-0.00024, -1, 2, 0, 1],
+        [-0.00007, 2, 1, 0, 0], [0.00004, 0, 2, -2, 0], [0.00004, 3, 0, 0, 0], [0.00003, 1, 1, -2, 0], [0.00003, 0, 2, 2, 0], [-0.00003, 1, 1, 2, 0], [0.00003, -1, 1, 2, 0],
+        [-0.00002, -1, 1, -2, 0], [-0.00002, 1, 3, 0, 0], [0.00002, 0, 4, 0, 0]];
+    var NMA = [[299.77, 0.107408, 0.000325], [251.88, 0.016321, 0.000165], [251.83, 26.651886, 0.000164], [349.42, 36.412478, 0.000126], [84.66, 18.206239, 0.000110], [141.74, 53.303771, 0.000062],
+        [207.14, 2.453732, 0.000060], [154.84, 7.306860, 0.000056], [34.52, 27.261239, 0.000047], [207.19, 0.121824, 0.000042], [291.34, 1.844379, 0.000040], [161.72, 24.198154, 0.000037],
+        [239.56, 25.513099, 0.000035], [331.55, 3.592518, 0.000023]];
+    var nmCache = {};
+    function nmDay(k) {                                            /* the Beijing date of new moon number k (k = 0 on 6 January 2000), as a day number */
+        if (k in nmCache) { return nmCache[k]; }
+        var R = Math.PI / 180, T = k / 1236.85, T2 = T * T, E = 1 - 0.002516 * T - 0.0000074 * T2;
+        var jde = 2451550.09766 + 29.530588861 * k + 0.00015437 * T2 - 0.000000150 * T2 * T + 0.00000000073 * T2 * T2;
+        var M = (2.5534 + 29.10535670 * k - 0.0000014 * T2) * R, Mp = (201.5643 + 385.81693528 * k + 0.0107582 * T2 + 0.00001238 * T2 * T) * R;
+        var F = (160.7108 + 390.67050284 * k - 0.0016118 * T2 - 0.00000227 * T2 * T) * R, Om = (124.7746 - 1.56375588 * k + 0.0020672 * T2) * R;
+        NMT.forEach(function (t) { jde += t[0] * Math.pow(E, t[4]) * Math.sin(t[1] * M + t[2] * Mp + t[3] * F); });
+        jde += -0.00017 * Math.sin(Om);
+        NMA.forEach(function (a) { jde += a[2] * Math.sin((a[0] + a[1] * k - (a === NMA[0] ? 0.009173 * T2 : 0)) * R); });
+        var y = 2000 + k / 12.3685, u = y - 2000, dT = y >= 2005 ? 62.92 + 0.32217 * u + 0.005589 * u * u : y >= 1900 ? 63.86 + 0.3345 * u - 0.060374 * u * u : -20 + 32 * Math.pow((y - 1820) / 100, 2);
+        return (nmCache[k] = Math.floor(jde - dT / 86400 + 8 / 24 - 2440587.5));
+    }
+    function chineseFix(n, o) {                                    /* move the day to the right month when the browser's month starts a day out */
+        var k = Math.floor((n - 10962) / 29.530588861);
+        while (nmDay(k) > n) { k--; }
+        while (nmDay(k + 1) <= n) { k++; }
+        var day = n - nmDay(k) + 1;
+        if (day === +o.day) { return o; }
+        var f = fmts.chinese, q = {};
+        f.formatToParts(new Date((nmDay(k) + 1) * DAYMS)).forEach(function (x) { q[x.type] = x.value; });
+        q.day = String(day); q.y = +(q.relatedYear || q.year);
+        return q;
+    }
+    function calText(c, n) {
+        var o = cparts(c, n);
+        switch (c) {
+        case 'islamic-umalqura': return o.day + ' ' + o.month + ' ' + o.year + ' AH';
+        case 'chinese': return chMonth(o.month) + ', day ' + o.day + '. Year of the ' + ANIMALS[((o.y - 4) % 12 + 12) % 12] + ' (' + STEMS[((o.y - 4) % 10 + 10) % 10] + '-' + BRANCHES[((o.y - 4) % 12 + 12) % 12] + ')';
+        case 'persian': return o.day + ' ' + o.month + ' ' + o.year + ' AP';
+        case 'japanese': return (o.era || '') + ' ' + o.year + ', ' + o.day + ' ' + o.month;
+        case 'buddhist': return o.day + ' ' + o.month + ' ' + o.year + ' BE';
+        case 'indian': return o.day + ' ' + o.month + ' ' + o.year + ' Saka';
+        case 'roc': return 'Minguo ' + o.year + ', ' + o.day + ' ' + o.month;
+        default: return o.day + ' ' + o.month + ' ' + o.year;
+        }
+    }
+    function renderCals() {
+        var n = cur;
+        $('facts').innerHTML = [['islamic-umalqura', 'Islamic (Hijri)'], ['hebrew', 'Hebrew'], ['chinese', 'Chinese'], ['persian', 'Persian']].map(function (c) {
+            var txt = calOk(c[0]) ? calText(c[0], n) : 'Not available', cut = c[0] === 'chinese' ? txt.split('. ') : [txt];
+            return '<div><dt>' + c[1] + '</dt><dd>' + esc(cut[0]) + '<small>' + esc(cut.slice(1).join('. ')) + '</small></dd></div>';
+        }).join('');
+        $('calTable').innerHTML = '<caption class="caption-top small">' + esc(long(n)) + '</caption><thead class="table-light"><tr><th scope="col">Calendar</th><th scope="col">Date</th></tr></thead><tbody>' +
+            CALS.map(function (c) {
+                var txt = calOk(c[0]) ? calText(c[0], n) : 'Not available in this browser';
+                return '<tr><th scope="row" class="fw-normal">' + esc(c[1]) + '<span class="sm-sub">' + esc(c[2]) + '</span></th><td class="fw-semibold">' + esc(txt) + '</td></tr>';
+            }).join('') + '</tbody>';
+    }
+    /* Converter: list the months of the chosen year by stepping through the Gregorian days it could cover */
+    var cv = { cal: 'islamic-umalqura', era: 4, year: 0, month: 0, day: 1, months: [] };
+    function approxGY(c, y) {
+        switch (c) {
+        case 'islamic-umalqura': return Math.round(y * 0.970229 + 621.57);
+        case 'hebrew': return y - 3760;
+        case 'persian': return y + 621;
+        case 'japanese': return ERAS[cv.era][1] + y - 1;
+        case 'buddhist': return y - 543;
+        case 'indian': return y + 78;
+        case 'ethiopic': return y + 8;
+        case 'roc': return y + 1911;
+        default: return y;
+        }
+    }
+    function yearMonths() {
+        var c = cv.cal, gy = approxGY(c, cv.year), out = [], key = '';
+        if (!(gy >= 1800 && gy <= 2200)) { return out; }
+        for (var n = dn(gy - 1, 1, 1); n <= dn(gy + 1, 12, 31); n++) {
+            var o = cparts(c, n);
+            if (o.y !== cv.year || (c === 'japanese' && o.era !== ERAS[cv.era][0])) { if (out.length && o.y > cv.year) { break; } continue; }
+            if (o.month !== key) { key = o.month; out.push({ name: c === 'chinese' ? chMonth(o.month) : o.month, n: n, len: 0 }); }
+            out[out.length - 1].len++;
+        }
+        return out;
+    }
+    function cvHint() {
+        var hints = { 'chinese': 'The Gregorian year in which the Chinese year begins', 'japanese': 'Year of the era', 'hebrew': 'For example 5787', 'islamic-umalqura': 'For example 1448', 'persian': 'For example 1405' };
+        $('cvYearHint').textContent = hints[cv.cal] || '';
+        $('cvEra').hidden = cv.cal !== 'japanese';
+    }
+    function cvMonths(keepName) {
+        var old = keepName && cv.months[cv.month] ? cv.months[cv.month].name : null;
+        cv.months = yearMonths();
+        if (!cv.months.length) { $('cvMonth').innerHTML = ''; $('cvDay').innerHTML = ''; $('cvOut').innerHTML = '<span class="text-body-secondary">That year is outside 1800 to 2200.</span>'; return; }
+        var i = old ? cv.months.map(function (m) { return m.name; }).indexOf(old) : -1;
+        cv.month = i >= 0 ? i : Math.min(cv.month, cv.months.length - 1);
+        $('cvMonth').innerHTML = cv.months.map(function (m, k) { return '<option value="' + k + '">' + esc(m.name) + '</option>'; }).join('');
+        $('cvMonth').value = String(cv.month);
+        cvDays();
+    }
+    function cvDays() {
+        var m = cv.months[cv.month];
+        if (!m) { return; }
+        cv.day = Math.min(cv.day, m.len);
+        var h = '';
+        for (var d = 1; d <= m.len; d++) { h += '<option value="' + d + '">' + d + '</option>'; }
+        $('cvDay').innerHTML = h;
+        $('cvDay').value = String(cv.day);
+        cvOut();
+    }
+    function cvOut() {
+        var m = cv.months[cv.month];
+        if (!m) { return; }
+        var n = m.n + cv.day - 1;
+        $('cvOut').innerHTML = '<div class="dc-big">' + esc(long(n)) + '</div><div class="text-body-secondary small">' + esc(calText(cv.cal, n)) + ' in the ' + esc(CALS.filter(function (c) { return c[0] === cv.cal; })[0][1]) + ' calendar.</div>' +
+            '<button type="button" class="btn btn-outline-secondary mt-2" id="cvUse">Show this date in every calendar</button>';
+        $('cvUse').addEventListener('click', function () { setDate(n); $('calendar-converter').scrollIntoView({ behavior: 'smooth' }); });
+    }
+    function cvStart() {
+        var avail = CALS.filter(function (c) { return calOk(c[0]); });
+        $('cvCal').innerHTML = avail.map(function (c) { return '<option value="' + c[0] + '">' + esc(c[1]) + '</option>'; }).join('');
+        $('cvEra').innerHTML = ERAS.map(function (e, k) { return '<option value="' + k + '">' + e[0] + '</option>'; }).join('');
+        if (!avail.length) { $('cvOut').textContent = 'This browser has no other calendars.'; return; }
+        cv.cal = avail[0][0];
+        cvToday();
+    }
+    function cvToday() {                                           /* start on today's date in the chosen calendar */
+        var o = cparts(cv.cal, today());
+        cv.year = o.y; cv.day = +o.day;
+        if (cv.cal === 'japanese') { cv.era = Math.max(0, ERAS.map(function (e) { return e[0]; }).indexOf(o.era)); }
+        $('cvCal').value = cv.cal; $('cvYear').value = String(cv.year); $('cvEra').value = String(cv.era);
+        cvHint();
+        cv.months = yearMonths();
+        var key = cv.cal === 'chinese' ? chMonth(o.month) : o.month;
+        cv.month = Math.max(0, cv.months.map(function (m) { return m.name; }).indexOf(key));
+        cvMonths(true);
+    }
+    $('cvCal').addEventListener('change', function () { cv.cal = this.value; cv.month = 0; cvToday(); saveConv(); });
+    $('cvEra').addEventListener('change', function () { cv.era = +this.value; cvMonths(true); saveConv(); });
+    $('cvYear').addEventListener('change', function () { var y = parseInt(this.value, 10); if (isFinite(y) && y !== cv.year) { cv.year = y; cvMonths(true); saveConv(); } });   /* only when the year really changes, so a click that ends the typing is not lost */
+    $('cvMonth').addEventListener('change', function () { cv.month = +this.value; cvDays(); saveConv(); });
+    $('cvDay').addEventListener('change', function () { cv.day = +this.value; cvOut(); saveConv(); });
+
+    $('cvDate').addEventListener('change', function () { setDate(parse(this.value)); });
+    $('cvTodayBtn').addEventListener('click', function () { setDate(today()); });
+    $('calcForm').addEventListener('submit', function (e) { e.preventDefault(); });
+    $('copyLink').addEventListener('click', function () { S.copy(location.origin + location.pathname + '?d=' + iso(cur), 'Link copied.'); });
+    $('copyText').addEventListener('click', function () { S.copy(lastText, 'Results copied.'); });
+
+    /* ── Start: a shared date, then the saved one, then today ── */
+    var start = today(), savedCal = null;
+    try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv && parse(sv.d) !== null) { start = parse(sv.d); } if (sv && typeof sv.cal === 'string') { savedCal = sv.cal; } } catch (e) { /* storage unavailable */ }
+    if (!S.SANDBOX) {
+        try { var q = new URLSearchParams(location.search), qd = parse(q.get('d')); if (qd !== null) { start = qd; history.replaceState(null, '', location.pathname + location.hash); } } catch (e) { /* ignore */ }
+    }
+    S.hostOnly('shareNote', 'Copy results gives the dates as text. Copy link works on your own site.');
+    cvStart();
+    if (savedCal && CALS.some(function (c) { return c[0] === savedCal && calOk(savedCal); })) {
+        cv.cal = savedCal; cvToday();
+        if (sv && typeof sv.cy === 'number' && isFinite(sv.cy)) {                /* the date in that calendar from last time */
+            cv.year = Math.round(sv.cy); cv.day = typeof sv.cd === 'number' ? Math.max(1, Math.round(sv.cd)) : 1;
+            if (cv.cal === 'japanese' && typeof sv.ce === 'number') { cv.era = Math.max(0, Math.min(ERAS.length - 1, Math.round(sv.ce))); $('cvEra').value = String(cv.era); }
+            $('cvYear').value = String(cv.year);
+            cv.months = yearMonths();
+            var mi = cv.months.map(function (m) { return m.name; }).indexOf(sv.cm);
+            cv.month = mi >= 0 ? mi : 0;
+            cvMonths(true);
+        }
+    }
+    setDate(start);
+})();
+});
+</script>
+<script src="calculators.js" defer></script>
+<script src="site.js" defer></script>
+
+</body>
+</html>

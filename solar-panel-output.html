@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9WG7BFZ"></script>
+<script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Panel Output Calculator by Month – Sunrise Somewhere</title>
+    <meta name="description" content="Clear-sky solar panel output for any site, with sun hours and energy for each month, the power curve through a day and a comparison with a sun tracker.">
+    <meta name="author" content="Matthew Malone">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.sunrisesomewhere.com/solar-panel-output.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sunrise Somewhere">
+    <meta property="og:title" content="Solar Panel Output Calculator by Month – Sunrise Somewhere">
+    <meta property="og:description" content="Clear-sky solar panel output for any site, with sun hours and energy for each month, the power curve through a day and a comparison with a sun tracker.">
+    <meta property="og:url" content="https://www.sunrisesomewhere.com/solar-panel-output.html">
+    <meta property="og:image" content="https://www.sunrisesomewhere.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sunrise Somewhere: World time, sun and sky calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Solar Panel Output Calculator by Month – Sunrise Somewhere">
+    <meta name="twitter:description" content="Clear-sky solar panel output for any site, with sun hours and energy for each month, the power curve through a day and a comparison with a sun tracker.">
+    <meta name="twitter:image" content="https://www.sunrisesomewhere.com/og-image.png">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='0.5' y='0.5' width='31' height='31' rx='7.5' fill='%23ffffff' stroke='%23dee2e6'/%3E%3Cpath d='M9.5 20a6.5 6.5 0 0 1 13 0z' fill='%23ff8a1f'/%3E%3Cpath d='M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51' stroke='%23ff8a1f' stroke-width='1.9' stroke-linecap='round'/%3E%3Cpath d='M4.5 22.6h23' stroke='%231c2f55' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/solar-panel-output.html#app", "name": "Solar Panel Output", "url": "https://www.sunrisesomewhere.com/solar-panel-output.html", "description": "Clear-sky solar panel output for any site, with sun hours and energy for each month, the power curve through a day and a comparison with a sun tracker.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-09", "dateModified": "2026-12-10", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Solar Panel Output", "item": "https://www.sunrisesomewhere.com/solar-panel-output.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="sky.css">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+    <span class="ms-auto small fw-semibold text-truncate calc-num" id="topClock"></span>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.5 20a6.5 6.5 0 0 1 13 0z" fill="#ff8a1f"/><path d="M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51" stroke="#ff8a1f" stroke-width="1.9" stroke-linecap="round"/><path d="M4.5 22.6h23" stroke="#1c2f55" stroke-width="1.9" stroke-linecap="round"/></svg>Sunrise Somewhere</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#solar-panel-output">Solar Panel Output</a>
+        <a href="#place">Location and Date</a>
+        <a href="#panels">Panels</a>
+        <a href="#months">Month by Month</a>
+        <a href="#how">How It Works</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="solar-panel-output">
+        <h1 class="mb-3">Solar Panel Output</h1>
+        <p>The best panel angle for your site, with peak sun hours and clear-sky energy for each month. Compare a fixed panel with a single-axis tracker.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The astronomy library did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate sm-stage" id="skyStage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#place" class="small d-print-none" id="changePlace">Change</a>
+            </div>
+            <dl class="sm-facts sm-5" id="facts"></dl>
+            <div class="sm-sky">
+                <figure class="sm-chart" id="monthBox">
+                    <canvas id="monthCanvas" role="img" aria-label="Clear-sky energy by month"></canvas>
+                    <div class="calc-tip" id="monthTip" hidden></div>
+                </figure>
+                <figure class="sm-square" id="tiltBox">
+                    <canvas id="tiltCanvas" role="img" aria-label="Yearly energy by panel tilt"></canvas>
+                </figure>
+            </div>
+            <ul class="sm-legend small text-body-secondary">
+                <li><span class="sm-sw" style="background: var(--sp-fixed)"></span>Fixed panels</li>
+                <li><span class="sm-sw" style="background: var(--sp-track)"></span><span id="trackLegend">Tracker, for comparison</span></li>
+                <li>Right: a year of energy for each tilt, as a share of the best</li>
+            </ul>
+            <figure class="sm-wide" id="dayBox">
+                <canvas id="dayCanvas" role="img" aria-label="Power through the day"></canvas>
+            </figure>
+            <ul class="sm-legend small text-body-secondary mb-1">
+                <li><span class="sm-ln" style="border-top-color: var(--c-now); border-top-style: dashed"></span>Time shown</li>
+                <li class="d-print-none">Click the chart to choose a time</li>
+            </ul>
+            <p class="small text-body-secondary mb-2" id="dayNote"></p>
+            <div class="d-flex flex-wrap align-items-center column-gap-3 row-gap-2 mb-2 sm-scrub">
+                <button type="button" class="btn btn-outline-secondary" id="fullBtn" aria-pressed="false">Full screen</button>
+            </div>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate>
+    <section id="place" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Location and Date</h2>
+
+        <h3 class="h5 calc-group">Location</h3>
+        <div class="calc-row">
+            <label for="placeInput">Location<span class="calc-hint" id="placeHint">City or town</span></label>
+            <div class="d-flex flex-wrap gap-2 sm-place-row">
+                <div class="position-relative sm-place-box">
+                    <input type="search" class="form-control" id="placeInput" placeholder="Sydney or Tokyo" autocomplete="off" spellcheck="false"
+                        role="combobox" aria-expanded="false" aria-controls="placeList" aria-autocomplete="list">
+                    <div class="list-group position-absolute w-100 shadow sm-results" id="placeList" role="listbox" aria-label="Matching places" hidden></div>
+                </div>
+                <button type="button" class="btn btn-outline-primary text-nowrap" id="geoBtn" data-host-only>Use my location</button>
+            </div>
+        </div>
+
+        <h3 class="h5 calc-group">Day for the Daily Chart</h3>
+        <div class="calc-row">
+            <label for="date">Date<span class="calc-hint" id="dateHint"></span></label>
+            <div class="input-group">
+                <button type="button" class="btn btn-outline-secondary" id="prevDay" aria-label="Previous day">&lsaquo;</button>
+                <input type="date" class="form-control" id="date" data-unit="day">
+                <button type="button" class="btn btn-outline-secondary" id="nextDay" aria-label="Next day">&rsaquo;</button>
+                <button type="button" class="btn btn-outline-secondary" id="todayBtn">Today</button>
+            </div>
+        </div>
+    </section>
+    </form>
+
+    <form id="panelForm" autocomplete="off" novalidate>
+    <section id="panels" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Panels</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="mountLabel">Mounting</span>
+            <div class="btn-group" role="group" aria-labelledby="mountLabel">
+                <input type="radio" class="btn-check" name="mount" id="mountFixed" value="fixed" autocomplete="off" checked>
+                <label class="btn btn-outline-secondary" for="mountFixed">Fixed tilt</label>
+                <input type="radio" class="btn-check" name="mount" id="mountTrack" value="track" autocomplete="off">
+                <label class="btn btn-outline-secondary" for="mountTrack">Tracker</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="tilt">Tilt<span class="calc-hint" id="tiltHint">Degrees from flat</span></label>
+            <div class="d-flex gap-2"><input type="number" class="form-control" id="tilt" min="0" max="90" step="1" inputmode="numeric"><button type="button" class="btn btn-outline-secondary text-nowrap" id="bestBtn">Use best</button></div>
+        </div>
+        <div class="calc-row">
+            <label for="face">Facing<span class="calc-hint" id="faceHint"></span></label>
+            <select class="form-select" id="face">
+                <option value="eq">Towards the equator</option><option value="0">North (0°)</option><option value="45">North-east (45°)</option><option value="90">East (90°)</option><option value="135">South-east (135°)</option>
+                <option value="180">South (180°)</option><option value="225">South-west (225°)</option><option value="270">West (270°)</option><option value="315">North-west (315°)</option><option value="deg">Other angle</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="faceDeg">Facing angle<span class="calc-hint">Optional. Degrees clockwise from north, so east is 90°.</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="faceDeg" min="0" max="359" step="1" inputmode="numeric" placeholder="0 to 359"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="kw">System size<span class="calc-hint">Panel rating in kilowatts</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="kw" min="0.1" max="100000" step="0.1" inputmode="decimal"><span class="input-group-text">kW</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="loss">System losses<span class="calc-hint">Inverter, wiring, dust and heat. 14% is typical.</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="loss" min="0" max="60" step="1" inputmode="numeric"><span class="input-group-text">%</span></div>
+        </div>
+        <h3 class="h5 calc-group">Tracker</h3>
+        <div class="calc-row">
+            <label for="trackType">Tracker type<span class="calc-hint">Shown beside fixed panels, or used when Mounting is Tracker</span></label>
+            <select class="form-select" id="trackType">
+                <option value="ns">Single axis, north to south (the most common)</option><option value="polar">Single axis, tilted to the latitude</option>
+                <option value="ew">Single axis, east to west (tilts north and south)</option><option value="dual">Dual axis (points at the sun)</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="trackLim">Rotation limit<span class="calc-hint">How far a single-axis tracker turns each way. 60&deg; is typical.</span></label>
+            <div class="input-group"><span class="input-group-text">&plusmn;</span><input type="number" class="form-control" id="trackLim" min="5" max="90" step="1" inputmode="numeric"><span class="input-group-text">&deg;</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="trackTilt">Tilt limit<span class="calc-hint">The steepest a dual-axis tracker tilts from flat</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="trackTilt" min="10" max="90" step="1" inputmode="numeric"><span class="input-group-text">&deg;</span></div>
+        </div>
+        <p class="small text-body-secondary mb-0 mt-2" id="trackNote"></p>
+    </section>
+    </form>
+
+    <section id="months">
+        <h2 class="border-top pt-4 mt-5">Month by Month</h2>
+        <p id="monthIntro"></p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="monthTable"></table>
+        </div>
+    </section>
+
+    <section id="how">
+        <h2 class="border-top pt-4 mt-5">How It Works</h2>
+        <ul class="mb-0">
+            <li>Energy is worked out from the sun's position every 10 minutes, with a clear-sky model of the sunlight reaching the panel.</li>
+            <li>Clear-sky figures are the most a system could make. Cloud, dust and shade lower real output.</li>
+            <li>The best angle faces the equator, tilted close to the latitude, and a little flatter for summer.</li>
+            <li>Losses from heat, wiring and dirt are taken off as the share you set.</li>
+        </ul>
+    </section>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink" data-host-only>Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="csvBtn">Download table (.csv)</button>
+            <button type="button" class="btn btn-outline-secondary" id="printBtn" data-host-only>Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page for the same site and day.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="solar-panel-best-tilt.html">Solar Panel Best Tilt</a><span class="text-body-secondary">The best solar panel tilt for the year, each season or each month.</span></li>
+            <li><a href="solar-panel-row-spacing.html">Solar Panel Row Spacing</a><span class="text-body-secondary">Row spacing for solar panels with no shading on the shortest day.</span></li>
+            <li><a href="sun-path.html">Sun Path</a><span class="text-body-secondary">The sun's angle and direction at any time, with a sun path diagram for every month.</span></li>
+            <li><a href="shadow-length.html">Shadow Length</a><span class="text-body-secondary">How long a shadow is and which way it points, through the day and year.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#solar-panel-output" class="small">Chart</a>
+        </div>
+    </div>
+
+    <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        Published <time datetime="2026-12-09">9 December 2026</time>. Updated <time datetime="2026-12-10">10 December 2026</time><br>
+        Clear-sky sunlight: ASHRAE clear-sky model, with an isotropic sky and 20% ground reflection. Real output is lower on cloudy days. City data: Natural Earth (public domain).<br>
+        &copy; 2026 Sunrise Somewhere. All rights reserved.
+    </footer>
+
+</main>
+
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script src="city-top.js" defer></script>
+<script src="astronomy.min.js" defer></script>
+<script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
+<script src="sky-core.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Solar Panel Output. Clear-sky sunlight from the ASHRAE model (monthly A, B and C, with B and C moved six months in
+   the southern hemisphere), on to the panel with an isotropic sky and 20% ground reflection. Energy is the panel
+   rating times the sun hours on the panels, less losses. Sun position: the short solar formula. Shared code: sky-core.js. */
+(function () {
+    'use strict';
+    var S = window.SKY, $ = S.$, esc = S.esc, state = S.state, MIN = S.MIN, HOUR = S.HOUR, RAD = Math.PI / 180;
+    var ASH = { A: [1230, 1215, 1186, 1136, 1104, 1088, 1085, 1107, 1151, 1192, 1221, 1233], B: [0.142, 0.144, 0.156, 0.180, 0.196, 0.205, 0.207, 0.201, 0.177, 0.160, 0.149, 0.142], C: [0.058, 0.060, 0.071, 0.097, 0.121, 0.134, 0.136, 0.122, 0.092, 0.073, 0.063, 0.057] };
+    var KLEIN = [17, 16, 16, 15, 15, 11, 17, 16, 15, 15, 14, 10], STEP = 10 * MIN, RHO = 0.2;
+    var MONTHS = S.MONL, SM = S.MON, POINTS = { 0: 'north', 45: 'north-east', 90: 'east', 135: 'south-east', 180: 'south', 225: 'south-west', 270: 'west', 315: 'north-west' };
+
+    /* ── Sunlight on a surface ── */
+    function sky(m, south, altDeg) {                              /* direct normal and diffuse horizontal, W/m² */
+        if (altDeg <= 0) { return null; }
+        var k = south ? (m + 6) % 12 : m, s = Math.sin(altDeg * RAD), dni = ASH.A[m] * Math.exp(-ASH.B[k] / Math.max(s, 0.02));
+        return { dni: dni, dhi: ASH.C[k] * dni, ghi: dni * s + ASH.C[k] * dni };
+    }
+    function poaFixed(sp, tiltDeg, azDeg) {                        /* sp: sun sample with alt, az, dni, dhi, ghi */
+        var b = tiltDeg * RAD, cosT = Math.sin(sp.alt * RAD) * Math.cos(b) + Math.cos(sp.alt * RAD) * Math.sin(b) * Math.cos((sp.az - azDeg) * RAD);
+        return sp.dni * Math.max(0, cosT) + sp.dhi * (1 + Math.cos(b)) / 2 + RHO * sp.ghi * (1 - Math.cos(b)) / 2;
+    }
+    /* Trackers. A single-axis tracker turns its panels about one axis: n0 is the panel's face at rest and b is the way
+       it turns, both at right angles to the axis. It turns to face the sun as closely as it can, up to the rotation limit.
+       A dual-axis tracker points at the sun, but no steeper than its tilt limit. */
+    var TRACKS = { ns: 'Single axis, north to south', polar: 'Single axis, tilted to the latitude', ew: 'Single axis, east to west', dual: 'Dual axis' };
+    function tracker() {
+        var type = S.prefs.spTrack, lat = state.loc.lat, eq = lat < 0 ? 1 : -1, ba = type === 'polar' ? Math.min(90, Math.abs(lat)) * RAD : 0;
+        var n0 = type === 'ew' ? [0, 0, 1] : [0, eq * Math.sin(ba), Math.cos(ba)];      /* east, north, up */
+        var b = type === 'ew' ? [0, -1, 0] : [-1, 0, 0];                                   /* the way the panels turn */
+        return { type: type, n0: n0, b: b, lim: S.prefs.spTrackLim * RAD, tiltLim: S.prefs.spTrackTilt * RAD, key: type + S.prefs.spTrackLim + '.' + S.prefs.spTrackTilt };
+    }
+    function poaTrack(sp, tk) {
+        var ca = Math.cos(sp.alt * RAD), s = [ca * Math.sin(sp.az * RAD), ca * Math.cos(sp.az * RAD), Math.sin(sp.alt * RAD)], cosT, b;
+        if (tk.type === 'dual') {
+            var z = Math.PI / 2 - sp.alt * RAD;
+            b = Math.min(z, tk.tiltLim); cosT = Math.cos(z - b);
+        } else {
+            var dn = tk.n0[0] * s[0] + tk.n0[1] * s[1] + tk.n0[2] * s[2], db = tk.b[0] * s[0] + tk.b[1] * s[1] + tk.b[2] * s[2];
+            var psi = Math.max(-tk.lim, Math.min(tk.lim, Math.atan2(db, dn)));
+            cosT = dn * Math.cos(psi) + db * Math.sin(psi);
+            b = Math.acos(Math.max(-1, Math.min(1, tk.n0[2] * Math.cos(psi) + tk.b[2] * Math.sin(psi))));
+        }
+        return sp.dni * Math.max(0, cosT) + sp.dhi * (1 + Math.cos(b)) / 2 + RHO * sp.ghi * (1 - Math.cos(b)) / 2;
+    }
+    function trackText() {
+        var t = S.prefs.spTrack, l = S.prefs.spTrackLim;
+        return t === 'ns' ? 'The tracker turns east to west through the day on a level north to south axis, up to ' + l + '° each way.'
+            : t === 'polar' ? 'The tracker turns east to west on an axis tilted ' + Math.round(Math.abs(state.loc.lat)) + '° towards the equator, parallel to the Earth\'s axis, up to ' + l + '° each way.'
+            : t === 'ew' ? 'The tracker tilts north and south on a level east to west axis, up to ' + l + '° each way. It follows the sun\'s height, not its direction.'
+            : 'The tracker points at the sun all day, tilting up to ' + S.prefs.spTrackTilt + '° from flat.';
+    }
+    function samples(y, m, d) {                                    /* the sun every ten minutes through a local day */
+        var l = state.loc, t0 = S.zoned(l.tz, y, m + 1, d, 0, 0), t1 = S.zoned(l.tz, y, m + 1, d + 1, 0, 0), out = [];
+        for (var t = t0 + STEP / 2; t < t1; t += STEP) {
+            var p = S.sunAltAz(l.lat, l.lon, t), s = sky(m, l.lat < 0, p.alt);
+            out.push({ t: t, alt: p.alt, az: p.az, dni: s ? s.dni : 0, dhi: s ? s.dhi : 0, ghi: s ? s.ghi : 0, up: !!s });
+        }
+        return { t0: t0, t1: t1, pts: out };
+    }
+    function kwhm2(pts, fn) { var sum = 0; pts.forEach(function (sp) { if (sp.up) { sum += fn(sp); } }); return sum * STEP / HOUR / 1000; }
+    function faceAz() { var f = String(S.prefs.spFace); return f === 'eq' ? (state.loc.lat < 0 ? 0 : 180) : f === 'deg' ? Math.round(S.prefs.spFaceDeg) % 360 : +f; }
+
+    /* ── The year: per month sun hours for every tilt, and the tracker ── */
+    function year() {
+        var y = S.cur().y, az = faceAz(), l = state.loc, tk = tracker();
+        return S.memo('sp' + y + '.' + az + '.' + tk.key, function () {
+            var months = [], tot = [];
+            for (var b = 0; b <= 90; b++) { tot[b] = 0; }
+            for (var m = 0; m < 12; m++) {
+                var day = samples(y, m, KLEIN[m]), byTilt = [], best = 0, nd = S.monthDays(y, m + 1);
+                for (var tb = 0; tb <= 90; tb++) { byTilt[tb] = kwhm2(day.pts, function (sp) { return poaFixed(sp, tb, az); }); tot[tb] += byTilt[tb] * nd; if (byTilt[tb] > byTilt[best]) { best = tb; } }
+                var up = day.pts.filter(function (sp) { return sp.up; }), len = up.length * STEP;
+                months.push({ m: m, days: nd, byTilt: byTilt, best: best, track: kwhm2(day.pts, function (sp) { return poaTrack(sp, tk); }), ghi: kwhm2(day.pts, function (sp) { return sp.ghi; }), len: len, noon: Math.max.apply(null, day.pts.map(function (sp) { return sp.alt; })) });
+            }
+            var bestT = 0;
+            for (var k = 0; k <= 90; k++) { if (tot[k] > tot[bestT]) { bestT = k; } }
+            var trackYear = 0; months.forEach(function (o) { trackYear += o.track * o.days; });
+            return { months: months, tot: tot, best: bestT, trackYear: trackYear, lat: l.lat };
+        });
+    }
+    function tiltNow(Y) { var t = S.prefs.spTilt; return t === null || t === undefined || t < 0 ? Y.best : Math.max(0, Math.min(90, Math.round(t))); }
+    function sysFactor() { return Math.max(0, +S.prefs.spSize || 0) * (1 - Math.max(0, Math.min(60, +S.prefs.spLoss || 0)) / 100); }
+    function fmt(v, d) { return v.toLocaleString('en-AU', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+    function kwhText(v) { return v >= 100 ? fmt(Math.round(v), 0) : fmt(v, 1); }
+
+    /* ── Charts ── */
+    function axesY(c, x0, y0, w, h, max, unit, font, sub, line) {
+        var step = niceStep(max / 4);
+        c.font = '12px ' + font; c.fillStyle = sub; c.textAlign = 'right'; c.textBaseline = 'middle';
+        for (var v = 0; v <= max + 1e-9; v += step) {
+            var y = Math.round(y0 + h - v / max * h) + 0.5;
+            c.strokeStyle = line; c.lineWidth = 1; c.beginPath(); c.moveTo(x0, y); c.lineTo(x0 + w, y); c.stroke();
+            c.fillText(fmt(v, step < 1 ? 1 : 0), x0 - 6, y);
+        }
+        c.save(); c.translate(10, y0 + h / 2); c.rotate(-Math.PI / 2); c.textAlign = 'center'; c.fillText(unit, 0, 0); c.restore();
+    }
+    function niceStep(x) { var p = Math.pow(10, Math.floor(Math.log10(x))), n = x / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p; }
+    var monthGeo = null, hoverM = -1, lastY = null, lastTilt = 0, lastF = 0;
+    function drawMonths(Y, tilt, f) {
+        var box = $('monthBox'), W = box.clientWidth, H = box.clientHeight, c = S.prep($('monthCanvas'), W, H), font = S.font(), sub = S.css('--bs-secondary-color'), line = S.css('--bs-border-color');
+        var vals = Y.months.map(function (o) { return [o.byTilt[tilt] * f, o.track * f]; }), use = f > 0 ? 'kWh a day' : 'Sun hours';
+        if (!(f > 0)) { vals = Y.months.map(function (o) { return [o.byTilt[tilt], o.track]; }); }
+        var max = Math.max.apply(null, vals.map(function (v) { return Math.max(v[0], v[1]); })) * 1.08 || 1, step = niceStep(max / 4);
+        max = Math.ceil(max / step) * step;
+        var L = 50, R = W - 8, T = 12, B = H - 24, pw = R - L, ph = B - T, cw = pw / 12, now = S.cur().m - 1;
+        monthGeo = { L: L, cw: cw, T: T, B: B };
+        if (hoverM >= 0) { c.fillStyle = 'rgba(127, 127, 127, 0.13)'; c.fillRect(L + hoverM * cw + 1, T, cw - 2, B - T); }
+        axesY(c, L, T, pw, ph, max, use, font, sub, line);
+        vals.forEach(function (v, m) {
+            var x = L + m * cw, bw = Math.max(3, cw * 0.34), h1 = v[0] / max * ph, h2 = v[1] / max * ph;   /* the pair of columns, the same width */
+            c.fillStyle = S.css('--sp-fixed'); c.fillRect(x + cw / 2 - bw - 1, B - h1, bw, h1);
+            c.fillStyle = S.css('--sp-track'); c.fillRect(x + cw / 2 + 1, B - h2, bw, h2);
+            c.fillStyle = m === now ? S.css('--bs-body-color') : sub; c.font = (m === now ? '600 ' : '') + '11px ' + font; c.textAlign = 'center'; c.textBaseline = 'top';
+            c.fillText(W < 480 ? SM[m].charAt(0) : SM[m], x + cw / 2, B + 6);
+        });
+        $('monthCanvas').setAttribute('aria-label', 'Clear-sky ' + use + ' by month at a ' + tilt + ' degree tilt. The values are in the table below.');
+    }
+    function drawTilt(Y, tilt) {
+        var box = $('tiltBox'), W = box.clientWidth, H = box.clientHeight, c = S.prep($('tiltCanvas'), W, H), font = S.font(), sub = S.css('--bs-secondary-color'), line = S.css('--bs-border-color'), ink = S.css('--bs-body-color');
+        var best = Y.tot[Y.best], L = 40, R = W - 12, T = 28, B = H - 34, pw = R - L, ph = B - T, lo = 50;
+        function X(b) { return L + b / 90 * pw; }
+        function Yp(p) { return B - (p - lo) / (100 - lo) * ph; }
+        c.font = '12px ' + font; c.fillStyle = sub; c.textBaseline = 'middle'; c.textAlign = 'right';
+        [50, 60, 70, 80, 90, 100].forEach(function (p) { var y = Math.round(Yp(p)) + 0.5; c.strokeStyle = line; c.lineWidth = 1; c.beginPath(); c.moveTo(L, y); c.lineTo(R, y); c.stroke(); c.fillText(p + '%', L - 5, y); });
+        c.textAlign = 'center'; c.textBaseline = 'top';
+        [0, 15, 30, 45, 60, 75, 90].forEach(function (b) { c.fillText(b + '°', X(b), B + 6); });
+        c.fillText('Tilt from flat', L + pw / 2, B + 20);
+        c.strokeStyle = S.css('--sp-fixed'); c.lineWidth = 2.5; c.beginPath();
+        Y.tot.forEach(function (v, b) { var p = Math.max(lo, v / best * 100); if (b) { c.lineTo(X(b), Yp(p)); } else { c.moveTo(X(b), Yp(p)); } });
+        c.stroke();
+        function dot(b, color, label, below) {
+            var p = Y.tot[b] / best * 100, x = X(b), y = Yp(Math.max(lo, p));
+            c.fillStyle = color; c.beginPath(); c.arc(x, y, 5, 0, 2 * Math.PI); c.fill(); c.strokeStyle = S.css('--bs-body-bg'); c.lineWidth = 2; c.stroke();
+            c.fillStyle = ink; c.font = '600 12px ' + font; c.textBaseline = 'middle';
+            var w = c.measureText(label).width, lx = S.clamp(x - w / 2, L, R - w);
+            c.textAlign = 'left'; c.fillText(label, lx, below ? y + 16 : y - 14);
+        }
+        if (tilt !== Y.best) { dot(tilt, '#e03131', 'Yours ' + tilt + '°, ' + Math.round(Y.tot[tilt] / best * 100) + '%', true); }
+        dot(Y.best, S.css('--sp-fixed'), 'Best ' + Y.best + '°', false);
+        $('tiltCanvas').setAttribute('aria-label', 'Yearly energy by tilt. Best at ' + Y.best + ' degrees.' + (tilt !== Y.best ? ' Your ' + tilt + ' degrees gives ' + Math.round(Y.tot[tilt] / best * 100) + ' percent of the best.' : ''));
+    }
+    var dayGeom = null;
+    $('dayCanvas').style.cursor = 'crosshair';
+    $('dayCanvas').addEventListener('click', function (e) {        /* a click picks that time */
+        var g = dayGeom, r = this.getBoundingClientRect(), x = e.clientX - r.left;
+        if (!g || x < g.L || x > g.R) { return; }
+        S.setT(Math.round((g.t0 + (x - g.L) / (g.R - g.L) * (g.t1 - g.t0)) / (5 * S.MIN)) * 5 * S.MIN, 'time');
+    });
+    function drawDay(tilt, f) {
+        var d = S.cur(), box = $('dayBox'), W = box.clientWidth, H = box.clientHeight, c = S.prep($('dayCanvas'), W, H), font = S.font(), sub = S.css('--bs-secondary-color'), line = S.css('--bs-border-color');
+        var day = samples(d.y, d.m - 1, d.d), az = faceAz(), kw = f > 0 ? f : 1, tk = tracker();
+        var fx = day.pts.map(function (sp) { return sp.up ? poaFixed(sp, tilt, az) / 1000 * kw : 0; }), tr = day.pts.map(function (sp) { return sp.up ? poaTrack(sp, tk) / 1000 * kw : 0; });
+        var max = Math.max(0.001, Math.max.apply(null, fx.concat(tr))) * 1.1, step = niceStep(max / 4);
+        max = Math.ceil(max / step) * step;
+        var L = 50, R = W - 10, T = 12, B = H - 26, pw = R - L, ph = B - T;
+        function X(t) { return L + (t - day.t0) / (day.t1 - day.t0) * pw; }
+        axesY(c, L, T, pw, ph, max, f > 0 ? 'kW' : 'kW per kW of panels', font, sub, line);
+        c.font = '12px ' + font; c.fillStyle = sub; c.textAlign = 'center'; c.textBaseline = 'top';
+        for (var h = 0; h <= 24; h += W < 560 ? 6 : 3) { var tx = S.zoned(state.loc.tz, d.y, d.m, d.d, 0, 0) + h * HOUR; c.textAlign = h === 0 ? 'left' : h === 24 ? 'right' : 'center'; c.fillText(S.fHour(h % 24), Math.min(R, X(tx)), B + 6); }
+        function area(vals, color, fill) {
+            c.beginPath(); c.moveTo(X(day.pts[0].t), B);
+            vals.forEach(function (v, i) { c.lineTo(X(day.pts[i].t), B - v / max * ph); });
+            c.lineTo(X(day.pts[vals.length - 1].t), B);
+            if (fill) { c.globalAlpha = 0.22; c.fillStyle = color; c.fill(); c.globalAlpha = 1; }
+            c.beginPath(); vals.forEach(function (v, i) { var x = X(day.pts[i].t), y = B - v / max * ph; if (i) { c.lineTo(x, y); } else { c.moveTo(x, y); } });
+            c.strokeStyle = color; c.lineWidth = 2; c.stroke();
+        }
+        area(tr, S.css('--sp-track'), false);
+        area(fx, S.css('--sp-fixed'), true);
+        var nx = X(state.t);                                       /* the time shown, with the power then */
+        if (nx >= L && nx <= R) {
+            var ni = Math.max(0, Math.min(fx.length - 1, Math.round((state.t - day.t0) / (day.t1 - day.t0) * (fx.length - 1))));
+            c.strokeStyle = S.col('now'); c.lineWidth = 1.5; c.setLineDash([4, 3]); c.beginPath(); c.moveTo(nx, T); c.lineTo(nx, B); c.stroke(); c.setLineDash([]);
+            var rt = nx > L + pw * 0.7;
+            S.label(c, S.tm(state.t) + ', ' + fmt(fx[ni], 2) + (f > 0 ? ' kW' : ' kW per kW'), nx + (rt ? -6 : 6), T + 8, rt ? 'right' : 'left', 600, 12);
+        }
+        dayGeom = { L: L, R: R, t0: day.t0, t1: day.t1 };
+        var eF = fx.reduce(function (a, v) { return a + v; }, 0) * STEP / HOUR, eT = tr.reduce(function (a, v) { return a + v; }, 0) * STEP / HOUR;
+        $('dayNote').textContent = S.fDayLong(d.p) + ' under a clear sky: fixed panels ' + kwhText(eF) + ' kWh' + (f > 0 ? '' : ' per kW') + ', tracker ' + kwhText(eT) + ' kWh. Peak ' + fmt(Math.max.apply(null, fx), 2) + ' kW at ' + S.fTime(S.P(day.pts[fx.indexOf(Math.max.apply(null, fx))].t)) + '.';
+        $('dayCanvas').setAttribute('aria-label', 'Power through ' + S.fDayLong(d.p) + '. ' + $('dayNote').textContent);
+    }
+
+    /* ── Text ── */
+    var lastRows = [];
+    function render() {
+        if (!S.ok) { return; }
+        var Y = year(), tilt = tiltNow(Y), f = sysFactor(), az = faceAz(), track = S.prefs.spMount === 'track';
+        var yearFixed = 0; Y.months.forEach(function (o) { yearFixed += o.byTilt[tilt] * o.days; });
+        var yearUse = track ? Y.trackYear : yearFixed, psh = yearUse / 365.25;
+        var sorted = Y.months.slice().sort(function (a, b) { return (track ? b.track - a.track : b.byTilt[tilt] - a.byTilt[tilt]); });
+        var hiM = sorted[0], loM = sorted[11], dirName = POINTS[az] ? POINTS[az] + ' (' + az + '°)' : az + '° (' + S.dir(az).split(' ')[1] + ')';
+        var facts = [
+            ['Best tilt', Y.best + '°', 'Facing ' + dirName + ', for the year'],
+            ['Sun hours', fmt(psh, 1) + ' a day', 'On the panels, yearly average'],
+            ['Clear-sky energy', f > 0 ? kwhText(yearUse * f) + ' kWh' : '–', f > 0 ? 'A year, ' + fmt(+S.prefs.spSize, 1) + ' kW system' : 'Enter a system size'],
+            ['Best month', MONTHS[hiM.m], f > 0 ? kwhText((track ? hiM.track : hiM.byTilt[tilt]) * f) + ' kWh a day' : fmt(track ? hiM.track : hiM.byTilt[tilt], 1) + ' sun hours a day'],
+            ['Lowest month', MONTHS[loM.m], f > 0 ? kwhText((track ? loM.track : loM.byTilt[tilt]) * f) + ' kWh a day' : fmt(track ? loM.track : loM.byTilt[tilt], 1) + ' sun hours a day']
+        ];
+        $('facts').innerHTML = facts.map(function (x, i) { return '<div' + (i > 2 ? ' class="sm-m"' : '') + '><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '<small>' + esc(x[2]) + '</small></dd></div>'; }).join('');
+        drawMonths(Y, tilt, f);
+        drawTilt(Y, tilt);
+        drawDay(tilt, f);
+        /* table */
+        var html = '<thead class="table-light"><tr><th scope="col">Month</th><th scope="col">Best Tilt</th><th scope="col">Sun Hours a Day</th><th scope="col">Energy a Day</th><th scope="col">Energy a Month</th><th scope="col">Tracker a Month</th><th scope="col">Noon Sun</th></tr></thead><tbody>', now = S.cur().m - 1;
+        lastRows = [['Month', 'Best tilt (degrees)', 'Sun hours a day (' + tilt + ' degree tilt)', 'kWh a day', 'kWh a month', 'Tracker kWh a month', 'Horizontal kWh/m2 a day', 'Noon sun altitude (degrees)']];
+        var sumF = 0, sumT = 0;
+        Y.months.forEach(function (o) {
+            var sh = o.byTilt[tilt], dayE = sh * f, monE = dayE * o.days, trE = o.track * f * o.days;
+            sumF += monE; sumT += trE;
+            html += '<tr' + (o.m === now ? ' class="table-primary"' : '') + '><th scope="row" class="fw-normal">' + MONTHS[o.m] + '</th><td>' + o.best + '°</td><td>' + fmt(sh, 1) + '</td><td>' + (f > 0 ? kwhText(dayE) + ' kWh' : '–') + '</td><td>' + (f > 0 ? kwhText(monE) + ' kWh' : '–') + '</td><td>' + (f > 0 ? kwhText(trE) + ' kWh' : '–') + '</td><td>' + Math.round(o.noon) + '°</td></tr>';
+            lastRows.push([MONTHS[o.m], o.best, sh.toFixed(2), dayE.toFixed(2), monE.toFixed(1), trE.toFixed(1), o.ghi.toFixed(2), o.noon.toFixed(1)]);
+        });
+        html += '<tr class="fw-semibold"><th scope="row">Year</th><td>' + Y.best + '°</td><td>' + fmt(yearFixed / 365.25, 1) + '</td><td>' + (f > 0 ? kwhText(sumF / 365.25) + ' kWh' : '–') + '</td><td>' + (f > 0 ? kwhText(sumF) + ' kWh' : '–') + '</td><td>' + (f > 0 ? kwhText(sumT) + ' kWh' : '–') + '</td><td></td></tr>';
+        $('monthTable').innerHTML = html + '</tbody>';
+        $('monthIntro').textContent = 'Fixed panels at ' + tilt + '° facing ' + dirName + (f > 0 ? ', ' + fmt(+S.prefs.spSize, 1) + ' kW with ' + (+S.prefs.spLoss) + '% losses' : '') + '. Sun hours are kWh per square metre of panel a day, under a clear sky. The best tilt changes through the year, so an adjustable frame can gain a little.';
+        $('tiltHint').textContent = tilt === Y.best ? 'Best for the year at this site' : 'Best for the year is ' + Y.best + '°. Yours gives ' + Math.round(Y.tot[tilt] / Y.tot[Y.best] * 100) + '%.';
+        $('faceHint').textContent = S.prefs.spFace === 'eq' ? 'That is ' + (state.loc.lat < 0 ? 'north' : 'south') + ' here' : '';
+        $('face').options[0].textContent = 'Towards the equator (' + (state.loc.lat < 0 ? 0 : 180) + '°)';
+        $('face').options[$('face').options.length - 1].textContent = S.prefs.spFace === 'deg' ? 'Other angle (' + faceAz() + '°)' : 'Other angle';
+        if (document.activeElement !== $('faceDeg')) { $('faceDeg').value = String(faceAz()); }
+        lastY = Y; lastTilt = tilt; lastF = f;
+        $('tilt').disabled = track; $('bestBtn').disabled = track; $('face').disabled = track; $('faceDeg').disabled = track;
+        if (document.activeElement !== $('tilt')) { $('tilt').value = String(tilt); }
+        $('trackLim').disabled = S.prefs.spTrack === 'dual'; $('trackTilt').disabled = S.prefs.spTrack !== 'dual';
+        $('trackNote').textContent = trackText();
+        $('trackLegend').textContent = TRACKS[S.prefs.spTrack] + ' tracker, for comparison';
+        S.bar(state.loc.name, 'Best tilt ' + Y.best + '°' + (f > 0 ? ', ' + kwhText(yearUse * f) + ' kWh a year' : ''));
+    }
+    /* hover or touch a pair of columns for that month's output */
+    function monthAt(ev) {
+        var g = monthGeo, r = $('monthCanvas').getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top;
+        if (!g) { return { m: -1 }; }
+        var m = Math.floor((x - g.L) / g.cw);
+        return { m: m >= 0 && m < 12 && y >= g.T && y <= g.B + 22 ? m : -1, x: x, y: y };
+    }
+    function monthTip(ev) {
+        var h = monthAt(ev);
+        if (h.m !== hoverM) { hoverM = h.m; if (lastY) { drawMonths(lastY, lastTilt, lastF); } }
+        if (h.m < 0 || !lastY) { $('monthTip').hidden = true; return; }
+        var o = lastY.months[h.m], f = lastF, fx = o.byTilt[lastTilt];
+        S.tipAt($('monthTip'), $('monthBox'), h.x, h.y, f > 0
+            ? MONTHS[h.m] + ': fixed panels ' + kwhText(fx * f * o.days) + ' kWh (' + kwhText(fx * f) + ' a day), tracker ' + kwhText(o.track * f * o.days) + ' kWh (' + kwhText(o.track * f) + ' a day)'
+            : MONTHS[h.m] + ': fixed panels ' + fmt(fx, 1) + ' sun hours a day, tracker ' + fmt(o.track, 1));
+    }
+    $('monthCanvas').addEventListener('pointermove', monthTip);
+    $('monthCanvas').addEventListener('pointerdown', monthTip);
+    $('monthCanvas').addEventListener('pointerleave', function () { $('monthTip').hidden = true; if (hoverM >= 0) { hoverM = -1; if (lastY) { drawMonths(lastY, lastTilt, lastF); } } });
+    function syncForm() {
+        $('mountFixed').checked = S.prefs.spMount !== 'track'; $('mountTrack').checked = S.prefs.spMount === 'track';
+        $('face').value = String(S.prefs.spFace); $('kw').value = String(S.prefs.spSize); $('loss').value = String(S.prefs.spLoss);
+        $('trackType').value = S.prefs.spTrack; $('trackLim').value = String(S.prefs.spTrackLim); $('trackTilt').value = String(S.prefs.spTrackTilt);
+    }
+    function set(k, v) { S.prefs[k] = v; S.save(); render(); }
+    ['mountFixed', 'mountTrack'].forEach(function (id) { $(id).addEventListener('change', function () { set('spMount', $('mountTrack').checked ? 'track' : 'fixed'); }); });
+    $('tilt').addEventListener('change', function () { var v = Math.round(+this.value); if (isFinite(v) && this.value !== '') { set('spTilt', Math.max(0, Math.min(90, v))); } });
+    $('bestBtn').addEventListener('click', function () { set('spTilt', -1); });
+    $('face').addEventListener('change', function () { if (this.value === 'deg') { S.prefs.spFaceDeg = faceAz(); } set('spFace', this.value); });
+    $('faceDeg').addEventListener('change', function () {
+        var v = Math.round(+this.value);
+        if (this.value === '' || !isFinite(v)) { return; }
+        v = ((v % 360) + 360) % 360;
+        var named = ['0', '45', '90', '135', '180', '225', '270', '315'].indexOf(String(v)) >= 0;
+        S.prefs.spFaceDeg = v;
+        set('spFace', named ? String(v) : 'deg');
+        $('face').value = S.prefs.spFace;
+    });
+    $('kw').addEventListener('change', function () { var v = +this.value; set('spSize', isFinite(v) && v > 0 ? Math.min(100000, v) : 0); });
+    $('loss').addEventListener('change', function () { var v = +this.value; set('spLoss', isFinite(v) ? Math.max(0, Math.min(60, Math.round(v))) : 14); });
+    $('trackType').addEventListener('change', function () { set('spTrack', TRACKS[this.value] ? this.value : 'ns'); });
+    $('trackLim').addEventListener('change', function () { var v = Math.round(+this.value); if (this.value !== '' && isFinite(v)) { set('spTrackLim', Math.max(5, Math.min(90, v))); } this.value = String(S.prefs.spTrackLim); });
+    $('trackTilt').addEventListener('change', function () { var v = Math.round(+this.value); if (this.value !== '' && isFinite(v)) { set('spTrackTilt', Math.max(10, Math.min(90, v))); } this.value = String(S.prefs.spTrackTilt); });
+    $('panelForm').addEventListener('submit', function (e) { e.preventDefault(); });
+    $('csvBtn').addEventListener('click', function () { S.saveFile(S.csv(lastRows), 'solar-' + S.stem(state.loc.name) + '.csv', 'text/csv;charset=utf-8', 'Table saved.'); });
+
+    S.start({
+        stage: $('skyStage'),
+        prefs: { spMount: 'fixed', spTilt: -1, spFace: 'eq', spFaceDeg: 0, spSize: 10, spLoss: 14, spTrack: 'ns', spTrackLim: 60, spTrackTilt: 80 },
+        sandboxNote: 'The table downloads as a spreadsheet file. Copy link and Print work on your own site.',
+        init: function () {
+            if (!S.ok) { $('libAlert').hidden = false; }
+            var P0 = { spMount: 'fixed', spTilt: -1, spFace: 'eq', spFaceDeg: 0, spSize: 10, spLoss: 14 }, pf = S.prefs;
+            if (pf.spMount !== 'fixed' && pf.spMount !== 'track') { pf.spMount = P0.spMount; }
+            if (['eq', '0', '45', '90', '135', '180', '225', '270', '315', 'deg'].indexOf(String(pf.spFace)) < 0) { pf.spFace = P0.spFace; }
+            if (typeof pf.spFaceDeg !== 'number' || !isFinite(pf.spFaceDeg) || pf.spFaceDeg < 0 || pf.spFaceDeg >= 360) { pf.spFaceDeg = 0; }
+            pf.spFace = String(pf.spFace);
+            if (typeof pf.spTilt !== 'number' || !isFinite(pf.spTilt) || pf.spTilt > 90) { pf.spTilt = P0.spTilt; }
+            if (typeof pf.spSize !== 'number' || !isFinite(pf.spSize) || pf.spSize < 0 || pf.spSize > 100000) { pf.spSize = P0.spSize; }
+            if (typeof pf.spLoss !== 'number' || !isFinite(pf.spLoss) || pf.spLoss < 0 || pf.spLoss > 60) { pf.spLoss = P0.spLoss; }
+            if (!TRACKS.hasOwnProperty(pf.spTrack)) { pf.spTrack = 'ns'; }
+            if (typeof pf.spTrackLim !== 'number' || !isFinite(pf.spTrackLim) || pf.spTrackLim < 5 || pf.spTrackLim > 90) { pf.spTrackLim = 60; }
+            if (typeof pf.spTrackTilt !== 'number' || !isFinite(pf.spTrackTilt) || pf.spTrackTilt < 10 || pf.spTrackTilt > 90) { pf.spTrackTilt = 80; }
+            pf.spTrackLim = Math.round(pf.spTrackLim); pf.spTrackTilt = Math.round(pf.spTrackTilt);
+            syncForm();
+            S.fullscreen($('skyStage'), $('fullBtn'), S.fitSquare($('skyStage')));
+        },
+        render: function (why) { if (why === 'place') { S.prefs.spTilt = -1; } render(); },
+        renderTime: function () { render(); },
+        onResize: function () { render(); }
+    });
+})();
+});
+</script>
+<script src="calculators.js" defer></script>
+<script src="site.js" defer></script>
+
+</body>
+</html>

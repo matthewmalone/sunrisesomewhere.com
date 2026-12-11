@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9WG7BFZ"></script>
+<script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Countdown and Count Up Timer – Sunrise Somewhere</title>
+    <meta name="description" content="Count down to your own event, or up from a past one, or to the next full moon, solstice, eclipse or clock change. Full screen in your own colours.">
+    <meta name="author" content="Matthew Malone">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.sunrisesomewhere.com/event-countdown.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sunrise Somewhere">
+    <meta property="og:title" content="Event Countdown and Count Up Timer – Sunrise Somewhere">
+    <meta property="og:description" content="Count down to your own event, or up from a past one, or to the next full moon, solstice, eclipse or clock change. Full screen in your own colours.">
+    <meta property="og:url" content="https://www.sunrisesomewhere.com/event-countdown.html">
+    <meta property="og:image" content="https://www.sunrisesomewhere.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sunrise Somewhere: World time, sun and sky calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Event Countdown and Count Up Timer – Sunrise Somewhere">
+    <meta name="twitter:description" content="Count down to your own event, or up from a past one, or to the next full moon, solstice, eclipse or clock change. Full screen in your own colours.">
+    <meta name="twitter:image" content="https://www.sunrisesomewhere.com/og-image.png">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='0.5' y='0.5' width='31' height='31' rx='7.5' fill='%23ffffff' stroke='%23dee2e6'/%3E%3Cpath d='M9.5 20a6.5 6.5 0 0 1 13 0z' fill='%23ff8a1f'/%3E%3Cpath d='M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51' stroke='%23ff8a1f' stroke-width='1.9' stroke-linecap='round'/%3E%3Cpath d='M4.5 22.6h23' stroke='%231c2f55' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/event-countdown.html#app", "name": "Event Countdown", "url": "https://www.sunrisesomewhere.com/event-countdown.html", "description": "Count down to your own event, or up from a past one, or to the next full moon, solstice, eclipse or clock change. Full screen in your own colours.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-09", "dateModified": "2026-12-10", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Event Countdown", "item": "https://www.sunrisesomewhere.com/event-countdown.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="sky.css">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+    <span class="ms-auto small fw-semibold text-truncate calc-num" id="topClock"></span>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.5 20a6.5 6.5 0 0 1 13 0z" fill="#ff8a1f"/><path d="M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51" stroke="#ff8a1f" stroke-width="1.9" stroke-linecap="round"/><path d="M4.5 22.6h23" stroke="#1c2f55" stroke-width="1.9" stroke-linecap="round"/></svg>Sunrise Somewhere</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#event-countdown">Event Countdown</a>
+        <a href="#place">Location</a>
+        <a href="#events">Events</a>
+        <a href="#how">How It Works</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="event-countdown">
+        <h1 class="mb-3">Event Countdown</h1>
+        <p>A live countdown to your own date, or to the next full moon, solstice, eclipse or clock change where you are. Show it full screen for an event or a classroom.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The astronomy library did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate sm-stage cd-stage" id="skyStage">
+            <div class="sm-place sm-hide-full">
+                <span class="fs-4 fw-semibold" id="placeName"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#place" class="small d-print-none" id="changePlace">Change</a>
+            </div>
+            <dl class="sm-facts sm-4 sm-hide-full" id="facts"></dl>
+            <div class="cd-face" id="cdFace">
+                <div class="cd-event"><span class="cd-icon" id="cdIcon" aria-hidden="true"></span><span id="cdTitle"></span></div>
+                <div class="cd-when" id="cdWhen"></div>
+                <div class="cd-digits" id="cdDigits" role="timer" aria-labelledby="cdTitle">
+                    <div><span id="cdD">0</span><small id="cdDl">days</small></div>
+                    <div><span id="cdH">00</span><small>hours</small></div>
+                    <div><span id="cdM">00</span><small>minutes</small></div>
+                    <div><span id="cdS">00</span><small>seconds</small></div>
+                </div>
+                <div class="cd-track" id="cdTrack" aria-hidden="true"><div class="cd-fill" id="cdFill"></div></div>
+                <div class="cd-meta" id="cdMeta"></div>
+            </div>
+            <div class="d-flex flex-wrap align-items-center column-gap-2 row-gap-2 mt-3 sm-scrub">
+                <label class="visually-hidden" for="cdPick">Count down to</label>
+                <select class="form-select w-auto" id="cdPick"></select>
+                <button type="button" class="btn btn-outline-secondary" id="fullBtn" aria-pressed="false">Full screen</button>
+                <div class="d-flex flex-wrap align-items-center gap-2 cd-colours">
+                    <label class="small text-body-secondary" for="cdTheme">Full screen colours</label>
+                    <select class="form-select w-auto" id="cdTheme">
+                        <option value="page">Same as the page</option><option value="night">Night</option><option value="dusk">Dusk</option><option value="ocean">Ocean</option>
+                        <option value="forest">Forest</option><option value="paper">Paper</option><option value="contrast">High contrast</option><option value="custom">Your own</option>
+                    </select>
+                    <span class="d-flex align-items-center gap-1" id="cdCustom" hidden>
+                        <input type="color" class="form-control form-control-color" id="cdBg" title="Background" aria-label="Background colour">
+                        <input type="color" class="form-control form-control-color" id="cdInk" title="Text" aria-label="Text colour">
+                    </span>
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-2 cd-colours">
+                    <label class="small text-body-secondary" for="cdFont">Font</label>
+                    <select class="form-select w-auto" id="cdFont">
+                        <optgroup label="Standard">
+                            <option value="page">Same as the page</option><option value="helvetica">Helvetica, sans serif</option><option value="times">Times, serif</option><option value="courier">Courier, typewriter</option>
+                        </optgroup>
+                        <optgroup label="More fonts">
+                            <option value="lato">Lato, clean sans serif</option><option value="opensans">Open Sans, friendly sans serif</option><option value="montserrat">Montserrat, geometric</option>
+                            <option value="nunito">Nunito, rounded</option><option value="oswald">Oswald, tall and narrow</option><option value="robotoslab">Roboto Slab, slab serif</option>
+                            <option value="merriweather">Merriweather, sturdy serif</option><option value="lora">Lora, book serif</option><option value="playfair">Playfair Display, elegant serif</option>
+                            <option value="caveat">Caveat, handwritten</option><option value="dancing">Dancing Script, flowing script</option>
+                        </optgroup>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate>
+    <section id="place" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Location</h2>
+
+        <h3 class="h5 calc-group">Location</h3>
+        <div class="calc-row">
+            <label for="placeInput">Location<span class="calc-hint" id="placeHint">City or town</span></label>
+            <div class="d-flex flex-wrap gap-2 sm-place-row">
+                <div class="position-relative sm-place-box">
+                    <input type="search" class="form-control" id="placeInput" placeholder="Sydney or Tokyo" autocomplete="off" spellcheck="false"
+                        role="combobox" aria-expanded="false" aria-controls="placeList" aria-autocomplete="list">
+                    <div class="list-group position-absolute w-100 shadow sm-results" id="placeList" role="listbox" aria-label="Matching places" hidden></div>
+                </div>
+                <button type="button" class="btn btn-outline-primary text-nowrap" id="geoBtn" data-host-only>Use my location</button>
+            </div>
+        </div>
+
+        <h3 class="h5 calc-group">Display</h3>
+        <div class="calc-row">
+            <span class="calc-label" id="clockLabel">Clock</span>
+            <div class="btn-group" role="group" aria-labelledby="clockLabel">
+                <input type="radio" class="btn-check" name="clock" id="clock12" value="12" autocomplete="off" checked>
+                <label class="btn btn-outline-secondary" for="clock12">12-hour</label>
+                <input type="radio" class="btn-check" name="clock" id="clock24" value="24" autocomplete="off">
+                <label class="btn btn-outline-secondary" for="clock24">24-hour</label>
+            </div>
+        </div>
+    </section>
+    </form>
+
+    <section id="events">
+        <h2 class="border-top pt-4 mt-5">Events</h2>
+        <p>Times are for the location above. Choose an event to count down to it.</p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="eventTable"></table>
+        </div>
+
+        <h3 class="h5 calc-group mt-4">Your Events</h3>
+        <form id="addForm" autocomplete="off" novalidate>
+        <div class="calc-row">
+            <label for="evTitle">Title</label>
+            <input type="text" class="form-control" id="evTitle" maxlength="60" placeholder="Trip to Tokyo">
+        </div>
+        <div class="calc-row">
+            <label for="evDate">Date and time<span class="calc-hint">Local time at the location above. A past date counts up.</span></label>
+            <div class="d-flex gap-2"><input type="date" class="form-control" id="evDate"><input type="time" class="form-control" id="evTime" value="09:00" step="60" aria-label="Time"></div>
+        </div>
+        <div class="calc-row">
+            <label for="evStart">Start date<span class="calc-hint">Optional. The progress bar runs from this date.</span></label>
+            <input type="date" class="form-control" id="evStart">
+        </div>
+        <div class="d-flex justify-content-end"><button type="submit" class="btn btn-primary" id="evAdd">Add event</button></div>
+        </form>
+        <ul class="list-group mt-3" id="myList"></ul>
+    </section>
+
+    <section id="how">
+        <h2 class="border-top pt-4 mt-5">How It Works</h2>
+        <ul class="mb-0">
+            <li>The countdown runs to the exact time of the event in its own time zone, with daylight saving.</li>
+            <li>Moon phases, solstices, eclipses and clock changes are worked out for your place.</li>
+            <li>It keeps counting if you close or reload the page.</li>
+            <li>Days left count whole days, then hours, minutes and seconds.</li>
+        </ul>
+    </section>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink2" data-host-only>Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="icsBtn">Add to calendar (.ics)</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this countdown on another screen.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="countdown-timer.html">Countdown Timer</a><span class="text-body-secondary">A countdown timer with an alarm and quick minute buttons.</span></li>
+            <li><a href="time-between-dates.html">Time Between Dates</a><span class="text-body-secondary">Days, weeks and months between dates, and adding or subtracting time.</span></li>
+            <li><a href="age-calculator.html">Age Calculator</a><span class="text-body-secondary">Exact age in years, months and days, with the next birthday and milestones.</span></li>
+            <li><a href="world-clock-board.html">World Clock Board</a><span class="text-body-secondary">Big world clocks for a meeting room screen, shaded for day and night.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" data-source="#cdTitle+#cdDigits" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#event-countdown" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        Published <time datetime="2026-12-09">9 December 2026</time>. Updated <time datetime="2026-12-10">10 December 2026</time><br>
+        Calculations: Astronomy Engine by Don Cross (MIT licence), within about a minute. Eclipses are listed when some of the eclipse is above the horizon here.<br>
+        City data: Natural Earth (public domain).<br>
+        &copy; 2026 Sunrise Somewhere. All rights reserved.
+    </footer>
+
+</main>
+
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script src="city-top.js" defer></script>
+<script src="astronomy.min.js" defer></script>
+<script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
+<script src="sky-core.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Countdown. Sky events come from Astronomy Engine for the chosen place: moon phases, solstices and equinoxes,
+   eclipses seen there, sunrise and sunset. Clock changes come from the browser's time zone rules. Shared code: sky-core.js. */
+(function () {
+    'use strict';
+    var S = window.SKY, A = S.A, $ = S.$, esc = S.esc, pad = S.pad, state = S.state, MIN = S.MIN, HOUR = S.HOUR, DAYMS = S.DAYMS, P = S.P;
+    var MY_KEY = 'worldTime.countdown.v1', mine = [], pick = 'full', events = [], evKey = '', tick = 0;
+    var nf = new Intl.NumberFormat('en-AU');
+    var ICON = {
+        sun: '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="4.2" fill="#f59f00"/><g stroke="#f59f00" stroke-width="1.6" stroke-linecap="round"><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.5 1.5M14.5 14.5 16 16M4 16l1.5-1.5M14.5 5.5 16 4"/></g></svg>',
+        rise: '<svg viewBox="0 0 20 20"><path d="M3.5 14a6.5 6.5 0 0 1 13 0Z" fill="#f59f00"/><path d="M1 15.5h18" stroke="currentColor" stroke-width="1.4"/><path d="M10 2v5M7.5 4.5 10 2l2.5 2.5" fill="none" stroke="#f59f00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        set: '<svg viewBox="0 0 20 20"><path d="M3.5 14a6.5 6.5 0 0 1 13 0Z" fill="#e8590c"/><path d="M1 15.5h18" stroke="currentColor" stroke-width="1.4"/><path d="M10 7V2M7.5 4.5 10 7l2.5-2.5" fill="none" stroke="#e8590c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        solar: '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#f59f00" opacity=".45"/><circle cx="10" cy="10" r="6.2" fill="#f59f00"/><circle cx="11.2" cy="9.4" r="6" fill="#343a40"/></svg>',
+        lunar: '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="#c2410c"/><circle cx="7" cy="7.5" r="1.6" fill="#9a3412"/><circle cx="12.5" cy="12" r="2" fill="#9a3412"/></svg>',
+        clock: '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 5v5l3.2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+        star: '<svg viewBox="0 0 20 20"><path d="m10 1.8 2.5 5.4 5.9.6-4.4 4 1.3 5.8L10 14.6l-5.3 3 1.3-5.8-4.4-4 5.9-.6Z" fill="#4c6ef5"/></svg>'
+    };
+    function moonIcon(full) { return S.svgMoon(full ? 1 : 0, full ? 180 : 0, '', 40); }
+
+    /* ── Sky and clock events for this place ── */
+    function phase(deg, from) { return S.MS(A.SearchMoonPhase(deg, S.AT(from), 40)); }
+    function riseSet(dir, from) { var r = A.SearchRiseSet('Sun', S.obs(), dir, S.AT(from), 2); return r ? S.MS(r) : null; }
+    function solarHere(from) {
+        var e = A.SearchLocalSolarEclipse(S.AT(from), S.obs());
+        for (var i = 0; i < 40; i++) {
+            if (e.peak.altitude > 0) { return { t: S.MS(e.peak.time), kind: e.kind, cover: e.obscuration }; }
+            e = A.NextLocalSolarEclipse(e.peak.time, S.obs());
+        }
+        return null;
+    }
+    function lunarHere(from) {
+        var l = A.SearchLunarEclipse(S.AT(from));
+        for (var i = 0; i < 40; i++) {
+            var pk = S.MS(l.peak), sd = (l.sd_partial > 0 ? l.sd_partial : l.sd_penum) * MIN;
+            if (l.kind !== 'penumbral' && [pk - sd, pk - sd / 2, pk, pk + sd / 2, pk + sd].some(function (t) { return S.pos('Moon', t).alt > 0; })) { return { t: pk, kind: l.kind }; }
+            l = A.NextLunarEclipse(l.peak);
+        }
+        return null;
+    }
+    function build() {
+        var now = Date.now(), out = [], tz = state.loc.tz;
+        function add(key, title, t, prev, icon, note) { if (t) { out.push({ key: key, title: title, t: t, prev: prev, icon: icon, note: note || '' }); } }
+        var fm = phase(180, now), nm = phase(0, now);
+        add('full', 'Full moon', fm, phase(180, fm - 32 * DAYMS), moonIcon(true), 'The moon is opposite the sun');
+        add('new', 'New moon', nm, phase(0, nm - 32 * DAYMS), moonIcon(false), 'The moon is between the earth and the sun');
+        var seas = S.seasonsAfter(now), prevSeas = S.seasonsAfter(now - 200 * DAYMS);
+        var sol = seas.filter(function (x) { return x.i % 2 === 1; })[0], eq = seas.filter(function (x) { return x.i % 2 === 0; })[0];
+        function before(x) { var p = prevSeas.filter(function (y) { return y.i % 2 === x.i % 2 && y.t < x.t; }); return p.length ? p[p.length - 1].t : null; }
+        add('solstice', S.seasonName(sol.i), sol.t, before(sol), ICON.sun, sol.i === 1 ? 'June solstice' : 'December solstice');
+        add('equinox', S.seasonName(eq.i), eq.t, before(eq), ICON.sun, eq.i === 0 ? 'March equinox' : 'September equinox');
+        var se = solarHere(now), le = lunarHere(now);
+        if (se) { add('solar', 'Solar eclipse', se.t, null, ICON.solar, (se.kind === 'total' ? 'Total' : se.kind === 'annular' ? 'Annular' : 'Partial') + ' here, ' + S.pct(se.cover) + ' of the sun covered at peak'); }
+        if (le) { add('lunar', 'Lunar eclipse', le.t, null, ICON.lunar, (le.kind === 'total' ? 'Total' : 'Partial') + ' eclipse of the moon, seen here'); }
+        var rise = riseSet(1, now), set = riseSet(-1, now);
+        add('sunrise', 'Sunrise', rise, rise ? riseSet(1, rise - 26 * HOUR) : null, ICON.rise, rise ? '' : 'No sunrise in the next two days');
+        add('sunset', 'Sunset', set, set ? riseSet(-1, set - 26 * HOUR) : null, ICON.set, set ? '' : 'No sunset in the next two days');
+        var tr = S.transitions(tz, now, now + 400 * DAYMS)[0], trPrev = S.transitions(tz, now - 400 * DAYMS, now);
+        if (tr) { add('clock', tr.to > tr.from ? 'Clocks go forward' : 'Clocks go back', tr.t, trPrev.length ? trPrev[trPrev.length - 1].t : null, ICON.clock, S.fOff(tr.from) + ' to ' + S.fOff(tr.to) + ' in ' + state.loc.name); }
+        mine.forEach(function (m, i) {
+            var t = S.zoned(tz, m.y, m.m, m.d, m.h, m.mi), st = m.start ? S.zoned(tz, m.start.y, m.start.m, m.start.d, 0, 0) : null;
+            out.push({ key: 'my' + i, title: m.title, t: t, prev: st || m.made || null, start: st, icon: ICON.star, note: 'Your event' + (st ? ', counted from ' + dayText(m.start) : ''), mine: true });
+        });
+        return out;
+    }
+    function current() { return events.filter(function (e) { return e.key === pick; })[0] || events[0]; }
+    function refresh() {
+        events = build();
+        evKey = state.loc.name + '|' + state.loc.tz + '|' + Math.floor(Date.now() / (10 * MIN));
+        var opts = [['Sky', events.filter(function (e) { return !e.mine && e.key !== 'clock'; })], ['Clock', events.filter(function (e) { return e.key === 'clock'; })], ['Your events', events.filter(function (e) { return e.mine; })]];
+        $('cdPick').innerHTML = opts.filter(function (g) { return g[1].length; }).map(function (g) { return '<optgroup label="' + g[0] + '">' + g[1].map(function (e) { return '<option value="' + e.key + '">' + esc(e.title) + '</option>'; }).join('') + '</optgroup>'; }).join('');
+        if (!events.some(function (e) { return e.key === pick; })) { pick = 'full'; }
+        $('cdPick').value = pick;
+        renderTable();
+        renderMine();
+        face();
+    }
+
+    /* ── The big counter ── */
+    function face() {
+        var e = current(), now = Date.now();
+        if (!e) { return; }
+        var left = e.t - now, past = left < 0, s = Math.floor(Math.abs(left) / 1000), d = Math.floor(s / 86400);
+        if (past && !e.mine && left < -2000) { refresh(); return; }       /* sky events roll on to the next one */
+        $('cdIcon').innerHTML = e.icon;
+        $('cdTitle').textContent = (past && e.mine ? 'Since ' : '') + e.title;
+        var p = P(e.t);
+        $('cdWhen').textContent = S.fDayLong(p) + ', ' + S.fTime(p) + ' ' + S.zoneAbbr(e.t) + (e.note ? '. ' + e.note + '.' : '.');
+        $('cdD').textContent = nf.format(d);
+        if (tick % 10 === 0 || $('facts').getAttribute('data-for') !== e.title + e.t) {
+            var wk = Math.floor(d / 7);
+            $('facts').setAttribute('data-for', e.title + e.t);
+            $('facts').innerHTML = [
+                [past ? 'Since' : 'Event', e.title, S.fDayY(p)],
+                ['Time', S.fTime(p), S.zoneAbbr(e.t)],
+                [past ? 'Days since' : 'Days left', nf.format(d), wk ? nf.format(wk) + (wk === 1 ? ' week' : ' weeks') + (d % 7 ? ' and ' + (d % 7) + (d % 7 === 1 ? ' day' : ' days') : '') : 'Under a week'],
+                [past ? 'Hours since' : 'Hours left', nf.format(Math.floor(s / 3600)), nf.format(Math.floor(s / 60)) + ' minutes']
+            ].map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '<small>' + esc(x[2]) + '</small></dd></div>'; }).join('');
+        }
+        $('cdDl').textContent = d === 1 ? 'day' : 'days';
+        $('cdH').textContent = pad(Math.floor(s / 3600) % 24);
+        $('cdM').textContent = pad(Math.floor(s / 60) % 60);
+        $('cdS').textContent = pad(s % 60);
+        $('cdDigits').classList.toggle('cd-past', past);
+        var notYet = e.start && e.start > now, frac = e.prev && e.prev < e.t && !notYet ? S.clamp((now - e.prev) / (e.t - e.prev), 0, 1) : null;
+        $('cdTrack').hidden = frac === null || past;
+        if (frac !== null) { $('cdFill').style.width = (frac * 100).toFixed(2) + '%'; }
+        var prevName = { full: 'the last full moon', 'new': 'the last new moon', solstice: 'the last solstice', equinox: 'the last equinox', sunrise: 'the last sunrise', sunset: 'the last sunset', clock: 'the last clock change' }[e.key] || (e.start ? 'the start date, ' + S.fDayY(P(e.start)) : 'when you added it');
+        $('cdMeta').textContent = past ? 'Counting up. That is ' + ymdSince(e.t, now) + '.' : notYet ? 'The progress bar starts on ' + S.fDayY(P(e.start)) + '.' : frac !== null ? Math.floor(frac * 100) + '% of the way from ' + prevName + '.' : '';
+        if (tick % 60 === 0) { $('topClock').textContent = e.title + ' in ' + (d ? nf.format(d) + (d === 1 ? ' day' : ' days') : pad(Math.floor(s / 3600) % 24) + ':' + pad(Math.floor(s / 60) % 60)); }
+        document.title = (past ? (d ? d + 'd ' : '') + pad(Math.floor(s / 3600) % 24) + ':' + pad(Math.floor(s / 60) % 60) + ' since – ' : (d ? d + 'd ' : '') + pad(Math.floor(s / 3600) % 24) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60) + ' – ') + e.title + ' | Event Countdown';
+    }
+    function renderTable() {
+        var now = Date.now(), rows = events.map(function (e) {
+            var p = P(e.t);
+            var left = e.t < now ? leftText(now - e.t) + ' ago' : 'In ' + leftText(e.t - now);
+            return '<tr' + (e.key === pick ? ' class="table-primary"' : '') + '><th scope="row" class="fw-normal"><span class="cd-ticon" aria-hidden="true">' + e.icon + '</span>' + esc(e.title) + (e.note ? '<span class="sm-sub">' + esc(e.note) + '</span>' : '') + '</th>' +
+                '<td>' + S.fDayY(p) + '<span class="sm-sub">' + S.fTime(p) + ' ' + S.zoneAbbr(e.t) + '</span></td><td>' + left + '</td>' +
+                '<td class="text-end"><button type="button" class="btn ' + (e.key === pick ? 'btn-primary' : 'btn-outline-primary') + '" data-pick="' + e.key + '">' + (e.key === pick ? 'Showing' : 'Count down') + '</button></td></tr>';
+        });
+        $('eventTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Event</th><th scope="col">When</th><th scope="col">Time Left</th><th scope="col"><span class="visually-hidden">Choose</span></th></tr></thead><tbody>' + rows.join('') + '</tbody>';
+    }
+    function leftText(ms) {                                       /* days, hours and minutes to go */
+        var m = Math.floor(ms / MIN), d = Math.floor(m / 1440), h = Math.floor(m / 60) % 24, mi = m % 60, out = [];
+        if (d) { out.push(nf.format(d) + (d === 1 ? ' day' : ' days')); }
+        if (h || d) { out.push(h + ' h'); }
+        out.push(mi + ' min');
+        return out.join(' ');
+    }
+    function ymdSince(t, now) {                                   /* whole years, months and days on the calendar */
+        var a = P(t), b = P(now), y = b.y - a.y, m = b.m - a.m, d = b.d - a.d;
+        if (b.h * 60 + b.mi < a.h * 60 + a.mi) { d--; }
+        if (d < 0) { m--; d += S.monthDays(b.m === 1 ? b.y - 1 : b.y, b.m === 1 ? 12 : b.m - 1); }
+        if (m < 0) { y--; m += 12; }
+        var out = [];
+        if (y) { out.push(nf.format(y) + (y === 1 ? ' year' : ' years')); }
+        if (m) { out.push(m + (m === 1 ? ' month' : ' months')); }
+        out.push(d + (d === 1 ? ' day' : ' days'));
+        return out.length > 1 ? out.slice(0, -1).join(', ') + ' and ' + out[out.length - 1] : out[0];
+    }
+    function dayText(s) { return s.d + ' ' + S.MON[s.m - 1] + ' ' + s.y; }
+    function renderMine() {
+        $('myList').innerHTML = mine.length ? mine.map(function (m, i) {
+            return '<li class="list-group-item d-flex align-items-center gap-2"><span class="flex-grow-1 text-truncate">' + esc(m.title) + '<span class="d-block small text-body-secondary">' + dayText(m) + ', ' + S.fTime({ h: m.h, mi: m.mi }) + (m.start ? '. From ' + dayText(m.start) : '') + '</span></span>' +
+                '<button type="button" class="btn btn-outline-primary" data-pick="my' + i + '">Count down</button><button type="button" class="btn btn-outline-danger" data-del="' + i + '" aria-label="Remove ' + esc(m.title) + '">Remove</button></li>';
+        }).join('') : '<li class="list-group-item small text-body-secondary">No events yet. Add a title, date and time above.</li>';
+    }
+    function saveMine() { try { localStorage.setItem(MY_KEY, JSON.stringify({ mine: mine, pick: pick })); } catch (e) { /* storage unavailable */ } }
+    function choose(k) { pick = k; $('cdPick').value = k; renderTable(); face(); saveMine(); }
+
+    /* ── Wiring ── */
+    $('cdPick').addEventListener('change', function () { choose(this.value); });
+    document.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-pick]');
+        if (b) { choose(b.getAttribute('data-pick')); $('event-countdown').scrollIntoView({ behavior: 'smooth' }); return; }
+        var d = e.target.closest('[data-del]');
+        if (d) { var i = +d.getAttribute('data-del'), was = pick === 'my' + i; mine.splice(i, 1); if (was || /^my/.test(pick)) { pick = was ? 'full' : pick; } saveMine(); refresh(); }
+    });
+    $('addForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var title = $('evTitle').value.trim() || 'My event', dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec($('evDate').value), tm = /^(\d{1,2}):(\d{2})/.exec($('evTime').value || '00:00');
+        if (!dm) { $('evDate').classList.add('is-invalid'); $('evDate').focus(); return; }
+        $('evDate').classList.remove('is-invalid');
+        var sm = /^(\d{4})-(\d{2})-(\d{2})$/.exec($('evStart').value), start = sm ? { y: +sm[1], m: +sm[2], d: +sm[3] } : null;
+        if (start && (start.y * 10000 + start.m * 100 + start.d) >= (+dm[1] * 10000 + +dm[2] * 100 + +dm[3])) { $('evStart').classList.add('is-invalid'); $('evStart').focus(); S.toast('The start date must be before the event.'); return; }
+        $('evStart').classList.remove('is-invalid');
+        if (mine.length >= 20) { S.toast('Up to 20 events.'); return; }
+        mine.push({ title: title.slice(0, 60), y: +dm[1], m: +dm[2], d: +dm[3], h: tm ? +tm[1] : 0, mi: tm ? +tm[2] : 0, made: Date.now(), start: start });
+        pick = 'my' + (mine.length - 1);
+        $('evTitle').value = ''; $('evStart').value = '';
+        saveMine();
+        refresh();
+        S.toast('Added ' + title + '.');
+        $('event-countdown').scrollIntoView({ behavior: 'smooth' });
+    });
+    $('copyLink2').addEventListener('click', function () {
+        var e = current(), l = state.loc, q = new URLSearchParams();
+        q.set('p', [l.name, l.sub, l.lat.toFixed(4), l.lon.toFixed(4), l.tz].join('~'));
+        if (e.mine) { var p = P(e.t); q.set('n', e.title); q.set('w', p.y + '-' + pad(p.m) + '-' + pad(p.d) + 'T' + pad(p.h) + ':' + pad(p.mi)); var ms_ = mine[+e.key.slice(2)]; if (ms_ && ms_.start) { q.set('s', ms_.start.y + '-' + pad(ms_.start.m) + '-' + pad(ms_.start.d)); } } else { q.set('e', e.key); }
+        S.copy(location.origin + location.pathname + '?' + q.toString(), 'Link copied.');
+    });
+    $('icsBtn').addEventListener('click', function () {
+        var e = current();
+        S.saveFile(S.ics(e.title, [{ a: e.t, b: e.t + (e.mine ? HOUR : 15 * MIN), s: e.title, d: e.note || 'Event Countdown' }]), (e.title.replace(/[^\p{L}\p{N} ]+/gu, '').trim().replace(/ +/g, '-').toLowerCase().slice(0, 40) || 'event') + '.ics', 'text/calendar;charset=utf-8', 'Calendar file saved.');
+    });
+    S.fullscreen($('skyStage'), $('fullBtn'), function () { face(); });
+
+    /* ── Colours for full screen: a few sets, or your own background and text ── */
+    var CKEY = 'worldTime.countdown.colours.v1', THEMES = { night: ['#0b1426', '#f1f3f5'], dusk: ['#3b2a5a', '#ffe8cc'], ocean: ['#0b4058', '#e3fafc'], forest: ['#16351f', '#ebfbee'], paper: ['#fffaf0', '#212529'], contrast: ['#000000', '#ffd43b'] };
+    var col = { theme: 'page', bg: '#0b1426', ink: '#f1f3f5' };
+    function applyColours() {
+        var st = $('skyStage'), c = col.theme === 'custom' ? [col.bg, col.ink] : THEMES[col.theme];
+        st.classList.toggle('cd-themed', !!c);
+        if (c) { st.style.setProperty('--cd-bg', c[0]); st.style.setProperty('--cd-ink', c[1]); }
+        $('cdTheme').value = col.theme; $('cdBg').value = col.bg; $('cdInk').value = col.ink;
+        $('cdCustom').hidden = col.theme !== 'custom';
+        try { localStorage.setItem(CKEY, JSON.stringify(col)); } catch (e) { /* storage unavailable */ }
+    }
+    try { var cv = JSON.parse(localStorage.getItem(CKEY) || 'null'); if (cv && typeof cv === 'object') { if (cv.theme === 'page' || cv.theme === 'custom' || THEMES.hasOwnProperty(cv.theme)) { col.theme = cv.theme; } ['bg', 'ink'].forEach(function (k) { if (/^#[0-9a-f]{6}$/i.test(cv[k] || '')) { col[k] = cv[k]; } }); } } catch (e) { /* storage unavailable */ }
+    $('cdTheme').addEventListener('change', function () { col.theme = this.value; if (THEMES[col.theme]) { col.bg = THEMES[col.theme][0]; col.ink = THEMES[col.theme][1]; } applyColours(); });
+    $('cdBg').addEventListener('input', function () { col.theme = 'custom'; col.bg = this.value; applyColours(); });
+    $('cdInk').addEventListener('input', function () { col.theme = 'custom'; col.ink = this.value; applyColours(); });
+    applyColours();
+
+    /* ── Font for the countdown: the page font, a standard one, or one of the fonts the calendar uses (loaded when chosen) ── */
+    function applyFont() {
+        var id = col.font, faceEl = $('cdFace');
+        $('cdFont').value = id;
+        try { localStorage.setItem(CKEY, JSON.stringify(col)); } catch (e) { /* storage unavailable */ }
+        if (id === 'page') { faceEl.style.fontFamily = ''; return; }
+        S.useFont(id, 'system-ui, sans-serif').then(function (fam) { if (col.font === id) { faceEl.style.fontFamily = fam; } })
+            .catch(function () { S.toast('That font did not load. Check the connection and try again.'); });
+    }
+    col.font = cv && typeof cv === 'object' && (cv.font === 'page' || S.FONTCSS.hasOwnProperty(cv.font)) ? cv.font : 'page';
+    $('cdFont').addEventListener('change', function () { col.font = this.value; applyFont(); });
+    applyFont();
+
+    /* the shared link's event, read before the core tidies the address */
+    var linkEvent = null;
+    if (!S.SANDBOX) {
+        try {
+            var q0 = new URLSearchParams(location.search), w = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(q0.get('w') || '');
+            var s0 = /^(\d{4})-(\d{2})-(\d{2})$/.exec(q0.get('s') || '');
+            if (w) { linkEvent = { title: (q0.get('n') || 'Event').slice(0, 60), y: +w[1], m: +w[2], d: +w[3], h: +w[4], mi: +w[5], made: Date.now(), start: s0 && (+s0[1] * 10000 + +s0[2] * 100 + +s0[3]) < (+w[1] * 10000 + +w[2] * 100 + +w[3]) ? { y: +s0[1], m: +s0[2], d: +s0[3] } : null }; }   /* a start date after the event is ignored */
+            else if (q0.get('e')) { linkEvent = q0.get('e'); }
+        } catch (e) { /* ignore */ }
+    }
+    function okEvent(m) { return m && typeof m === 'object' && typeof m.title === 'string' && [m.y, m.m, m.d, m.h, m.mi].every(function (v) { return typeof v === 'number' && isFinite(v) && v % 1 === 0; }) && m.y >= 1 && m.y <= 9999 && m.m >= 1 && m.m <= 12 && m.d >= 1 && m.d <= 31 && m.h >= 0 && m.h <= 23 && m.mi >= 0 && m.mi <= 59 && (!m.start || (typeof m.start === 'object' && [m.start.y, m.start.m, m.start.d].every(function (v) { return typeof v === 'number' && v % 1 === 0; }) && m.start.y >= 1 && m.start.y <= 9999 && m.start.m >= 1 && m.start.m <= 12 && m.start.d >= 1 && m.start.d <= 31)); }
+    try { var sv = JSON.parse(localStorage.getItem(MY_KEY) || 'null'); if (sv && typeof sv === 'object') { mine = Array.isArray(sv.mine) ? sv.mine.filter(okEvent).slice(0, 20) : []; pick = typeof sv.pick === 'string' ? sv.pick : pick; } } catch (e) { /* storage unavailable */ }
+    if (linkEvent && typeof linkEvent === 'object' && okEvent(linkEvent)) {                /* a shared event: reuse it if it is already in the list */
+        var same = mine.map(function (m) { return [m.title, m.y, m.m, m.d, m.h, m.mi].join('|'); }).indexOf([linkEvent.title, linkEvent.y, linkEvent.m, linkEvent.d, linkEvent.h, linkEvent.mi].join('|'));
+        if (same >= 0) { if (linkEvent.start) { mine[same].start = linkEvent.start; } pick = 'my' + same; } else if (mine.length < 20) { mine.push(linkEvent); pick = 'my' + (mine.length - 1); }
+        saveMine();
+    } else if (typeof linkEvent === 'string') { pick = linkEvent; }
+    if (!S.SANDBOX && linkEvent) { try { if (!new URLSearchParams(location.search).get('p')) { history.replaceState(null, '', location.pathname + location.hash); } } catch (e) { /* ignore */ } }   /* with a place, the shared code tidies the address */
+
+    S.start({
+        stage: $('skyStage'),
+        prefs: {},
+        sandboxNote: 'The calendar file adds the event shown. Copy link works on your own site.',
+        init: function () {
+            if (!S.ok) { $('libAlert').hidden = false; }
+            var t = P(Date.now() + 30 * DAYMS);
+            $('evDate').value = t.y + '-' + pad(t.m) + '-' + pad(t.d);
+        },
+        render: function (why, ch) {
+            if (!S.ok) { return; }
+            if (ch.loc || why === 'clock' || why === 'place' || why === 'start' || why === 'theme') { refresh(); }
+        },
+        renderTime: function () { face(); },
+        onResize: function () { }
+    });
+    setInterval(function () {
+        tick++;
+        if (!S.ok) { return; }
+        var k = state.loc.name + '|' + state.loc.tz + '|' + Math.floor(Date.now() / (10 * MIN));
+        if (k !== evKey) { refresh(); } else { face(); }
+        if (tick % 30 === 0) { renderTable(); }
+    }, 1000);
+})();
+});
+</script>
+<script src="calculators.js" defer></script>
+<script src="site.js" defer></script>
+
+</body>
+</html>

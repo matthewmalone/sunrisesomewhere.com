@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9WG7BFZ"></script>
+<script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sun Path and Sun Angle Calculator – Sunrise Somewhere</title>
+    <meta name="description" content="The sun&#x27;s angle and direction at any time and place, with a chart of the day and a sun path diagram for every month of the year.">
+    <meta name="author" content="Matthew Malone">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.sunrisesomewhere.com/sun-path.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sunrise Somewhere">
+    <meta property="og:title" content="Sun Path and Sun Angle Calculator – Sunrise Somewhere">
+    <meta property="og:description" content="The sun&#x27;s angle and direction at any time and place, with a chart of the day and a sun path diagram for every month of the year.">
+    <meta property="og:url" content="https://www.sunrisesomewhere.com/sun-path.html">
+    <meta property="og:image" content="https://www.sunrisesomewhere.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sunrise Somewhere: World time, sun and sky calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sun Path and Sun Angle Calculator – Sunrise Somewhere">
+    <meta name="twitter:description" content="The sun&#x27;s angle and direction at any time and place, with a chart of the day and a sun path diagram for every month of the year.">
+    <meta name="twitter:image" content="https://www.sunrisesomewhere.com/og-image.png">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='0.5' y='0.5' width='31' height='31' rx='7.5' fill='%23ffffff' stroke='%23dee2e6'/%3E%3Cpath d='M9.5 20a6.5 6.5 0 0 1 13 0z' fill='%23ff8a1f'/%3E%3Cpath d='M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51' stroke='%23ff8a1f' stroke-width='1.9' stroke-linecap='round'/%3E%3Cpath d='M4.5 22.6h23' stroke='%231c2f55' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/sun-path.html#app", "name": "Sun Path", "url": "https://www.sunrisesomewhere.com/sun-path.html", "description": "The sun's angle and direction at any time and place, with a chart of the day and a sun path diagram for every month of the year.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-10", "dateModified": "2026-12-10", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Sun Path", "item": "https://www.sunrisesomewhere.com/sun-path.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="sky.css">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+    <span class="ms-auto small fw-semibold text-truncate calc-num" id="topClock"></span>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.5 20a6.5 6.5 0 0 1 13 0z" fill="#ff8a1f"/><path d="M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51" stroke="#ff8a1f" stroke-width="1.9" stroke-linecap="round"/><path d="M4.5 22.6h23" stroke="#1c2f55" stroke-width="1.9" stroke-linecap="round"/></svg>Sunrise Somewhere</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#sun-path">Sun Path</a>
+        <a href="#place">Location and Date</a>
+        <a href="#day">Through the Day</a>
+        <a href="#months">Sun Through the Year</a>
+        <a href="#how">How It Works</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="sun-path">
+        <h1 class="mb-3">Sun Path</h1>
+        <p>The sun's angle above the horizon and its compass direction at any time and place, with a sun path diagram of its track on the 21st of every month. Use it to plan buildings, windows, gardens and solar panels.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The astronomy library did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate sm-stage sp-stage" id="skyStage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#place" class="small d-print-none" id="changePlace">Change</a>
+            </div>
+            <dl class="sm-facts sm-5" id="facts"></dl>
+            <div class="sm-sky">
+                <figure class="sm-chart" id="chartBox">
+                    <canvas id="chartCanvas" role="img" aria-label="Sun height through the day"></canvas>
+                    <div class="calc-tip" id="chartTip" hidden></div>
+                </figure>
+                <figure class="sm-square sp-fig" id="pathBox"><canvas id="pathCanvas" role="img" aria-label="Sun path diagram"></canvas></figure>
+            </div>
+            <p class="fs-5 fw-semibold mb-1" id="skyTime" aria-live="polite"></p>
+            <p class="small text-body-secondary mb-2" id="skyPos"></p>
+            <div class="d-flex flex-wrap align-items-center column-gap-3 row-gap-2 mb-2 sm-scrub d-print-none">
+                <div class="btn-group" role="group" aria-label="Time">
+                    <button type="button" class="btn btn-outline-secondary" id="nowBtn">Now</button>
+                    <button type="button" class="btn btn-outline-primary" id="playBtn">Play</button>
+                </div>
+                <div class="btn-group" role="group" aria-label="Move the time">
+                    <button type="button" class="btn btn-outline-secondary" data-step="-1" aria-label="One hour earlier">&minus;1 h</button>
+                    <button type="button" class="btn btn-outline-secondary" data-step="1" aria-label="One hour later">+1 h</button>
+                </div>
+                <div class="btn-group order-sm-last ms-auto" role="group" aria-label="Diagram view">
+                    <button type="button" class="btn btn-outline-secondary" id="fullBtn" aria-pressed="false">Full screen</button>
+                    <button type="button" class="btn btn-outline-secondary" id="imgBtn">Save image</button>
+                </div>
+                <div class="flex-grow-1 position-relative sm-range">
+                    <label class="visually-hidden" for="scrub">Time of day</label>
+                    <input type="range" class="form-range" id="scrub" min="0" max="1435" step="5" value="720">
+                    <div class="sm-ticks text-body-secondary" id="ticks" aria-hidden="true"></div>
+                </div>
+            </div>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-ln" style="border-top-color: var(--c-sun)"></span>Sun height through the day</li>
+                <li><span class="sm-sw" style="background: var(--c-day)"></span>Daylight</li>
+                <li><span class="sm-sw" style="background: var(--c-civil)"></span>Civil twilight</li>
+                <li><span class="sm-sw" style="background: var(--c-naut)"></span>Nautical twilight</li>
+                <li><span class="sm-sw" style="background: var(--c-astro)"></span>Astronomical twilight</li>
+                <li><span class="sm-sw" style="background: var(--c-night)"></span>Night</li>
+                <li><span class="sm-ln" style="border-top-color: var(--c-now); border-top-style: dashed"></span>Time shown</li>
+                <li class="d-print-none">Click the chart to choose a time</li>
+            </ul>
+            <ul class="sm-legend small text-body-secondary mt-1">
+                <li><span class="sm-ln" style="border-top-color: #e8590c"></span>Summer solstice</li>
+                <li><span class="sm-ln" style="border-top-color: #2f9e44"></span>Equinoxes</li>
+                <li><span class="sm-ln" style="border-top-color: #1c7ed6"></span>Winter solstice</li>
+                <li><span class="sm-ln" style="border-top-color: #adb5bd"></span>Other months, on the 21st</li>
+                <li><span class="sm-ln sp-ln-day"></span>The date shown</li>
+                <li>Diagram: north up, overhead in the centre. Dotted loops: clock hours in standard time</li>
+            </ul>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate>
+    <section id="place" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Location and Date</h2>
+
+        <h3 class="h5 calc-group">Location</h3>
+        <div class="calc-row">
+            <label for="placeInput">Location<span class="calc-hint" id="placeHint">City or town</span></label>
+            <div class="d-flex flex-wrap gap-2 sm-place-row">
+                <div class="position-relative sm-place-box">
+                    <input type="search" class="form-control" id="placeInput" placeholder="Sydney or Tokyo" autocomplete="off" spellcheck="false"
+                        role="combobox" aria-expanded="false" aria-controls="placeList" aria-autocomplete="list">
+                    <div class="list-group position-absolute w-100 shadow sm-results" id="placeList" role="listbox" aria-label="Matching places" hidden></div>
+                </div>
+                <button type="button" class="btn btn-outline-primary text-nowrap" id="geoBtn" data-host-only>Use my location</button>
+            </div>
+        </div>
+
+        <h3 class="h5 calc-group">Date and Time</h3>
+        <div class="calc-row">
+            <label for="date">Date<span class="calc-hint" id="dateHint"></span></label>
+            <div class="input-group">
+                <button type="button" class="btn btn-outline-secondary" id="prevDay" aria-label="Previous day">&lsaquo;</button>
+                <input type="date" class="form-control" id="date" data-unit="day">
+                <button type="button" class="btn btn-outline-secondary" id="nextDay" aria-label="Next day">&rsaquo;</button>
+                <button type="button" class="btn btn-outline-secondary" id="todayBtn">Today</button>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="time">Time<span class="calc-hint">Moves the chart</span></label>
+            <input type="time" class="form-control" id="time" step="60">
+        </div>
+        <h3 class="h5 calc-group">Display</h3>
+        <div class="calc-row">
+            <span class="calc-label" id="clockLabel">Clock</span>
+            <div class="btn-group" role="group" aria-labelledby="clockLabel">
+                <input type="radio" class="btn-check" name="clock" id="clock12" value="12" autocomplete="off" checked>
+                <label class="btn btn-outline-secondary" for="clock12">12-hour</label>
+                <input type="radio" class="btn-check" name="clock" id="clock24" value="24" autocomplete="off">
+                <label class="btn btn-outline-secondary" for="clock24">24-hour</label>
+            </div>
+        </div>
+    </section>
+    </form>
+
+    <section id="day">
+        <h2 class="border-top pt-4 mt-5">Through the Day</h2>
+        <p id="dayNote"></p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="angleTable"></table>
+        </div>
+    </section>
+
+    <section id="months">
+        <h2 class="border-top pt-4 mt-5">Sun Through the Year</h2>
+        <p id="monthsNote">The sun on the 21st of each month. Times are local clock times and include daylight saving.</p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="monthTable"></table>
+        </div>
+    </section>
+
+    <section id="how">
+        <h2 class="border-top pt-4 mt-5">How It Works</h2>
+        <ul class="mb-0">
+            <li><strong>Sun height</strong>, or elevation, is the angle of the sun above the horizon. 0&deg; is on the horizon and 90&deg; is straight overhead. The zenith angle is 90&deg; less the sun height.</li>
+            <li><strong>Direction</strong>, or azimuth, is measured clockwise from true north: 90&deg; is east, 180&deg; south and 270&deg; west.</li>
+            <li>A shadow is the height of an object times the shadow ratio in the Through the Day table.</li>
+            <li>The sun path diagram is a view from above, like a site plan, with north at the top. The outer circle is the horizon, the centre is straight overhead, and each ring is 10&deg; higher.</li>
+            <li>Each curve is the sun's path on one day, from sunrise to sunset. The dotted loops join the sun at the same clock hour through the year. They form a figure of eight because the sun runs a little fast or slow against the clock.</li>
+            <li>To check a window or a tree, draw its outline on the diagram as seen from the spot you care about. When the sun's path passes behind it, that spot is in shade.</li>
+            <li>Heights allow for the bending of light by the air at sea level. Times are local and include daylight saving.</li>
+        </ul>
+    </section>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink" data-host-only>Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn" data-host-only>Print</button>
+            <button type="button" class="btn btn-outline-primary" id="csvBtn">Save table (.csv)</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same place, date and time.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="shadow-length.html">Shadow Length</a><span class="text-body-secondary">How long a shadow is and which way it points, through the day and year.</span></li>
+            <li><a href="eaves-and-overhangs.html">Eaves and Overhangs</a><span class="text-body-secondary">Eave depth to shade windows in summer and let the winter sun in.</span></li>
+            <li><a href="seasons.html">Seasons</a><span class="text-body-secondary">Equinox and solstice dates, season lengths and day length through the year.</span></li>
+            <li><a href="sun-analemma.html">Sun Analemma</a><span class="text-body-secondary">The analemma, sundial time and the equation of time for your location.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#sun-path" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        Published <time datetime="2026-12-10">10 December 2026</time><br>
+        Calculations: Astronomy Engine by Don Cross (MIT licence), within about a minute. Heights allow for refraction at sea level. The diagram uses the short solar formula, within about a minute.<br>
+        City data: Natural Earth (public domain).<br>
+        &copy; 2026 Sunrise Somewhere. All rights reserved.
+    </footer>
+
+</main>
+
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script src="city-top.js" defer></script>
+<script src="astronomy.min.js" defer></script>
+<script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
+<script src="sky-core.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Sun Path: the sun's height and direction at any time, its height through the day, and its track on the 21st of each month
+   seen from above, with clock-hour loops in standard time.
+   Sun positions: Astronomy Engine, and the short solar formula for the diagram. Shared code: sky-core.js. */
+(function () {
+    'use strict';
+    var S = window.SKY, $ = S.$;
+    if (!S.ok) { $('libAlert').hidden = false; return; }
+    var state = S.state, MIN = S.MIN, RAD = S.RAD, tm = S.tm, P = S.P, pad = S.pad, esc = S.esc, MON = S.MON;
+    var syncSlider = S.daySlider($('scrub'), $('ticks')), lastRows = [];
+    var chart = S.DayChart($('chartBox'), $('chartCanvas'), $('chartTip'), ['Sun']);
+    function ratio(alt) { return alt > 0.5 ? (1 / Math.tan(alt * RAD)).toFixed(2) : '–'; }
+    var COL = { summer: '#e8590c', equinox: '#2f9e44', winter: '#1c7ed6', other: '#adb5bd' };
+
+    /* ── The sun's path through one local day, every four minutes, while it is up ── */
+    function dayPath(y, m, d) {
+        var l = state.loc;
+        return S.memo('spath' + y + '.' + m + '.' + d, function () {
+            var t0 = S.zoned(l.tz, y, m, d, 0, 0), t1 = S.zoned(l.tz, y, m, d + 1, 0, 0), pts = [], prev = null;
+            for (var t = t0; t <= t1; t += 4 * MIN) {
+                var p = S.sunAltAz(l.lat, l.lon, t);
+                if (prev && (prev.alt < 0) !== (p.alt < 0)) {                     /* the horizon crossing, by straight-line interpolation */
+                    var f = prev.alt / (prev.alt - p.alt), az = prev.az + angDiff(prev.az, p.az) * f;
+                    pts.push({ t: prev.t + (t - prev.t) * f, alt: 0, az: (az + 360) % 360, cut: p.alt < 0 });
+                }
+                if (p.alt >= 0) { pts.push({ t: t, alt: p.alt, az: p.az }); }
+                prev = { t: t, alt: p.alt, az: p.az };
+            }
+            return pts;
+        });
+    }
+    function angDiff(a, b) { return ((b - a) % 360 + 540) % 360 - 180; }
+    function stdOffset(y) { var tz = state.loc.tz; return Math.min(S.offset(tz, Date.UTC(y, 0, 1)), S.offset(tz, Date.UTC(y, 6, 1))); }
+    function hourLoops(y) {                                        /* the sun at each clock hour in standard time, every five days through the year */
+        var l = state.loc;
+        return S.memo('sloops' + y, function () {
+            var off = stdOffset(y), loops = [];
+            for (var h = 0; h < 24; h++) {
+                var pts = [];
+                for (var k = 0; k <= 73; k++) { var t = Date.UTC(y, 0, 1 + k * 5, h, 0) - off * MIN, p = S.sunAltAz(l.lat, l.lon, t); pts.push({ alt: p.alt, az: p.az, k: k }); }
+                if (pts.some(function (p) { return p.alt > 0; })) { loops.push({ h: h, pts: pts }); }
+            }
+            return { off: off, loops: loops };
+        });
+    }
+    function monthKind(m) {                                        /* which colour a month's path takes */
+        var south = state.loc.lat < 0;
+        if (m === 3 || m === 9) { return 'equinox'; }
+        if (m === 6) { return south ? 'winter' : 'summer'; }
+        if (m === 12) { return south ? 'summer' : 'winter'; }
+        return 'other';
+    }
+
+    /* ── The diagram ── */
+    var base = null, baseKey = '';                                 /* everything but the sun, drawn once a day and reused while the time moves */
+    function draw(cv, W) {
+        var c = S.prep(cv, W, W), f = S.font(), d = S.cur(), y = d.y, cx = W / 2, cy = W / 2, R = W / 2 - Math.max(26, W * 0.06), ink = S.css('--bs-body-color'), sub = S.css('--bs-secondary-color'), line = S.css('--bs-border-color');
+        var g = c;
+        function inward(q) { var dx = cx - q[0], dy = cy - q[1], n = Math.sqrt(dx * dx + dy * dy) || 1; return [dx / n, dy / n]; }
+        function XY(alt, az) { var r = (90 - Math.max(0, alt)) / 90 * R, a = az * RAD; return [cx + r * Math.sin(a), cy - r * Math.cos(a)]; }
+        function path(pts, color, width, dash) {
+            var c = g;
+            c.beginPath(); c.setLineDash(dash || []); c.strokeStyle = color; c.lineWidth = width; c.lineJoin = 'round';
+            var pen = false;
+            pts.forEach(function (p) { var q = XY(p.alt, p.az); if (pen) { c.lineTo(q[0], q[1]); } else { c.moveTo(q[0], q[1]); pen = true; } if (p.cut) { pen = false; } });
+            c.stroke(); c.setLineDash([]);
+        }
+        function paint(c) {
+            c.fillStyle = S.css('--bs-body-bg'); c.fillRect(0, 0, W, W);
+            c.fillStyle = S.css('--bs-tertiary-bg'); c.beginPath(); c.arc(cx, cy, R, 0, 2 * Math.PI); c.fill();
+            c.strokeStyle = line; c.lineWidth = 1;
+            for (var a = 10; a < 90; a += 10) { c.beginPath(); c.arc(cx, cy, (90 - a) / 90 * R, 0, 2 * Math.PI); c.stroke(); }
+            for (var z = 0; z < 360; z += 30) { var e = XY(0, z); c.beginPath(); c.moveTo(cx, cy); c.lineTo(e[0], e[1]); c.stroke(); }
+            c.strokeStyle = sub; c.lineWidth = 1.5; c.beginPath(); c.arc(cx, cy, R, 0, 2 * Math.PI); c.stroke();
+            c.font = '12px ' + f; c.fillStyle = sub; c.textAlign = 'left'; c.textBaseline = 'middle';
+            var away = state.loc.lat < 0 ? 1 : -1;                     /* ring labels on the side away from the sun */
+            [30, 60].forEach(function (a) { c.fillText(a + '°', cx + 3, cy + away * ((90 - a) / 90 * R - 7)); });
+            c.textAlign = 'center';
+            for (z = 0; z < 360; z += 30) {
+                var lp = XY(0, z), dx = Math.sin(z * RAD), dy = -Math.cos(z * RAD), main = z % 90 === 0;
+                c.font = (main ? '700 14px ' : '11px ') + f; c.fillStyle = main ? ink : sub;
+                c.fillText(main ? 'NESW'.charAt(z / 90) : z + '°', lp[0] + dx * (main ? 14 : 15), lp[1] + dy * (main ? 13 : 12));
+            }
+            var H = hourLoops(y);                                      /* clock-hour loops */
+            c.font = '600 12px ' + f;
+            H.loops.forEach(function (o) {
+                var seg = [];
+                o.pts.forEach(function (p) { if (p.alt > 0) { seg.push(p); } else { if (seg.length > 1) { path(seg, sub, 1, [2, 3]); } seg = []; } });
+                if (seg.length > 1) { path(seg, sub, 1, [2, 3]); }
+                var wk = state.loc.lat < 0 ? 34 : 71, at = o.pts[wk].alt > 3 ? o.pts[wk] : o.pts.reduce(function (b, p) { return p.alt > b.alt ? p : b; }, o.pts[0]);
+                if (at.alt > 3 && (W >= 460 || o.h % 2 === 0)) { var q = XY(at.alt, at.az), v = inward(q); S.label(c, S.fHour(o.h), q[0] + v[0] * 12, q[1] + v[1] * 12, 'center', 600, W < 460 ? 10 : 11); }
+            });
+            for (var m = 1; m <= 12; m++) {                            /* the 21st of each month */
+                var k = monthKind(m), pts = dayPath(y, m, 21);
+                if (pts.length) { path(pts, COL[k], k === 'other' ? 1.5 : 2.5); }
+            }
+            [6, 12, 3].forEach(function (m) {                          /* label the solstices and equinoxes where each path is highest */
+                var pts = dayPath(y, m, 21);
+                if (!pts.length) { return; }
+                var top = pts.reduce(function (b, p) { return p.alt > b.alt ? p : b; }, pts[0]), q = XY(top.alt, top.az), v = inward(q);
+                if (Math.abs(v[0]) + Math.abs(v[1]) < 0.5) { v = [0, state.loc.lat < 0 ? 1 : -1]; }
+                S.label(c, m === 3 ? '21 Mar and 21 Sep' : '21 ' + MON[m - 1], q[0] - v[0] * 13, q[1] - v[1] * 13, 'center', 600, 11);
+            });
+            if (today.length) { path(today, S.css('--bs-emphasis-color'), 2.5, [7, 4]); }
+        }
+        var today = dayPath(d.y, d.m, d.d), key = [W, cv.width, d.key, state.loc.lat, state.loc.lon, S.epoch].join('|');
+        if (!base) { base = document.createElement('canvas'); }
+        if (key !== baseKey) { baseKey = key; g = S.prep(base, W, W); paint(g); g = c; }
+        c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(base, 0, 0); c.restore();
+        var sp = S.sunAltAz(state.loc.lat, state.loc.lon, state.t);
+        if (sp.alt > 0) {
+            var s = XY(sp.alt, sp.az);
+            c.beginPath(); c.arc(s[0], s[1], 7, 0, 2 * Math.PI); c.fillStyle = S.css('--sm-sun'); c.fill();
+            c.strokeStyle = 'rgba(20, 26, 38, 0.6)'; c.lineWidth = 1.5; c.stroke();
+        }
+        if (S.playing) { return; }                                 /* tooltips wait until the play stops */
+        var HT = S.hits(cv).reset();                               /* tooltips: the sun now, today's track by the time, the 21st of each month, or the spot in the sky */
+        if (sp.alt > 0) { var sn = XY(sp.alt, sp.az); HT.add(sn[0], sn[1], 9, 'The sun at ' + tm(state.t) + '\n' + S.deg(sp.alt) + ' up, ' + S.dir(sp.az)); }
+        today.forEach(function (p) { if (p.alt > 0 && p.t) { var q = XY(p.alt, p.az); HT.add(q[0], q[1], 5, S.fDay(d.p) + ', ' + tm(p.t) + '\n' + S.deg(p.alt) + ' up, ' + S.dir(p.az)); } });
+        for (var mm = 1; mm <= 12; mm++) { dayPath(y, mm, 21).forEach(function (p) { if (p.alt > 0 && p.t) { var q = XY(p.alt, p.az); HT.add(q[0], q[1], 4, '21 ' + MON[mm - 1] + ', ' + tm(p.t) + '\n' + S.deg(p.alt) + ' up, ' + S.dir(p.az)); } }); }
+        HT.box(cx - R, cy - R, 2 * R, 2 * R, function (x, yy) { var dx = x - cx, dy = yy - cy, rr = Math.hypot(dx, dy) / R; return rr > 1 ? null : S.deg(90 - rr * 90, 0) + ' up, ' + S.dir((Math.atan2(dx, -dy) / RAD + 360) % 360); });
+        cv.setAttribute('aria-label', 'Sun path diagram for ' + state.loc.name + ', with the sun\'s track on the 21st of each month and on ' + S.fDayLong(d.p) + '.');
+    }
+    /* ── Text ── */
+    function riseSet(sd) {
+        function at(t) { return tm(t) + ', ' + S.dir(S.sunAltAz(state.loc.lat, state.loc.lon, t).az); }
+        return {
+            rise: sd.rise.length ? at(sd.rise[0]) : '', set: sd.set.length ? at(sd.set[sd.set.length - 1]) : '',
+            none: sd.polar === 'up' ? 'Sun up all day' : sd.polar === 'down' ? 'Sun down all day' : ''
+        };
+    }
+    function renderFacts() {
+        var d = S.cur(), sd = S.sunDay(d.y, d.m, d.d), r = riseSet(sd), sp = S.pos('Sun', state.t), n = sd.noon;
+        $('facts').innerHTML = [
+            ['Sun height', S.deg(sp.alt, 1), 'Zenith angle ' + S.deg(90 - sp.alt, 1)],
+            ['Direction', S.dir(sp.az), 'Clockwise from north'],
+            ['Highest today', n ? S.deg(n.alt, 1) : '–', n ? 'At ' + tm(n.t) + ', solar noon. ' + S.fLen(sd.len) + ' of daylight' : S.fLen(sd.len) + ' of daylight'],
+            ['Sunrise', r.rise ? r.rise.split(', ')[0] : r.none || 'None', r.rise ? 'Towards ' + r.rise.split(', ')[1] : ''],
+            ['Sunset', r.set ? r.set.split(', ')[0] : r.none || 'None', r.set ? 'Towards ' + r.set.split(', ')[1] : '']
+        ].map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+    }
+    function renderDayTable() {                                    /* each hour of the date shown, while the sun is up or in twilight */
+        var d = S.cur(), rows = '', sd = S.sunDay(d.y, d.m, d.d);
+        for (var h = 0; h < 24; h++) {
+            var t = S.zoned(S.TZ(), d.y, d.m, d.d, h, 0), q = S.pos('Sun', t);
+            if (q.alt < -6) { continue; }
+            rows += '<tr' + (Math.abs(t - state.t) < 30 * MIN ? ' class="table-primary"' : '') + '><th scope="row" class="fw-normal">' + tm(t) + '</th><td>' + S.deg(q.alt, 1) + '</td><td>' + S.dir(q.az) + '</td><td>' + S.deg(90 - q.alt, 1) + '</td><td>' + ratio(q.alt) + '</td></tr>';
+        }
+        $('angleTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Time</th><th scope="col">Sun Height</th><th scope="col">Direction</th><th scope="col">Zenith Angle</th><th scope="col">Shadow Ratio</th></tr></thead><tbody>' + (rows || '<tr><td colspan="5">The sun stays more than 6° below the horizon all day.</td></tr>') + '</tbody>';
+        $('dayNote').textContent = 'Each hour on ' + S.fDayY(d.p) + ' while the sun is up or in twilight. The row for the time shown is marked.' + (sd.rise.length ? ' Sunrise ' + tm(sd.rise[0]) + ' at ' + S.dir(S.pos('Sun', sd.rise[0]).az) + '.' : '') + (sd.set.length ? ' Sunset ' + tm(sd.set[sd.set.length - 1]) + ' at ' + S.dir(S.pos('Sun', sd.set[sd.set.length - 1]).az) + '.' : '');
+    }
+    function renderTable() {
+        var y = S.cur().y, off = stdOffset(y), rows = [['Date', 'Sunrise', 'Sunrise direction', 'Sunset', 'Sunset direction', 'Highest', 'Highest at', 'Day length']], html = '';
+        for (var m = 1; m <= 12; m++) {
+            var sd = S.sunDay(y, m, 21), r = riseSet(sd), k = monthKind(m), dot = '<span class="sp-dot" style="background:' + COL[k] + '"></span>';
+            var riseT = r.rise ? r.rise.split(', ') : [r.none || 'None', ''], setT = r.set ? r.set.split(', ') : [r.none || 'None', ''];
+            html += '<tr><th scope="row" class="fw-normal text-nowrap">' + dot + '21 ' + MON[m - 1] + '</th><td>' + esc(riseT[0]) + '<span class="sm-sub">' + esc(riseT[1]) + '</span></td><td>' + esc(setT[0]) + '<span class="sm-sub">' + esc(setT[1]) + '</span></td>' +
+                '<td>' + (sd.noon ? esc(S.deg(sd.noon.alt, 0)) + '<span class="sm-sub">At ' + esc(tm(sd.noon.t)) + '</span>' : '') + '</td><td>' + esc(S.fLen(sd.len)) + '</td></tr>';
+            rows.push([y + '-' + pad(m) + '-21', riseT[0], riseT[1], setT[0], setT[1], sd.noon ? sd.noon.alt.toFixed(1) : '', sd.noon ? tm(sd.noon.t) : '', S.fLen(sd.len)]);
+        }
+        $('monthTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Date</th><th scope="col">Sunrise</th><th scope="col">Sunset</th><th scope="col">Highest</th><th scope="col">Day length</th></tr></thead><tbody>' + html + '</tbody>';
+        $('monthsNote').textContent = 'The sun on the 21st of each month in ' + y + '. Times are local clock times and include daylight saving. The hour loops on the diagram use standard time, ' + S.fOff(off) + ', all year.';
+        lastRows = rows;
+    }
+    function renderTime() {
+        chart.draw();
+        draw($('pathCanvas'), $('pathBox').clientWidth);
+        var p = P(state.t), sp = S.pos('Sun', state.t);
+        $('skyTime').textContent = S.fDayLong(p) + ', ' + S.fTime(p) + ' ' + S.zoneAbbr(state.t);
+        $('skyPos').textContent = 'Sun ' + S.upDown(sp.alt) + ', ' + S.dir(sp.az) + '.' + (sp.alt > 0.5 ? ' Shadows are ' + ratio(sp.alt) + ' times as long as the object is tall.' : '');
+        syncSlider();
+        renderFacts();
+        renderDayTable();
+    }
+    $('imgBtn').addEventListener('click', function () {
+        S.saveImage(function () {
+            var cb = $('chartBox'), db = $('pathBox'), gap = 16, stacked = db.offsetTop > cb.offsetTop + 10, p = P(state.t);
+            var W = stacked ? Math.max(cb.clientWidth, db.clientWidth) : cb.clientWidth + gap + db.clientWidth, H = stacked ? cb.clientHeight + gap + db.clientHeight : Math.max(cb.clientHeight, db.clientHeight);
+            return {
+                W: W, H: H, title: state.loc.name + ': ' + $('skyTime').textContent, sub: $('skyPos').textContent,
+                parts: [{ cv: $('chartCanvas'), x: 0, y: 0, w: cb.clientWidth, h: cb.clientHeight }, { cv: $('pathCanvas'), x: stacked ? (W - db.clientWidth) / 2 : cb.clientWidth + gap, y: stacked ? cb.clientHeight + gap : 0, w: db.clientWidth, h: db.clientHeight }],
+                foot: 'Gold: the sun. Diagram: north up, overhead in the centre. Orange: summer solstice. Green: equinoxes. Blue: winter solstice. Dotted: clock hours in standard time. Astronomy Engine (MIT).',
+                name: S.stem() + '-sun-path-' + p.y + '-' + pad(p.m) + '-' + pad(p.d) + '-' + pad(p.h) + pad(p.mi) + '.png'
+            };
+        });
+    });
+    $('csvBtn').addEventListener('click', function () { S.saveFile(S.csv(lastRows), S.stem() + '-sun-path-' + S.cur().y + '.csv', 'text/csv;charset=utf-8', 'Table saved.'); });
+    var stage = $('skyStage');
+    S.fullscreen(stage, $('fullBtn'), S.fitSquare(stage));
+    function daySpan() {                                           /* sunrise to sunset on the date shown, or the whole day when the sun does not set or rise */
+        var d = S.cur(), sd = S.sunDay(d.y, d.m, d.d), b = S.bounds(d.y, d.m, d.d);
+        return sd.rise.length && sd.set.length ? [sd.rise[0] - 20 * MIN, sd.set[sd.set.length - 1] + 20 * MIN] : [b.t0, b.t1 - 5 * MIN];
+    }
+    S.play($('playBtn'), { step: 6 * MIN, from: function () { return daySpan()[0]; }, until: function () { return daySpan()[1]; } });
+    S.start({
+        stage: stage,
+        sandboxNote: 'Save image and Save table work here. Copy link and Print work on your own site.',
+        render: function (why, ch) {
+            if (ch.day || ch.loc || why === 'start' || why === 'clock') { renderTable(); }
+            renderTime();
+            var sp = S.pos('Sun', state.t);
+            S.bar(state.loc.name + ', ' + S.fDay(S.cur().p), 'Sun at ' + tm(state.t) + ': ' + S.deg(sp.alt, 1) + ' up, ' + S.dir(sp.az) + '.');
+        },
+        renderTime: renderTime,
+        onResize: function () { renderTime(); }
+    });
+})();
+});
+</script>
+<script src="calculators.js" defer></script>
+<script src="site.js" defer></script>
+
+</body>
+</html>

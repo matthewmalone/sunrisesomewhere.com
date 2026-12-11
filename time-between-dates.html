@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9WG7BFZ"></script>
+<script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Between Dates: Days, Weeks and Hours – Sunrise Somewhere</title>
+    <meta name="description" content="Count the days, weeks and business days between two dates, or add and subtract days, hours or minutes from a date, with a timeline of the span.">
+    <meta name="author" content="Matthew Malone">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.sunrisesomewhere.com/time-between-dates.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sunrise Somewhere">
+    <meta property="og:title" content="Time Between Dates: Days, Weeks and Hours – Sunrise Somewhere">
+    <meta property="og:description" content="Count the days, weeks and business days between two dates, or add and subtract days, hours or minutes from a date, with a timeline of the span.">
+    <meta property="og:url" content="https://www.sunrisesomewhere.com/time-between-dates.html">
+    <meta property="og:image" content="https://www.sunrisesomewhere.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sunrise Somewhere: World time, sun and sky calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Time Between Dates: Days, Weeks and Hours – Sunrise Somewhere">
+    <meta name="twitter:description" content="Count the days, weeks and business days between two dates, or add and subtract days, hours or minutes from a date, with a timeline of the span.">
+    <meta name="twitter:image" content="https://www.sunrisesomewhere.com/og-image.png">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='0.5' y='0.5' width='31' height='31' rx='7.5' fill='%23ffffff' stroke='%23dee2e6'/%3E%3Cpath d='M9.5 20a6.5 6.5 0 0 1 13 0z' fill='%23ff8a1f'/%3E%3Cpath d='M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51' stroke='%23ff8a1f' stroke-width='1.9' stroke-linecap='round'/%3E%3Cpath d='M4.5 22.6h23' stroke='%231c2f55' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/time-between-dates.html#app", "name": "Time Between Dates", "url": "https://www.sunrisesomewhere.com/time-between-dates.html", "description": "Count the days, weeks and business days between two dates, or add and subtract days, hours or minutes from a date, with a timeline of the span.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-09", "dateModified": "2026-12-10", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Time Between Dates", "item": "https://www.sunrisesomewhere.com/time-between-dates.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="sky.css">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+    <span class="ms-auto small fw-semibold text-truncate calc-num" id="topClock"></span>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.5 20a6.5 6.5 0 0 1 13 0z" fill="#ff8a1f"/><path d="M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51" stroke="#ff8a1f" stroke-width="1.9" stroke-linecap="round"/><path d="M4.5 22.6h23" stroke="#1c2f55" stroke-width="1.9" stroke-linecap="round"/></svg>Sunrise Somewhere</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#time-between-dates">Time Between Dates</a>
+        <a href="#between">Days Between Dates</a>
+        <a href="#add">Add or Subtract</a>
+        <a href="#how">How It Works</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="time-between-dates">
+        <h1 class="mb-3">Time Between Dates</h1>
+        <p>Count the days, weeks, months and years between two dates. Add or subtract days, weeks or months from a date.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="sm-plate">
+            <dl class="sm-facts sm-5" id="facts"></dl>
+            <figure class="sm-wide mb-2" id="spanBox" style="height:auto">
+                <canvas id="spanCanvas" role="img" aria-label="Time between the two dates"></canvas>
+            </figure>
+            <ul class="sm-legend small text-body-secondary">
+                <li><span class="sm-sw" style="background: var(--dc-a)"></span>Counted days</li>
+                <li id="wkLegend"><span class="sm-sw" style="background: var(--dc-wk)"></span>Weekends</li>
+                <li><span class="sm-ln" style="border-top-color: var(--c-now); border-top-style: dashed"></span>Today</li>
+            </ul>
+        </div>
+    </section>
+
+
+    <form id="calcForm" autocomplete="off" novalidate>
+    <section id="between">
+        <h2 class="border-top pt-4 mt-5">Days Between Dates</h2>
+        <div class="calc-row">
+            <label for="startDate">Start date<span class="calc-hint">Time is optional</span></label>
+            <div class="d-flex flex-wrap gap-2"><input type="date" class="form-control dc-date" id="startDate" required><input type="time" class="form-control dc-time" id="startTime" step="1" aria-label="Start time, optional"><button type="button" class="btn btn-outline-secondary" id="startToday">Today</button></div>
+        </div>
+        <div class="calc-row">
+            <label for="endDate">End date<span class="calc-hint">Time is optional</span></label>
+            <div class="d-flex flex-wrap gap-2"><input type="date" class="form-control dc-date" id="endDate" required><input type="time" class="form-control dc-time" id="endTime" step="1" aria-label="End time, optional"><button type="button" class="btn btn-outline-secondary" id="endToday">Today</button></div>
+        </div>
+        <div class="calc-row">
+            <label for="incEnd">Include the end date<span class="calc-hint" id="incHint">Counts both the first and last day</span></label>
+            <div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="incEnd"></div>
+        </div>
+        <p class="small text-body-secondary mb-0" id="timeNote" hidden>Times are clock times. A daylight saving change between the dates is not counted.</p>
+        <div class="table-responsive mt-3">
+            <table class="table table-sm align-middle mb-0 sm-table dc-table" id="betweenTable"></table>
+        </div>
+        <h3 class="h5 calc-group mt-4">Count Only Some Days</h3>
+        <div class="calc-row">
+            <span class="calc-label" id="chosenLabel">Days to count<span class="calc-hint">Between the dates above</span></span>
+            <div class="btn-group flex-wrap dc-days" role="group" aria-labelledby="chosenLabel" id="chosenDays"></div>
+        </div>
+        <p class="mt-2 mb-0" id="chosenOut" aria-live="polite"></p>
+    </section>
+
+    <section id="add">
+        <h2 class="border-top pt-4 mt-5">Add or Subtract</h2>
+        <div class="calc-row">
+            <label for="addFrom">From date<span class="calc-hint">Time is optional</span></label>
+            <div class="d-flex flex-wrap gap-2"><input type="date" class="form-control dc-date" id="addFrom" required><input type="time" class="form-control dc-time" id="addTime" step="1" aria-label="From time, optional"><button type="button" class="btn btn-outline-secondary" id="addToday">Today</button></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="addLabel">Change<span class="calc-hint">Business days skip Saturdays and Sundays. Hours, minutes and seconds are clock time</span></span>
+            <div class="d-flex gap-2" role="group" aria-labelledby="addLabel">
+                <select class="form-select" id="addSign" aria-label="Add or subtract" style="max-width: 7.5rem"><option value="1">Add</option><option value="-1">Subtract</option></select>
+                <input type="number" class="form-control" id="addN" value="90" min="0" max="100000" step="1" inputmode="numeric" aria-label="Amount" style="max-width: 7.5rem">
+                <select class="form-select" id="addUnit" aria-label="Unit"><option value="s">Seconds</option><option value="i">Minutes</option><option value="h">Hours</option><option value="d">Days</option><option value="b">Business days</option><option value="w">Weeks</option><option value="m">Months</option><option value="y">Years</option></select>
+            </div>
+        </div>
+        <div class="dc-answer mt-3" id="addOut" aria-live="polite"></div>
+    </section>
+
+    </form>
+
+    <section id="how">
+        <h2 class="border-top pt-4 mt-5">How It Works</h2>
+        <ul class="mb-0">
+            <li>Days between two dates leave out the end date, the same as most calendars. Tick Include the end date to count both.</li>
+            <li>Months and years are counted on the calendar, so 31 January to 28 February is one month.</li>
+            <li>Adding a month to 31 January gives the last day of February.</li>
+            <li>Weekdays leave out Saturdays and Sundays.</li>
+        </ul>
+    </section>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink" data-host-only>Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="copyText">Copy results</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same dates.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="age-calculator.html">Age Calculator</a><span class="text-body-secondary">Exact age in years, months and days, with the next birthday and milestones.</span></li>
+            <li><a href="working-hours.html">Working Hours</a><span class="text-body-secondary">Working time between two dates, on working days only, less breaks.</span></li>
+            <li><a href="week-number-of-the-year.html">Week Number of the Year</a><span class="text-body-secondary">The ISO week number and day of the year for any date.</span></li>
+            <li><a href="event-countdown.html">Event Countdown</a><span class="text-body-secondary">A live countdown to any date, or to the next full moon or solstice.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#time-between-dates" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        Published <time datetime="2026-12-09">9 December 2026</time>. Updated <time datetime="2026-12-10">10 December 2026</time><br>
+        Dates use the Gregorian calendar. Business days skip Saturdays and Sundays.<br>
+        &copy; 2026 Sunrise Somewhere. All rights reserved.
+    </footer>
+
+</main>
+
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
+<script src="sky-core.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Time Between Dates. Dates are whole days counted on the Gregorian calendar, so time zones and clock changes play
+   no part. Shared code: sky-core.js. */
+(function () {
+    'use strict';
+    var S = window.SKY, $ = S.$, esc = S.esc, pad = S.pad, KEY = 'worldTime.date.v1', DAYMS = 86400000;
+    var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var SD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], SM = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var nf = new Intl.NumberFormat('en-AU');
+
+    /* ── Day numbers: days since 1 January 1970 ── */
+    function dn(y, m, d) { return Math.round(S.UTC(y, m - 1, d) / DAYMS); }
+    function ymd(n) { var t = new Date(n * DAYMS); return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate(), wd: t.getUTCDay() }; }
+    function parse(v) { var m = /^(\d{4,})-(\d{2})-(\d{2})$/.exec(v || ''); if (!m) { return null; } var n = dn(+m[1], +m[2], +m[3]), p = ymd(n); return p.m === +m[2] && p.d === +m[3] ? n : null; }
+    function iso(n) { var p = ymd(n); return p.y + '-' + pad(p.m) + '-' + pad(p.d); }
+    function today() { var t = new Date(); return dn(t.getFullYear(), t.getMonth() + 1, t.getDate()); }
+    function long(n) { var p = ymd(n); return DAYS[p.wd] + ' ' + p.d + ' ' + MONTHS[p.m - 1] + ' ' + p.y; }
+    function short(n) { var p = ymd(n); return SD[p.wd] + ' ' + p.d + ' ' + SM[p.m - 1] + ' ' + p.y; }
+    function dim(y, m) { return ymd(dn(y, m + 1, 1) - 1).d; }
+    function plural(n, w) { return nf.format(n) + ' ' + w + (Math.abs(n) === 1 ? '' : 's'); }
+    function addMonths(n, k) {                                     /* the same day of the month, or the last day if it is shorter */
+        var p = ymd(n), t = p.y * 12 + (p.m - 1) + k, y = Math.floor(t / 12), m = t - y * 12 + 1;
+        return dn(y, m, Math.min(p.d, dim(y, m)));
+    }
+    function weekdays(a, b) {                                      /* Monday to Friday in [a, b) */
+        if (b <= a) { return 0; }
+        var len = b - a, full = Math.floor(len / 7), w = full * 5, wd = ymd(a).wd;
+        for (var i = 0; i < len % 7; i++) { var x = (wd + i) % 7; if (x !== 0 && x !== 6) { w++; } }
+        return w;
+    }
+    function addBusiness(n, k) {
+        var step = k < 0 ? -1 : 1, left = Math.abs(k);
+        if (left > 200000) { left = 200000; }
+        var full = left > 0 ? Math.floor((left - 1) / 5) : 0; n += step * full * 7; left -= full * 5;   /* the last steps are taken one by one, so the answer is a weekday */
+        while (left > 0) { n += step; var w = ymd(n).wd; if (w !== 0 && w !== 6) { left--; } }
+        return n;
+    }
+    function ymdDiff(a, b) {                                       /* whole years, months and days from a to b, a before b */
+        var months = 0, pa = ymd(a), pb = ymd(b);
+        months = (pb.y - pa.y) * 12 + (pb.m - pa.m);
+        if (addMonths(a, months) > b) { months--; }
+        var rest = b - addMonths(a, months);
+        return { y: Math.floor(months / 12), m: months % 12, d: rest, months: months };
+    }
+    function joinParts(arr) { arr = arr.filter(Boolean); return arr.length > 1 ? arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1] : arr[0] || '0 days'; }
+    function ymdText(r) { return joinParts([r.y ? plural(r.y, 'year') : '', r.m ? plural(r.m, 'month') : '', r.d ? plural(r.d, 'day') : '']); }
+
+    var st = { a: 0, b: 0, at: null, bt: null, fromT: null, inc: false, from: 0, sign: 1, n: 90, unit: 'd' };
+
+    /* ── The span picture: days, months or years between the dates, with weekends and today ── */
+    function draw(a, b, inc) {
+        var box = $('spanBox'), W = box.clientWidth, H = 118, c;
+        box.style.height = H + 'px';
+        c = S.prep($('spanCanvas'), W, H);
+        var lo = Math.min(a, b), hi = Math.max(a, b) + (inc ? 1 : 0), len = Math.max(1, hi - lo), pad0 = len * 0.04 + 1;
+        var v0 = lo - pad0, v1 = hi + pad0, L = 8, R = W - 8, top = 34, bh = 34, ink = S.css('--bs-body-color'), sub = S.css('--bs-secondary-color');
+        var colA = S.css('--dc-a'), colB = S.css('--dc-b'), colWk = S.css('--dc-wk'), line = S.css('--bs-border-color'), font = S.font();
+        function X(n) { return L + (n - v0) / (v1 - v0) * (R - L); }
+        c.fillStyle = S.css('--bs-tertiary-bg');
+        c.fillRect(L, top, R - L, bh);
+        S.hits($('spanCanvas')).reset().box(L, top - 14, R - L, bh + 14, function (x) {   /* the day under the pointer, and how far into the count it is */
+            var n = Math.floor(v0 + (x - L) / (R - L) * (v1 - v0)), q = ymd(n), into = n - lo + 1;
+            return S.DAY[q.wd] + ' ' + q.d + ' ' + SM[q.m - 1] + ' ' + q.y + (n >= lo && n < hi ? '\nDay ' + into.toLocaleString('en-AU') + ' of ' + (hi - lo).toLocaleString('en-AU') : '');
+        });
+        var span = v1 - v0, mode = span <= 75 ? 'd' : span <= 1500 ? 'm' : 'y';
+        c.textBaseline = 'middle';
+        c.font = '12px ' + font;
+        var lastLabel = -1e9;
+        function tick(n, text, strong) {
+            var x = Math.round(X(n)) + 0.5;
+            c.strokeStyle = line; c.lineWidth = 1; c.beginPath(); c.moveTo(x, top - (strong ? 10 : 5)); c.lineTo(x, top + bh); c.stroke();
+            if (text) { var w = c.measureText(text).width; if (x + 3 > lastLabel + 4 && x + 3 + w < R) { c.fillStyle = strong ? ink : sub; c.textAlign = 'left'; c.fillText(text, x + 3, top - 12); lastLabel = x + 3 + w; } }
+        }
+        /* counted stretch */
+        for (var n = Math.ceil(v0); n < v1; n++) {
+            var on = n >= lo && n < hi, wk = ymd(n).wd % 6 === 0;
+            if (on || (mode === 'd' && wk)) {
+                var x0 = X(Math.max(n, v0)), x1 = X(Math.min(n + 1, v1));
+                c.fillStyle = on ? (mode === 'd' && wk ? colB : colA) : colWk;
+                c.fillRect(x0, top, Math.max(1, x1 - x0 - (mode === 'd' && x1 - x0 > 6 ? 1 : 0)), bh);
+            }
+            if (mode !== 'd' && n > v1) { break; }
+            if (mode === 'm' && n > hi + 400) { break; }
+        }
+        if (mode !== 'd') { c.fillStyle = colA; c.fillRect(X(lo), top, X(hi) - X(lo), bh); }
+        /* ticks */
+        var p = ymd(Math.ceil(v0));
+        if (mode === 'd') {
+            for (var k = Math.ceil(v0); k < v1; k++) { var q = ymd(k); if (q.d === 1 || k === Math.ceil(v0)) { tick(k, SM[q.m - 1] + ' ' + q.y, true); } else if (q.wd === 1) { tick(k, String(q.d), false); } }
+        } else if (mode === 'm') {
+            var step = span > 800 ? 3 : 1;
+            for (var t = dn(p.y, p.m, 1); t < v1; t = addMonths(t, 1)) { var r = ymd(t); if (t >= v0) { tick(t, (r.m === 1 || t - v0 < 31) ? SM[r.m - 1] + ' ' + r.y : (r.m - 1) % step === 0 ? SM[r.m - 1] : '', r.m === 1); } }
+        } else {
+            var yrs = span / 365.25, ys = yrs > 400 ? 100 : yrs > 160 ? 50 : yrs > 70 ? 20 : yrs > 30 ? 10 : yrs > 14 ? 5 : yrs > 7 ? 2 : 1;
+            for (var yy = Math.ceil(p.y / ys) * ys; dn(yy, 1, 1) < v1; yy += ys) { tick(dn(yy, 1, 1), String(yy), yy % (ys * 5) === 0 || ys === 1); }
+        }
+        /* end markers and labels */
+        c.font = '600 12px ' + font;
+        [[a, 'Start'], [b + (inc && b >= a ? 1 : 0), 'End']].forEach(function (m, i) {
+            var x = Math.round(X(m[0])) + 0.5, text = m[1] + ' ' + short(i ? b : a), w = c.measureText(text).width;
+            c.strokeStyle = ink; c.lineWidth = 2; c.beginPath(); c.moveTo(x, top - 2); c.lineTo(x, top + bh + 8); c.stroke();
+            c.fillStyle = ink;
+            var lx = i === 0 ? (a <= b ? x - w : x) : (a <= b ? x : x - w);
+            if (a <= b) { lx = i === 0 ? Math.max(L, Math.min(x - w / 2, X(hi) - w - 8)) : Math.max(x - w / 2, X(lo) + 8); }
+            lx = Math.max(L, Math.min(R - w, lx));
+            c.textAlign = 'left';
+            c.fillText(text, lx, top + bh + (i ? 30 : 18) - (Math.abs(X(a) - X(b)) > w + 30 ? (i ? 12 : 0) : 0));
+        });
+        var td = today();
+        if (td >= v0 && td <= v1) { var tx = Math.round(X(td + 0.5)) + 0.5; c.strokeStyle = S.col('now'); c.lineWidth = 1.5; c.setLineDash([4, 3]); c.beginPath(); c.moveTo(tx, top - 4); c.lineTo(tx, top + bh + 4); c.stroke(); c.setLineDash([]); }
+        $('wkLegend').hidden = mode !== 'd';
+        $('spanCanvas').setAttribute('aria-label', 'From ' + long(a) + ' to ' + long(b) + ', ' + plural(Math.abs(b - a) + (inc ? 1 : 0), 'day'));
+    }
+
+    /* ── Results ── */
+    var lastText = '';
+    function parseT(v) { var m = /^(\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(v || ''); return m && +m[1] < 24 && +m[2] < 60 && +(m[3] || 0) < 60 ? +m[1] * 3600 + +m[2] * 60 + +(m[3] || 0) : null; }
+    function fmtT(x) { return pad(Math.floor(x / 3600)) + ':' + pad(Math.floor(x / 60) % 60) + (x % 60 ? ':' + pad(x % 60) : ''); }
+    function hms(x) {                                              /* hours, minutes and seconds as words, leaving out the zeros */
+        return [Math.floor(x / 3600) ? plural(Math.floor(x / 3600), 'hour') : '', Math.floor(x / 60) % 60 ? plural(Math.floor(x / 60) % 60, 'minute') : '', x % 60 ? plural(x % 60, 'second') : ''];
+    }
+    function split(lo, hi) {                                       /* seconds from 1970, lo before hi: whole years, months and days, then the time left over */
+        var lod = Math.floor(lo / 86400), lot = lo - lod * 86400, hid = Math.floor(hi / 86400), hit = hi - hid * 86400;
+        if (hit < lot) { hid--; hit += 86400; }
+        return { r: ymdDiff(lod, hid), rest: hit - lot, total: hi - lo };
+    }
+    function exact(x) { return joinParts([x.r.y ? plural(x.r.y, 'year') : '', x.r.m ? plural(x.r.m, 'month') : '', x.r.d ? plural(x.r.d, 'day') : ''].concat(hms(x.rest))).replace(/^0 days$/, '0 seconds'); }
+    function render() {
+        var timed = st.at !== null || st.bt !== null;
+        $('incEnd').disabled = timed;
+        $('incHint').textContent = timed ? 'Not used when a time is given' : 'Counts both the first and last day';
+        $('timeNote').hidden = !timed;
+        if (timed) { renderTimed(); } else { renderDays(); }
+    }
+    function renderTimed() {                                       /* an exact difference to the second, from the date and the optional clock times */
+        var A = st.a * 86400 + (st.at || 0), B = st.b * 86400 + (st.bt || 0), sign = B >= A ? 1 : -1, lo = Math.min(A, B), hi = Math.max(A, B), total = hi - lo;
+        var lod = Math.floor(lo / 86400), lot = lo - lod * 86400, hid = Math.floor(hi / 86400), hit = hi - hid * 86400;
+        if (hit < lot) { hid--; hit += 86400; }
+        var r = ymdDiff(lod, hid), rest = hit - lot, days = Math.floor(total / 86400), dayRest = total - days * 86400, wkd = weekdays(lod, Math.floor(hi / 86400) + (hi % 86400 ? 1 : 0));
+        var facts = [
+            ['Days', nf.format(days), dayRest ? 'and ' + joinParts(hms(dayRest)) : sign < 0 ? 'End is before the start' : 'Exactly'],
+            ['Hours', nf.format(Math.floor(total / 3600)), total % 3600 ? 'and ' + joinParts(hms(total % 3600)) : 'Exactly'],
+            ['Months', r.months ? plural(r.months, 'month') : '0 months', r.d || rest ? 'and ' + joinParts([r.d ? plural(r.d, 'day') : ''].concat(hms(rest))) : 'Exactly'],
+            ['Weekdays', nf.format(wkd), 'Monday to Friday, counting part days'],
+            ['Weekend days', nf.format(Math.floor(hi / 86400) + (hi % 86400 ? 1 : 0) - lod - wkd), 'Saturday and Sunday']
+        ];
+        $('facts').innerHTML = facts.map(function (x, i) { return '<div' + (i > 2 ? ' class="sm-m"' : '') + '><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '<small>' + esc(x[2]) + '</small></dd></div>'; }).join('');
+        draw(st.a, st.b, false);
+        var rows = [
+            ['Exact difference', joinParts([days ? plural(days, 'day') : ''].concat(hms(dayRest))).replace(/^0 days$/, '0 seconds')],
+            ['In years, months, days and time', joinParts([r.y ? plural(r.y, 'year') : '', r.m ? plural(r.m, 'month') : '', r.d ? plural(r.d, 'day') : ''].concat(hms(rest))).replace(/^0 days$/, '0 seconds')],
+            ['In weeks, days and time', joinParts([Math.floor(days / 7) ? plural(Math.floor(days / 7), 'week') : '', days % 7 ? plural(days % 7, 'day') : ''].concat(hms(dayRest))).replace(/^0 days$/, '0 seconds')],
+            ['In hours', plural(Math.floor(total / 3600), 'hour') + (total % 3600 ? ', ' + joinParts(hms(total % 3600)) : '')],
+            ['In minutes', plural(Math.floor(total / 60), 'minute') + (total % 60 ? ' and ' + plural(total % 60, 'second') : '')],
+            ['In seconds', plural(total, 'second')],
+            ['In days (decimal)', (total / 86400).toFixed(4) + ' days'],
+            ['In years (decimal)', (total / 86400 / 365.2425).toFixed(4) + ' years']
+        ];
+        var from = long(Math.floor(A / 86400)) + ', ' + fmtT(st.at || 0), to = long(Math.floor(B / 86400)) + ', ' + fmtT(st.bt || 0);
+        $('betweenTable').innerHTML = '<caption class="caption-top small">' + esc(from) + ' to ' + esc(to) + (sign < 0 ? '. The end is before the start' : '') + '</caption><tbody>' +
+            rows.map(function (x) { return '<tr><th scope="row" class="fw-normal">' + x[0] + '</th><td class="text-end fw-semibold">' + esc(x[1]) + '</td></tr>'; }).join('') + '</tbody>';
+        renderRest('From ' + from + ' to ' + to + ':\n' + rows.map(function (x) { return x[0] + ': ' + x[1]; }).join('\n'));
+    }
+    function renderDays() {
+        var a = st.a, b = st.b,sign = b >= a ? 1 : -1, lo = Math.min(a, b), hi = Math.max(a, b), days = hi - lo + (st.inc ? 1 : 0);
+        var r = ymdDiff(lo, hi + (st.inc ? 1 : 0)), wkd = weekdays(lo, hi + (st.inc ? 1 : 0)), td = today();
+        var rel = a === td ? 'From today' : b === td ? 'Up to today' : '';
+        var facts = [
+            ['Days', nf.format(days), sign < 0 ? 'End date is before the start' : rel || (st.inc ? 'Including the end date' : 'Not counting the end date')],
+            ['Weeks', Math.floor(days / 7) ? plural(Math.floor(days / 7), 'week') : '0 weeks', days % 7 ? 'and ' + plural(days % 7, 'day') : 'Exactly'],
+            ['Months', r.months ? plural(r.months, 'month') : '0 months', r.d ? 'and ' + plural(r.d, 'day') : 'Exactly'],
+            ['Weekdays', nf.format(wkd), 'Monday to Friday'],
+            ['Weekend days', nf.format(days - wkd), 'Saturday and Sunday']
+        ];
+        $('facts').innerHTML = facts.map(function (x, i) { return '<div' + (i > 2 ? ' class="sm-m"' : '') + '><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '<small>' + esc(x[2]) + '</small></dd></div>'; }).join('');
+        draw(a, b, st.inc);
+        var rows = [
+            ['In days', plural(days, 'day')],
+            ['In weeks and days', joinParts([Math.floor(days / 7) ? plural(Math.floor(days / 7), 'week') : '', days % 7 ? plural(days % 7, 'day') : ''])],
+            ['In years, months and days', ymdText(r)],
+            ['In months and days', joinParts([r.months ? plural(r.months, 'month') : '', r.d ? plural(r.d, 'day') : ''])],
+            ['Weekdays (Monday to Friday)', plural(wkd, 'day')],
+            ['Weekend days', plural(days - wkd, 'day')],
+            ['In hours', plural(days * 24, 'hour')],
+            ['In minutes', plural(days * 1440, 'minute')],
+            ['In seconds', plural(days * 86400, 'second')],
+            ['In years (decimal)', (days / 365.2425).toFixed(3) + ' years']
+        ];
+        $('betweenTable').innerHTML = '<caption class="caption-top small">' + esc(long(lo)) + ' to ' + esc(long(hi)) + (st.inc ? ', including the end date' : '') + '</caption><tbody>' +
+            rows.map(function (x) { return '<tr><th scope="row" class="fw-normal">' + x[0] + '</th><td class="text-end fw-semibold">' + esc(x[1]) + '</td></tr>'; }).join('') + '</tbody>';
+        renderRest('From ' + long(lo) + ' to ' + long(hi) + (st.inc ? ', including the end date' : '') + ':\n' + rows.map(function (x) { return x[0] + ': ' + x[1]; }).join('\n'));
+    }
+    function renderRest(between) {
+        /* add or subtract, to the day, or to the second when a time or a time unit is used */
+        var k = st.sign * Math.max(0, Math.floor(st.n) || 0), out, small = 'his'.indexOf(st.unit) >= 0, timedAdd = small || st.fromT !== null, t0 = st.fromT || 0, outT = t0;
+        if (st.unit === 'd') { out = st.from + k; } else if (st.unit === 'w') { out = st.from + 7 * k; } else if (st.unit === 'b') { out = addBusiness(st.from, k); } else if (st.unit === 'm') { out = addMonths(st.from, k); } else if (st.unit === 'y') { out = addMonths(st.from, 12 * k); }
+        else { var T = st.from * 86400 + t0 + k * { h: 3600, i: 60, s: 1 }[st.unit]; out = Math.floor(T / 86400); outT = T - out * 86400; }
+        var unitName = { s: 'second', i: 'minute', h: 'hour', d: 'day', b: 'business day', w: 'week', m: 'month', y: 'year' }[st.unit], clamped = (st.unit === 'm' || st.unit === 'y') && ymd(out).d !== ymd(st.from).d;
+        var ok = ymd(out).y >= 1 && ymd(out).y <= 9999, gap = (out * 86400 + outT) - (st.from * 86400 + t0);
+        var S0 = st.from * 86400 + t0, E0 = out * 86400 + outT, gapText = timedAdd ? exact(split(Math.min(S0, E0), Math.max(S0, E0))) : plural(Math.abs(out - st.from), 'calendar day');
+        $('addOut').innerHTML = ok ? '<div class="dc-big">' + esc(long(out)) + (timedAdd ? ', ' + fmtT(outT) : '') + '</div><div class="text-body-secondary small">' + esc(short(st.from)) + (timedAdd ? ' ' + fmtT(t0) : '') + (k < 0 ? ' minus ' : ' plus ') + esc(plural(Math.abs(k), unitName)) +
+            ' is ' + esc(gapText) + (gap < 0 ? ' earlier' : gap > 0 ? ' later' : '') + '.' + (clamped ? ' That month is shorter, so the date moves to its last day.' : '') + '</div>' +
+            '<div class="d-flex flex-wrap gap-2 mt-2"><button type="button" class="btn btn-outline-secondary" id="useEnd">Use as end date</button></div>'
+            : '<div class="text-danger">That date is outside the years 1 to 9999.</div>';
+        if (ok) {
+            $('useEnd').addEventListener('click', function () { st.a = st.from; st.b = out; st.at = timedAdd ? t0 : null; st.bt = timedAdd ? outT : null; sync(); render(); $('time-between-dates').scrollIntoView({ behavior: 'smooth' }); });
+        }
+        $('topClock').textContent = 'Today ' + short(td);
+        lastText = between +
+            (ok ? '\n\n' + short(st.from) + (timedAdd ? ' ' + fmtT(t0) : '') + (k < 0 ? ' minus ' : ' plus ') + plural(Math.abs(k), unitName) + ' = ' + long(out) + (timedAdd ? ', ' + fmtT(outT) : '') : '');
+        try { localStorage.setItem(KEY, JSON.stringify({ a: iso(st.a), b: iso(st.b), at: st.at, bt: st.bt, fromT: st.fromT, inc: st.inc, from: iso(st.from), sign: st.sign, n: st.n, unit: st.unit, saved: today() })); } catch (e) { /* storage unavailable */ }
+        renderExtra();
+    }
+    function sync() {
+        $('startDate').value = iso(st.a); $('endDate').value = iso(st.b); $('incEnd').checked = st.inc;
+        $('addTime').value = st.fromT === null ? '' : fmtT(st.fromT).length === 5 ? fmtT(st.fromT) + ':00' : fmtT(st.fromT);
+        $('startTime').value = st.at === null ? '' : fmtT(st.at).length === 5 ? fmtT(st.at) + ':00' : fmtT(st.at); $('endTime').value = st.bt === null ? '' : fmtT(st.bt).length === 5 ? fmtT(st.bt) + ':00' : fmtT(st.bt);
+        $('addFrom').value = iso(st.from); $('addSign').value = String(st.sign); $('addN').value = String(st.n); $('addUnit').value = st.unit;
+    }
+    function read() {
+        var a = parse($('startDate').value), b = parse($('endDate').value), f = parse($('addFrom').value);
+        if (a !== null) { st.a = a; } if (b !== null) { st.b = b; } if (f !== null) { st.from = f; }
+        st.at = parseT($('startTime').value); st.bt = parseT($('endTime').value); st.fromT = parseT($('addTime').value);
+        st.inc = $('incEnd').checked; st.sign = +$('addSign').value; st.unit = $('addUnit').value;
+        var n = Math.floor(+$('addN').value); st.n = isFinite(n) ? Math.max(0, Math.min(100000, n)) : 0;
+        render();
+    }
+    ['startDate', 'endDate', 'startTime', 'endTime', 'addFrom', 'addTime', 'incEnd', 'addSign', 'addUnit'].forEach(function (id) { $(id).addEventListener('change', read); });
+    $('addN').addEventListener('input', read);
+    [['startToday', 'startDate'], ['endToday', 'endDate'], ['addToday', 'addFrom']].forEach(function (x) { $(x[0]).addEventListener('click', function () { $(x[1]).value = iso(today()); read(); }); });
+    $('calcForm').addEventListener('submit', function (e) { e.preventDefault(); });
+    $('copyLink').addEventListener('click', function () {
+        var q = new URLSearchParams({ s: iso(st.a), e: iso(st.b) });
+        if (st.inc) { q.set('i', '1'); }
+        if (st.at !== null) { q.set('st', fmtT(st.at)); }
+        if (st.bt !== null) { q.set('et', fmtT(st.bt)); }
+        S.copy(location.origin + location.pathname + '?' + q.toString(), 'Link copied.');
+    });
+    $('copyText').addEventListener('click', function () { S.copy(lastText, 'Results copied.'); });
+    var rw = 0;
+    window.addEventListener('resize', function () { if ($('spanBox').clientWidth !== rw) { rw = $('spanBox').clientWidth; render(); } });
+    new MutationObserver(function () { render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme'] });
+
+    /* ── Chosen weekdays. Saved apart from the dates above, which reset each day. The age and working hours fields stay,
+       so the Age Calculator and Working Hours pages can carry them over. ── */
+    var KEY2 = 'worldTime.date2.v1', ex = { days: [1, 2, 3, 4, 5], birth: '', birthT: '', ageOn: '', ageOnT: '', ws: '', wsT: '09:00', we: '', weT: '17:00', wFrom: '09:00', wTo: '17:00', wBreak: 30, wDays: [1, 2, 3, 4, 5] };
+    function save2() { try { localStorage.setItem(KEY2, JSON.stringify(ex)); } catch (e) { /* storage unavailable */ } }
+    function dayList(set) { var n = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']; return [1, 2, 3, 4, 5, 6, 0].filter(function (d) { return set.indexOf(d) >= 0; }).map(function (d) { return n[d]; }).join(', '); }
+    function countDays(a, b, set) {                                /* the chosen weekdays in [a, b) */
+        if (b <= a || !set.length) { return 0; }
+        var len = b - a, w = Math.floor(len / 7) * set.length, wd = ymd(a).wd;
+        for (var i = 0; i < len % 7; i++) { if (set.indexOf((wd + i) % 7) >= 0) { w++; } }
+        return w;
+    }
+    function dayBoxes(id, set) {                                   /* seven toggle buttons, Monday first */
+        var n = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        $(id).innerHTML = [1, 2, 3, 4, 5, 6, 0].map(function (d) { return '<input type="checkbox" class="btn-check" id="' + id + d + '" value="' + d + '" autocomplete="off"' + (set.indexOf(d) >= 0 ? ' checked' : '') + '><label class="btn btn-outline-secondary" for="' + id + d + '">' + n[d] + '</label>'; }).join('');
+    }
+    function readBoxes(id) { return [].map.call($(id).querySelectorAll('input:checked'), function (x) { return +x.value; }); }
+    function renderChosen() {
+        var lo = Math.min(st.a, st.b), hi = Math.max(st.a, st.b) + (st.inc ? 1 : 0), n = countDays(lo, hi, ex.days);
+        $('chosenOut').innerHTML = ex.days.length ? '<span class="fw-semibold">' + esc(plural(n, 'day')) + '</span> <span class="text-body-secondary">counting only ' + esc(dayList(ex.days)) + '</span>' : '<span class="text-body-secondary">Choose at least one day of the week.</span>';
+    }
+    function mins(t) { var m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; }
+    function renderExtra() { renderChosen(); }
+    function syncExtra() {
+        dayBoxes('chosenDays', ex.days);
+    }
+    function readExtra() {
+        ex.days = readBoxes('chosenDays');
+        save2(); renderExtra();
+    }
+    $('chosenDays').addEventListener('change', readExtra);
+    try {
+        var s2 = JSON.parse(localStorage.getItem(KEY2) || 'null');
+        if (s2 && typeof s2 === 'object') {
+            ['days', 'wDays'].forEach(function (k) { if (Array.isArray(s2[k])) { ex[k] = s2[k].filter(function (d) { return [0, 1, 2, 3, 4, 5, 6].indexOf(d) >= 0; }); } });
+            ['birthT', 'ageOnT'].forEach(function (k) { if (typeof s2[k] === 'string' && (s2[k] === '' || parseT(s2[k]) !== null)) { ex[k] = s2[k]; } });
+            ['birth', 'ageOn', 'ws', 'we'].forEach(function (k) { if (typeof s2[k] === 'string' && (s2[k] === '' || parse(s2[k]) !== null)) { ex[k] = s2[k]; } });
+            ['wsT', 'weT', 'wFrom', 'wTo'].forEach(function (k) { if (typeof s2[k] === 'string' && mins(s2[k]) !== null && mins(s2[k]) < 1440) { ex[k] = s2[k]; } });
+            if (typeof s2.wBreak === 'number' && s2.wBreak >= 0 && s2.wBreak <= 600) { ex.wBreak = s2.wBreak; }
+        }
+    } catch (e) { /* storage unavailable */ }
+
+    /* ── Start: the dates from last time, or today to New Year's Day, unless linked ── */
+    var td = today(), p = ymd(td);
+    st.a = td; st.b = dn(p.y + 1, 1, 1); st.from = td;
+    try {
+        var sv = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (sv) {
+            st.inc = !!sv.inc; st.sign = sv.sign === -1 ? -1 : 1; st.n = typeof sv.n === 'number' ? sv.n : 90; st.unit = 'dbwmyhis'.indexOf(sv.unit) >= 0 && sv.unit.length === 1 ? sv.unit : 'd';
+            ['a', 'b', 'from'].forEach(function (k) { var v = parse(sv[k]); if (v !== null) { st[k] = v; } });   /* the dates and times from last time */
+            ['at', 'bt', 'fromT'].forEach(function (k) { st[k] = typeof sv[k] === 'number' && sv[k] >= 0 && sv[k] < 86400 ? Math.floor(sv[k]) : null; });
+        }
+    } catch (e) { /* storage unavailable */ }
+    if (!S.SANDBOX) {
+        try {
+            var q = new URLSearchParams(location.search), qa = parse(q.get('s')), qb = parse(q.get('e'));
+            if (qa !== null && qb !== null) { st.a = qa; st.b = qb; st.inc = q.get('i') === '1'; st.at = parseT(q.get('st')); st.bt = parseT(q.get('et')); history.replaceState(null, '', location.pathname + location.hash); }
+        } catch (e) { /* ignore */ }
+    }
+    S.hostOnly('shareNote', 'Copy results gives the answers as text. Copy link works on your own site.');
+    sync();
+    syncExtra();
+    render();
+})();
+});
+</script>
+<script src="calculators.js" defer></script>
+<script src="site.js" defer></script>
+
+</body>
+</html>

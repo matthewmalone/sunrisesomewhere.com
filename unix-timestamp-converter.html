@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9WG7BFZ"></script>
+<script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unix Timestamp Converter – Sunrise Somewhere</title>
+    <meta name="description" content="Convert Unix timestamps to dates and dates to timestamps, in seconds, milliseconds, microseconds or nanoseconds, with batch conversion.">
+    <meta name="author" content="Matthew Malone">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.sunrisesomewhere.com/unix-timestamp-converter.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sunrise Somewhere">
+    <meta property="og:title" content="Unix Timestamp Converter – Sunrise Somewhere">
+    <meta property="og:description" content="Convert Unix timestamps to dates and dates to timestamps, in seconds, milliseconds, microseconds or nanoseconds, with batch conversion.">
+    <meta property="og:url" content="https://www.sunrisesomewhere.com/unix-timestamp-converter.html">
+    <meta property="og:image" content="https://www.sunrisesomewhere.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sunrise Somewhere: World time, sun and sky calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Unix Timestamp Converter – Sunrise Somewhere">
+    <meta name="twitter:description" content="Convert Unix timestamps to dates and dates to timestamps, in seconds, milliseconds, microseconds or nanoseconds, with batch conversion.">
+    <meta name="twitter:image" content="https://www.sunrisesomewhere.com/og-image.png">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='0.5' y='0.5' width='31' height='31' rx='7.5' fill='%23ffffff' stroke='%23dee2e6'/%3E%3Cpath d='M9.5 20a6.5 6.5 0 0 1 13 0z' fill='%23ff8a1f'/%3E%3Cpath d='M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51' stroke='%23ff8a1f' stroke-width='1.9' stroke-linecap='round'/%3E%3Cpath d='M4.5 22.6h23' stroke='%231c2f55' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/unix-timestamp-converter.html#app", "name": "Unix Timestamp Converter", "url": "https://www.sunrisesomewhere.com/unix-timestamp-converter.html", "description": "Convert Unix timestamps to dates and dates to timestamps, in seconds, milliseconds, microseconds or nanoseconds, with batch conversion.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-09", "dateModified": "2026-12-10", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Unix Timestamp Converter", "item": "https://www.sunrisesomewhere.com/unix-timestamp-converter.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="sky.css">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+    <span class="ms-auto small fw-semibold text-truncate calc-num" id="topClock"></span>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.5 20a6.5 6.5 0 0 1 13 0z" fill="#ff8a1f"/><path d="M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51" stroke="#ff8a1f" stroke-width="1.9" stroke-linecap="round"/><path d="M4.5 22.6h23" stroke="#1c2f55" stroke-width="1.9" stroke-linecap="round"/></svg>Sunrise Somewhere</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#unix-timestamp">Unix Timestamp Converter</a>
+        <a href="#to-date">Timestamp to Date</a>
+        <a href="#to-stamp">Date to Timestamp</a>
+        <a href="#batch">Batch Convert</a>
+        <a href="#how">How It Works</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="unix-timestamp">
+        <h1 class="mb-3">Unix Timestamp Converter</h1>
+        <p>Convert Unix timestamps to dates and dates to timestamps. Seconds, milliseconds, microseconds and nanoseconds are detected for you.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="sm-plate">
+            <div class="ux-now">
+                <div class="ux-label">Unix time now</div>
+                <div class="ux-big"><span id="nowSec">0</span><button type="button" class="btn btn-outline-secondary ms-2 align-middle" id="copyNow">Copy</button></div>
+                <div class="ux-sub" id="nowSub"></div>
+            </div>
+            <dl class="sm-facts sm-5 mt-3" id="facts"></dl>
+            <figure class="sm-wide mb-2" id="lineBox" style="height:auto">
+                <canvas id="lineCanvas" role="img" aria-label="Unix time milestones"></canvas>
+            </figure>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-dot" style="background: #e03131"></span>Now</li>
+                <li><span class="sm-sw" style="background: var(--ux-past)"></span>Time passed since 2000</li>
+                <li><span class="sm-ln" style="border-top-color: var(--ux-past)"></span>Milestones passed</li>
+                <li><span class="sm-ln" style="border-top-color: #6c757d"></span>Milestones to come</li>
+            </ul>
+        </div>
+    </section>
+
+
+    <form id="calcForm" autocomplete="off" novalidate>
+    <section id="to-date">
+        <h2 class="border-top pt-4 mt-5">Timestamp to Date</h2>
+        <div class="calc-row">
+            <label for="tsIn">Timestamp<span class="calc-hint" id="tsHint">Seconds, milliseconds, microseconds or nanoseconds</span></label>
+            <div class="d-flex gap-2"><input type="text" class="form-control font-monospace" id="tsIn" inputmode="decimal" spellcheck="false"><button type="button" class="btn btn-outline-secondary" id="tsNow">Now</button></div>
+        </div>
+        <div class="calc-row">
+            <label for="tsUnit">Unit</label>
+            <select class="form-select" id="tsUnit"><option value="auto">Detect from the length</option><option value="s">Seconds</option><option value="ms">Milliseconds</option><option value="us">Microseconds</option><option value="ns">Nanoseconds</option></select>
+        </div>
+        <div class="calc-row">
+            <label for="zone">Time zone<span class="calc-hint">For the local date and the formats below</span></label>
+            <select class="form-select" id="zone"></select>
+        </div>
+        <div class="table-responsive mt-3">
+            <table class="table table-sm align-middle mb-0 sm-table ux-table" id="outTable"></table>
+        </div>
+    </section>
+
+    <section id="to-stamp">
+        <h2 class="border-top pt-4 mt-5">Date to Timestamp</h2>
+        <div class="calc-row">
+            <label for="dIn">Date and time<span class="calc-hint" id="dHint"></span></label>
+            <div class="d-flex gap-2"><input type="date" class="form-control" id="dIn"><input type="time" class="form-control" id="tIn" step="1" aria-label="Time"><button type="button" class="btn btn-outline-secondary" id="dNow">Now</button></div>
+        </div>
+        <div class="calc-row">
+            <label for="zone2">Time zone</label>
+            <select class="form-select" id="zone2"></select>
+        </div>
+        <div class="table-responsive mt-3">
+            <table class="table table-sm align-middle mb-0 sm-table ux-table" id="stampTable"></table>
+        </div>
+    </section>
+
+    <section id="batch">
+        <h2 class="border-top pt-4 mt-5">Batch Convert</h2>
+        <div class="calc-row">
+            <label for="batchIn">Timestamps or dates<span class="calc-hint">One a line, up to 500. Dates in ISO 8601 work too.</span></label>
+            <textarea class="form-control font-monospace" id="batchIn" rows="5" spellcheck="false"></textarea>
+        </div>
+        <div class="table-responsive mt-3">
+            <table class="table table-sm align-middle mb-0 sm-table" id="batchTable"></table>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-2"><button type="button" class="btn btn-outline-primary" id="batchCsv">Download (.csv)</button></div>
+    </section>
+    </form>
+
+    <section id="how">
+        <h2 class="border-top pt-4 mt-5">How It Works</h2>
+        <ul class="mb-0">
+            <li>A Unix timestamp counts seconds since 1 January 1970 at midnight UTC, not counting leap seconds.</li>
+            <li>Seconds, milliseconds, microseconds and nanoseconds are told apart by the number of digits.</li>
+            <li>Dates are shown in your time zone and in UTC.</li>
+            <li>Signed 32-bit timestamps run out on 19 January 2038.</li>
+        </ul>
+    </section>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink" data-host-only>Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="copyAll">Copy results</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same timestamp and time zone.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="time-between-dates.html">Time Between Dates</a><span class="text-body-secondary">Days, weeks and months between dates, and adding or subtracting time.</span></li>
+            <li><a href="time-zone-converter.html">Time Zone Converter</a><span class="text-body-secondary">Convert a time to cities worldwide, with an hour-by-hour meeting planner.</span></li>
+            <li><a href="week-number-of-the-year.html">Week Number of the Year</a><span class="text-body-secondary">The ISO week number and day of the year for any date.</span></li>
+            <li><a href="calendar-converter.html">Calendar Converter</a><span class="text-body-secondary">Convert dates to Hijri, Hebrew, Chinese, Persian and other calendars.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#unix-timestamp" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        Published <time datetime="2026-12-09">9 December 2026</time>. Updated <time datetime="2026-12-10">10 December 2026</time><br>
+        Dates use your browser's time zone rules. Unix time ignores leap seconds.<br>
+        &copy; 2026 Sunrise Somewhere. All rights reserved.
+    </footer>
+
+</main>
+
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
+<script src="sky-core.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Unix Timestamp Converter. Long inputs are read with BigInt so nanoseconds keep their digits. Dates use the
+   browser's time zone rules. Shared code: sky-core.js. */
+(function () {
+    'use strict';
+    var S = window.SKY, $ = S.$, esc = S.esc, pad = S.pad, KEY = 'worldTime.unix.v1', DAYMS = 86400000;
+    var SD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], SM = S.MON, DL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var HERE = 'UTC';
+    try { HERE = S.modernZone(Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'); } catch (e) { /* default */ }
+    var nf = new Intl.NumberFormat('en-AU'), rtf = window.Intl && Intl.RelativeTimeFormat ? new Intl.RelativeTimeFormat('en', { numeric: 'auto' }) : null;
+    var UNIT = { s: ['seconds', 1000], ms: ['milliseconds', 1], us: ['microseconds', 0.001], ns: ['nanoseconds', 0.000001] };
+
+    /* ── Reading a timestamp ── */
+    function readStamp(text, unit) {
+        var t = String(text || '').trim().replace(/[\s,_]/g, '');
+        var m = /^([+-]?)(\d+)(?:\.(\d+))?$/.exec(t);
+        if (!m) { return null; }
+        var neg = m[1] === '-', ip = m[2].replace(/^0+(?=\d)/, ''), frac = m[3] || '';
+        if (unit === 'auto') { var n = ip.length; unit = n <= 11 ? 's' : n <= 14 ? 'ms' : n <= 17 ? 'us' : 'ns'; }
+        var ms, sub = '';                                          /* sub: digits below a millisecond */
+        if (window.BigInt) {
+            var big = BigInt(ip), per = { s: 1000000000n, ms: 1000000n, us: 1000n, ns: 1n }[unit], ns = big * per;
+            if (frac) { var f = (frac + '000000000').slice(0, unit === 's' ? 9 : unit === 'ms' ? 6 : unit === 'us' ? 3 : 0); if (f) { ns += BigInt(f); } }
+            if (neg) { ns = -ns; }
+            var msBig = ns / 1000000n, rem = ns % 1000000n;
+            if (rem < 0n) { msBig -= 1n; rem += 1000000n; }
+            ms = Number(msBig);
+            sub = rem ? String(rem).padStart(6, '0').replace(/0+$/, '') : '';
+            return { ms: ms, unit: unit, sub: sub, ns: ns };
+        }
+        ms = parseFloat((neg ? '-' : '') + ip + (frac ? '.' + frac : '')) * UNIT[unit][1];
+        return { ms: Math.floor(ms), unit: unit, sub: '', ns: null };
+    }
+    function valid(ms) { return isFinite(ms) && Math.abs(ms) <= 8.64e15 - 2 * DAYMS; }
+
+    /* ── Formats ── */
+    function off(tz, ms) { return S.offset(tz, ms); }
+    function offStr(min, colon) { var a = Math.abs(min); return (min < 0 ? '-' : '+') + pad(Math.floor(a / 60)) + (colon ? ':' : '') + pad(a % 60); }
+    function yyyy(y) { return y < 0 ? '-' + String(-y).padStart(6, '0') : y > 9999 ? '+' + String(y).padStart(6, '0') : String(y).padStart(4, '0'); }
+    function P(tz, ms) { var d = new Date(ms + off(tz, ms) * 60000); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes(), s: d.getUTCSeconds(), ms: d.getUTCMilliseconds(), wd: d.getUTCDay() }; }
+    function isoIn(tz, ms, sub) {
+        var p = P(tz, ms), o = off(tz, ms), frac = p.ms || sub ? '.' + pad(p.ms, 3) + (sub || '') : '';
+        return yyyy(p.y) + '-' + pad(p.m) + '-' + pad(p.d) + 'T' + pad(p.h) + ':' + pad(p.mi) + ':' + pad(p.s) + frac + (tz === 'UTC' ? 'Z' : offStr(o, true));
+    }
+    function rfc2822(tz, ms) { var p = P(tz, ms); return SD[p.wd] + ', ' + pad(p.d) + ' ' + SM[p.m - 1] + ' ' + p.y + ' ' + pad(p.h) + ':' + pad(p.mi) + ':' + pad(p.s) + ' ' + offStr(off(tz, ms), false); }
+    function httpDate(ms) { var p = P('UTC', ms); return SD[p.wd] + ', ' + pad(p.d) + ' ' + SM[p.m - 1] + ' ' + p.y + ' ' + pad(p.h) + ':' + pad(p.mi) + ':' + pad(p.s) + ' GMT'; }
+    function human(tz, ms) { var p = P(tz, ms); return DL[p.wd] + ' ' + p.d + ' ' + S.MONL[p.m - 1] + ' ' + p.y + ', ' + S.fTime({ h: p.h, mi: p.mi }) + ' and ' + p.s + (p.s === 1 ? ' second' : ' seconds'); }
+    function rel(ms) {
+        var d = (ms - Date.now()) / 1000, a = Math.abs(d), u = a < 60 ? ['second', 1] : a < 3600 ? ['minute', 60] : a < 86400 ? ['hour', 3600] : a < 86400 * 30 ? ['day', 86400] : a < 86400 * 365.25 ? ['month', 86400 * 30.44] : ['year', 86400 * 365.25];
+        var n = Math.round(d / u[1]);
+        return rtf ? rtf.format(n, u[0]) : (n < 0 ? -n + ' ' + u[0] + 's ago' : 'in ' + n + ' ' + u[0] + 's');
+    }
+    function isoWeek(p) { var n = Math.round(S.UTC(p.y, p.m - 1, p.d) / DAYMS), wd = p.wd || 7, th = n + 4 - wd, ty = new Date(th * DAYMS).getUTCFullYear(); return yyyy(ty) + '-W' + pad(Math.floor((th - Math.round(S.UTC(ty, 0, 1) / DAYMS)) / 7) + 1) + '-' + wd; }
+    function zoneLabel(tz) { return tz === 'UTC' ? 'UTC' : tz.replace(/_/g, ' '); }
+
+    /* ── Output tables with copy buttons ── */
+    var copyText = {};
+    function rowsHtml(id, rows) {
+        return '<tbody>' + rows.map(function (r, i) {
+            var key = id + i; copyText[key] = r[1];
+            return '<tr><th scope="row" class="fw-normal">' + r[0] + '</th><td class="font-monospace ux-val">' + esc(r[1]) + (r[2] ? '<span class="sm-sub font-sans">' + esc(r[2]) + '</span>' : '') + '</td><td class="text-end"><button type="button" class="btn btn-outline-secondary" data-copy="' + key + '" aria-label="Copy ' + esc(r[0]) + '">Copy</button></td></tr>';
+        }).join('') + '</tbody>';
+    }
+    var st = { ts: '', unit: 'auto', zone: HERE, date: '', time: '', zone2: HERE, batch: '' }, results = '';
+    function renderOut() {
+        var r = readStamp(st.ts, st.unit), tz = st.zone;
+        if (!r || !valid(r.ms)) {
+            $('outTable').innerHTML = '<tbody><tr><td class="text-body-secondary">' + (st.ts.trim() ? 'That is not a timestamp this page can read. Use digits, with an optional minus sign and decimal point.' : 'Type a timestamp above.') + '</td></tr></tbody>';
+            $('tsHint').textContent = 'Seconds, milliseconds, microseconds or nanoseconds';
+            results = '';
+            return;
+        }
+        var ms = r.ms, p = P(tz, ms), pu = P('UTC', ms), doy = Math.round((S.UTC(p.y, p.m - 1, p.d) - S.UTC(p.y, 0, 1)) / DAYMS) + 1;
+        var secs = Math.floor(ms / 1000), excel = (ms + off(tz, ms) * 60000) / DAYMS + 25569;
+        $('tsHint').textContent = 'Read as ' + UNIT[r.unit][0] + (st.unit === 'auto' ? ', from the number of digits' : '');
+        var rows = [
+            [zoneLabel(tz), human(tz, ms), S.fOff(off(tz, ms))],
+            ['ISO 8601', isoIn(tz, ms, r.sub)],
+            ['ISO 8601 in UTC', isoIn('UTC', ms, r.sub)],
+            ['RFC 2822 (email)', rfc2822(tz, ms)],
+            ['HTTP date', httpDate(ms)],
+            ['Relative', rel(ms)],
+            ['Seconds', String(secs)],
+            ['Milliseconds', String(ms)],
+            ['Microseconds', r.ns !== null ? String(r.ns / 1000n) : String(ms * 1000)],
+            ['Nanoseconds', r.ns !== null ? String(r.ns) : String(ms) + '000000'],
+            ['Hexadecimal seconds', (secs < 0 ? '-0x' : '0x') + Math.abs(secs).toString(16).toUpperCase()],
+            ['Day of the year', 'Day ' + doy + ', ISO week ' + isoWeek(p)],
+            ['Excel date number', excel.toFixed(6), 'In ' + zoneLabel(tz)],
+            ['Julian day', (ms / DAYMS + 2440587.5).toFixed(6)]
+        ];
+        if (pu.y < 1970 || ms < 0) { rows.push(['Note', 'Before 1970', 'Negative timestamps count back from 1 January 1970']); }
+        $('outTable').innerHTML = rowsHtml('o', rows);
+        results = rows.map(function (x) { return x[0] + ': ' + x[1]; }).join('\n');
+    }
+    function renderStamp() {
+        var dm = /^(\d{4,})-(\d{2})-(\d{2})$/.exec(st.date), tm = /^(\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(st.time || '00:00:00');
+        if (!dm) { $('stampTable').innerHTML = '<tbody><tr><td class="text-body-secondary">Choose a date above.</td></tr></tbody>'; return; }
+        var tz = st.zone2, guess = S.UTC(+dm[1], +dm[2] - 1, +dm[3], tm ? +tm[1] : 0, tm ? +tm[2] : 0, tm && tm[3] ? +tm[3] : 0);
+        var hh = tm ? +tm[1] : 0, mm = tm ? +tm[2] : 0, seen = {}, cands = [off(tz, guess - DAYMS), off(tz, guess), off(tz, guess + DAYMS)].map(function (o) { return guess - o * 60000; }).filter(function (c) {
+            if (seen[c]) { return false; } seen[c] = 1;
+            var q = P(tz, c); return q.y === +dm[1] && q.m === +dm[2] && q.d === +dm[3] && q.h === hh && q.mi === mm;
+        }).sort(function (a, b) { return a - b; });
+        var ms = cands.length ? cands[0] : guess - off(tz, guess - off(tz, guess) * 60000) * 60000, p = P(tz, ms);
+        $('dHint').textContent = cands.length > 1 ? 'That time happens twice as clocks go back. Shown: the first, at ' + S.fOff(off(tz, ms)) + '. The second is ' + Math.floor(cands[1] / 1000) + '.'
+            : !cands.length ? 'That time is skipped by a clock change. Shown as ' + S.fTime({ h: p.h, mi: p.mi }) + '.' : 'Local time in ' + zoneLabel(tz);
+        $('stampTable').innerHTML = rowsHtml('d', [
+            ['Seconds', String(Math.floor(ms / 1000))],
+            ['Milliseconds', String(ms)],
+            ['ISO 8601', isoIn(tz, ms, '')],
+            ['ISO 8601 in UTC', isoIn('UTC', ms, '')]
+        ]);
+    }
+    function parseLine(line) {
+        var t = line.trim();
+        if (!t) { return null; }
+        var r = readStamp(t, 'auto');
+        if (r && valid(r.ms)) { return { ms: r.ms, how: UNIT[r.unit][0], sub: r.sub }; }
+        if (/^\d{4}-\d{2}-\d{2}/.test(t)) {
+            var m = Date.parse(/[zZ]|[+-]\d{2}:?\d{2}$/.test(t) || t.length <= 10 ? (t.length <= 10 ? t + 'T00:00:00Z' : t) : t + 'Z');
+            if (isFinite(m)) { return { ms: m, how: 'ISO date' + (/[zZ]|[+-]\d{2}:?\d{2}$/.test(t) ? '' : ', read as UTC'), sub: '', date: true }; }
+        }
+        return { err: true };
+    }
+    var batchRows = [];
+    function renderBatch() {
+        var lines = st.batch.split(/\r?\n/).filter(function (l) { return l.trim(); }).slice(0, 500);
+        batchRows = lines.map(function (l) { return [l.trim(), parseLine(l)]; });
+        $('batchTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Input</th><th scope="col">Read as</th><th scope="col">UTC</th><th scope="col">' + esc(zoneLabel(st.zone)) + '</th><th scope="col">Seconds</th></tr></thead><tbody>' +
+            (batchRows.length ? batchRows.map(function (x) {
+                var r = x[1];
+                if (!r || r.err) { return '<tr><td class="font-monospace">' + esc(x[0]) + '</td><td colspan="4" class="text-danger">Not read</td></tr>'; }
+                return '<tr><td class="font-monospace">' + esc(x[0]) + '</td><td>' + r.how + '</td><td class="font-monospace">' + isoIn('UTC', r.ms, r.sub) + '</td><td class="font-monospace">' + isoIn(st.zone, r.ms, r.sub) + '</td><td class="font-monospace">' + Math.floor(r.ms / 1000) + '</td></tr>';
+            }).join('') : '<tr><td colspan="5" class="text-body-secondary">Paste timestamps above, one a line.</td></tr>') + '</tbody>';
+    }
+
+    /* ── The live number and the milestone line ── */
+    var MILES = [[1e9, '1,000,000,000'], [1234567890, '1,234,567,890'], [1.5e9, '1,500,000,000'], [1.7e9, '1,700,000,000'], [1.8e9, '1,800,000,000'], [2e9, '2,000,000,000'], [2147483647, '2,147,483,647 (32-bit limit)']];
+    function drawLine() {
+        var box = $('lineBox'), W = box.clientWidth, narrow = W < 600, H = narrow ? 132 : 110, c, now = Date.now() / 1000;
+        box.style.height = H + 'px';
+        c = S.prep($('lineCanvas'), W, H);
+        var a = 0.95e9, b = 2.2e9, L = 10, R = W - 10, y0 = 52, font = S.font(), ink = S.css('--bs-body-color'), sub = S.css('--bs-secondary-color');
+        function X(v) { return L + (v - a) / (b - a) * (R - L); }
+        c.fillStyle = S.css('--bs-tertiary-bg'); c.fillRect(L, y0 - 5, R - L, 10);
+        c.fillStyle = S.css('--ux-past'); c.fillRect(L, y0 - 5, X(now) - L, 10);
+        for (var yr = 2005; yr <= 2035; yr += 5) { var xv = X(Date.UTC(yr, 0, 1) / 1000); c.fillStyle = sub; c.font = '12px ' + font; c.textAlign = 'center'; c.textBaseline = 'top'; c.fillText(String(yr), xv, y0 + 10); c.fillRect(Math.round(xv), y0 + 5, 1, 4); }
+        var placed = { up: [], dn: [] }, k = 0;
+        MILES.forEach(function (m, i) {
+            if (narrow && (i === 1 || i === 3)) { return; }
+            var x = X(m[0]), up = k++ % 2 === 0, d = new Date(m[0] * 1000), text = narrow ? m[1].split(' ')[0] : m[1], date = d.getUTCDate() + ' ' + SM[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+            c.strokeStyle = m[0] < now ? S.css('--ux-past') : sub; c.lineWidth = 1;
+            c.beginPath(); c.moveTo(Math.round(x) + 0.5, up ? y0 - 26 : y0 + 6); c.lineTo(Math.round(x) + 0.5, up ? y0 - 6 : y0 + 26); c.stroke();
+            c.font = '600 12px ' + font; c.textBaseline = 'middle';
+            var w = Math.max(c.measureText(text).width, c.measureText(date).width), lx = S.clamp(x - w / 2, L, R - w), side = up ? placed.up : placed.dn;
+            if (side.some(function (q) { return lx < q[1] + 8 && lx + w > q[0] - 8; })) { return; }
+            side.push([lx, lx + w]);
+            c.textAlign = 'left'; c.fillStyle = ink; c.fillText(text, lx, up ? y0 - 40 : y0 + 40);
+            c.font = '12px ' + font; c.fillStyle = sub; c.fillText(date, lx, up ? y0 - 27 : y0 + 53);
+        });
+        var HT = S.hits($('lineCanvas')).reset();                 /* the milestones, now, and the timestamp at any spot on the line */
+        MILES.forEach(function (m) { var d = new Date(m[0] * 1000); HT.add(X(m[0]), y0, 7, m[1] + '\n' + d.getUTCDate() + ' ' + SM[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + ', ' + nf.format(m[0])); });
+        HT.add(X(now), y0, 8, 'Now\n' + nf.format(Math.floor(now)));
+        HT.box(L, y0 - 12, R - L, 24, function (x) { var v = Math.round(a + (x - L) / (R - L) * (b - a)), d = new Date(v * 1000); return d.getUTCDate() + ' ' + SM[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + '\n' + nf.format(v); });
+        var xn = X(now); c.fillStyle = '#e03131'; c.beginPath(); c.arc(xn, y0, 6, 0, 2 * Math.PI); c.fill();
+        c.strokeStyle = S.css('--bs-body-bg'); c.lineWidth = 2; c.stroke();
+    }
+    function tickNow() {
+        var ms = Date.now(), s = Math.floor(ms / 1000);
+        $('nowSec').textContent = String(s);
+        $('nowSub').textContent = ms + ' ms. ' + isoIn('UTC', ms - ms % 1000, '');
+        $('topClock').textContent = 'Unix ' + s;
+    }
+    function facts() {
+        var now = Date.now(), s = Math.floor(now / 1000), next = MILES.filter(function (m) { return m[0] > s; })[0];
+        function days(t) { var d = Math.ceil((t * 1000 - now) / DAYMS); return nf.format(d) + (d === 1 ? ' day' : ' days'); }
+        var f = [
+            ['Your time zone', zoneLabel(HERE), S.fOff(off(HERE, now)) + ' now'],
+            ['Next milestone', next ? next[1].split(' ')[0] : 'None', next ? 'In ' + days(next[0]) + ', ' + isoIn('UTC', next[0] * 1000, '').slice(0, 10) : ''],
+            ['32-bit limit', '19 Jan 2038', '03:14:07 UTC, in ' + days(2147483647)],
+            ['Seconds a day', '86,400', 'Leap seconds are not counted'],
+            ['Epoch', '1 Jan 1970', '00:00:00 UTC is timestamp 0']
+        ];
+        $('facts').innerHTML = f.map(function (x, i) { return '<div' + (i % 2 ? ' class="sm-m"' : '') + '><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '<small>' + esc(x[2]) + '</small></dd></div>'; }).join('');
+    }
+
+    /* ── Wiring ── */
+    function zones() {
+        var list = S.zoneList().filter(function (z) { return z !== 'UTC' && z.indexOf('/') > 0 && !/^Etc\//.test(z); }).sort(), h = '<option value="UTC">UTC</option>';
+        if (list.indexOf(HERE) < 0 && HERE !== 'UTC') { list.unshift(HERE); }
+        h += '<option value="' + esc(HERE) + '">' + esc(zoneLabel(HERE)) + ' (this device)</option>' + list.filter(function (z) { return z !== HERE; }).map(function (z) { return '<option value="' + esc(z) + '">' + esc(zoneLabel(z)) + '</option>'; }).join('');
+        $('zone').innerHTML = h; $('zone2').innerHTML = h;
+    }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify({ unit: st.unit, zone: st.zone, zone2: st.zone2, batch: st.batch.slice(0, 20000), ts: String(st.ts || '').slice(0, 40), date: st.date, time: st.time })); } catch (e) { /* storage unavailable */ } }
+    function all() { renderOut(); renderStamp(); renderBatch(); save(); }
+    $('tsIn').addEventListener('input', function () { st.ts = this.value; renderOut(); save(); });
+    $('tsUnit').addEventListener('change', function () { st.unit = this.value; renderOut(); save(); });
+    $('zone').addEventListener('change', function () { st.zone = this.value; renderOut(); renderBatch(); save(); });
+    $('zone2').addEventListener('change', function () { st.zone2 = this.value; renderStamp(); save(); });
+    $('dIn').addEventListener('change', function () { st.date = this.value; renderStamp(); save(); });
+    $('tIn').addEventListener('change', function () { st.time = this.value; renderStamp(); save(); });
+    $('batchIn').addEventListener('input', function () { st.batch = this.value; renderBatch(); save(); });
+    $('tsNow').addEventListener('click', function () { st.ts = String(Math.floor(Date.now() / 1000)); $('tsIn').value = st.ts; renderOut(); });
+    $('dNow').addEventListener('click', function () { setDateNow(); renderStamp(); });
+    $('copyNow').addEventListener('click', function () { S.copy(String(Math.floor(Date.now() / 1000)), 'Copied.'); });
+    document.addEventListener('click', function (e) { var b = e.target.closest('[data-copy]'); if (b) { S.copy(copyText[b.getAttribute('data-copy')] || '', 'Copied.'); } });
+    $('calcForm').addEventListener('submit', function (e) { e.preventDefault(); });
+    $('copyAll').addEventListener('click', function () { S.copy(results || 'No timestamp entered.', 'Results copied.'); });
+    $('copyLink').addEventListener('click', function () { var q = new URLSearchParams({ t: st.ts.trim(), z: st.zone }); S.copy(location.origin + location.pathname + '?' + q.toString(), 'Link copied.'); });
+    $('batchCsv').addEventListener('click', function () {
+        var rows = [['Input', 'Read as', 'UTC', zoneLabel(st.zone), 'Seconds', 'Milliseconds']];
+        batchRows.forEach(function (x) { var r = x[1]; rows.push(!r || r.err ? [x[0], 'Not read', '', '', '', ''] : [x[0], r.how, isoIn('UTC', r.ms, r.sub), isoIn(st.zone, r.ms, r.sub), Math.floor(r.ms / 1000), r.ms]); });
+        S.saveFile(S.csv(rows), 'timestamps.csv', 'text/csv;charset=utf-8', 'Table saved.');
+    });
+    function setDateNow() { var p = P(st.zone2, Date.now()); st.date = p.y + '-' + pad(p.m) + '-' + pad(p.d); st.time = pad(p.h) + ':' + pad(p.mi) + ':' + pad(p.s); $('dIn').value = st.date; $('tIn').value = st.time; }
+    var rw = 0;
+    window.addEventListener('resize', function () { if ($('lineBox').clientWidth !== rw) { rw = $('lineBox').clientWidth; drawLine(); } });
+    new MutationObserver(function () { drawLine(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme'] });
+
+    /* ── Start ── */
+    try { var sv = JSON.parse(localStorage.getItem(KEY) || 'null'); if (sv && typeof sv === 'object') { st.unit = ['auto', 's', 'ms', 'us', 'ns'].indexOf(sv.unit) >= 0 ? sv.unit : 'auto'; if (S.validZone(sv.zone)) { st.zone = S.modernZone(sv.zone); } if (S.validZone(sv.zone2)) { st.zone2 = S.modernZone(sv.zone2); } st.batch = typeof sv.batch === 'string' ? sv.batch : ''; } } catch (e) { /* storage unavailable */ }
+    if (!S.SANDBOX) {
+        try {
+            var q = new URLSearchParams(location.search);
+            if (q.get('t')) { st.ts = q.get('t').slice(0, 40); if (S.validZone(q.get('z'))) { st.zone = S.modernZone(q.get('z')); } history.replaceState(null, '', location.pathname + location.hash); }
+        } catch (e) { /* ignore */ }
+    }
+    var keep = null;                                               /* the timestamp, date and time from last time */
+    try { keep = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { keep = null; }
+    if (!st.ts && keep && typeof keep.ts === 'string' && keep.ts) { st.ts = keep.ts.slice(0, 40); }
+    if (!st.ts) { st.ts = String(Math.floor(Date.now() / 1000)); }
+    if (!st.batch) { st.batch = '0\n1700000000\n1800000000000\n2147483647\n2026-12-25T09:00:00+11:00'; }
+    zones();
+    ['zone', 'zone2'].forEach(function (id) { var z = st[id], sel = $(id); if (![].some.call(sel.options, function (o) { return o.value === z; })) { var o = document.createElement('option'); o.value = z; o.textContent = zoneLabel(z); sel.appendChild(o); } });
+    $('tsIn').value = st.ts; $('tsUnit').value = st.unit; $('zone').value = st.zone; $('zone2').value = st.zone2; $('batchIn').value = st.batch;
+    setDateNow();
+    if (keep && /^\d{4}-\d{2}-\d{2}$/.test(keep.date || '') && /^\d{2}:\d{2}(:\d{2})?$/.test(keep.time || '')) { st.date = keep.date; st.time = keep.time; $('dIn').value = st.date; $('tIn').value = st.time; }
+    S.hostOnly('shareNote', 'Copy results gives every format as text. Copy link works on your own site.');
+    all(); facts(); drawLine(); tickNow();
+    setTimeout(function () { tickNow(); setInterval(tickNow, 1000); }, 1000 - Date.now() % 1000);
+    setInterval(function () { facts(); drawLine(); }, 60000);
+})();
+});
+</script>
+<script src="calculators.js" defer></script>
+<script src="site.js" defer></script>
+
+</body>
+</html>

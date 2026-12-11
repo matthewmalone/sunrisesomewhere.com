@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9WG7BFZ"></script>
+<script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interval Timer for Workouts and Tabata – Sunrise Somewhere</title>
+    <meta name="description" content="A free interval timer for workouts, with rounds of work and rest and a beep at each change. Set your own times or pick a common set such as Tabata 20/10.">
+    <meta name="author" content="Matthew Malone">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.sunrisesomewhere.com/interval-timer.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sunrise Somewhere">
+    <meta property="og:title" content="Interval Timer for Workouts and Tabata – Sunrise Somewhere">
+    <meta property="og:description" content="A free interval timer for workouts, with rounds of work and rest and a beep at each change. Set your own times or pick a common set such as Tabata 20/10.">
+    <meta property="og:url" content="https://www.sunrisesomewhere.com/interval-timer.html">
+    <meta property="og:image" content="https://www.sunrisesomewhere.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sunrise Somewhere: World time, sun and sky calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Interval Timer for Workouts and Tabata – Sunrise Somewhere">
+    <meta name="twitter:description" content="A free interval timer for workouts, with rounds of work and rest and a beep at each change. Set your own times or pick a common set such as Tabata 20/10.">
+    <meta name="twitter:image" content="https://www.sunrisesomewhere.com/og-image.png">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='0.5' y='0.5' width='31' height='31' rx='7.5' fill='%23ffffff' stroke='%23dee2e6'/%3E%3Cpath d='M9.5 20a6.5 6.5 0 0 1 13 0z' fill='%23ff8a1f'/%3E%3Cpath d='M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51' stroke='%23ff8a1f' stroke-width='1.9' stroke-linecap='round'/%3E%3Cpath d='M4.5 22.6h23' stroke='%231c2f55' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/interval-timer.html#app", "name": "Interval Timer", "url": "https://www.sunrisesomewhere.com/interval-timer.html", "description": "A free interval timer for workouts, with rounds of work and rest and a beep at each change. Set your own times or pick a common set such as Tabata 20/10.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-10", "dateModified": "2026-12-10", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Interval Timer", "item": "https://www.sunrisesomewhere.com/interval-timer.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="sky.css">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+    <span class="ms-auto small fw-semibold text-truncate calc-num" id="topClock"></span>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.5 20a6.5 6.5 0 0 1 13 0z" fill="#ff8a1f"/><path d="M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51" stroke="#ff8a1f" stroke-width="1.9" stroke-linecap="round"/><path d="M4.5 22.6h23" stroke="#1c2f55" stroke-width="1.9" stroke-linecap="round"/></svg>Sunrise Somewhere</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#interval-timer">Interval Timer</a>
+        <a href="#settings">Settings</a>
+        <a href="#how">How It Works</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="interval-timer">
+        <h1 class="mb-3">Interval Timer</h1>
+        <p>A free interval timer for workouts, with rounds of work and rest and a beep at each change. Use a ready-made set such as Tabata, or set your own times.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+
+        <div class="sm-plate sm-stage sw-stage" id="skyStage" data-mode="int">
+            <div class="sw-tabs" id="swTabs" role="group" aria-label="Stopwatches"></div>
+            <dl class="sm-facts sm-4 sm-hide-full mt-3" id="facts"></dl>
+            <div class="sw-setup sm-hide-full" id="timerSetup" hidden>
+                <div class="sw-form">
+                    <div class="sw-three">
+                        <div><label class="form-label small mb-1" for="tH">Hours</label><input type="number" class="form-control" id="tH" min="0" max="99" step="1" inputmode="numeric"></div>
+                        <div><label class="form-label small mb-1" for="tM">Minutes</label><input type="number" class="form-control" id="tM" min="0" max="59" step="1" inputmode="numeric"></div>
+                        <div><label class="form-label small mb-1" for="tS">Seconds</label><input type="number" class="form-control" id="tS" min="0" max="59" step="1" inputmode="numeric"></div>
+                    </div>
+                    <div class="btn-group sw-adds" role="group" aria-label="Change the time"><button type="button" class="btn btn-outline-secondary" data-add="-5" aria-label="Five minutes less">&minus;5 min</button><button type="button" class="btn btn-outline-secondary" data-add="-1" aria-label="One minute less">&minus;1</button><button type="button" class="btn btn-outline-secondary" data-add="1" aria-label="One minute more">+1</button><button type="button" class="btn btn-outline-secondary" data-add="5" aria-label="Five minutes more">+5 min</button></div>
+                </div>
+            </div>
+            <div class="sw-setup sm-hide-full" id="intSetup" hidden>
+                <div class="sw-form">
+                    <div><label class="form-label small mb-1" for="iSet">Set</label>
+                        <select class="form-select sw-set" id="iSet">
+                            <option value="">Your own</option>
+                            <option value="20,10,8">Tabata: 20 s work, 10 s rest, 8 rounds</option>
+                            <option value="30,15,10">30 s work, 15 s rest, 10 rounds</option>
+                            <option value="40,20,8">40 s work, 20 s rest, 8 rounds</option>
+                            <option value="45,15,10">45 s work, 15 s rest, 10 rounds</option>
+                            <option value="60,30,5">1 min work, 30 s rest, 5 rounds</option>
+                            <option value="60,0,10">Every minute for 10 minutes</option>
+                            <option value="90,30,6">90 s work, 30 s rest, 6 rounds</option>
+                            <option value="180,60,3">Boxing: 3 min rounds, 1 min rest, 3 rounds</option>
+                            <option value="120,60,5">Rowing or running: 2 min hard, 1 min easy, 5 rounds</option>
+                            <option value="1500,300,4">Pomodoro: 25 min work, 5 min break, 4 rounds</option>
+                        </select>
+                    </div>
+                    <div class="sw-three">
+                        <div><label class="form-label small mb-1" for="iWork">Work (s)</label><input type="number" class="form-control" id="iWork" min="1" max="3600" step="1" inputmode="numeric"></div>
+                        <div><label class="form-label small mb-1" for="iRest">Rest (s)</label><input type="number" class="form-control" id="iRest" min="0" max="3600" step="1" inputmode="numeric"></div>
+                        <div><label class="form-label small mb-1" for="iRounds">Rounds</label><input type="number" class="form-control" id="iRounds" min="1" max="99" step="1" inputmode="numeric"></div>
+                    </div>
+                    <div><label class="form-label small mb-1" for="iName">Save these times as</label>
+                        <div class="sw-saverow">
+                            <input type="text" class="form-control" id="iName" maxlength="40" placeholder="My set">
+                            <button type="button" class="btn btn-outline-secondary" id="iSave">Save set</button>
+                            <button type="button" class="btn btn-outline-secondary" id="iDel" hidden>Delete set</button>
+                        </div>
+                    </div>
+                </div>
+                <p class="small text-body-secondary text-center mt-2 mb-0" id="intTotal"></p>
+            </div>
+            <div class="sw-face">
+                <div class="sw-name" id="swName"></div>
+                <div class="sw-time" id="swTime" role="timer" aria-live="off"><span id="swMain">00:00</span><span class="sw-frac" id="swFrac">.00</span></div>
+                <div class="sw-sub" id="swSub">Ready</div>
+            </div>
+            <div class="sw-btns">
+                <button type="button" class="btn btn-success sw-go" id="goBtn">Start</button>
+                <button type="button" class="btn btn-outline-secondary" id="lapBtn" disabled>Lap</button>
+                <button type="button" class="btn btn-outline-secondary" id="plusBtn" hidden>+1 min</button>
+                <button type="button" class="btn btn-outline-secondary" id="skipBtn" hidden>Skip</button>
+                <button type="button" class="btn btn-outline-secondary" id="resetBtn" disabled>Reset</button>
+                <button type="button" class="btn btn-outline-secondary" id="undoBtn" hidden>Undo reset</button>
+                <button type="button" class="btn btn-outline-secondary" id="fullBtn" aria-pressed="false">Full screen</button>
+            </div>
+            <p class="small text-body-secondary mb-0 mt-2 sm-hide-full d-none d-md-block" id="keyHint">Keys: Space starts or pauses. L or Enter records a lap. R resets. F is full screen.</p>
+            <div class="sw-laps" id="lapWrap" hidden>
+                <table class="table table-sm align-middle mb-0 sm-table sw-table" id="lapTable"></table>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="settings">
+        <h2 class="border-top pt-4 mt-5">Settings</h2>
+        <p>Two high beeps start each work round and one low beep starts each rest. The timer turns green for work and blue for rest. Skip moves to the next round.</p>
+        <div class="calc-row"><label for="optWake">Keep the screen on<span class="calc-hint">While the timer runs and this page is open</span></label><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="optWake"></div></div>
+        <div class="calc-row"><label for="optSpeak">Speak the countdown<span class="calc-hint">Says each round aloud and counts down the last three seconds of each part</span></label><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="optSpeak"></div></div>
+        <div class="calc-row"><label for="optTitle">Time in the browser tab<span class="calc-hint">Shows the round and the time left in the tab title</span></label><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="optTitle" checked></div></div>
+    </section>
+
+    <section id="how">
+        <h2 class="border-top pt-4 mt-5">How It Works</h2>
+        <ul class="mb-0">
+            <li>Each round has a work time and a rest time. A beep marks each change.</li>
+            <li>Set your own times or pick a common set, such as 20 seconds of work and 10 of rest, eight times.</li>
+            <li>The Pomodoro set is 25 minutes of work and 5 of rest, four times.</li>
+            <li>Save your own times by name. Your sets are kept in this browser and appear at the end of the Set list.</li>
+            <li>Turn on Speak the countdown to hear each round and the last three seconds of each part read aloud.</li>
+            <li>It keeps counting if you close or reload the page.</li>
+            <li>Some phones stop sound in the background. Keep the page open for the beeps.</li>
+        </ul>
+    </section>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this timer.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="stopwatch.html">Stopwatch</a><span class="text-body-secondary">An online stopwatch with laps, lap analysis and several timers at once.</span></li>
+            <li><a href="countdown-timer.html">Countdown Timer</a><span class="text-body-secondary">A countdown timer with an alarm and quick minute buttons.</span></li>
+            <li><a href="working-hours.html">Working Hours</a><span class="text-body-secondary">Working time between two dates, on working days only, less breaks.</span></li>
+            <li><a href="event-countdown.html">Event Countdown</a><span class="text-body-secondary">A live countdown to any date, or to the next full moon or solstice.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" data-source="#swName+#swTime" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#interval-timer" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        Published <time datetime="2026-12-10">10 December 2026</time><br>
+        Times come from your device's clock. The beeps need the page to be open, with sound on.<br>
+        &copy; 2026 Sunrise Somewhere. All rights reserved.
+    </footer>
+
+</main>
+
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
+<script src="sky-core.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Stopwatch, Countdown Timer and Interval Timer: one script for three pages. The page's stage says which (data-mode).
+   Each stopwatch keeps the clock time it started and the time it had already run, so it keeps counting
+   through a reload or a closed tab. Times are cut, not rounded, as on a real stopwatch. Shared code: sky-core.js. */
+(function () {
+    'use strict';
+    var S = window.SKY, esc = S.esc, pad = S.pad, state = S.state, KEY = 'worldTime.stopwatch.v1', MAXW = 10, MAXL = 999, spare = {};
+    function $(id) {                                             /* the timer pages leave out the stopwatch sections: their parts are kept off the page */
+        return document.getElementById(id) || spare[id] || (spare[id] = document.createElement(id === 'lapCanvas' ? 'canvas' : 'div'));
+    }
+    var MODE = document.getElementById('skyStage').getAttribute('data-mode') || 'sw';
+    var opt = { prec: 2, newest: true, sound: false, wake: false, title: true, speak: false, mode: 'sw', lapEvery: 0 }, list = [], cur = 0, undo = null, undoTimer = null, seq = 1;
+    var baseTitle = document.title;
+
+    /* ── Stopwatches ── */
+    function make(name) { return { id: 'w' + (seq++), name: name, acc: 0, start: 0, laps: [], at: [] }; }  /* laps: totals at each lap. at: clock time of each lap */
+    function el(w, now) { return w.acc + (w.start ? Math.max(0, (now || Date.now()) - w.start) : 0); }
+    function nextName() { for (var i = 1; ; i++) { var n = 'Stopwatch ' + i; if (!list.some(function (w) { return w.name === n; })) { return n; } } }
+    function W() { return list[cur]; }
+    function save() {
+        try { localStorage.setItem(KEY, JSON.stringify({ v: 1, list: list, cur: cur, opt: opt, h12: state.h12 })); } catch (e) { /* storage unavailable */ }
+    }
+    function load() {
+        var sv = null;
+        try { sv = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { sv = null; }
+        if (sv && typeof sv === 'object') {
+            if (Array.isArray(sv.list)) {
+                sv.list.slice(0, MAXW).forEach(function (x) {
+                    if (!x || typeof x !== 'object') { return; }
+                    var w = make(typeof x.name === 'string' && x.name.trim() ? x.name.trim().slice(0, 40) : nextName());
+                    w.acc = isFinite(x.acc) && x.acc >= 0 ? +x.acc : 0;
+                    w.start = isFinite(x.start) && x.start > 0 && x.start <= Date.now() + 60000 ? +x.start : 0;
+                    if (Array.isArray(x.laps)) {
+                        var last = 0;
+                        x.laps.slice(0, MAXL).forEach(function (t, i) {
+                            if (isFinite(t) && t >= last && t <= el(w)) { w.laps.push(+t); w.at.push(Array.isArray(x.at) && isFinite(x.at[i]) ? +x.at[i] : 0); last = +t; }
+                        });
+                    }
+                    list.push(w);
+                });
+            }
+            if (sv.opt && typeof sv.opt === 'object') {
+                if ([0, 1, 2, 3].indexOf(sv.opt.prec) >= 0) { opt.prec = sv.opt.prec; }
+                if (['sw', 'timer', 'int'].indexOf(sv.opt.mode) >= 0) { opt.mode = sv.opt.mode; }
+                if (typeof sv.opt.lapEvery === 'number' && sv.opt.lapEvery >= 0 && sv.opt.lapEvery <= 100) { opt.lapEvery = Math.round(sv.opt.lapEvery); }
+                ['newest', 'sound', 'wake', 'title', 'speak'].forEach(function (k) { if (typeof sv.opt[k] === 'boolean') { opt[k] = sv.opt[k]; } });
+            }
+            if (typeof sv.h12 === 'boolean') { state.h12 = sv.h12; }
+            if (isFinite(sv.cur)) { cur = sv.cur; }
+        }
+        if (!list.length) { list.push(make('Stopwatch 1')); }
+        cur = S.clamp(Math.floor(cur) || 0, 0, list.length - 1);
+    }
+
+    /* ── Text ── */
+    function parts(ms, prec) {                                   /* main part and fraction, cut to the precision shown */
+        ms = Math.max(0, Math.floor(ms));
+        var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, sec = s % 60;
+        var main = (h ? h + ':' + pad(m) : pad(m)) + ':' + pad(sec), frac = prec ? '.' + String(ms % 1000).padStart(3, '0').slice(0, prec) : '';
+        return [main, frac];
+    }
+    function fmt(ms, prec) { var p = parts(ms, prec === undefined ? opt.prec : prec); return p[0] + p[1]; }
+    function short(ms) {                                         /* changes between laps: seconds alone under a minute */
+        var p = parts(ms, opt.prec);
+        return ms < 60000 ? Math.floor(ms / 1000) + p[1] + ' s' : p[0].replace(/^0(\d:)/, '$1') + p[1];
+    }
+    function diff(ms) { return (ms < 0 ? '−' : '+') + short(Math.abs(ms)); }
+    function clock(t) {
+        if (!t) { return ''; }
+        var d = new Date(t), h = d.getHours();
+        return (state.h12 ? (h % 12 || 12) : pad(h)) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) + (state.h12 ? ' ' + (h < 12 ? 'am' : 'pm') : '');
+    }
+    function lapTimes(w) { return w.laps.map(function (t, i) { return t - (i ? w.laps[i - 1] : 0); }); }
+    function stats(w) {
+        var lt = lapTimes(w);
+        if (lt.length < 2) { return null; }
+        var fast = 0, slow = 0, sum = 0;
+        lt.forEach(function (v, i) { sum += v; if (v < lt[fast]) { fast = i; } if (v > lt[slow]) { slow = i; } });
+        var avg = sum / lt.length, sd = Math.sqrt(lt.reduce(function (a, v) { return a + (v - avg) * (v - avg); }, 0) / lt.length);
+        return { lt: lt, fast: fast, slow: slow, avg: avg, sd: sd };
+    }
+
+    /* ── The face, updated each frame while running ── */
+    var shown = { main: '', frac: '', sub: '', tabs: '' };
+    function setText(id, key, text) { if (shown[key] !== text) { shown[key] = text; $(id).textContent = text; } }
+    function face() {
+        if (opt.mode !== 'sw') { tFace(); return; }
+        var w = W(), now = Date.now(), t = el(w, now), p = parts(t, opt.prec), n = w.laps.length;
+        setText('swMain', 'main', p[0]); setText('swFrac', 'frac', p[1]);
+        var lapNow = t - (n ? w.laps[n - 1] : 0);
+        setText('swSub', 'sub', w.start ? (n ? 'Lap ' + (n + 1) + ' · ' + fmt(lapNow) : 'Running') : t ? (n ? 'Paused · lap ' + (n + 1) + ' at ' + fmt(lapNow) : 'Paused') : 'Ready');
+        var live = $('lapLive');
+        if (live) { live.textContent = fmt(lapNow); $('lapLiveTot').textContent = fmt(t); }
+        list.forEach(function (x, i) {
+            var b = $('tabT' + i), r = $('rowT' + i);
+            if (b) { var s = fmt(el(x, now), Math.min(opt.prec, 1)); if (b.textContent !== s) { b.textContent = s; } }
+            if (r) { var s2 = fmt(el(x, now)); if (r.textContent !== s2) { r.textContent = s2; } }
+        });
+    }
+    var factsShown = '';
+    function facts() {                                           /* four key figures, once a second */
+        var now = Date.now(), f;
+        if (opt.mode === 'timer') {
+            var left = tLeft(now);
+            f = [['Set for', secs(T.dur), 'Hours, minutes, seconds'], ['Left', secs(left), T.done ? 'Time is up' : T.end ? 'Running' : left < T.dur ? 'Paused' : 'Ready'],
+                ['Ends at', T.end ? clock(T.end).replace(/:\d\d( |$)/, '$1') : '\u2013', T.end ? 'If not paused' : 'Not running'], ['Done', T.dur ? Math.round((T.dur - left) / T.dur * 100) + '%' : '\u2013', 'Of the time set']];
+        } else if (opt.mode !== 'sw') {
+            var s = iState(now);
+            f = [['Round', s.done ? T.rounds + ' of ' + T.rounds : s.round + ' of ' + T.rounds, s.done ? 'Finished' : s.phase], ['This part', s.done ? '\u2013' : secs(s.left), s.done ? '' : s.phase + ' left'],
+                ['Total', secs(iTotal()), T.work + ' s work, ' + T.rest + ' s rest'], ['Left', secs(s.totLeft), 'Of the whole set']];
+        } else {
+            var w = W(), st = stats(w), lt = lapTimes(w);
+            f = [['Elapsed', fmt(el(w, now), 1), w.name], ['Laps', String(w.laps.length), lt.length ? 'Last ' + short(lt[lt.length - 1]) : 'Press Lap while running'],
+                ['Fastest lap', st ? short(st.lt[st.fast]) : '\u2013', st ? 'Lap ' + (st.fast + 1) : 'After two laps'], ['Average lap', st ? short(st.avg) : '\u2013', st ? 'Slowest ' + short(st.lt[st.slow]) : 'After two laps']];
+        }
+        var html = f.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '<small>' + esc(x[2]) + '</small></dd></div>'; }).join('');
+        if (html !== factsShown) { factsShown = html; document.getElementById('facts').innerHTML = html; }
+    }
+    function title() {
+        if (opt.mode !== 'sw' && tRunning()) { var now = Date.now(); document.title = opt.title ? (opt.mode === 'timer' ? secs(tLeft(now)) + ' \u00b7 Timer' : secs(iState(now).left) + ' ' + iState(now).phase + ' \u00b7 Intervals') : baseTitle; return; }
+        var any = list.filter(function (w) { return w.start; });
+        document.title = opt.title && any.length ? fmt(el(W()), 0) + (W().start ? '' : ' paused') + ' · Stopwatch' : baseTitle;
+    }
+    var raf = 0;
+    function loop() {
+        raf = 0;
+        face();
+        if ((list.some(function (w) { return w.start; }) || (opt.mode !== 'sw' && tRunning())) && !document.hidden) { raf = requestAnimationFrame(loop); }
+    }
+    function kick() { if (!raf) { raf = requestAnimationFrame(loop); } }
+
+    /* ── Drawing the parts that change only on an action ── */
+    function tabs() {
+        $('swTabs').innerHTML = list.map(function (w, i) {
+            return '<button type="button" class="btn ' + (i === cur ? 'btn-primary' : 'btn-outline-secondary') + ' sw-tab" data-i="' + i + '" aria-pressed="' + (i === cur) + '">' +
+                (w.start ? '<span class="sw-dot" aria-hidden="true"></span>' : '') + '<span class="sw-tname">' + esc(w.name) + '</span><span class="sw-tt" id="tabT' + i + '"></span></button>';
+        }).join('') + (list.length < MAXW ? '<button type="button" class="btn btn-outline-secondary sw-tab" id="tabAdd" aria-label="Add a stopwatch">+ Add</button>' : '');
+    }
+    function buttons() {
+        if (opt.mode !== 'sw') { tButtons(); return; }
+        var w = W(), t = el(w);
+        $('goBtn').textContent = w.start ? 'Pause' : t ? 'Resume' : 'Start';
+        $('goBtn').className = 'btn sw-go ' + (w.start ? 'btn-warning' : 'btn-success');
+        $('lapBtn').disabled = !w.start || w.laps.length >= MAXL;
+        $('resetBtn').disabled = !t && !w.laps.length;
+        $('swName').textContent = list.length > 1 ? w.name : '';
+        $('swTime').classList.toggle('sw-paused', !w.start && t > 0);
+    }
+    function lapTable() {
+        var w = W(), st = stats(w), lt = lapTimes(w), n = lt.length;
+        $('lapWrap').hidden = !n || opt.mode !== 'sw';
+        if (!n) { $('lapTable').innerHTML = ''; return; }
+        var rows = lt.map(function (v, i) {
+            var cls = st && i === st.fast ? 'sw-fast' : st && i === st.slow ? 'sw-slow' : '', tag = st && i === st.fast ? ' <span class="sw-tag">Fastest</span>' : st && i === st.slow ? ' <span class="sw-tag">Slowest</span>' : '';
+            return '<tr class="' + cls + '"><th scope="row">' + (i + 1) + '</th><td class="sw-num">' + fmt(v) + tag + '</td><td class="sw-num sw-d">' + (i ? diff(v - lt[i - 1]) : '') + '</td><td class="sw-num">' + fmt(w.laps[i]) + '</td><td class="sw-clock">' + clock(w.at[i]) + '</td></tr>';
+        });
+        var live = '<tr class="sw-live"><th scope="row">' + (n + 1) + '</th><td class="sw-num" id="lapLive"></td><td></td><td class="sw-num" id="lapLiveTot"></td><td class="sw-clock">' + (w.start ? 'Running' : 'Paused') + '</td></tr>';
+        if (opt.newest) { rows.reverse(); }
+        $('lapTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Lap</th><th scope="col">Lap Time</th><th scope="col">Change</th><th scope="col">Total</th><th scope="col" class="sw-clock">Clock</th></tr></thead><tbody>' +
+            (opt.newest ? live + rows.join('') : rows.join('') + live) + '</tbody>';
+        if (!opt.newest && w.start) { var wr = $('lapWrap'); wr.scrollTop = wr.scrollHeight; }
+    }
+    function watchTable() {
+        $('watchTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Name</th><th scope="col">Time</th><th scope="col">Laps</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead><tbody>' +
+            list.map(function (w, i) {
+                return '<tr' + (i === cur ? ' class="table-primary"' : '') + '><td><input type="text" class="form-control sw-rename" data-i="' + i + '" maxlength="40" value="' + esc(w.name) + '" aria-label="Name of stopwatch ' + (i + 1) + '"></td>' +
+                    '<td class="sw-num" id="rowT' + i + '"></td><td>' + w.laps.length + '</td><td class="text-nowrap text-end">' +
+                    '<button type="button" class="btn ' + (w.start ? 'btn-warning' : 'btn-success') + ' sw-act" data-a="go" data-i="' + i + '">' + (w.start ? 'Pause' : el(w) ? 'Resume' : 'Start') + '</button> ' +
+                    '<button type="button" class="btn btn-outline-secondary sw-act" data-a="lap" data-i="' + i + '"' + (w.start ? '' : ' disabled') + '>Lap</button> ' +
+                    '<button type="button" class="btn btn-outline-secondary sw-act" data-a="show" data-i="' + i + '"' + (i === cur ? ' disabled' : '') + '>Show</button> ' +
+                    '<button type="button" class="btn btn-outline-danger sw-act" data-a="del" data-i="' + i + '"' + (list.length < 2 ? ' disabled' : '') + ' aria-label="Remove ' + esc(w.name) + '">Remove</button></td></tr>';
+            }).join('') + '</tbody>';
+        $('addBtn').disabled = list.length >= MAXW;
+    }
+
+    /* ── Lap analysis ── */
+    var geo = null;
+    function analysis() {
+        var w = W(), st = stats(w);
+        $('anNote').textContent = st ? w.name + ': ' + st.lt.length + ' laps.' : 'Record two or more laps to compare them.';
+        $('anFacts').hidden = !st; $('lapBox').hidden = !st;
+        if (!st) { geo = null; return; }
+        var f = [['Average lap', fmt(st.avg), 'Over ' + st.lt.length + ' laps'], ['Fastest', fmt(st.lt[st.fast]), 'Lap ' + (st.fast + 1)], ['Slowest', fmt(st.lt[st.slow]), 'Lap ' + (st.slow + 1)],
+            ['Spread', short(st.lt[st.slow] - st.lt[st.fast]), 'Slowest less fastest'], ['Lap variation', (st.sd / st.avg * 100).toFixed(1) + '%', 'Standard deviation as a share of the average']];
+        $('anFacts').innerHTML = f.map(function (x, i) { return '<div' + (i > 2 ? ' class="sm-m"' : '') + '><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '<small>' + esc(x[2]) + '</small></dd></div>'; }).join('');
+        drawLaps();
+    }
+    function drawLaps() {
+        var w = W(), st = stats(w);
+        if (!st || $('lapBox').hidden) { return; }
+        var box = $('lapBox'), Wd = box.clientWidth, H = box.clientHeight, c = S.prep($('lapCanvas'), Wd, H), font = S.font(), sub = S.css('--bs-secondary-color'), line = S.css('--bs-border-color'), ink = S.css('--bs-body-color');
+        var lt = st.lt, n = lt.length, max = Math.max.apply(null, lt), min = Math.min.apply(null, lt);
+        var lo = Math.max(0, min - (max - min) * 0.6), hi = max + (max - min) * 0.15 || max * 1.1;   /* a scale that shows the differences */
+        if (hi - lo < 100) { lo = Math.max(0, lo - 50); hi = lo + 150; }
+        var L = 54, R = Wd - 10, T = 12, B = H - 26, pw = R - L, ph = B - T, step = pw / n, bw = Math.max(1, Math.min(48, step * 0.7));
+        function Y(v) { return B - (v - lo) / (hi - lo) * ph; }
+        c.font = '12px ' + font; c.fillStyle = sub; c.strokeStyle = line; c.lineWidth = 1; c.textAlign = 'right'; c.textBaseline = 'middle';
+        for (var k = 0; k <= 4; k++) { var v = lo + (hi - lo) * k / 4, y = Math.round(Y(v)) + 0.5; c.beginPath(); c.moveTo(L, y); c.lineTo(R, y); c.stroke(); c.fillText(fmt(v, Math.min(opt.prec, 1)), L - 6, y); }
+        lt.forEach(function (v, i) {
+            var x = L + step * i + (step - bw) / 2;
+            c.fillStyle = i === st.fast ? S.css('--sw-fast') : i === st.slow ? S.css('--sw-slow') : S.css('--sw-bar');
+            c.fillRect(x, Y(v), bw, B - Y(v));
+        });
+        var ya = Math.round(Y(st.avg)) + 0.5;
+        c.strokeStyle = ink; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(L, ya); c.lineTo(R, ya); c.stroke(); c.setLineDash([]);
+        c.fillStyle = ink; c.textAlign = 'right'; c.textBaseline = 'bottom'; c.font = '600 12px ' + font; c.fillText('Average ' + fmt(st.avg), R, ya - 3);
+        c.fillStyle = sub; c.font = '12px ' + font; c.textAlign = 'center'; c.textBaseline = 'top';
+        var every = Math.max(1, Math.ceil(26 / step));
+        for (var i = 0; i < n; i += every) { c.fillText(String(i + 1), L + step * (i + 0.5), B + 5); }
+        geo = { L: L, R: R, step: step, n: n };
+        $('lapCanvas').setAttribute('aria-label', n + ' lap times. Fastest ' + fmt(lt[st.fast]) + ', slowest ' + fmt(lt[st.slow]) + ', average ' + fmt(st.avg) + '.');
+    }
+    $('lapCanvas').addEventListener('pointermove', function (ev) {
+        if (!geo) { return; }
+        var r = this.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, i = Math.floor((x - geo.L) / geo.step), w = W(), lt = lapTimes(w);
+        if (i < 0 || i >= geo.n) { $('lapTip').hidden = true; return; }
+        S.tipAt($('lapTip'), $('lapBox'), x, y, 'Lap ' + (i + 1) + ': ' + fmt(lt[i]) + (i ? ' (' + diff(lt[i] - lt[i - 1]) + ')' : '') + ', total ' + fmt(w.laps[i]));
+    });
+    $('lapCanvas').addEventListener('pointerleave', function () { $('lapTip').hidden = true; });
+
+    function all() { modeUI(); tabs(); buttons(); lapTable(); watchTable(); analysis(); compare(); shown = { main: null, frac: null, sub: null }; face(); facts(); title(); wake(); kick(); }
+
+    /* ── Actions ── */
+    var actx = null;
+    function beep(f) {
+        if (!opt.sound) { return; }
+        try {
+            actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+            var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+            o.frequency.value = f || 880; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+            o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.14);
+        } catch (e) { /* no sound here */ }
+    }
+    function go(i, now) {
+        var w = list[i]; now = now || Date.now();
+        if (w.start) { w.acc += now - w.start; w.start = 0; beep(440); } else { w.start = now; beep(880); }
+        save();
+    }
+    function lap(i, now) {
+        var w = list[i]; now = now || Date.now();
+        if (!w.start || w.laps.length >= MAXL) { return; }
+        w.laps.push(el(w, now)); w.at.push(now); beep(1320);
+        if (opt.lapEvery > 0 && w.laps.length % opt.lapEvery === 0) { tones([1568, 0, 1568]); }   /* the lap alert sounds even when other sounds are off */
+        if (w.laps.length >= MAXL) { S.toast('This stopwatch has reached ' + MAXL + ' laps.'); }
+        save();
+    }
+    function reset(i) {
+        var w = list[i];
+        undo = { i: i, w: JSON.parse(JSON.stringify(w)) };
+        w.acc = 0; w.start = 0; w.laps = []; w.at = [];
+        save();
+        $('undoBtn').hidden = false;
+        clearTimeout(undoTimer); undoTimer = setTimeout(function () { $('undoBtn').hidden = true; undo = null; }, 15000);
+    }
+    $('goBtn').addEventListener('click', function () { if (opt.mode === 'sw') { go(cur); } else { tGo(); } all(); });
+    $('lapBtn').addEventListener('click', function () { lap(cur); all(); });
+    $('resetBtn').addEventListener('click', function () { if (opt.mode === 'sw') { reset(cur); } else { tReset(); } all(); });
+    $('undoBtn').addEventListener('click', function () {
+        if (undo && list[undo.i] && list[undo.i].id === undo.w.id) { var w = list[undo.i]; w.acc = undo.w.acc; w.start = undo.w.start; w.laps = undo.w.laps; w.at = undo.w.at; save(); S.toast('Stopwatch restored.'); }
+        undo = null; this.hidden = true; all();
+    });
+    $('swTabs').addEventListener('click', function (ev) {
+        var b = ev.target.closest('button');
+        if (!b) { return; }
+        if (b.id === 'tabAdd') { add(); return; }
+        cur = +b.dataset.i; save(); all();
+    });
+    function add() {
+        if (list.length >= MAXW) { return; }
+        list.push(make(nextName())); cur = list.length - 1; save(); all();
+        S.toast(W().name + ' added.');
+    }
+    $('addBtn').addEventListener('click', add);
+    $('startAll').addEventListener('click', function () { var now = Date.now(); list.forEach(function (w, i) { if (!w.start) { go(i, now); } }); all(); });
+    $('pauseAll').addEventListener('click', function () { var now = Date.now(); list.forEach(function (w, i) { if (w.start) { go(i, now); } }); all(); });
+    $('watchTable').addEventListener('click', function (ev) {
+        var b = ev.target.closest('.sw-act');
+        if (!b) { return; }
+        var i = +b.dataset.i, a = b.dataset.a;
+        if (a === 'go') { go(i); } else if (a === 'lap') { lap(i); } else if (a === 'show') { cur = i; save(); document.getElementById('stopwatch').scrollIntoView({ behavior: 'smooth' }); }
+        else if (a === 'del' && list.length > 1) {
+            var gone = list.splice(i, 1)[0];
+            if (cur >= i && cur > 0) { cur--; }
+            if (undo && undo.i === i) { undo = null; $('undoBtn').hidden = true; }
+            save(); S.toast(gone.name + ' removed.');
+        }
+        all();
+    });
+    $('watchTable').addEventListener('change', function (ev) {
+        var t = ev.target;
+        if (!t.classList.contains('sw-rename')) { return; }
+        var i = +t.dataset.i, v = t.value.trim().slice(0, 40);
+        list[i].name = v || list[i].name; t.value = list[i].name; save(); tabs(); buttons(); analysis(); face();
+    });
+
+    /* ── Timer and interval timer. Each keeps its end or start as a clock time, so it carries on through a reload. ── */
+    var TKEY = 'worldTime.timer.v1', T = { dur: 300000, left: 300000, end: 0, done: 0, work: 30, rest: 15, rounds: 8, iStart: 0, iAcc: 0, iDone: 0 }, lastKey = '';
+    function tSave() { try { localStorage.setItem(TKEY, JSON.stringify(T)); } catch (e) { /* storage unavailable */ } }
+    function tLoad() {
+        var sv = null;
+        try { sv = JSON.parse(localStorage.getItem(TKEY) || 'null'); } catch (e) { sv = null; }
+        if (!sv || typeof sv !== 'object') { return; }
+        function num(k, lo, hi) { if (typeof sv[k] === 'number' && isFinite(sv[k]) && sv[k] >= lo && sv[k] <= hi) { T[k] = sv[k]; } }
+        num('dur', 1000, 100 * 3600000); num('left', 0, 100 * 3600000); num('end', 0, Date.now() + 101 * 3600000); num('done', 0, Date.now() + 60000);
+        num('work', 1, 3600); num('rest', 0, 3600); num('rounds', 1, 99); num('iStart', 0, Date.now() + 60000); num('iAcc', 0, 400 * 3600000); num('iDone', 0, Date.now() + 60000);
+    }
+    function tRunning() { return !!T.end || !!T.iStart; }
+    function tLeft(now) { return T.end ? Math.max(0, T.end - now) : T.left; }
+    function iTotal() { return (T.rounds * T.work + (T.rounds - 1) * T.rest) * 1000; }
+    function iState(now) {
+        var e = T.iAcc + (T.iStart ? now - T.iStart : 0), tot = iTotal(), cyc = (T.work + T.rest) * 1000;
+        if (e >= tot) { return { done: true, e: tot, round: T.rounds, phase: 'Done', left: 0, totLeft: 0 }; }
+        var r = Math.floor(e / cyc), w = e - r * cyc, work = w < T.work * 1000;
+        return { done: false, e: e, round: r + 1, phase: work ? 'Work' : 'Rest', left: work ? T.work * 1000 - w : cyc - w, totLeft: tot - e };
+    }
+    function secs(ms) { return fmt(Math.ceil(ms / 1000) * 1000, 0); }      /* counting down: whole seconds, rounded up */
+    var actx2 = null;
+    function tones(list) {                                       /* timer sounds play even when lap sounds are off */
+        try {
+            actx2 = actx2 || new (window.AudioContext || window.webkitAudioContext)();
+            if (actx2.state === 'suspended') { actx2.resume(); }
+            var t0 = actx2.currentTime + 0.02;
+            list.forEach(function (f, i) {
+                if (!f) { return; }
+                var o = actx2.createOscillator(), g = actx2.createGain(), t = t0 + i * 0.18;
+                o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+                o.connect(g); g.connect(actx2.destination); o.start(t); o.stop(t + 0.16);
+            });
+        } catch (e) { /* no sound here */ }
+    }
+    var spoken = '';
+    function say(text, key) {                                      /* the countdown read aloud, once for each moment */
+        if (!opt.speak || key === spoken || !window.speechSynthesis || !window.SpeechSynthesisUtterance) { return; }
+        spoken = key;
+        try { window.speechSynthesis.cancel(); var u = new window.SpeechSynthesisUtterance(text); u.rate = 1.05; window.speechSynthesis.speak(u); } catch (e) { /* no speech here */ }
+    }
+    function tCheck() {                                          /* alarms, whichever mode is on screen */
+        var now = Date.now();
+        if (T.end) {
+            var sl = Math.ceil((T.end - now) / 1000);
+            if (sl === 60) { say('One minute', 'm' + T.end); } else if (sl === 10) { say('Ten seconds', 't' + T.end); } else if (sl >= 1 && sl <= 3) { say(String(sl), sl + '|' + T.end); }
+        }
+        if (T.end && now >= T.end) { T.done = T.end; T.end = 0; T.left = 0; tSave(); tones([988, 0, 988, 0, 988, 0, 1319, 1319]); say('Time is up', 'up' + T.done); S.toast('Time is up.'); all(); }
+        if (T.iStart) {
+            var s = iState(now), key = s.round + s.phase;
+            if (s.done) { T.iAcc = iTotal(); T.iStart = 0; T.iDone = now; lastKey = ''; tSave(); tones([1319, 0, 1319, 0, 1319, 1568]); say('Finished', 'f' + now); S.toast('Intervals finished.'); all(); return; }
+            if (lastKey && key !== lastKey) { tones(s.phase === 'Work' ? [1319, 1319] : [659]); say(s.phase === 'Work' ? 'Round ' + s.round + ', work' : 'Rest', 'p' + key); }
+            else if (!lastKey) { say('Round ' + s.round + ', ' + s.phase.toLowerCase(), 'p' + key); }
+            var il = Math.ceil(s.left / 1000);
+            if (il >= 1 && il <= 3 && s.left < (s.phase === 'Work' ? T.work : T.rest) * 1000 - 500) { say(String(il), 'c' + key + il); }
+            lastKey = key;
+        }
+    }
+    function tFace() {
+        var now = Date.now(), main, sub, stage = $('skyStage');
+        if (opt.mode === 'timer') {
+            var left = tLeft(now);
+            main = secs(left);
+            sub = T.end ? 'Ends at ' + clock(T.end).replace(/:\d\d( |$)/, '$1') : T.done ? 'Time is up, ' + Math.floor((now - T.done) / 1000) + ' s ago' : left < T.dur ? 'Paused' : 'Ready';
+            stage.classList.toggle('sw-alarm', !!T.done && now - T.done < 8000);
+            stage.classList.remove('sw-work', 'sw-rest');
+        } else {
+            var s = iState(now);
+            main = s.done ? '00:00' : secs(s.left);
+            sub = s.done ? 'Finished, ' + T.rounds + ' rounds' : s.phase + ' · round ' + s.round + ' of ' + T.rounds + ' · ' + secs(s.totLeft) + ' left' + (T.iStart ? '' : s.e > 0 ? ', paused' : '');
+            stage.classList.toggle('sw-work', !s.done && s.phase === 'Work' && (T.iStart > 0 || s.e > 0));
+            stage.classList.toggle('sw-rest', !s.done && s.phase === 'Rest');
+            stage.classList.toggle('sw-alarm', !!T.iDone && now - T.iDone < 8000);
+        }
+        setText('swMain', 'main', main); setText('swFrac', 'frac', ''); setText('swSub', 'sub', sub);
+    }
+    function tButtons() {
+        var run = opt.mode === 'timer' ? !!T.end : !!T.iStart, started = opt.mode === 'timer' ? T.left < T.dur || T.done : T.iAcc > 0 || T.iDone;
+        $('goBtn').textContent = run ? 'Pause' : started && !(opt.mode === 'timer' ? T.done : T.iDone) ? 'Resume' : 'Start';
+        $('goBtn').className = 'btn sw-go ' + (run ? 'btn-warning' : 'btn-success');
+        $('resetBtn').disabled = !run && !started;
+        $('swName').textContent = opt.mode === 'timer' ? 'Timer, ' + secs(T.dur) : 'Intervals, ' + T.work + ' s work and ' + T.rest + ' s rest';
+        $('swTime').classList.toggle('sw-paused', !run && !!started);
+    }
+    function tGo() {
+        var now = Date.now();
+        if (opt.mode === 'timer') {
+            if (T.end) { T.left = Math.max(0, T.end - now); T.end = 0; }
+            else { if (T.done || T.left <= 0) { T.left = T.dur; T.done = 0; } T.end = now + T.left; tones([880]); }
+        } else {
+            if (T.iStart) { T.iAcc += now - T.iStart; T.iStart = 0; }
+            else { if (T.iDone || T.iAcc >= iTotal()) { T.iAcc = 0; T.iDone = 0; } T.iStart = now; lastKey = ''; tones([1319, 1319]); }
+        }
+        tSave();
+    }
+    function tReset() {
+        if (opt.mode === 'timer') { T.end = 0; T.left = T.dur; T.done = 0; } else { T.iStart = 0; T.iAcc = 0; T.iDone = 0; lastKey = ''; }
+        $('skyStage').classList.remove('sw-alarm', 'sw-work', 'sw-rest');
+        tSave();
+    }
+    function readTimer() {
+        var h = Math.max(0, Math.min(99, Math.round(+$('tH').value) || 0)), m = Math.max(0, Math.min(59, Math.round(+$('tM').value) || 0)), s = Math.max(0, Math.min(59, Math.round(+$('tS').value) || 0));
+        var d = (h * 3600 + m * 60 + s) * 1000;
+        if (d < 1000) { return; }
+        T.dur = d; if (!T.end) { T.left = d; T.done = 0; }
+        tSave(); all();
+    }
+    function readIntervals() {
+        T.work = Math.max(1, Math.min(3600, Math.round(+$('iWork').value) || 30)); T.rest = Math.max(0, Math.min(3600, Math.round(+$('iRest').value) || 0)); T.rounds = Math.max(1, Math.min(99, Math.round(+$('iRounds').value) || 1));
+        if (!T.iStart) { T.iAcc = 0; T.iDone = 0; }
+        tSave(); syncTimerForm(); all();
+    }
+    function syncTimerForm() {
+        var s = Math.round(T.dur / 1000);
+        $('tH').value = String(Math.floor(s / 3600)); $('tM').value = String(Math.floor(s / 60) % 60); $('tS').value = String(s % 60);
+        $('iWork').value = String(T.work); $('iRest').value = String(T.rest); $('iRounds').value = String(T.rounds);
+        $('intTotal').textContent = 'Total time ' + secs(iTotal()) + ', ' + T.rounds + (T.rounds === 1 ? ' round' : ' rounds') + '.';
+        var key = T.work + ',' + T.rest + ',' + T.rounds;           /* the set list shows the set these times match, or Your own */
+        if ($('iSet').value.charAt(0) === 'u') { var u = mine[+$('iSet').value.slice(1)]; if (u && u.work + ',' + u.rest + ',' + u.rounds === key) { return; } }   /* one of your sets, still as saved */
+        $('iSet').value = [].some.call($('iSet').options || [], function (o) { return o.value === key; }) ? key : '';
+        $('iDel').hidden = true;
+    }
+    ['tH', 'tM', 'tS'].forEach(function (id) { $(id).addEventListener('change', readTimer); });
+    ['iWork', 'iRest', 'iRounds'].forEach(function (id) { $(id).addEventListener('change', readIntervals); });
+    $('timerSetup').addEventListener('click', function (e) {     /* minutes more or less, also while it runs */
+        var b = e.target.closest('[data-add]');
+        if (!b) { return; }
+        var add = +b.getAttribute('data-add') * 60000, now = Date.now();
+        if (T.end) { var left = T.end - now; if (left + add < 1000) { add = 1000 - left; } T.end += add; T.dur = Math.max(1000, T.dur + add); }
+        else { T.dur = Math.max(1000, Math.min(359999000, T.dur + add)); T.left = T.dur; T.done = 0; }
+        tSave(); syncTimerForm(); all();
+    });
+    /* ── Your own sets, kept in this browser ── */
+    var PKEY = 'worldTime.timer.sets.v1', mine = [];
+    try { mine = (JSON.parse(localStorage.getItem(PKEY) || '[]') || []).filter(function (x) { return x && typeof x.name === 'string' && x.work >= 1 && x.work <= 3600 && x.rest >= 0 && x.rest <= 3600 && x.rounds >= 1 && x.rounds <= 99; }).slice(0, 30); } catch (e) { mine = []; }
+    function saveMine() { try { localStorage.setItem(PKEY, JSON.stringify(mine)); } catch (e) { /* storage unavailable */ } }
+    function mineList() {
+        var sel = $('iSet'), g = sel.querySelector('optgroup');
+        if (g) { g.remove(); }
+        if (!mine.length) { return; }
+        g = document.createElement('optgroup'); g.label = 'Your sets';
+        mine.forEach(function (x, i) { var o = document.createElement('option'); o.value = 'u' + i; o.textContent = x.name + ': ' + x.work + ' s work, ' + x.rest + ' s rest, ' + x.rounds + ' rounds'; g.appendChild(o); });
+        sel.appendChild(g);
+    }
+    $('iSet').addEventListener('change', function () {
+        $('iDel').hidden = this.value.charAt(0) !== 'u';
+        if (!this.value) { return; }
+        if (T.iStart) { S.toast('Pause or reset the intervals to change the set.'); syncTimerForm(); return; }
+        var u = this.value.charAt(0) === 'u' ? mine[+this.value.slice(1)] : null, v = u ? [u.work, u.rest, u.rounds] : this.value.split(',');
+        T.work = +v[0]; T.rest = +v[1]; T.rounds = +v[2]; T.iAcc = 0; T.iDone = 0; tSave(); syncTimerForm(); if (u) { $('iSet').value = this.value; } all();
+    });
+    $('iSave').addEventListener('click', function () {
+        var name = $('iName').value.trim().slice(0, 40) || 'My set ' + (mine.length + 1), i = mine.map(function (x) { return x.name; }).indexOf(name);
+        var x = { name: name, work: T.work, rest: T.rest, rounds: T.rounds };
+        if (i >= 0) { mine[i] = x; } else { mine.push(x); i = mine.length - 1; }
+        mine = mine.slice(0, 30); saveMine(); mineList();
+        $('iSet').value = 'u' + i; $('iDel').hidden = false; $('iName').value = '';
+        S.toast('Set saved in this browser.');
+    });
+    $('iDel').addEventListener('click', function () {
+        var v = $('iSet').value;
+        if (v.charAt(0) !== 'u') { return; }
+        mine.splice(+v.slice(1), 1); saveMine(); mineList(); $('iDel').hidden = true; syncTimerForm();
+        S.toast('Set deleted.');
+    });
+    mineList();
+    $('plusBtn').addEventListener('click', function () { if (T.end) { T.end += 60000; } else { T.left = (T.done ? 0 : T.left) + 60000; T.done = 0; } tSave(); all(); });
+    $('skipBtn').addEventListener('click', function () { if (!T.iStart && !T.iAcc) { return; } var s = iState(Date.now()); if (s.done) { return; } if (T.iStart) { T.iStart -= s.left; } else { T.iAcc += s.left; } tCheck(); tSave(); all(); });
+    function modeUI() {
+        var m = opt.mode;
+        ['modeSw', 'modeTimer', 'modeInt'].forEach(function (id) { $(id).checked = $(id).value === m; });
+        $('swTabs').hidden = m !== 'sw'; $('timerSetup').hidden = m !== 'timer'; $('intSetup').hidden = m !== 'int';
+        $('lapBtn').hidden = m !== 'sw'; $('plusBtn').hidden = m !== 'timer'; $('skipBtn').hidden = m !== 'int';
+        $('undoBtn').hidden = m !== 'sw' || !undo;
+        $('keyHint').textContent = m === 'sw' ? 'Keys: Space starts or pauses. L or Enter records a lap. R resets. F is full screen.' : 'Keys: Space starts or pauses. R resets. F is full screen.';
+        if (m === 'sw') { $('skyStage').classList.remove('sw-alarm', 'sw-work', 'sw-rest'); }
+    }
+    ['modeSw', 'modeTimer', 'modeInt'].forEach(function (id) { $(id).addEventListener('change', function () { opt.mode = this.value; save(); all(); }); });
+
+    /* ── Two stopwatches side by side, lap by lap ── */
+    var cmp = { a: '', b: '' };
+    function compare() {
+        var byId = {}; list.forEach(function (w) { byId[w.id] = w; });
+        if (!byId[cmp.a]) { cmp.a = list[0].id; }
+        if (!byId[cmp.b] || cmp.b === cmp.a) { cmp.b = (list.filter(function (w) { return w.id !== cmp.a; })[0] || list[0]).id; }
+        var opts = list.map(function (w) { return '<option value="' + w.id + '">' + esc(w.name) + '</option>'; }).join('');
+        $('cmpA').innerHTML = opts; $('cmpB').innerHTML = opts; $('cmpA').value = cmp.a; $('cmpB').value = cmp.b;
+        var A = byId[cmp.a], B = byId[cmp.b];
+        if (list.length < 2 || A === B) { $('cmpNote').textContent = 'Add a second stopwatch under Stopwatches to compare two runners.'; $('cmpTable').innerHTML = ''; return; }
+        var la = lapTimes(A), lb = lapTimes(B), n = Math.max(la.length, lb.length), rows = [];
+        for (var i = 0; i < n; i++) {
+            var a = la[i], b = lb[i], both = a !== undefined && b !== undefined, gap = both ? B.laps[i] - A.laps[i] : null;
+            rows.push('<tr><th scope="row">' + (i + 1) + '</th><td class="sw-num' + (both && a < b ? ' text-success-emphasis fw-semibold' : '') + '">' + (a !== undefined ? fmt(a) : '') + '</td><td class="sw-num' + (both && b < a ? ' text-success-emphasis fw-semibold' : '') + '">' + (b !== undefined ? fmt(b) : '') + '</td>' +
+                '<td class="sw-num">' + (A.laps[i] !== undefined ? fmt(A.laps[i]) : '') + '</td><td class="sw-num">' + (B.laps[i] !== undefined ? fmt(B.laps[i]) : '') + '</td><td class="sw-num">' + (both ? (gap === 0 ? 'Level' : esc(gap > 0 ? A.name : B.name) + ' by ' + short(Math.abs(gap))) : '') + '</td></tr>');
+        }
+        var k = Math.min(la.length, lb.length);
+        $('cmpNote').textContent = !n ? 'Record laps on both stopwatches to compare them.' : !k ? 'Record a lap on both stopwatches to compare them.' :
+            (A.laps[k - 1] === B.laps[k - 1] ? 'Level after lap ' + k + '.' : (A.laps[k - 1] < B.laps[k - 1] ? A.name : B.name) + ' is ahead by ' + short(Math.abs(A.laps[k - 1] - B.laps[k - 1])) + ' after lap ' + k + '.');
+        $('cmpTable').innerHTML = n ? '<thead class="table-light"><tr><th scope="col">Lap</th><th scope="col">' + esc(A.name) + '</th><th scope="col">' + esc(B.name) + '</th><th scope="col">' + esc(A.name) + ' Total</th><th scope="col">' + esc(B.name) + ' Total</th><th scope="col">Ahead</th></tr></thead><tbody>' + rows.join('') + '</tbody>' : '';
+    }
+    $('cmpA').addEventListener('change', function () { cmp.a = this.value; if (cmp.b === cmp.a) { cmp.b = ''; } compare(); });
+    $('cmpB').addEventListener('change', function () { cmp.b = this.value; if (cmp.b === cmp.a) { cmp.a = ''; } compare(); });
+
+    /* ── Keys ── */
+    document.addEventListener('keydown', function (ev) {
+        if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.defaultPrevented) { return; }
+        var tg = ev.target, tag = tg && tg.tagName;
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || (tg && tg.isContentEditable)) { return; }
+        var k = ev.key, onButton = tag === 'BUTTON' || tag === 'A';
+        if (k === ' ' || k === 'Spacebar') { if (onButton) { return; } ev.preventDefault(); if (opt.mode === 'sw') { go(cur); } else { tGo(); } all(); }
+        else if (opt.mode === 'sw' && (k === 'l' || k === 'L' || (k === 'Enter' && !onButton))) { ev.preventDefault(); lap(cur); all(); }
+        else if (k === 'r' || k === 'R') { if (opt.mode !== 'sw') { tReset(); all(); } else if (el(W()) || W().laps.length) { reset(cur); all(); } }
+        else if (k === 'f' || k === 'F') { $('fullBtn').click(); }
+    });
+
+    /* ── Settings ── */
+    $('precSel').addEventListener('change', function () { opt.prec = +this.value; save(); all(); });
+    ['swClock12', 'swClock24'].forEach(function (id) { $(id).addEventListener('change', function () { state.h12 = $('swClock12').checked; save(); all(); }); });
+    [['optNewest', 'newest'], ['optSound', 'sound'], ['optWake', 'wake'], ['optTitle', 'title'], ['optSpeak', 'speak']].forEach(function (x) {
+        $(x[0]).addEventListener('change', function () { opt[x[1]] = this.checked; save(); if (x[1] === 'sound' && this.checked) { beep(880); } all(); });
+    });
+    var lock = null, lockFail = false;
+    function wake() {
+        var want = opt.wake && !document.hidden && (list.some(function (w) { return w.start; }) || tRunning());
+        if (want && !lock && !lockFail && navigator.wakeLock && navigator.wakeLock.request) {
+            lock = 'pending';
+            navigator.wakeLock.request('screen').then(function (l) {
+                lock = l; l.addEventListener('release', function () { if (lock === l) { lock = null; } });
+                if (!(opt.wake && list.some(function (w) { return w.start; }))) { wake(); }
+            }, function () { lock = null; lockFail = true; S.toast('Keeping the screen on is not allowed here.'); });
+        } else if (!want && lock && lock !== 'pending') { var l = lock; lock = null; l.release().catch(function () { }); }
+        if (opt.wake && !navigator.wakeLock && !lockFail) { lockFail = true; S.toast('This browser cannot keep the screen on.'); }
+    }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { lockFail = false; } wake(); kick(); });
+
+    /* ── Export ── */
+    function lapText(w) {
+        var lt = lapTimes(w), t = el(w), out = [w.name, 'Total ' + fmt(t) + (w.start ? ' (running)' : '') + ', ' + lt.length + ' lap' + (lt.length === 1 ? '' : 's')];
+        lt.forEach(function (v, i) { out.push('Lap ' + (i + 1) + '\t' + fmt(v) + '\t' + fmt(w.laps[i]) + (w.at[i] ? '\t' + clock(w.at[i]).replace(' ', ' ') : '')); });
+        var st = stats(w);
+        if (st) { out.push('Average ' + fmt(st.avg) + ', fastest ' + fmt(st.lt[st.fast]) + ' (lap ' + (st.fast + 1) + '), slowest ' + fmt(st.lt[st.slow]) + ' (lap ' + (st.slow + 1) + ')'); }
+        return out.join('\n');
+    }
+    function iso(t) { var d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) + '.' + String(d.getMilliseconds()).padStart(3, '0'); }
+    function csvRows(ws) {
+        var rows = [['Stopwatch', 'Lap', 'Lap time', 'Lap seconds', 'Total', 'Total seconds', 'Clock time']];
+        ws.forEach(function (w) { lapTimes(w).forEach(function (v, i) { rows.push([w.name, i + 1, fmt(v, 3), (v / 1000).toFixed(3), fmt(w.laps[i], 3), (w.laps[i] / 1000).toFixed(3), w.at[i] ? iso(w.at[i]) : '']); }); });
+        return rows;
+    }
+    function fileStem(n) { return n.replace(/[^\p{L}\p{N}\- ]+/gu, '').trim().replace(/\s+/g, '-').toLowerCase().slice(0, 40) || 'stopwatch'; }
+    $('copyLaps').addEventListener('click', function () { S.copy(lapText(W()), 'Laps copied.'); });
+    $('csvBtn').addEventListener('click', function () {
+        if (!W().laps.length) { S.toast('There are no laps to save yet.'); return; }
+        S.saveFile(S.csv(csvRows([W()])), 'laps-' + fileStem(W().name) + '.csv', 'text/csv;charset=utf-8', 'Laps saved.');
+    });
+    $('csvAll').addEventListener('click', function () {
+        if (!list.some(function (w) { return w.laps.length; })) { S.toast('There are no laps to save yet.'); return; }
+        S.saveFile(S.csv(csvRows(list)), 'stopwatches.csv', 'text/csv;charset=utf-8', 'Laps saved.');
+    });
+
+    /* ── Full screen and start ── */
+    var stage = $('skyStage');
+    S.usePage({ renderTime: function () { face(); drawLaps(); } });
+    S.fullscreen(stage, $('fullBtn'), function () { });
+    window.addEventListener('resize', function () { drawLaps(); });
+    load();
+    opt.mode = MODE;                                             /* each page has one mode */
+    $('precSel').value = String(opt.prec);
+    $('swClock12').checked = state.h12; $('swClock24').checked = !state.h12;
+    $('lapEvery').value = String(opt.lapEvery);
+    $('lapEvery').addEventListener('change', function () { var v = Math.round(+this.value); opt.lapEvery = isFinite(v) ? Math.max(0, Math.min(100, v)) : 0; this.value = String(opt.lapEvery); save(); });
+    tLoad(); syncTimerForm();
+    $('optNewest').checked = opt.newest; $('optSound').checked = opt.sound; $('optWake').checked = opt.wake; $('optTitle').checked = opt.title;
+    S.localClock();
+    all();
+    setInterval(function () { title(); if (document.hidden) { return; } facts(); if (!raf) { face(); } }, 1000);
+    setInterval(tCheck, 250);
+    if (S.$('copyLink')) { S.$('copyLink').addEventListener('click', function () { S.copy(location.href.split('#')[0].split('?')[0], 'Link copied.'); }); }
+})();
+});
+</script>
+<script src="calculators.js" defer></script>
+<script src="site.js" defer></script>
+
+</body>
+</html>

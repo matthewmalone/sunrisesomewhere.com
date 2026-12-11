@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9WG7BFZ"></script>
+<script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sundial Calculator: Hour Lines and Printable Dial – Sunrise Somewhere</title>
+    <meta name="description" content="Hour line angles for a flat or upright sundial at your latitude, the gnomon angle, clock corrections and a printable sundial with a gnomon to cut out and make.">
+    <meta name="author" content="Matthew Malone">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.sunrisesomewhere.com/sundial.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sunrise Somewhere">
+    <meta property="og:title" content="Sundial Calculator: Hour Lines and Printable Dial – Sunrise Somewhere">
+    <meta property="og:description" content="Hour line angles for a flat or upright sundial at your latitude, the gnomon angle, clock corrections and a printable sundial with a gnomon to cut out and make.">
+    <meta property="og:url" content="https://www.sunrisesomewhere.com/sundial.html">
+    <meta property="og:image" content="https://www.sunrisesomewhere.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sunrise Somewhere: World time, sun and sky calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sundial Calculator: Hour Lines and Printable Dial – Sunrise Somewhere">
+    <meta name="twitter:description" content="Hour line angles for a flat or upright sundial at your latitude, the gnomon angle, clock corrections and a printable sundial with a gnomon to cut out and make.">
+    <meta name="twitter:image" content="https://www.sunrisesomewhere.com/og-image.png">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='0.5' y='0.5' width='31' height='31' rx='7.5' fill='%23ffffff' stroke='%23dee2e6'/%3E%3Cpath d='M9.5 20a6.5 6.5 0 0 1 13 0z' fill='%23ff8a1f'/%3E%3Cpath d='M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51' stroke='%23ff8a1f' stroke-width='1.9' stroke-linecap='round'/%3E%3Cpath d='M4.5 22.6h23' stroke='%231c2f55' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/sundial.html#app", "name": "Sundial", "url": "https://www.sunrisesomewhere.com/sundial.html", "description": "Hour line angles for a flat or upright sundial at your latitude, the gnomon angle, clock corrections and a printable sundial with a gnomon to cut out and make.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-10", "dateModified": "2026-12-10", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Sundial", "item": "https://www.sunrisesomewhere.com/sundial.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="sky.css">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+    <span class="ms-auto small fw-semibold text-truncate calc-num" id="topClock"></span>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.5 20a6.5 6.5 0 0 1 13 0z" fill="#ff8a1f"/><path d="M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51" stroke="#ff8a1f" stroke-width="1.9" stroke-linecap="round"/><path d="M4.5 22.6h23" stroke="#1c2f55" stroke-width="1.9" stroke-linecap="round"/></svg>Sunrise Somewhere</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#sundial">Sundial</a>
+        <a href="#place">Location and Date</a>
+        <a href="#lines">Hour Lines</a>
+        <a href="#make">Make Your Own</a>
+        <a href="#how">How It Works</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="sundial">
+        <h1 class="mb-3">Sundial</h1>
+        <p>Hour line angles for a flat or wall sundial at your latitude, with the shadow at the time shown. Print the dial and gnomon to make your own.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The astronomy library did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate sm-stage" id="skyStage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#place" class="small d-print-none" id="changePlace">Change</a>
+            </div>
+            <dl class="sm-facts sm-4" id="facts"></dl>
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3 d-print-none">
+                <div class="btn-group" role="group" aria-label="Kind of sundial">
+                    <input type="radio" class="btn-check" name="sdKind" id="sdH" value="h" autocomplete="off"><label class="btn btn-outline-secondary" for="sdH">Flat, on the ground</label>
+                    <input type="radio" class="btn-check" name="sdKind" id="sdV" value="v" autocomplete="off"><label class="btn btn-outline-secondary" for="sdV">Upright, on a wall facing the equator</label>
+                </div>
+            </div>
+            <p class="fs-5 fw-semibold mb-1" id="skyTime" aria-live="polite"></p>
+            <p class="small text-body-secondary mb-2" id="skyPos"></p>
+            <div class="d-flex flex-wrap align-items-center column-gap-3 row-gap-2 mb-2 sm-scrub d-print-none">
+                <div class="btn-group" role="group" aria-label="Time">
+                    <button type="button" class="btn btn-outline-secondary" id="nowBtn">Now</button>
+                    <button type="button" class="btn btn-outline-primary" id="playBtn">Play</button>
+                </div>
+                <div class="btn-group" role="group" aria-label="Move the time">
+                    <button type="button" class="btn btn-outline-secondary" data-step="-1" aria-label="One hour earlier">&minus;1 h</button>
+                    <button type="button" class="btn btn-outline-secondary" data-step="1" aria-label="One hour later">+1 h</button>
+                </div>
+                <div class="btn-group order-sm-last ms-auto" role="group" aria-label="Diagram view">
+                    <button type="button" class="btn btn-outline-secondary" id="fullBtn" aria-pressed="false">Full screen</button>
+                    <button type="button" class="btn btn-outline-secondary" id="imgBtn">Save image</button>
+                </div>
+                <div class="flex-grow-1 position-relative sm-range">
+                    <label class="visually-hidden" for="scrub">Time of day</label>
+                    <input type="range" class="form-range" id="scrub" min="0" max="1435" step="5" value="720">
+                    <div class="sm-ticks text-body-secondary" id="ticks" aria-hidden="true"></div>
+                </div>
+            </div>
+            <figure class="mb-0 jm-fig sd-fig sm-figzone"><div id="dialFig" role="img" aria-label="The sundial face"></div></figure>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-ln" style="border-top-color: var(--c-ink)"></span>Hour lines, in sundial time</li>
+                <li><span class="sm-ln" style="border-top-color: #adb5bd"></span>Half hours</li>
+                <li><span class="sm-sw" style="background: #868e96"></span>Gnomon, the edge that casts the shadow</li>
+                <li><span class="sm-ln" style="border-top-color: var(--c-shadow); border-top-width: 4px"></span>Shadow at the time shown</li>
+            </ul>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate>
+    <section id="place" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Location and Date</h2>
+
+        <h3 class="h5 calc-group">Location</h3>
+        <div class="calc-row">
+            <label for="placeInput">Location<span class="calc-hint" id="placeHint">City or town</span></label>
+            <div class="d-flex flex-wrap gap-2 sm-place-row">
+                <div class="position-relative sm-place-box">
+                    <input type="search" class="form-control" id="placeInput" placeholder="Sydney or Tokyo" autocomplete="off" spellcheck="false"
+                        role="combobox" aria-expanded="false" aria-controls="placeList" aria-autocomplete="list">
+                    <div class="list-group position-absolute w-100 shadow sm-results" id="placeList" role="listbox" aria-label="Matching places" hidden></div>
+                </div>
+                <button type="button" class="btn btn-outline-primary text-nowrap" id="geoBtn" data-host-only>Use my location</button>
+            </div>
+        </div>
+
+        <h3 class="h5 calc-group">Date and Time</h3>
+        <div class="calc-row">
+            <label for="date">Date<span class="calc-hint" id="dateHint"></span></label>
+            <div class="input-group">
+                <button type="button" class="btn btn-outline-secondary" id="prevDay" aria-label="Previous day">&lsaquo;</button>
+                <input type="date" class="form-control" id="date" data-unit="day">
+                <button type="button" class="btn btn-outline-secondary" id="nextDay" aria-label="Next day">&rsaquo;</button>
+                <button type="button" class="btn btn-outline-secondary" id="todayBtn">Today</button>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="time">Time<span class="calc-hint">Moves the chart</span></label>
+            <input type="time" class="form-control" id="time" step="60">
+        </div>
+        <h3 class="h5 calc-group">Display</h3>
+        <div class="calc-row">
+            <span class="calc-label" id="clockLabel">Clock</span>
+            <div class="btn-group" role="group" aria-labelledby="clockLabel">
+                <input type="radio" class="btn-check" name="clock" id="clock12" value="12" autocomplete="off" checked>
+                <label class="btn btn-outline-secondary" for="clock12">12-hour</label>
+                <input type="radio" class="btn-check" name="clock" id="clock24" value="24" autocomplete="off">
+                <label class="btn btn-outline-secondary" for="clock24">24-hour</label>
+            </div>
+        </div>
+    </section>
+    </form>
+
+    <section id="lines">
+        <h2 class="border-top pt-4 mt-5">Hour Lines</h2>
+        <p id="linesNote"></p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="lineTable"></table>
+        </div>
+    </section>
+
+    <section id="make">
+        <h2 class="border-top pt-4 mt-5">Make Your Own</h2>
+        <ol>
+            <li>Save the PDF and print it at full size, with no scaling. Check the 10 cm scale bar with a ruler.</li>
+            <li>Glue the dial to card or board. Cut out the gnomon triangle and fold its tab.</li>
+            <li>Stand the gnomon upright on the noon line, with its sloping edge rising from the centre of the dial.</li>
+            <li id="makeFace">Lay the dial flat and level, with the noon line pointing to true north. True north differs from a compass by the magnetic declination.</li>
+            <li>Read the time where the shadow of the sloping edge falls, then add the correction in the table above for clock time.</li>
+        </ol>
+        <div class="d-flex flex-wrap gap-2 d-print-none">
+            <button type="button" class="btn btn-primary" id="pdfBtn">Download PDF</button>
+        </div>
+    </section>
+
+    <section id="how">
+        <h2 class="border-top pt-4 mt-5">How It Works</h2>
+        <ul class="mb-0">
+            <li>The gnomon must point at the celestial pole, so its edge rises at an angle equal to your latitude.</li>
+            <li>On a flat dial each hour line sits at an angle whose tangent is the sine of the latitude times the tangent of 15&deg; for each hour from noon.</li>
+            <li>On an upright dial facing the equator, the cosine of the latitude takes the place of the sine.</li>
+            <li>A sundial shows solar time. Clock time differs by the longitude correction, the equation of time and daylight saving. See <a href="sun-analemma.html">Sun Analemma</a>.</li>
+            <li>Near the equator a flat dial works poorly, as the hour lines bunch together. An upright dial suits high latitudes less well in winter.</li>
+        </ul>
+    </section>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink" data-host-only>Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn" data-host-only>Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same place and kind of sundial.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="sun-analemma.html">Sun Analemma</a><span class="text-body-secondary">The analemma, sundial time and the equation of time for your location.</span></li>
+            <li><a href="shadow-length.html">Shadow Length</a><span class="text-body-secondary">How long a shadow is and which way it points, through the day and year.</span></li>
+            <li><a href="sun-path.html">Sun Path</a><span class="text-body-secondary">The sun's angle and direction at any time, with a sun path diagram for every month.</span></li>
+            <li><a href="seasons.html">Seasons</a><span class="text-body-secondary">Equinox and solstice dates, season lengths and day length through the year.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#sundial" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        Published <time datetime="2026-12-10">10 December 2026</time><br>
+        Calculations: Astronomy Engine by Don Cross (MIT licence), within about a minute. Hour lines are for sundial time.<br>
+        City data: Natural Earth (public domain).<br>
+        &copy; 2026 Sunrise Somewhere. All rights reserved.
+    </footer>
+
+</main>
+
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script src="city-top.js" defer></script>
+<script src="astronomy.min.js" defer></script>
+<script src="jspdf.min.js" defer></script>
+<script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
+<script src="sky-core.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Sundial: hour-line angles for a flat or upright dial at any latitude, the shadow at the time shown, and a PDF to print and make.
+   Sun positions: Astronomy Engine. Shared code: sky-core.js. */
+(function () {
+    'use strict';
+    var S = window.SKY, $ = S.$;
+    if (!S.ok) { $('libAlert').hidden = false; return; }
+    var state = S.state, A = S.A, MIN = S.MIN, HOUR = S.HOUR, RAD = S.RAD, tm = S.tm, P = S.P, esc = S.esc, col = S.col;
+    var syncSlider = S.daySlider($('scrub'), $('ticks'));
+    function kind() { return S.prefs.sdKind === 'v' ? 'v' : 'h'; }
+    function lat() { return state.loc.lat; }
+    function south() { return lat() < 0; }
+    function k() { var f = Math.abs(lat()) * RAD; return kind() === 'h' ? Math.sin(f) : Math.cos(f); }
+    function angle(hrs) {                                          /* the hour line's angle from the noon line, in degrees, for solar time hrs */
+        var H = (hrs - 12) * 15;
+        if (Math.abs(H) === 90) { return H; }
+        if (Math.abs(H) > 90) { return Math.sign(H) * (180 - Math.atan(k() * Math.tan((180 - Math.abs(H)) * RAD)) / RAD); }
+        return Math.atan(k() * Math.tan(H * RAD)) / RAD;
+    }
+    function hours() {                                             /* a flat dial needs the hours of the longest day here */
+        if (kind() === 'v') { return [6, 18]; }
+        var c = -Math.tan(Math.abs(lat()) * RAD) * Math.tan(23.44 * RAD), h0 = c <= -1 ? 12 : Math.acos(Math.max(-1, Math.min(1, c))) / RAD / 15;
+        return [Math.max(4, 12 - Math.floor(h0)), Math.min(20, 12 + Math.floor(h0))];
+    }
+    function solarNow() { return (A.HourAngle('Sun', S.AT(state.t), S.obs()) + 12) % 24; }
+    function eot(t) { var lmt = ((t / HOUR + state.loc.lon / 15) % 24 + 24) % 24, ast = (A.HourAngle('Sun', S.AT(t), S.obs()) + 12) % 24; return ((ast - lmt) % 24 + 36) % 24 * 60 - 720; }
+    function fH(h) { var m = Math.round(((h % 24) + 24) % 24 * 60) % 1440; return S.fTime({ h: Math.floor(m / 60), mi: m % 60 }); }
+    function lit() {                                               /* does sunlight reach the dial face now */
+        var sp = S.pos('Sun', state.t);
+        if (sp.alt <= 0) { return false; }
+        if (kind() === 'h') { return true; }
+        var face = south() ? 0 : 180, d = Math.abs(((sp.az - face) % 360 + 540) % 360 - 180);
+        return d < 90;
+    }
+    function renderFacts() {
+        var corr = S.offset(S.TZ(), state.t) - state.loc.lon * 4, e = eot(state.t);
+        $('facts').innerHTML = [
+            ['Gnomon angle', S.deg(kind() === 'h' ? Math.abs(lat()) : 90 - Math.abs(lat()), 1), kind() === 'h' ? 'Equal to the latitude' : 'From the wall, 90° less the latitude'],
+            ['Noon line points', kind() === 'h' ? (south() ? 'True south' : 'True north') : 'Straight down', kind() === 'h' ? 'Gnomon rises towards the pole' : 'Wall faces true ' + (south() ? 'north' : 'south')],
+            ['Longitude correction', (corr >= 0 ? '+' : '−') + Math.abs(Math.round(corr)) + ' min', 'Clock against local mean time'],
+            ['Equation of time', (e >= 0 ? '+' : '−') + Math.abs(e).toFixed(1) + ' min', 'Sundial ' + (e >= 0 ? 'fast' : 'slow') + ' today']
+        ].map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+    }
+    function face(W, H, cx, cy, R, flip) {                         /* the dial face as SVG: hour lines, labels and the shadow now */
+        var o = '', hr = hours(), v = kind() === 'v', down = v ? 1 : -1, sgn = flip ? -1 : 1;
+        function dirOf(a) { var r = a * RAD; return [sgn * Math.sin(r), down * Math.cos(r)]; }
+        for (var h = hr[0]; h <= hr[1]; h += 0.5) {
+            var a = angle(h), d = dirOf(a), whole = h % 1 === 0, len = whole ? R : R * 0.94;
+            o += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + d[0] * len).toFixed(1) + '" y2="' + (cy + d[1] * len).toFixed(1) + '" stroke="' + (whole ? col('ink') : '#adb5bd') + '" stroke-width="' + (whole ? 1.4 : 0.8) + '"' + (whole ? ' data-tip="' + esc(fH(h) + ' sundial time\n' + S.deg(Math.abs(a), 1) + ' from the noon line') + '"' : '') + '/>';
+            if (whole) { o += '<text x="' + (cx + d[0] * (R + 14)).toFixed(1) + '" y="' + (cy + d[1] * (R + 14) + 4).toFixed(1) + '" text-anchor="middle" class="jm-t">' + (h > 12 ? h - 12 : h) + '</text>'; }
+        }
+        if (lit()) {
+            var s = solarNow(), da = dirOf(angle(s));
+            if (s >= hr[0] && s <= hr[1]) { o += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + da[0] * R * 0.98).toFixed(1) + '" y2="' + (cy + da[1] * R * 0.98).toFixed(1) + '" stroke="' + col('shadow') + '" stroke-width="5" stroke-linecap="round" stroke-opacity="0.8" data-tip="' + esc('Shadow at ' + tm(state.t) + '\nSundial time ' + fH(s)) + '"/>'; }
+        }
+        return o;
+    }
+    function draw() {
+        var box = $('dialFig'), W = Math.round(Math.max(280, box.clientWidth || 480)), v = kind() === 'v', hr = hours(), R = Math.min(W / 2 - 34, 320);   /* the full width of the page, the dial up to 640 px across */
+        var low = v ? 0 : Math.max(0, -Math.cos(Math.max(Math.abs(angle(hr[0])), Math.abs(angle(hr[1]))) * RAD)), cx = W / 2, cy = v ? 44 : 40 + R, H = Math.round(v ? 44 + R + 46 : cy + low * R + 50);
+        var flip = south();
+        var o = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="' + (W - 1) + '" height="' + (H - 1) + '" class="jm-bg"/>';
+        o += face(W, H, cx, cy, R, flip);
+        o += v ? '<path d="M' + (cx - 5) + ' ' + cy + 'L' + (cx + 5) + ' ' + cy + 'L' + cx + ' ' + (cy + 18) + 'Z" fill="#868e96" data-tip="Gnomon root"/>' : '<rect x="' + (cx - 3) + '" y="' + (cy - R * 0.55).toFixed(1) + '" width="6" height="' + (R * 0.55).toFixed(1) + '" fill="#868e96" data-tip="' + esc('Gnomon, rising at ' + S.deg(Math.abs(lat()), 1)) + '"/>';
+        o += '<text x="' + cx + '" y="' + (v ? H - 12 : 18) + '" text-anchor="middle" class="jm-t jm-dim">' + (v ? 'Wall facing true ' + (south() ? 'north' : 'south') : 'Noon line to true ' + (south() ? 'south' : 'north')) + '</text>';
+        o += '<text x="12" y="' + (v ? 20 : H - 12) + '" class="jm-t jm-dim">' + (flip ? 'Morning on the right' : 'Morning on the left') + '</text>';
+        box.innerHTML = o + '</svg>';
+    }
+    function renderLines() {
+        var hr = hours(), rows = '', d = S.cur(), noon = S.sunDay(d.y, d.m, d.d).noon, e = eot(noon ? noon.t : state.t), corr = S.offset(S.TZ(), state.t) - state.loc.lon * 4;
+        for (var h = hr[0]; h <= hr[1]; h++) {
+            var a = angle(h), clock = h + (corr - e) / 60;
+            rows += '<tr' + (h === 12 ? ' class="fw-semibold"' : '') + '><th scope="row" class="fw-normal">' + fH(h) + '</th><td>' + S.deg(Math.abs(a), 1) + (h === 12 ? '' : h < 12 ? ' morning side' : ' afternoon side') + '</td><td>' + fH(clock) + '</td></tr>';
+        }
+        $('lineTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Sundial Time</th><th scope="col">Angle From the Noon Line</th><th scope="col">Clock Time Today</th></tr></thead><tbody>' + rows + '</tbody>';
+        $('linesNote').textContent = 'For a ' + (kind() === 'h' ? 'flat' : 'upright') + ' sundial at ' + S.fLatLon(state.loc.lat, state.loc.lon) + '. Clock times are for ' + S.fDayY(d.p) + ', with the longitude correction, the equation of time and daylight saving.';
+        $('makeFace').textContent = kind() === 'h' ? 'Lay the dial flat and level, with the noon line pointing to true ' + (south() ? 'south' : 'north') + '. True north differs from a compass by the magnetic declination.' : 'Fix the dial upright on a wall that faces true ' + (south() ? 'north' : 'south') + ', with the noon line pointing straight down.';
+    }
+    function pdf() {
+        var J = window.jspdf && window.jspdf.jsPDF;
+        if (!J) { S.toast('The PDF library did not load. Reload the page to try again.'); return; }
+        var doc = new J({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true }), v = kind() === 'v', cx = 105, cy = v ? 40 : 125, R = 80, hr = hours(), flip = south(), sgn = flip ? -1 : 1, down = v ? 1 : -1;
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.text((v ? 'Upright' : 'Flat') + ' sundial for ' + state.loc.name, 105, 16, { align: 'center' });
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9); doc.text('Latitude ' + Math.abs(lat()).toFixed(2) + (south() ? ' S' : ' N') + '. Sundial time. Print at full size, no scaling.', 105, 22, { align: 'center' });
+        for (var h = hr[0]; h <= hr[1]; h += 0.5) {
+            var a = angle(h) * RAD, dx = sgn * Math.sin(a), dy = down * Math.cos(a), whole = h % 1 === 0, len = whole ? R : R * 0.94;
+            doc.setLineWidth(whole ? 0.4 : 0.2); doc.setDrawColor(whole ? 40 : 160);
+            doc.line(cx, cy, cx + dx * len, cy + dy * len);
+            if (whole) { doc.setFontSize(11); doc.text(String(h > 12 ? h - 12 : h), cx + dx * (R + 5), cy + dy * (R + 5) + 1.5, { align: 'center' }); }
+        }
+        doc.setDrawColor(0); doc.setLineWidth(0.3); doc.line(20, 290, 120, 290); doc.line(20, 288, 20, 292); doc.line(120, 288, 120, 292); doc.setFontSize(8); doc.text('10 cm', 70, 287, { align: 'center' });
+        var g = (v ? 90 - Math.abs(lat()) : Math.abs(lat())) * RAD, base = Math.min(70, 95 / Math.tan(g)), gx = 130, gy = 268;   /* the gnomon triangle, with a tab to fold */
+        doc.setLineWidth(0.3); doc.lines([[base, 0], [0, -base * Math.tan(g)], [-base, base * Math.tan(g)]], gx - 60, gy, [1, 1], 'S', true);
+        doc.setLineDash([1.5, 1.5]); doc.line(gx - 60, gy, gx - 60 + base, gy); doc.setLineDash([]);
+        doc.lines([[base, 0], [0, 6], [-base, 0]], gx - 60, gy, [1, 1], 'S', false);
+        doc.setFontSize(8); doc.text('Gnomon: cut out, fold the tab on the dashed line. Angle ' + (g / RAD).toFixed(1) + ' degrees.', gx - 60, gy + 10);
+        S.saveFile(doc.output('blob'), S.stem() + '-sundial.pdf', 'application/pdf', 'PDF saved.');
+    }
+    function renderTime() {
+        var p = P(state.t), s = solarNow();
+        $('skyTime').textContent = S.fDayLong(p) + ', ' + S.fTime(p) + ' ' + S.zoneAbbr(state.t);
+        $('skyPos').textContent = 'Sundial time ' + fH(s) + '. ' + (lit() ? 'The shadow falls on the ' + fH(Math.round(s * 2) / 2) + ' line.' : 'No sun on the dial now.');
+        syncSlider();
+        renderFacts();
+        draw();
+    }
+    ['sdH', 'sdV'].forEach(function (id) { $(id).addEventListener('change', function () { S.prefs.sdKind = $('sdV').checked ? 'v' : 'h'; S.save(); renderLines(); renderTime(); }); });
+    $('pdfBtn').addEventListener('click', pdf);
+    S.figTools($('skyStage'), ['dialFig'], { name: 'sundial', sub: function () { return $('skyPos').textContent; }, foot: 'Hour lines in sundial time. sunrisesomewhere.com' });
+    S.play($('playBtn'), { step: 6 * MIN, from: function () { var d = S.cur(); return S.bounds(d.y, d.m, d.d).t0; }, until: function () { var d = S.cur(); return S.bounds(d.y, d.m, d.d).t1 - 5 * MIN; } });
+    S.start({
+        stage: $('skyStage'),
+        sandboxNote: 'Save image and Download PDF work here. Copy link and Print work on your own site.',
+        prefs: { sdKind: 'h' },
+        init: function () { $('sdH').checked = kind() === 'h'; $('sdV').checked = kind() === 'v'; },
+        render: function (why, ch) {
+            if (ch.day || ch.loc || why === 'start') { renderLines(); }
+            renderTime();
+            S.bar(state.loc.name + ', ' + S.fDay(S.cur().p), 'Gnomon at ' + S.deg(Math.abs(lat()), 1) + '. Sundial time ' + fH(solarNow()) + '.');
+        },
+        renderTime: function () { renderTime(); },
+        onResize: function () { draw(); }
+    });
+})();
+});
+</script>
+<script src="calculators.js" defer></script>
+<script src="site.js" defer></script>
+
+</body>
+</html>

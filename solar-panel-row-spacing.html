@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9WG7BFZ"></script>
+<script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Panel Row Spacing Calculator – Sunrise Somewhere</title>
+    <meta name="description" content="Find the row spacing for tilted solar panels so no row shades the next on the shortest day, with the ground cover ratio and spacing for other tilts.">
+    <meta name="author" content="Matthew Malone">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.sunrisesomewhere.com/solar-panel-row-spacing.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sunrise Somewhere">
+    <meta property="og:title" content="Solar Panel Row Spacing Calculator – Sunrise Somewhere">
+    <meta property="og:description" content="Find the row spacing for tilted solar panels so no row shades the next on the shortest day, with the ground cover ratio and spacing for other tilts.">
+    <meta property="og:url" content="https://www.sunrisesomewhere.com/solar-panel-row-spacing.html">
+    <meta property="og:image" content="https://www.sunrisesomewhere.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sunrise Somewhere: World time, sun and sky calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Solar Panel Row Spacing Calculator – Sunrise Somewhere">
+    <meta name="twitter:description" content="Find the row spacing for tilted solar panels so no row shades the next on the shortest day, with the ground cover ratio and spacing for other tilts.">
+    <meta name="twitter:image" content="https://www.sunrisesomewhere.com/og-image.png">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='0.5' y='0.5' width='31' height='31' rx='7.5' fill='%23ffffff' stroke='%23dee2e6'/%3E%3Cpath d='M9.5 20a6.5 6.5 0 0 1 13 0z' fill='%23ff8a1f'/%3E%3Cpath d='M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51' stroke='%23ff8a1f' stroke-width='1.9' stroke-linecap='round'/%3E%3Cpath d='M4.5 22.6h23' stroke='%231c2f55' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/solar-panel-row-spacing.html#app", "name": "Solar Panel Row Spacing", "url": "https://www.sunrisesomewhere.com/solar-panel-row-spacing.html", "description": "Find the row spacing for tilted solar panels so no row shades the next on the shortest day, with the ground cover ratio and spacing for other tilts.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-10", "dateModified": "2026-12-10", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Solar Panel Row Spacing", "item": "https://www.sunrisesomewhere.com/solar-panel-row-spacing.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="sky.css">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+    <span class="ms-auto small fw-semibold text-truncate calc-num" id="topClock"></span>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.5 20a6.5 6.5 0 0 1 13 0z" fill="#ff8a1f"/><path d="M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51" stroke="#ff8a1f" stroke-width="1.9" stroke-linecap="round"/><path d="M4.5 22.6h23" stroke="#1c2f55" stroke-width="1.9" stroke-linecap="round"/></svg>Sunrise Somewhere</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#solar-panel-row-spacing">Solar Panel Row Spacing</a>
+        <a href="#place">Location</a>
+        <a href="#rows">Rows</a>
+        <a href="#frame">Frame and Site</a>
+        <a href="#tilts">Spacing for Other Tilts</a>
+        <a href="#year">Shade Through the Year</a>
+        <a href="#how">How It Works</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="solar-panel-row-spacing">
+        <h1 class="mb-3">Solar Panel Row Spacing</h1>
+        <p>The row spacing for tilted solar panels so that one row does not shade the next on the shortest day. Includes the ground cover ratio, pitch and optional slope and panel sizes.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The astronomy library did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate sm-stage" id="skyStage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#place" class="small d-print-none" id="changePlace">Change</a>
+            </div>
+            <dl class="sm-facts sm-5" id="facts"></dl>
+            <div class="ev-fig" id="rowFig" role="img" aria-label="Cross-section of two rows of panels"></div>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-sw" style="background: #2f4f7f"></span>Panel rows</li>
+                <li><span class="sm-ln" style="border-top-color: #e8590c; border-top-style: dashed"></span>Sun on the shortest day</li>
+                <li><span class="sm-ln" style="border-top-color: #6c757d"></span>Gap and heights</li>
+            </ul>
+            <p class="mb-0" id="rowNote" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate>
+    <section id="place" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Location</h2>
+
+        <h3 class="h5 calc-group">Location</h3>
+        <div class="calc-row">
+            <label for="placeInput">Location<span class="calc-hint" id="placeHint">City or town</span></label>
+            <div class="d-flex flex-wrap gap-2 sm-place-row">
+                <div class="position-relative sm-place-box">
+                    <input type="search" class="form-control" id="placeInput" placeholder="Sydney or Tokyo" autocomplete="off" spellcheck="false"
+                        role="combobox" aria-expanded="false" aria-controls="placeList" aria-autocomplete="list">
+                    <div class="list-group position-absolute w-100 shadow sm-results" id="placeList" role="listbox" aria-label="Matching places" hidden></div>
+                </div>
+                <button type="button" class="btn btn-outline-primary text-nowrap" id="geoBtn" data-host-only>Use my location</button>
+            </div>
+        </div>
+
+    </section>
+    </form>
+
+    <form id="rowForm" autocomplete="off" novalidate>
+    <section id="rows">
+        <h2 class="border-top pt-4 mt-5">Rows</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitM" value="m" autocomplete="off"><label class="btn btn-outline-secondary" for="unitM">Metres</label>
+                <input type="radio" class="btn-check" name="units" id="unitFt" value="ft" autocomplete="off"><label class="btn btn-outline-secondary" for="unitFt">Feet and inches</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="rsLen">Panel length up the slope, one panel<span class="calc-hint">One panel on its side is about 1.1 m (3 ft 7 in). One upright is about 2.3 m (7 ft 6 in)</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="rsLen" min="0.2" max="20" step="0.01" inputmode="decimal"><span class="input-group-text unit-word">m</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="rsN">Panels up the slope<span class="calc-hint">Large solar farms often use two upright panels, one above the other</span></label>
+            <select class="form-select" id="rsN">
+                <option value="1">One panel</option><option value="2">Two panels</option><option value="3">Three panels</option><option value="4">Four panels</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="rsTilt">Tilt from flat<span class="calc-hint">Leave blank for a usual tilt for this latitude</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="rsTilt" min="0" max="80" step="1" inputmode="numeric" placeholder="Usual"><span class="input-group-text">&deg;</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="rsFace">Panels face</label>
+            <select class="form-select" id="rsFace">
+                <option value="eq">Towards the equator</option>
+                <option value="0">North</option><option value="45">North-east</option><option value="90">East</option><option value="135">South-east</option>
+                <option value="180">South</option><option value="225">South-west</option><option value="270">West</option><option value="315">North-west</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="rsHoursLabel">No shading on the shortest day<span class="calc-hint">In sun time, with noon when the sun is highest</span></span>
+            <div class="btn-group" role="group" aria-labelledby="rsHoursLabel">
+                <input type="radio" class="btn-check" name="rsHours" id="rsH2" value="2" autocomplete="off"><label class="btn btn-outline-secondary" for="rsH2">10 am to 2 pm</label>
+                <input type="radio" class="btn-check" name="rsHours" id="rsH3" value="3" autocomplete="off"><label class="btn btn-outline-secondary" for="rsH3">9 am to 3 pm</label>
+                <input type="radio" class="btn-check" name="rsHours" id="rsH4" value="4" autocomplete="off"><label class="btn btn-outline-secondary" for="rsH4">8 am to 4 pm</label>
+            </div>
+        </div>
+    </section>
+
+    <section id="frame">
+        <h2 class="border-top pt-4 mt-5">Frame and Site</h2>
+        <p>Optional. Leave any box blank to skip it. These give the heights above the ground, and how many rows fit on the site.</p>
+        <div class="calc-row">
+            <label for="rsPivot">Pivot height above the ground<span class="calc-hint">The top of the post, at the middle of the panel. Leave blank for the lowest edge 0.6 m (2 ft) up</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="rsPivot" min="0" max="20" step="0.01" inputmode="decimal" placeholder="Auto"><span class="input-group-text unit-word">m</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="rsSlope">Ground slope<span class="calc-hint">Plus if the ground falls towards the way the panels face, minus if it rises. Leave blank for flat ground</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="rsSlope" min="-30" max="30" step="0.5" inputmode="decimal" placeholder="Flat"><span class="input-group-text">&deg;</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="rsRowLen">Row length<span class="calc-hint">Along the row, for the panel area</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="rsRowLen" min="0" max="5000" step="0.1" inputmode="decimal" placeholder="Optional"><span class="input-group-text unit-word">m</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="rsSite">Site depth, front to back<span class="calc-hint">Level distance, for the number of rows that fit</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="rsSite" min="0" max="5000" step="0.1" inputmode="decimal" placeholder="Optional"><span class="input-group-text unit-word">m</span></div>
+        </div>
+        <div class="table-responsive mt-3 rs-frame">
+            <table class="table table-sm align-middle mb-0 sm-table" id="frameTable" aria-label="Frame sizes and site layout"></table>
+        </div>
+    </section>
+    </form>
+
+    <section id="tilts">
+        <h2 class="border-top pt-4 mt-5">Spacing for Other Tilts</h2>
+        <p id="tiltNote">Row pitch, front edge to front edge, for each tilt and shade-free window.</p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="tiltTable"></table>
+        </div>
+    </section>
+
+    <section id="year">
+        <h2 class="border-top pt-4 mt-5">Shade Through the Year</h2>
+        <p id="yearNote">The hours each day when no row shades the next, on the 21st of each month.</p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="yearTable"></table>
+        </div>
+    </section>
+
+    <section id="how">
+        <h2 class="border-top pt-4 mt-5">How It Works</h2>
+        <p>The top edge of a row stands L × sin(tilt) above its front edge. Its shadow reaches that height × cos(sun direction from the row's facing) ÷ tan(sun height). The gap is the longest of these shadows in the shade-free hours.</p>
+        <p>On sloping ground the rows behind stand higher or lower, so the shadow lands sooner or later. The page allows for this with the slope you enter. Tilt is always measured from level.</p>
+        <p class="mb-0">Ground cover ratio is panel length ÷ row pitch. Most fixed solar farms use 0.3 to 0.5. Rows run at right angles to the way the panels face, on posts with a pivot at the middle of the panel.</p>
+    </section>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink" data-host-only>Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn" data-host-only>Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page at the same place. The row sizes are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="solar-panel-best-tilt.html">Solar Panel Best Tilt</a><span class="text-body-secondary">The best solar panel tilt for the year, each season or each month.</span></li>
+            <li><a href="solar-panel-output.html">Solar Panel Output</a><span class="text-body-secondary">The best panel angle for your site, with monthly sun hours and energy.</span></li>
+            <li><a href="shadow-length.html">Shadow Length</a><span class="text-body-secondary">How long a shadow is and which way it points, through the day and year.</span></li>
+            <li><a href="sun-path.html">Sun Path</a><span class="text-body-secondary">The sun's angle and direction at any time, with a sun path diagram for every month.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#solar-panel-row-spacing" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        Published <time datetime="2026-12-10">10 December 2026</time><br>
+        Calculations: Astronomy Engine by Don Cross (MIT licence), within about a minute. Sun positions use the short solar formula. Rows are on flat ground.<br>
+        City data: Natural Earth (public domain).<br>
+        &copy; 2026 Sunrise Somewhere. All rights reserved.
+    </footer>
+
+</main>
+
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script src="city-top.js" defer></script>
+<script src="astronomy.min.js" defer></script>
+<script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
+<script src="sky-core.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Solar Panel Row Spacing. A row L long up the slope at a tilt rises H = L sin(tilt) and covers D = L cos(tilt) of level ground.
+   The sun's ray in the cross-section drops tan(altitude) / cos(γ) for each unit across, where γ is the sun's direction from the way
+   the panels face. On ground that falls towards that way by s, the gap g between rows must be at least (H − D tan s) / (tan P + tan s).
+   On flat ground that is H cos(γ) / tan(altitude). Sun positions: the short solar formula. Solstice dates: Astronomy Engine. Shared code: sky-core.js. */
+(function () {
+    'use strict';
+    var S = window.SKY, $ = S.$;
+    if (!S.ok) { $('libAlert').hidden = false; return; }
+    var state = S.state, MIN = S.MIN, HOUR = S.HOUR, RAD = S.RAD, MON = S.MON, esc = S.esc, tm = S.tm;
+    var PREF0 = { rsLen: 2.28, rsN: 1, rsTilt: -1, rsFace: 'eq', rsHours: 3, rsPivot: -1, rsSlope: 0, rsRowLen: 0, rsSite: 0, units: '' };
+    var FACES = ['eq', '0', '45', '90', '135', '180', '225', '270', '315'], CLEAR = 0.6;   /* with no pivot height given, the lowest edge clears the ground by this much */
+    var NAMES = { 2: '10 am to 2 pm', 3: '9 am to 3 pm', 4: '8 am to 4 pm' };
+
+    function angDiff(a, b) { return ((b - a) % 360 + 540) % 360 - 180; }
+    function faceAz() { var f = S.prefs.rsFace; return f === 'eq' ? (state.loc.lat < 0 ? 0 : 180) : +f; }
+    function usualTilt() { return Math.round(Math.min(60, Math.abs(state.loc.lat) * 0.87 + 3)); }
+    function tilt() { return S.prefs.rsTilt >= 0 ? S.prefs.rsTilt : usualTilt(); }
+    function rowLen() { return S.prefs.rsLen * S.prefs.rsN; }   /* the whole row, up the slope */
+    function sun(t) { return S.sunAltAz(state.loc.lat, state.loc.lon, t); }
+    function noon(y, m, d) {
+        var l = state.loc;
+        return S.memo('rsnoon' + y + '.' + m + '.' + d, function () {
+            var t0 = S.zoned(l.tz, y, m, d, 0, 0), best = t0, hi = -99;
+            for (var t = t0; t < t0 + 24 * HOUR; t += 2 * MIN) { var a = sun(t).alt; if (a > hi) { hi = a; best = t; } }
+            return best;
+        });
+    }
+    function shortest() {                                          /* the winter solstice, by local date */
+        var y = S.cur().y, s = S.gmemo('sea' + y, function () { return S.A.Seasons(y); });
+        return S.parts(state.loc.tz, S.MS(state.loc.lat < 0 ? s.jun_solstice : s.dec_solstice));
+    }
+    function need(t, H, D) {                                       /* the gap that keeps the next row out of shade at time t, or Infinity */
+        var p = sun(t), cg = Math.cos(angDiff(faceAz(), p.az) * RAD), ts = Math.tan(S.prefs.rsSlope * RAD);
+        if (p.alt <= 0.5) { return Infinity; }
+        var num = H - D * ts;
+        if (cg <= 0 || num <= 0) { return 0; }
+        var den = Math.tan(p.alt * RAD) / cg + ts;
+        return den <= 0 ? Infinity : num / den;
+    }
+    function spacing(tl, hrs) {
+        var L = rowLen(), H = L * Math.sin(tl * RAD), D = L * Math.cos(tl * RAD), w = shortest(), n = noon(w.y, w.m, w.d), gap = 0, worst = n;
+        for (var t = n - hrs * HOUR; t <= n + hrs * HOUR; t += 5 * MIN) { var r = need(t, H, D); if (r > gap) { gap = r; worst = t; } }
+        return { L: L, H: H, D: D, gap: gap, pitch: D + gap, gcr: gap === Infinity ? 0 : L / (D + gap), worst: worst, noon: n, w: w };
+    }
+    function frame(R) {                                            /* heights above the ground under each edge, from the pivot in the middle of the panel */
+        var ts = Math.tan(S.prefs.rsSlope * RAD), lift = R.D / 2 * ts, auto = S.prefs.rsPivot < 0;
+        var P = auto ? CLEAR + Math.abs(R.H / 2 - lift) : S.prefs.rsPivot;
+        return { P: P, auto: auto, low: P - R.H / 2 + lift, top: P + R.H / 2 - lift, step: R.pitch * ts, ts: ts };
+    }
+    function span(y, m, d, H, D, gap) {                            /* the shade-free hours around noon on one day */
+        var n = noon(y, m, d);
+        if (need(n, H, D) > gap) { return null; }
+        var a = n, b = n;
+        while (a - n > -12 * HOUR && need(a - 5 * MIN, H, D) <= gap) { a -= 5 * MIN; }
+        while (b - n < 12 * HOUR && need(b + 5 * MIN, H, D) <= gap) { b += 5 * MIN; }
+        return [a, b];
+    }
+    function m2(v) { return v === Infinity ? 'No gap works' : S.fLength(v); }
+    var last = null;   /* the last rows drawn, to redraw at a new width */
+
+    /* ── The cross-section ── */
+    function figure(R, F) {                                        /* a section drawing: two rows on posts, each turning on a pivot at the middle of the panel */
+        if (R.gap === Infinity) { return ''; }
+        var tl = tilt(), L = R.L, th = 0.05, post = 0.08, cs = Math.cos(tl * RAD), sn = Math.sin(tl * RAD), ts = F.ts;
+        function gy(x) { return x * ts; }                          /* the ground, level at the front edge of the first row */
+        var rows = [0, R.pitch].map(function (x0) { var px = x0 + R.D / 2, py = gy(px) + F.P; return { x0: x0, px: px, py: py, low: py - R.H / 2, top: py + R.H / 2 }; });
+        var hit = [R.pitch, rows[1].low], top1 = [R.D, rows[0].top], dx = hit[0] - top1[0], dy = hit[1] - top1[1], f = 0.8 / Math.max(0.01, Math.hypot(dx, dy));
+        var ray0 = R.gap > 0 && R.H > 0 ? [top1[0] - f * dx, top1[1] - f * dy] : null;
+        var Wb = Math.round(Math.max(300, $('rowFig').clientWidth || 900)), span = R.pitch + R.D, mid = span / 2;
+        var cLo = Math.min(gy(0), gy(span), rows[0].low, rows[1].low), cHi = Math.max(rows[0].top, rows[1].top, ray0 ? ray0[1] : 0, gy(0), gy(span)) + 0.1;
+        var sc = Math.min(200, (Wb - 180) / span, 330 / Math.max(0.5, cHi - cLo));   /* the two measured rows set the scale, the drawing then runs the full width */
+        var ext = Math.max(0, Wb / 2 / sc - mid - 0.05);
+        if (Math.abs(ts) > 0.001) { ext = Math.min(ext, 0.8 / Math.abs(ts)); }   /* on a slope, stop before the ground climbs out of the picture */
+        var x0 = -ext, x1 = span + ext, more = [];                 /* faded rows either side, so it reads as a field of rows */
+        for (var k = -12; k <= 12; k++) { var rx = k * R.pitch; if (k !== 0 && k !== 1 && rx + R.D > x0 + 0.05 && rx < x1 - 0.05) { var rpx = rx + R.D / 2, rpy = gy(rpx) + F.P; more.push({ px: rpx, py: rpy, top: rpy + R.H / 2, low: rpy - R.H / 2 }); } }
+        var yLo = Math.min(cLo, gy(x0), gy(x1)), yHi = Math.max(cHi, gy(x0) + 0.1, gy(x1) + 0.1, Math.max.apply(null, more.map(function (r) { return r.top + 0.1; }).concat([cHi])));
+        var Hh = Math.round((yHi - yLo) * sc + 34 + 76), W = Wb;
+        function X(x) { return +(W / 2 + (x - mid) * sc).toFixed(1); }
+        function Y(y) { return +(34 + (yHi - y) * sc).toFixed(1); }
+        function tick(x, y) { return '<line x1="' + (x - 4) + '" y1="' + (y + 4) + '" x2="' + (x + 4) + '" y2="' + (y - 4) + '" class="td-dim"/>'; }
+        function rowSvg(r, faded) {
+            var pts = [[-L / 2, 0], [L / 2, 0], [L / 2, th], [-L / 2, th]].map(function (q) { return X(r.px + q[0] * cs - q[1] * sn) + ',' + Y(r.py + q[0] * sn + q[1] * cs); });
+            var tip = esc('A row ' + S.fLength(L) + ' up the slope at ' + tl + '°\nLower edge ' + S.fLength(F.low) + ' up, top edge ' + S.fLength(F.top) + ' up\nPivot ' + S.fLength(F.P) + ' up');
+            return '<g' + (faded ? ' opacity="0.35"' : '') + '><rect x="' + X(r.px - post / 2) + '" y="' + Y(r.py) + '" width="' + (post * sc).toFixed(1) + '" height="' + Math.max(0, Y(gy(r.px)) - Y(r.py)).toFixed(1) + '" class="td-post"/>' +
+                '<polygon points="' + pts.join(' ') + '" class="td-panel"' + (faded ? '' : ' data-tip="' + tip + '"') + '/><circle cx="' + X(r.px) + '" cy="' + Y(r.py) + '" r="3.5" class="td-pivot"' + (faded ? '' : ' data-tip="' + esc('Pivot, ' + S.fLength(F.P) + ' above the ground') + '"') + '/></g>';
+        }
+        var o = '<svg viewBox="0 0 ' + W + ' ' + Hh + '" width="' + W + '" height="' + Hh + '" xmlns="http://www.w3.org/2000/svg">';
+        o += '<line x1="' + X(x0) + '" y1="' + Y(gy(x0)) + '" x2="' + X(x1) + '" y2="' + Y(gy(x1)) + '" class="td-line"/>';
+        for (var hx = X(x0) + 4; hx < X(x1) - 9; hx += 12) { var hy = Y(gy(x0 + (hx - X(x0)) / sc)); o += '<line x1="' + hx + '" y1="' + (hy + 9) + '" x2="' + (hx + 9) + '" y2="' + (hy - 9 * ts).toFixed(1) + '" class="td-hatch"/>'; }
+        more.forEach(function (r) { o += rowSvg(r, true); });
+        rows.forEach(function (r) { o += rowSvg(r, false); });
+        if (ray0) {                                                /* the sun's ray past the top edge of the front row to the lower edge of the next */
+            var sw = sun(R.worst), rtip = esc('Lowest sun in the shade-free hours\n' + tm(R.worst) + ' on ' + S.fDay(R.w) + ', ' + S.deg(sw.alt, 0) + ' up');
+            o += '<line x1="' + X(ray0[0]) + '" y1="' + Y(ray0[1]) + '" x2="' + X(hit[0]) + '" y2="' + Y(hit[1]) + '" stroke="transparent" stroke-width="12" data-tip="' + rtip + '"/>';
+            o += '<line x1="' + X(ray0[0]) + '" y1="' + Y(ray0[1]) + '" x2="' + X(hit[0]) + '" y2="' + Y(hit[1]) + '" class="td-ray rs-ray"/><circle cx="' + X(hit[0]) + '" cy="' + Y(hit[1]) + '" r="3" class="td-hit rs-ray"/>';
+            o += '<text x="' + Math.max(4, X(ray0[0]) - 30) + '" y="' + (Y(ray0[1]) - 8) + '" class="td-t rs-ray-t">Lowest sun in the shade-free hours</text>';
+        }
+        /* the tilt at the second row, measured at its pivot, in the open space above the post and below the panel */
+        var bx = X(rows[1].px), by = Y(rows[1].py), ar = Math.round(Math.max(22, Math.min(46, R.D / 2 * sc * 0.6))), half = tl / 2 * RAD;
+        o += '<line x1="' + bx + '" y1="' + by + '" x2="' + (bx + ar + 10) + '" y2="' + by + '" class="td-ext"/>';
+        o += '<path d="M' + (bx + ar) + ' ' + by + ' A ' + ar + ' ' + ar + ' 0 0 0 ' + (bx + ar * cs).toFixed(1) + ' ' + (by - ar * sn).toFixed(1) + '" fill="none" class="td-dim"/>';
+        var tlx = bx + (ar + 6) * Math.cos(half), tly = by - (ar + 6) * Math.sin(half) + 4, labEnd = tlx + 8 + String(tl).length * 7;
+        o += '<text x="' + tlx.toFixed(1) + '" y="' + tly.toFixed(1) + '" class="td-t td-dimt td-bg">' + tl + '°</text>';
+        /* heights above the ground: the lowest edge of the first row and the top edge of the second */
+        function vdim(x, yA, yB, side, label) {
+            var lx = X(x) + side * (side > 0 ? Math.max(14, labEnd - X(x) + 12) : 14), a = Y(yA), b = Y(yB);
+            if (yB < yA || Math.abs(a - b) < 6) { return ''; }   /* no height to show when the edge is in the ground */
+            var s = '<line x1="' + X(x) + '" y1="' + a + '" x2="' + (lx + side * 6) + '" y2="' + a + '" class="td-ext"/><line x1="' + X(x) + '" y1="' + b + '" x2="' + (lx + side * 6) + '" y2="' + b + '" class="td-ext"/>';
+            s += '<line x1="' + lx + '" y1="' + a + '" x2="' + lx + '" y2="' + b + '" class="td-dim"/>' + tick(lx, a) + tick(lx, b);
+            var tx = lx + side * 5, ty = (a + b) / 2;
+            return s + '<text x="' + tx + '" y="' + ty + '" text-anchor="middle" transform="rotate(-90 ' + tx + ' ' + ty + ')" dy="' + (side < 0 ? '-0.2em' : '0.9em') + '" class="td-t td-dimt td-bg">' + esc(label) + '</text>';
+        }
+        o += vdim(0, gy(0), rows[0].low, -1, S.fLength(F.low));
+        o += vdim(R.pitch + R.D, gy(R.pitch + R.D), rows[1].top, 1, S.fLength(F.top));
+        /* level dimensions under the ground: the gap between rows and the row pitch, from the panel edges */
+        var yd = Y(yLo) + 26;
+        [[R.D, R.pitch, yd, 'Gap ' + m2(R.gap)], [0, R.pitch, yd + 28, 'Pitch ' + m2(R.pitch)]].forEach(function (d) {
+            if (d[1] - d[0] < 0.005) { return; }
+            [d[0], d[1]].forEach(function (x) { var ey = x === R.D ? rows[0].top : x === R.pitch ? rows[1].low : rows[0].low; o += '<line x1="' + X(x) + '" y1="' + (Y(ey) + 4) + '" x2="' + X(x) + '" y2="' + (d[2] + 6) + '" class="td-ext"/>' + tick(X(x), d[2]); });
+            o += '<line x1="' + (X(d[0]) - 6) + '" y1="' + d[2] + '" x2="' + (X(d[1]) + 6) + '" y2="' + d[2] + '" class="td-dim"/>';
+            o += '<text x="' + ((X(d[0]) + X(d[1])) / 2) + '" y="' + (d[2] - 5) + '" text-anchor="middle" class="td-t td-dimt td-bg">' + esc(d[3]) + '</text>';
+        });
+        return o + '</svg>';
+    }
+
+    function render() {
+        var tl = tilt(), hrs = S.prefs.rsHours, R = spacing(tl, hrs), F = frame(R), w = R.w, sp = sun(R.noon), bad = F.low < 0 || F.top < 0;
+        $('facts').innerHTML = [
+            ['Row pitch', m2(R.pitch), 'Front edge to front edge'],
+            ['Gap between rows', m2(R.gap), 'Clear ground behind each row'],
+            ['Ground cover ratio', R.gap === Infinity ? '' : R.gcr.toFixed(2), R.gap === Infinity ? '' : Math.round(R.gcr * 100) + '% of the ground under panels'],
+            ['Lowest edge', bad ? 'In the ground' : S.fLength(Math.min(F.low, F.top)) + ' up', 'Pivot ' + S.fLength(F.P) + ' up'],
+            ['Shortest day', S.fDay(w), 'Sun ' + S.deg(sp.alt, 0) + ' up at noon']
+        ].map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        last = [R, F];
+        $('rowFig').innerHTML = figure(R, F);
+        $('rowFig').setAttribute('aria-label', 'Cross-section of two rows tilted ' + tl + ' degrees, ' + m2(R.pitch) + ' apart, with the lowest edge ' + S.fLength(F.low) + ' above the ground.');
+        $('rowNote').textContent = R.gap === Infinity ? 'The sun is not up for all of ' + NAMES[hrs] + ' on the shortest day here, or the ground rises too steeply. Choose a shorter window.'
+            : 'Rows ' + S.fLength(R.L) + ' up the slope' + (S.prefs.rsN > 1 ? ' (' + S.prefs.rsN + ' panels)' : '') + ' at ' + tl + '°' + (S.prefs.rsTilt < 0 ? ', a usual tilt for this latitude,' : '') + ' rise ' + S.fLength(R.H) + ' from front to back. No row shades the next from ' + NAMES[hrs] + ' sun time on the shortest day. The longest shadow is at ' + tm(R.worst) + '.';
+        renderFrame(R, F);
+        var tilts = [];
+        for (var a = 5; a <= 45; a += 5) { tilts.push(a); }
+        if (tilts.indexOf(tl) < 0) { tilts.push(tl); tilts.sort(function (x, y) { return x - y; }); }
+        $('tiltTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Tilt</th>' + [2, 3, 4].map(function (h) { return '<th scope="col" class="text-end">' + NAMES[h] + '</th>'; }).join('') + '</tr></thead><tbody>' +
+            tilts.map(function (a) {
+                return '<tr' + (a === tl ? ' class="table-primary"' : '') + '><th scope="row">' + a + '°</th>' + [2, 3, 4].map(function (h) { var r = spacing(a, h); return '<td class="text-end">' + esc(m2(r.pitch)) + (r.gap === Infinity ? '' : '<span class="sm-sub">Ratio ' + r.gcr.toFixed(2) + '</span>') + '</td>'; }).join('') + '</tr>';
+            }).join('') + '</tbody>';
+        $('tiltNote').textContent = 'Row pitch, front edge to front edge, for rows ' + S.fLength(R.L) + ' up the slope at each tilt, with the ground cover ratio below.';
+        var y = S.cur().y, rows = '';
+        for (var m = 1; m <= 12; m++) {
+            var s = R.gap === Infinity ? null : span(y, m, 21, R.H, R.D, R.gap);
+            rows += '<tr><th scope="row" class="fw-normal">21 ' + MON[m - 1] + '</th><td>' + (s ? esc(tm(s[0]) + ' to ' + tm(s[1])) : 'Shaded at noon') + '</td><td>' + (s ? esc(S.fLen(s[1] - s[0])) : '') + '</td></tr>';
+        }
+        $('yearTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Date</th><th scope="col">No row shading</th><th scope="col">Hours</th></tr></thead><tbody>' + rows + '</tbody>';
+        $('yearNote').textContent = 'With rows ' + m2(R.pitch) + ' apart, the hours when no row shades the next on the 21st of each month in ' + y + '. Times are local clock times.';
+    }
+    function renderFrame(R, F) {                                   /* the frame sizes, and the rows that fit on the site */
+        var pf = S.prefs, ok = R.gap !== Infinity, cosS = Math.cos(pf.rsSlope * RAD), out = [];
+        function row(k, v, sub, cls) { out.push('<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row" class="fw-normal">' + esc(k) + (sub ? '<span class="sm-sub">' + esc(sub) + '</span>' : '') + '</th><td class="text-end">' + esc(v) + '</td></tr>'); }
+        row('Row length up the slope', S.fLength(R.L), pf.rsN > 1 ? pf.rsN + ' panels of ' + S.fLength(pf.rsLen) : 'One panel');
+        row('Row depth on the ground', S.fLength(R.D), 'Level, front edge to back edge');
+        row('Rise from front to back', S.fLength(R.H), 'Top edge above the lower edge');
+        row('Pivot above the ground', S.fLength(F.P), F.auto ? 'Set so the lowest edge is ' + S.fLength(CLEAR) + ' up. Enter your own above' : 'The post height to the pivot');
+        row('Lower edge above the ground', F.low < 0 ? S.fLength(-F.low) + ' below' : S.fLength(F.low), F.low < 0 ? 'In the ground. Raise the pivot by ' + S.fLength(-F.low) + ' or more' : 'At the front of the row', F.low < 0 ? 'table-danger' : '');
+        row('Top edge above the ground', F.top < 0 ? S.fLength(-F.top) + ' below' : S.fLength(F.top), F.top < 0 ? 'In the ground. Raise the pivot by ' + S.fLength(-F.top) + ' or more' : 'At the back of the row', F.top < 0 ? 'table-danger' : '');
+        if (ok) {
+            row('Gap between rows', S.fLength(R.gap), pf.rsSlope ? 'Level. ' + S.fLength(R.gap / cosS) + ' along the ground' : 'Clear ground behind each row');
+            row('Row pitch', S.fLength(R.pitch), pf.rsSlope ? 'Level. ' + S.fLength(R.pitch / cosS) + ' along the ground' : 'Front edge to front edge');
+            if (pf.rsSlope) { row(F.step >= 0 ? 'Each row stands higher by' : 'Each row stands lower by', S.fLength(Math.abs(F.step)), 'Than the row in front of it'); }
+            row('Ground cover ratio', R.gcr.toFixed(2), Math.round(R.gcr * 100) + '% of the ground under panels');
+        }
+        var n = 0;
+        if (ok && pf.rsSite > 0) {
+            n = pf.rsSite >= R.D ? Math.floor((pf.rsSite - R.D) / R.pitch + 1e-9) + 1 : 0;
+            row('Rows that fit', String(n), n ? 'Using ' + S.fLength((n - 1) * R.pitch + R.D) + ' of the ' + S.fLength(pf.rsSite) + ' site depth' : 'The site is shallower than one row');
+        }
+        if (pf.rsRowLen > 0) {
+            var a1 = R.L * pf.rsRowLen;
+            row('Panel area in each row', fArea(a1), S.fLength(R.L) + ' by ' + S.fLength(pf.rsRowLen));
+            if (n) { row('Panel area in all rows', fArea(a1 * n), n + (n === 1 ? ' row' : ' rows')); }
+            if (pf.rsSite > 0) { row('Site area', fArea(pf.rsSite * pf.rsRowLen), 'Level, ' + S.fLength(pf.rsSite) + ' by ' + S.fLength(pf.rsRowLen)); }
+        }
+        $('frameTable').innerHTML = '<tbody>' + out.join('') + '</tbody>';
+    }
+    function fArea(m2v) { return S.units() === 'ft' ? Math.round(m2v / 0.09290304).toLocaleString('en-US') + ' sq ft' : (m2v >= 10000 ? (m2v / 10000).toFixed(2) + ' ha' : (m2v >= 100 ? Math.round(m2v).toLocaleString('en-US') : m2v.toFixed(1)) + ' m²'); }
+
+    /* ── The form ── */
+    function num(id, lo, hi, def) { var v = parseFloat($(id).value); return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : def; }
+    function len(id, lo, hi) { return $(id).value === '' ? -1 : Math.round(Math.max(lo, Math.min(hi, S.fromInput(num(id, -1e9, 1e9, 0)))) * 10000) / 10000; }
+    var syncUnits = S.unitSwitch(function () { syncForm(); render(); });
+    function syncForm() {
+        var pf = S.prefs;
+        syncUnits();
+        $('rsLen').value = S.toInput(pf.rsLen); $('rsN').value = String(pf.rsN); $('rsTilt').value = pf.rsTilt >= 0 ? pf.rsTilt : ''; $('rsTilt').placeholder = 'Usual, ' + usualTilt();
+        $('rsFace').value = pf.rsFace; $('rsH' + pf.rsHours).checked = true;
+        $('rsPivot').value = pf.rsPivot >= 0 ? S.toInput(pf.rsPivot) : ''; $('rsSlope').value = pf.rsSlope ? pf.rsSlope : '';
+        $('rsRowLen').value = pf.rsRowLen > 0 ? S.toInput(pf.rsRowLen) : ''; $('rsSite').value = pf.rsSite > 0 ? S.toInput(pf.rsSite) : '';
+    }
+    function read() {
+        var pf = S.prefs;
+        pf.rsLen = Math.round(Math.max(0.2, Math.min(20, S.fromInput(num('rsLen', 0, 1e6, S.toInput(PREF0.rsLen))))) * 10000) / 10000;
+        pf.rsN = Math.max(1, Math.min(4, parseInt($('rsN').value, 10) || 1));
+        pf.rsTilt = $('rsTilt').value === '' ? -1 : Math.round(num('rsTilt', 0, 80, -1));
+        pf.rsFace = FACES.indexOf($('rsFace').value) >= 0 ? $('rsFace').value : 'eq';
+        pf.rsHours = [2, 3, 4].filter(function (h) { return $('rsH' + h).checked; })[0] || 3;
+        pf.rsPivot = len('rsPivot', 0, 20);
+        pf.rsSlope = Math.round(num('rsSlope', -30, 30, 0) * 10) / 10;
+        pf.rsRowLen = Math.max(0, len('rsRowLen', 0, 5000));
+        pf.rsSite = Math.max(0, len('rsSite', 0, 5000));
+        syncForm(); S.save(); render();
+    }
+    ['rsLen', 'rsN', 'rsTilt', 'rsFace', 'rsH2', 'rsH3', 'rsH4', 'rsPivot', 'rsSlope', 'rsRowLen', 'rsSite'].forEach(function (id) { $(id).addEventListener('change', read); });
+    $('rowForm').addEventListener('submit', function (e) { e.preventDefault(); });
+    S.start({
+        stage: $('skyStage'),
+        prefs: PREF0,
+        sandboxNote: 'Copy link and Print work on your own site, not in this preview.',
+        init: function () {
+            var pf = S.prefs;
+            if (!(pf.rsLen >= 0.2 && pf.rsLen <= 20)) { pf.rsLen = PREF0.rsLen; }
+            if ([1, 2, 3, 4].indexOf(pf.rsN) < 0) { pf.rsN = 1; }
+            if (!(pf.rsTilt >= -1 && pf.rsTilt <= 80)) { pf.rsTilt = -1; }
+            if (FACES.indexOf(String(pf.rsFace)) < 0) { pf.rsFace = 'eq'; }
+            pf.rsFace = String(pf.rsFace);
+            if ([2, 3, 4].indexOf(pf.rsHours) < 0) { pf.rsHours = 3; }
+            if (!(pf.rsPivot === -1 || (pf.rsPivot >= 0 && pf.rsPivot <= 20))) { pf.rsPivot = -1; }
+            if (!(pf.rsSlope >= -30 && pf.rsSlope <= 30)) { pf.rsSlope = 0; }
+            if (!(pf.rsRowLen >= 0 && pf.rsRowLen <= 5000)) { pf.rsRowLen = 0; }
+            if (!(pf.rsSite >= 0 && pf.rsSite <= 5000)) { pf.rsSite = 0; }
+            if (['', 'm', 'ft'].indexOf(pf.units) < 0) { pf.units = ''; }
+            syncForm();
+        },
+        render: function () { syncForm(); render(); },
+        renderTime: function () { },
+        onResize: function () { if (last) { $('rowFig').innerHTML = figure(last[0], last[1]); } }
+    });
+})();
+});
+</script>
+<script src="calculators.js" defer></script>
+<script src="site.js" defer></script>
+
+</body>
+</html>

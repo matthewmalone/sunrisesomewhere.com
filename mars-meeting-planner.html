@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9WG7BFZ"></script>
+<script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mars Meeting Planner, Mars Time and Rover Sols – Sunrise Somewhere</title>
+    <meta name="description" content="Plan a meeting between Earth and Mars with the light delay, see Coordinated Mars Time, rover and lander sol counts, and how Earth looks from Mars.">
+    <meta name="author" content="Matthew Malone">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.sunrisesomewhere.com/mars-meeting-planner.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sunrise Somewhere">
+    <meta property="og:title" content="Mars Meeting Planner, Mars Time and Rover Sols – Sunrise Somewhere">
+    <meta property="og:description" content="Plan a meeting between Earth and Mars with the light delay, see Coordinated Mars Time, rover and lander sol counts, and how Earth looks from Mars.">
+    <meta property="og:url" content="https://www.sunrisesomewhere.com/mars-meeting-planner.html">
+    <meta property="og:image" content="https://www.sunrisesomewhere.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sunrise Somewhere: World time, sun and sky calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mars Meeting Planner, Mars Time and Rover Sols – Sunrise Somewhere">
+    <meta name="twitter:description" content="Plan a meeting between Earth and Mars with the light delay, see Coordinated Mars Time, rover and lander sol counts, and how Earth looks from Mars.">
+    <meta name="twitter:image" content="https://www.sunrisesomewhere.com/og-image.png">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='0.5' y='0.5' width='31' height='31' rx='7.5' fill='%23ffffff' stroke='%23dee2e6'/%3E%3Cpath d='M9.5 20a6.5 6.5 0 0 1 13 0z' fill='%23ff8a1f'/%3E%3Cpath d='M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51' stroke='%23ff8a1f' stroke-width='1.9' stroke-linecap='round'/%3E%3Cpath d='M4.5 22.6h23' stroke='%231c2f55' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/mars-meeting-planner.html#app", "name": "Mars Meeting Planner", "url": "https://www.sunrisesomewhere.com/mars-meeting-planner.html", "description": "Plan a meeting between Earth and Mars with the light delay, see Coordinated Mars Time, rover and lander sol counts, and how Earth looks from Mars.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-09", "dateModified": "2026-12-10", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Mars Meeting Planner", "item": "https://www.sunrisesomewhere.com/mars-meeting-planner.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="sky.css">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+    <span class="ms-auto small fw-semibold text-truncate calc-num" id="topClock"></span>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.5 20a6.5 6.5 0 0 1 13 0z" fill="#ff8a1f"/><path d="M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51" stroke="#ff8a1f" stroke-width="1.9" stroke-linecap="round"/><path d="M4.5 22.6h23" stroke="#1c2f55" stroke-width="1.9" stroke-linecap="round"/></svg>Sunrise Somewhere</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#mars-meeting-planner">Mars Meeting Planner</a>
+        <a href="#planner">Meeting Planner</a>
+        <a href="#rovers">Rovers and Landers</a>
+        <a href="#earthview">Earth From Mars</a>
+        <a href="#how">How It Works</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="mars-meeting-planner">
+        <h1 class="mb-3">Mars Meeting Planner</h1>
+        <p>Plan a meeting between Earth and a team on Mars, with the light delay each way. See the time on Mars, the sol count at each rover and how Earth looks from Mars.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The astronomy library did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate sm-stage oe-stage" id="marsStage">
+            <div class="oe-clockrow">
+                <div class="oe-clock">
+                    <div class="oe-clock-label">Coordinated Mars Time</div>
+                    <div class="oe-mtc" id="mtc">--:--:--</div>
+                    <div class="small text-body-secondary" id="mtcNote">Mars time at the prime meridian</div>
+                </div>
+                <dl class="sm-facts sm-3 flex-grow-1 mb-0" id="marsFacts"></dl>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="planner">
+        <h2 class="border-top pt-4 mt-5">Meeting Planner</h2>
+        <p>A sol is 24 hours 39 minutes, so Mars time slips about 40 minutes later each Earth day. Green cells are working hours on Earth. Gold cells are daylight on Mars.</p>
+        <div class="calc-row">
+            <label for="oeSite">Mars site<span class="calc-hint">For the planner, the sky chart and the clock above</span></label>
+            <div class="calc-control"><select class="form-select" id="oeSite"></select></div>
+        </div>
+        <figure class="sm-chart oe-skybox mt-2 mb-1" id="skyBox">
+            <canvas id="skyCanvas" role="img" aria-label="The sun's height through this sol on Mars"></canvas>
+        </figure>
+        <p class="small text-body-secondary mb-3" id="skyCap"></p>
+        <div class="calc-row">
+            <label for="oeDate">Day<span class="calc-hint">In the first place's time zone</span></label>
+            <div class="calc-control">
+                <div class="input-group">
+                    <button type="button" class="btn btn-outline-secondary" id="oePrev" aria-label="Previous day">&lsaquo;</button>
+                    <input type="date" class="form-control" id="oeDate">
+                    <button type="button" class="btn btn-outline-secondary" id="oeNext" aria-label="Next day">&rsaquo;</button>
+                    <button type="button" class="btn btn-outline-secondary" id="oeToday">Today</button>
+                </div>
+            </div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="oeWorkLabel">Working hours<span class="calc-hint">Local time at each place</span></span>
+            <div class="calc-control d-flex flex-wrap align-items-center gap-2" role="group" aria-labelledby="oeWorkLabel">
+                <select class="form-select w-auto" id="oeFrom" aria-label="Work starts"></select>
+                <span>to</span>
+                <select class="form-select w-auto" id="oeTo" aria-label="Work ends"></select>
+                <div class="form-check form-switch ms-2">
+                    <input class="form-check-input" type="checkbox" role="switch" id="oeWeekend">
+                    <label class="form-check-label" for="oeWeekend">Weekends are working days</label>
+                </div>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="oeAdd">Places on Earth<span class="calc-hint">City, country or time zone. Up to 6.</span></label>
+            <div class="calc-control position-relative">
+                <input type="search" class="form-control" id="oeAdd" placeholder="Pasadena, London or UTC" autocomplete="off" spellcheck="false"
+                    role="combobox" aria-expanded="false" aria-controls="oeList" aria-autocomplete="list">
+                <div class="list-group position-absolute w-100 shadow sm-results" id="oeList" role="listbox" aria-label="Matching places" hidden></div>
+                <div class="d-flex flex-wrap gap-2 mt-2" id="oeChips" aria-label="Chosen places"></div>
+            </div>
+        </div>
+        <div class="table-responsive oe-gridwrap" id="oeWrap" tabindex="0" role="region" aria-label="Earth and Mars hours">
+            <table class="oe-grid" id="oeGrid"></table>
+        </div>
+        <ul class="sm-legend small text-body-secondary mt-2" id="oeLegend"></ul>
+        <div class="sm-plate mt-3" id="oeDetail" aria-live="polite"></div>
+        <h3 class="h5 calc-group mt-4">The Next Two Weeks</h3>
+        <p class="small text-body-secondary" id="aheadNote"></p>
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Overlap for the next two weeks">
+            <table class="table table-sm align-middle mb-0 sm-table" id="aheadTable"></table>
+        </div>
+    </section>
+
+    <section id="rovers">
+        <h2 class="border-top pt-4 mt-5">Rovers and Landers</h2>
+        <p>Each mission counts its own sols by local time at its landing site. Curiosity, Perseverance, InSight, Phoenix and the Vikings called their landing sol 0. Spirit, Opportunity and Pathfinder called it sol 1.</p>
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Rovers and landers">
+            <table class="table table-sm align-middle mb-0 sm-table" id="roverTable"></table>
+        </div>
+        <p class="small text-body-secondary mt-2 mb-0" id="roverNote"></p>
+    </section>
+
+    <section id="earthview">
+        <h2 class="border-top pt-4 mt-5">Earth From Mars</h2>
+        <p>Earth is closer to the Sun than Mars, so from Mars it never strays far from the Sun. It shines as a bright blue morning or evening star, with the Moon as a faint companion beside it.</p>
+        <dl class="sm-facts sm-4" id="earthFacts"></dl>
+        <p class="mt-3 mb-0" id="earthNote"></p>
+    </section>
+
+    <section id="how">
+        <h2 class="border-top pt-4 mt-5">How It Works</h2>
+        <ul class="mb-0">
+            <li>A day on Mars, a sol, lasts 24 hours 39 minutes. Mars time here is Coordinated Mars Time, the Mars version of UTC.</li>
+            <li>Light takes from 3 to 22 minutes to cross between Earth and Mars, so a reply takes twice that.</li>
+            <li>Each rover keeps its own local solar time, and the sol count starts from its landing.</li>
+            <li>Positions come from Astronomy Engine.</li>
+        </ul>
+    </section>
+
+    <section id="share">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <p>Copy a link to the planner with these places, the Mars site and the working hours.</p>
+        <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-outline-primary" id="copyLink" data-host-only>Copy link</button>
+            <button type="button" class="btn btn-outline-secondary" id="printBtn" data-host-only>Print</button>
+        </div>
+        <p class="small text-body-secondary mt-2 mb-0" id="shareNote"></p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="solar-system.html">Solar System</a><span class="text-body-secondary">A map of the planets around the Sun today, with distances and light time.</span></li>
+            <li><a href="launch-windows.html">Launch Windows</a><span class="text-body-secondary">When to launch to Mars and the planets, with trip times and speeds.</span></li>
+            <li><a href="age-on-other-planets.html">Age on Other Planets</a><span class="text-body-secondary">Your age in Mars, Jupiter and other planet years, with each next birthday.</span></li>
+            <li><a href="time-zone-converter.html">Time Zone Converter</a><span class="text-body-secondary">Convert a time to cities worldwide, with an hour-by-hour meeting planner.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#mars-meeting-planner" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        Published <time datetime="2026-12-09">9 December 2026</time>. Updated <time datetime="2026-12-10">10 December 2026</time><br>
+        Mars time: the Mars24 algorithm by Allison and McEwen, NASA Goddard Institute for Space Studies. Planet positions and rotation: Astronomy Engine by Don Cross (MIT licence). City data: Natural Earth (public domain).<br>
+        &copy; 2026 Sunrise Somewhere. All rights reserved.
+    </footer>
+
+</main>
+
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script src="city-top.js" defer></script>
+<script src="astronomy.min.js" defer></script>
+<script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
+<script src="sky-core.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Mars Meeting Planner: a meeting planner for Earth and Mars, Mars time, rover sols and the planets right now. Shared code: sky-core.js.
+   Mars time follows the Mars24 algorithm (Allison and McEwen 2000, NASA Goddard Institute for Space Studies).
+   Planet positions, rotation and light time come from Astronomy Engine. */
+(function () {
+    'use strict';
+    var S = window.SKY, $ = S.$;
+    if (!S.ok) { $('libAlert').hidden = false; return; }
+    var A = S.A, esc = S.esc, pad = S.pad, state = S.state, DAY = S.DAY, MON = S.MON;
+    var RAD = Math.PI / 180, MIN = 60000, HOUR = 3600000, DAYMS = 86400000, AU_KM = 149597870.7, LIGHT_S = 499.004784, SOL = 1.0274912517;
+    var KEY = 'worldTime.offEarth.v1', MAX = 6;
+    function mod(a, b) { return ((a % b) + b) % b; }
+    function AT(ms) { return A.MakeTime(new Date(ms)); }
+
+    /* ── Mars time: Mars24 ── */
+    var PB = [[0.0071, 2.2353, 49.409], [0.0057, 2.7543, 168.173], [0.0039, 1.1177, 191.837], [0.0037, 15.7866, 21.736], [0.0021, 2.1354, 15.704], [0.0020, 2.4694, 95.528], [0.0018, 32.8493, 49.095]];
+    function mars(ms) {
+        var dt = AT(ms).tt, M = (19.3871 + 0.52402073 * dt) * RAD, fms = 270.3871 + 0.524038496 * dt, pbs = 0;
+        PB.forEach(function (p) { pbs += p[0] * Math.cos((0.985626 * dt / p[1] + p[2]) * RAD); });
+        var nm = (10.691 + 3.0e-7 * dt) * Math.sin(M) + 0.623 * Math.sin(2 * M) + 0.050 * Math.sin(3 * M) + 0.005 * Math.sin(4 * M) + 0.0005 * Math.sin(5 * M) + pbs;
+        var ls = mod(fms + nm, 360), L = ls * RAD, msd = (dt - 4.5) / SOL + 44796.0 - 0.0009626;
+        return {
+            ls: ls, msd: msd, mtc: mod(24 * msd, 24),
+            eot: 2.861 * Math.sin(2 * L) - 0.071 * Math.sin(4 * L) + 0.002 * Math.sin(6 * L) - nm,   /* degrees */
+            dec: Math.asin(0.42565 * Math.sin(L)) / RAD + 0.25 * Math.sin(L)
+        };
+    }
+    function lmst(m, lon) { return mod(m.mtc + lon / 15, 24); }
+    function ltst(m, lon) { return mod(m.mtc + (lon + m.eot) / 15, 24); }
+    function sunAlt(m, s) {
+        var H = (ltst(m, s.lon) - 12) * 15 * RAD, d = m.dec * RAD, p = s.lat * RAD;
+        return Math.asin(Math.sin(p) * Math.sin(d) + Math.cos(p) * Math.cos(d) * Math.cos(H)) / RAD;
+    }
+    function solOf(ms, s) { return Math.floor(mars(ms).msd + s.lon / 360) - Math.floor(mars(s.land).msd + s.lon / 360) + s.base; }
+    function marsYear(ms, ls) { return 1 + Math.round((ms - Date.UTC(1955, 3, 11)) / (686.9726 * DAYMS) - ls / 360); }   /* Mars Year 1 began on 11 April 1955 */
+    function marsSeason(ls) { var n = [['spring', 'autumn'], ['summer', 'winter'], ['autumn', 'spring'], ['winter', 'summer']][Math.floor(ls / 90) % 4]; return { north: n[0], south: n[1] }; }
+    function fMars(h, sec) { var t = Math.floor(mod(h, 24) * 3600 + 1e-6), s = pad(Math.floor(t / 3600)) + ':' + pad(Math.floor(t / 60) % 60); return sec ? s + ':' + pad(t % 60) : s; }
+    function lightSec(ms) { return A.GeoVector('Mars', AT(ms), false).Length() * LIGHT_S; }
+    function fDelay(sec) {
+        if (sec < 60) { return sec.toFixed(sec < 10 ? 2 : 1) + ' s'; }
+        var s = Math.round(sec), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
+        return h ? h + ' h ' + m + ' min' : m + ' min ' + (s % 60) + ' s';
+    }
+    function crossings(s, t0, t1, alt) {                         /* sunrise (rise true) and sunset at a site, as Earth times */
+        var out = [], step = 10 * MIN, prev = sunAlt(mars(t0), s) - alt;
+        for (var t = t0 + step; t <= t1; t += step) {
+            var v = sunAlt(mars(t), s) - alt;
+            if ((prev < 0) !== (v < 0)) {
+                var a = t - step, b = t;
+                for (var k = 0; k < 14; k++) { var mid = (a + b) / 2; if ((sunAlt(mars(mid), s) - alt < 0) === (prev < 0)) { a = mid; } else { b = mid; } }
+                out.push({ t: (a + b) / 2, rise: prev < 0 });
+            }
+            prev = v;
+        }
+        return out;
+    }
+
+    /* ── Places on Mars ── */
+    var SITES = [
+        { id: 'jezero', name: 'Jezero crater', who: 'Perseverance', kind: 'Rover', lat: 18.4447, lon: 77.4508, land: Date.UTC(2021, 1, 18, 20, 43, 49), base: 0 },
+        { id: 'gale', name: 'Gale crater', who: 'Curiosity', kind: 'Rover', lat: -4.5895, lon: 137.4417, land: Date.UTC(2012, 7, 6, 5, 14, 39), base: 0 },
+        { id: 'elysium', name: 'Elysium Planitia', who: 'InSight', kind: 'Lander', lat: 4.502, lon: 135.623, land: Date.UTC(2018, 10, 26, 19, 44, 52), base: 0, end: Date.UTC(2022, 11, 15) },
+        { id: 'meridiani', name: 'Meridiani Planum', who: 'Opportunity', kind: 'Rover', lat: -1.9462, lon: -5.5266, land: Date.UTC(2004, 0, 25, 4, 54), base: 1, end: Date.UTC(2018, 5, 10) },
+        { id: 'gusev', name: 'Gusev crater', who: 'Spirit', kind: 'Rover', lat: -14.5684, lon: 175.4726, land: Date.UTC(2004, 0, 4, 4, 26), base: 1, end: Date.UTC(2010, 2, 22) },
+        { id: 'phoenix', name: 'Vastitas Borealis', who: 'Phoenix', kind: 'Lander', lat: 68.219, lon: -125.749, land: Date.UTC(2008, 4, 25, 23, 38, 24), base: 0, end: Date.UTC(2008, 10, 2) },
+        { id: 'aresvallis', name: 'Ares Vallis', who: 'Pathfinder and Sojourner', kind: 'Lander and rover', lat: 19.13, lon: -33.22, land: Date.UTC(1997, 6, 4, 16, 56, 55), base: 1, end: Date.UTC(1997, 8, 27) },
+        { id: 'utopia', name: 'Utopia Planitia', who: 'Viking 2', kind: 'Lander', lat: 47.64, lon: 134.29, land: Date.UTC(1976, 8, 3, 22, 37, 50), base: 0, end: Date.UTC(1980, 3, 11) },
+        { id: 'chryse', name: 'Chryse Planitia', who: 'Viking 1', kind: 'Lander', lat: 22.27, lon: -47.95, land: Date.UTC(1976, 6, 20, 11, 53, 6), base: 0, end: Date.UTC(1982, 10, 11) },
+        { id: 'olympus', name: 'Olympus Mons', who: '', kind: '', lat: 18.65, lon: -133.80 },
+        { id: 'marineris', name: 'Valles Marineris', who: '', kind: '', lat: -13.9, lon: -59.2 },
+        { id: 'hellas', name: 'Hellas Planitia', who: '', kind: '', lat: -42.4, lon: 70.5 },
+        { id: 'airy', name: 'Airy-0, the prime meridian', who: '', kind: '', lat: -5.07, lon: 0 }
+    ];
+    function site(id) { return SITES.filter(function (s) { return s.id === id; })[0] || SITES[0]; }
+
+    /* ── Saved settings ── */
+    var cfg = { places: [], site: 'jezero', from: 540, to: 1020, weekend: false, day: null, pick: null };
+    state.h12 = true;
+    try { state.h12 = new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).resolvedOptions().hourCycle !== 'h23'; } catch (e) { /* 12-hour */ }
+    function clean(l) {
+        if (!l || !S.validZone(l.tz)) { return null; }
+        return { name: String(l.name || l.tz).slice(0, 60), sub: String(l.sub || '').slice(0, 100), tz: l.tz, lat: typeof l.lat === 'number' ? l.lat : null, lon: typeof l.lon === 'number' ? l.lon : null };
+    }
+    function city(n) { var c = S.CITIES.filter(function (x) { return x.name === n; })[0]; return c ? S.fromCity(c) : null; }
+    function defaults() {
+        var pl = S.plannerLocs().map(clean).filter(Boolean).slice(0, 2), here = 'UTC';
+        if (!pl.length) {
+            try { here = S.modernZone(Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'); } catch (e) { here = 'UTC'; }
+            var home = S.CITIES.filter(function (c) { return S.sameZone(c.tz, here); })[0];
+            pl.push(home ? S.fromCity(home) : S.fromZone(here));
+        }
+        var la = city('Los Angeles');                             /* Mars missions are run from Pasadena, in the Los Angeles time zone */
+        if (la && !pl.some(function (p) { return S.sameZone(p.tz, la.tz); })) { pl.push(la); }
+        return pl;
+    }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify({ places: cfg.places, site: cfg.site, from: cfg.from, to: cfg.to, weekend: cfg.weekend, day: cfg.day })); } catch (e) { /* private mode */ } }
+    function load() {
+        var saved = null, shared = null;
+        try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
+        if (!S.SANDBOX && location.search) {
+            try {
+                var q = new URLSearchParams(location.search);
+                if (q.get('p')) {
+                    shared = q.get('p').split('|').map(function (x) { var f = x.split('~'); return clean({ name: f[0], tz: f[1], lat: f[2] === '' ? null : +f[2], lon: f[3] === '' ? null : +f[3] }); }).filter(Boolean).slice(0, MAX);
+                    cfg.site = site(q.get('s')).id;
+                    var w = /^(\d+)-(\d+)$/.exec(q.get('w') || '');
+                    if (w && +w[1] < +w[2] && +w[2] <= 1440) { cfg.from = +w[1]; cfg.to = +w[2]; }
+                    cfg.weekend = q.get('e') === '1';
+                    history.replaceState(null, '', location.pathname + location.hash);
+                }
+            } catch (e) { shared = null; }
+        }
+        if (shared && shared.length) { cfg.places = shared; }
+        else if (saved && typeof saved === 'object' && Array.isArray(saved.places)) {
+            cfg.places = saved.places.map(clean).filter(Boolean).slice(0, MAX);
+            cfg.site = site(saved.site).id;
+            if (typeof saved.from === 'number' && typeof saved.to === 'number' && saved.from >= 0 && saved.to <= 1440 && saved.from < saved.to) { cfg.from = saved.from; cfg.to = saved.to; }
+            cfg.weekend = saved.weekend === true;
+            if (saved.day && typeof saved.day === 'object' && saved.day.y >= 1900 && saved.day.y <= 2200 && saved.day.m >= 1 && saved.day.m <= 12 && saved.day.d >= 1 && saved.day.d <= 31) { cfg.day = { y: Math.round(saved.day.y), m: Math.round(saved.day.m), d: Math.round(saved.day.d) }; }   /* the day chosen last time */
+        }
+        if (!cfg.places.length) { cfg.places = defaults(); }
+    }
+    function ref() { return cfg.places[0]; }
+    function when(tz, ms, withDay) { var p = S.parts(tz, ms); return S.fTime(p) + (withDay ? ' ' + DAY[p.wd] : ''); }
+    function whenDay(tz, ms, now) {                              /* the time, with the day when it is not today */
+        var p = S.parts(tz, ms), n = S.parts(tz, now);
+        return S.fTime(p) + (p.y === n.y && p.m === n.m && p.d === n.d ? '' : ' ' + DAY[p.wd] + ' ' + p.d + ' ' + MON[p.m - 1]);
+    }
+
+    /* ── The Mars clock and the sky at a site ── */
+    function renderFacts(now) {
+        var m = mars(now), se = marsSeason(m.ls), s = site(cfg.site), alt = sunAlt(m, s), d = A.GeoVector('Mars', AT(now), false).Length();
+        var items = [
+            ['Mars Sol Date', m.msd.toFixed(2), 'Sols since 29 December 1873'],
+            ['Mars Year', String(marsYear(now, m.ls)), 'Solar longitude ' + m.ls.toFixed(1) + '°'],
+            ['Season', 'Northern ' + se.north, 'Southern ' + se.south + (m.ls >= 180 ? '. Dust storm season' : '')],
+            ['At ' + s.name, fMars(ltst(m, s.lon)), 'Sun ' + (alt >= 0 ? alt.toFixed(0) + '° up' : 'down, ' + (-alt).toFixed(0) + '° below')],
+            ['Light delay', fDelay(d * LIGHT_S), 'One way, Earth to Mars'],
+            ['Distance', (d * AU_KM / 1e6).toFixed(0) + ' million km', (d).toFixed(2) + ' AU from Earth']
+        ];
+        $('marsFacts').innerHTML = items.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '<small>' + esc(x[2]) + '</small></dd></div>'; }).join('');
+    }
+    /* Mars sky colours by the sun's height: pale butterscotch by day, blue around sunrise and sunset, dusky violet at night.
+       Kept about as light as the shades on the Sunrise and Sunset chart, so the lines and labels stay clear. */
+    var SKY_LIGHT = [[-90, [76, 68, 92]], [-18, [76, 68, 92]], [-12, [94, 90, 118]], [-6, [124, 134, 164]], [-1, [160, 177, 204]], [4, [214, 190, 160]], [20, [226, 198, 164]], [90, [236, 214, 186]]];
+    var SKY_DARK = [[-90, [24, 21, 32]], [-18, [24, 21, 32]], [-12, [34, 31, 46]], [-6, [44, 52, 72]], [-1, [58, 70, 96]], [4, [84, 66, 48]], [20, [94, 74, 54]], [90, [104, 84, 62]]];
+    function skyColour(alt, dark) {
+        var st = dark ? SKY_DARK : SKY_LIGHT;
+        for (var i = 1; i < st.length; i++) {
+            if (alt <= st[i][0]) { var a = st[i - 1], b = st[i], f = (alt - a[0]) / (b[0] - a[0]); return 'rgb(' + [0, 1, 2].map(function (k) { return Math.round(a[1][k] + (b[1][k] - a[1][k]) * f); }).join(', ') + ')'; }
+        }
+        return 'rgb(' + st[st.length - 1][1].join(', ') + ')';
+    }
+    function drawSky(now) {
+        var box = $('skyBox'), W = box.clientWidth, H = box.clientHeight, c = S.prep($('skyCanvas'), W, H), s = site(cfg.site), m0 = mars(now), lt = ltst(m0, s.lon);
+        if (W < 60) { return; }
+        var L = 8, Rr = 8, T = 8, B = 26, pw = W - L - Rr, ph = H - T - B, lo = -40, hi = 90;
+        function X(h) { return L + h / 24 * pw; }
+        function Y(a) { return T + (hi - a) / (hi - lo) * ph; }
+        function tAt(h) { return now + (h - lt) / 24 * SOL * DAYMS; }
+        var alts = [], dark = document.documentElement.getAttribute('data-bs-theme') === 'dark';
+        for (var i = 0; i <= pw; i += 2) { alts.push(sunAlt(mars(tAt(i / pw * 24)), s)); }
+        for (var j = 0; j < alts.length; j++) { c.fillStyle = skyColour(alts[j], dark); c.fillRect(L + j * 2, T, Math.min(2.5, L + pw - (L + j * 2)), ph); }
+        c.lineWidth = 1; c.strokeStyle = S.css('--sm-grid');
+        [-30, 30, 60].forEach(function (a) { c.beginPath(); c.moveTo(L, Math.round(Y(a)) + 0.5); c.lineTo(L + pw, Math.round(Y(a)) + 0.5); c.stroke(); });
+        c.strokeStyle = S.css('--sm-horizon'); c.lineWidth = 1.5;
+        c.beginPath(); c.moveTo(L, Math.round(Y(0)) + 0.5); c.lineTo(L + pw, Math.round(Y(0)) + 0.5); c.stroke();
+        c.save(); c.beginPath(); c.rect(L, T, pw, ph); c.clip();
+        c.beginPath();
+        alts.forEach(function (a, k) { var x = L + k * 2, y = Y(a); if (k) { c.lineTo(x, y); } else { c.moveTo(x, y); } });
+        c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = 'rgba(20, 26, 38, 0.45)'; c.stroke();
+        c.lineWidth = 2.5; c.strokeStyle = S.css('--sm-sun'); c.stroke();
+        c.restore();
+        c.font = '600 12px ' + S.font(); c.textBaseline = 'top'; c.fillStyle = S.css('--bs-secondary-color') || '#6c757d';
+        for (var h = 0; h <= 24; h += pw < 520 ? 6 : 3) { c.textAlign = h === 0 ? 'left' : h === 24 ? 'right' : 'center'; c.fillText(pad(h) + ':00', X(h), H - B + 6); }
+        var nx = X(lt), na = sunAlt(m0, s);
+        c.strokeStyle = S.col('now'); c.lineWidth = 1.5; c.setLineDash([4, 3]); c.beginPath(); c.moveTo(nx, T); c.lineTo(nx, T + ph); c.stroke(); c.setLineDash([]);
+        c.beginPath(); c.arc(nx, Y(Math.max(lo + 2, na)), 6, 0, 2 * Math.PI); c.fillStyle = S.css('--sm-sun'); c.fill();
+        c.strokeStyle = 'rgba(20, 26, 38, 0.6)'; c.lineWidth = 1.5; c.stroke();
+        c.strokeStyle = S.css('--bs-border-color'); c.lineWidth = 1; c.strokeRect(L + 0.5, T + 0.5, pw - 1, ph - 1);
+        var ev = crossings(s, tAt(0), tAt(24), 0), parts = [];
+        ev.forEach(function (e) {
+            var x = X(ltst(mars(e.t), s.lon)), txt = (e.rise ? 'Sunrise ' : 'Sunset ') + fMars(ltst(mars(e.t), s.lon));
+            S.label(c, txt, Math.max(L + 40, Math.min(L + pw - 40, x)), Y(0) + 12, 'center', 600, 11);
+            parts.push((e.rise ? 'sunrise ' : 'sunset ') + whenDay(ref().tz, e.t, now));
+        });
+        S.label(c, 'Now ' + fMars(lt), Math.max(L + 30, Math.min(L + pw - 30, nx)), T + 12, 'center', 600, 11);
+        S.hits($('skyCanvas')).reset().box(L, T, pw, ph, function (x) {   /* Mars local time, the sun's height and the time back home */
+            var hh = (x - L) / pw * 24, tt = tAt(hh), a = sunAlt(mars(tt), s), p = S.parts(ref().tz, tt);
+            return fMars(hh) + ' at ' + s.name + '\nSun ' + (a >= 0 ? Math.round(a) + '° up' : Math.round(-a) + '° below the horizon') + '\n' + S.fTime(p) + ' ' + S.DAY[p.wd] + ' in ' + ref().name;
+        });
+        $('skyCanvas').setAttribute('aria-label', 'The sun through this sol at ' + s.name + ', Mars. Local time now ' + fMars(lt) + '.');
+        $('skyCap').textContent = 'Local true solar time at ' + s.name + ' (' + Math.abs(s.lat).toFixed(1) + '°' + (s.lat >= 0 ? 'N' : 'S') + ', ' + Math.abs(s.lon).toFixed(1) + '°' + (s.lon >= 0 ? 'E' : 'W') + ').' +
+            (parts.length ? ' This sol in ' + ref().name + ' time: ' + parts.join(', ') + '.' : '');
+    }
+
+    /* ── Rovers and landers ── */
+    function renderRovers(now) {
+        var tz = ref().tz, m = mars(now);
+        var rows = SITES.filter(function (s) { return s.who; }).map(function (s) {
+            var sol = solOf(now, s), alt = sunAlt(m, s), ev = crossings(s, now, now + 2 * SOL * DAYMS, 0);
+            var rise = ev.filter(function (e) { return e.rise; })[0], set = ev.filter(function (e) { return !e.rise; })[0];
+            return '<tr><th scope="row" class="fw-semibold">' + esc(s.who) + '<span class="sm-sub">' + esc(s.kind) + (s.end ? ', ended' : '') + '. Landed ' + (function (p) { return p.d + ' ' + MON[p.m - 1] + ' ' + p.y; })(S.parts('UTC', s.land)) + '</span></th>' +
+                '<td>' + esc(s.name) + '<span class="sm-sub">' + Math.abs(s.lat).toFixed(2) + '°' + (s.lat >= 0 ? 'N' : 'S') + ', ' + Math.abs(s.lon).toFixed(2) + '°' + (s.lon >= 0 ? 'E' : 'W') + '</span></td>' +
+                '<td class="fw-semibold">Sol ' + sol.toLocaleString('en-AU') + '<span class="sm-sub">' + (s.end ? 'Last contact on sol ' + solOf(s.end, s).toLocaleString('en-AU') : 'Mission sol today') + '</span></td>' +
+                '<td>' + fMars(ltst(m, s.lon)) + '<span class="sm-sub">' + (alt >= 0 ? 'Sun ' + alt.toFixed(0) + '° up' : 'Night') + '. Mean time ' + fMars(lmst(m, s.lon)) + '</span></td>' +
+                '<td>' + (rise ? esc(whenDay(tz, rise.t, now)) : '–') + '</td><td>' + (set ? esc(whenDay(tz, set.t, now)) : '–') + '</td></tr>';
+        });
+        $('roverTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Mission</th><th scope="col">Site</th><th scope="col">Sol</th><th scope="col">Local time</th>' +
+            '<th scope="col">Next sunrise<span class="sm-sub">' + esc(ref().name) + ' time</span></th><th scope="col">Next sunset<span class="sm-sub">' + esc(ref().name) + ' time</span></th></tr></thead><tbody>' + rows.join('') + '</tbody>';
+        $('roverNote').textContent = 'Local time is true solar time, with the Sun highest at noon. Mean time keeps an even pace through the Mars year, as clocks do on Earth.';
+    }
+
+    /* ── Interplanetary meeting planner ── */
+    var grid = { t0: 0, cols: [] };
+    function dayStart() {
+        var tz = ref().tz, d = cfg.day || S.parts(tz, Date.now());
+        return { y: d.y, m: d.m, d: d.d, t0: S.zoned(tz, d.y, d.m, d.d, 0, 0) };
+    }
+    function tier(l, t) {
+        var p = S.parts(l.tz, t), mins = p.h * 60 + p.mi, weekday = p.wd >= 1 && p.wd <= 5;
+        if ((weekday || cfg.weekend) && mins >= cfg.from && mins < cfg.to) { return 'work'; }
+        return p.h >= 7 && p.h < 22 ? 'edge' : 'night';
+    }
+    var TIER = { work: 'bg-success-subtle text-success-emphasis', edge: 'bg-warning-subtle text-warning-emphasis', night: 'bg-danger-subtle text-danger-emphasis' };
+    function marsClass(alt) { return alt > 0 ? 'oe-mday' : alt > -9 ? 'oe-mtwi' : 'oe-mnight'; }
+    function renderGrid() {
+        var d = dayStart(), s = site(cfg.site), now = Date.now(), places = cfg.places, tz = ref().tz;
+        grid.t0 = d.t0; grid.cols = [];
+        for (var k = 0; k < 24; k++) {
+            var t = d.t0 + k * HOUR, m = mars(t), alt = sunAlt(m, s), tiers = places.map(function (l) { return tier(l, t); });
+            grid.cols.push({ t: t, m: m, alt: alt, tiers: tiers, good: alt > 0 && tiers.every(function (x) { return x === 'work'; }) });
+        }
+        if (cfg.pick === null || cfg.pick < 0 || cfg.pick > 23) { cfg.pick = firstGood(); }
+        var h = '<thead><tr><th scope="col" class="oe-loc"><span class="visually-hidden">Place</span></th>' + grid.cols.map(function (c, k) {
+            var p = S.parts(tz, c.t), lab = state.h12 ? (p.h % 12 || 12) + (p.h < 12 ? 'a' : 'p') : pad(p.h), isNow = now >= c.t && now < c.t + HOUR;
+            return '<th scope="col" class="oe-colh' + (c.good ? ' oe-good' : '') + (isNow ? ' oe-now' : '') + '"><button type="button" class="oe-colbtn' + (k === cfg.pick ? ' active' : '') + '" data-k="' + k + '" aria-pressed="' + (k === cfg.pick) + '" aria-label="' +
+                esc(when(tz, c.t) + ' in ' + ref().name + (c.good ? ', a good time' : '')) + '">' + (c.good ? '✓' : lab) + '</button></th>';
+        }).join('') + '</tr></thead><tbody>';
+        places.forEach(function (l, i) {
+            var p0 = S.parts(l.tz, d.t0 + 12 * HOUR);
+            h += '<tr><th scope="row" class="oe-loc"><span class="fw-semibold">' + esc(l.name) + '</span><span class="oe-sub">' + DAY[p0.wd] + ' ' + p0.d + ' ' + MON[p0.m - 1] + ', ' + esc(S.abbr(l.tz, d.t0 + 12 * HOUR) || S.fOff(S.offset(l.tz, d.t0 + 12 * HOUR))) + '</span></th>' +
+                grid.cols.map(function (c, k) {
+                    var p = S.parts(l.tz, c.t), mins = p.mi ? '<span class="oe-m">:' + pad(p.mi) + '</span>' : '', main = (state.h12 ? String(p.h % 12 || 12) : pad(p.h)) + mins, sub = state.h12 ? (p.h < 12 ? 'am' : 'pm') : '';
+                    if (p.h === 0 && p.mi === 0) { sub = DAY[p.wd]; }
+                    return '<td class="oe-cell ' + TIER[c.tiers[i]] + (c.good ? ' oe-goodc' : '') + (k === cfg.pick ? ' oe-sel' : '') + '" data-k="' + k + '"><span class="oe-h">' + main + '</span><span class="oe-s">' + sub + '</span></td>';
+                }).join('') + '</tr>';
+        });
+        h += '<tr class="oe-marsrow"><th scope="row" class="oe-loc"><span class="fw-semibold">' + esc(s.name) + '</span><span class="oe-sub">Mars, local solar time</span></th>' + grid.cols.map(function (c, k) {
+            var lt = fMars(ltst(c.m, s.lon));
+            return '<td class="oe-cell ' + marsClass(c.alt) + (c.good ? ' oe-goodc' : '') + (k === cfg.pick ? ' oe-sel' : '') + '" data-k="' + k + '"><span class="oe-h">' + lt.slice(0, 2) + '</span><span class="oe-s">:' + lt.slice(3) + '</span></td>';
+        }).join('') + '</tr></tbody>';
+        $('oeGrid').innerHTML = h;
+        $('oeGrid').style.setProperty('--cols', 24);
+        $('oeLegend').innerHTML = [['bg-success-subtle', 'Working hours'], ['bg-warning-subtle', 'Early or late'], ['bg-danger-subtle', 'Night'], ['oe-mday', 'Daylight on Mars'], ['oe-mtwi', 'Twilight on Mars'], ['oe-mnight', 'Night on Mars']]
+            .map(function (x) { return '<li><span class="oe-key ' + x[0] + '"></span>' + x[1] + '</li>'; }).join('') + '<li><span class="oe-tick">✓</span>Good time for all</li>';
+        $('oeDate').value = d.y + '-' + pad(d.m) + '-' + pad(d.d);
+        renderDetail();
+        var wrap = $('oeWrap'), sel = $('oeGrid').querySelector('.oe-colbtn.active'), head = $('oeGrid').querySelector('th.oe-loc');   /* bring the chosen hour into view on narrow screens */
+        if (sel && head && wrap.scrollWidth > wrap.clientWidth) { wrap.scrollLeft = Math.max(0, sel.closest('th').offsetLeft - head.offsetWidth - 2 * sel.offsetWidth); }
+    }
+    function firstGood() { for (var k = 0; k < grid.cols.length; k++) { if (grid.cols[k].good) { return k; } } for (k = 0; k < grid.cols.length; k++) { if (grid.cols[k].tiers[0] === 'work') { return k; } } return 9; }
+    function renderDetail() {
+        var c = grid.cols[cfg.pick], s = site(cfg.site);
+        if (!c) { $('oeDetail').innerHTML = ''; return; }
+        var lt = lightSec(c.t), arrive = c.t + lt * 1000, back = c.t + 2 * lt * 1000, ma = mars(arrive), alt = sunAlt(ma, s), tz = ref().tz;
+        var others = cfg.places.slice(1).map(function (l) { return when(l.tz, c.t, true) + ' in ' + esc(l.name); });
+        $('oeDetail').innerHTML = '<div class="row g-3 oe-legs">' +
+            '<div class="col-md-4"><div class="oe-leg-k">Send</div><div class="oe-leg-v">' + esc(when(tz, c.t, true)) + '</div><div class="small text-body-secondary">' + esc(ref().name) + (others.length ? '. ' + others.join(', ') : '') + '</div></div>' +
+            '<div class="col-md-4"><div class="oe-leg-k">Arrives on Mars</div><div class="oe-leg-v">' + esc(when(tz, arrive, true)) + '</div><div class="small text-body-secondary">' + fMars(ltst(ma, s.lon)) + ' at ' + esc(s.name) + ', Sun ' + (alt > 0 ? alt.toFixed(0) + '° up' : 'down') + '. Light takes ' + fDelay(lt) + '.</div></div>' +
+            '<div class="col-md-4"><div class="oe-leg-k">Reply arrives</div><div class="oe-leg-v">' + esc(when(tz, back, true)) + '</div><div class="small text-body-secondary">If Mars answers at once. The round trip is ' + fDelay(2 * lt) + '.</div></div></div>';
+    }
+    function renderAhead() {
+        var s = site(cfg.site), l = ref(), d = dayStart(), rows = [];
+        for (var i = 0; i < 14; i++) {
+            var x = S.ymd(d.y, d.m, d.d + i), a = S.zoned(l.tz, x.y, x.m, x.d, Math.floor(cfg.from / 60), cfg.from % 60), b = S.zoned(l.tz, x.y, x.m, x.d, Math.floor(cfg.to / 60) % 24, cfg.to % 60);
+            if (cfg.to >= 1440) { b = S.zoned(l.tz, x.y, x.m, x.d + 1, 0, 0); }
+            var weekday = x.wd >= 1 && x.wd <= 5, wins = [], open = null;
+            if (weekday || cfg.weekend) {
+                for (var t = a; t <= b; t += 5 * MIN) {
+                    var up = t < b && sunAlt(mars(t), s) > 0;
+                    if (up && open === null) { open = t; }
+                    if (!up && open !== null) { wins.push([open, t]); open = null; }
+                }
+            }
+            var total = wins.reduce(function (n, w) { return n + w[1] - w[0]; }, 0);
+            rows.push('<tr><th scope="row" class="fw-normal">' + DAY[x.wd] + ' ' + x.d + ' ' + MON[x.m - 1] + '</th><td>' + fMars(ltst(mars(a), s.lon)) + '</td><td>' +
+                (!weekday && !cfg.weekend ? '<span class="text-body-secondary">Weekend</span>' : wins.length ? wins.map(function (w) { return esc(when(l.tz, w[0]) + ' to ' + when(l.tz, w[1])); }).join(', ') : '<span class="text-body-secondary">None</span>') +
+                '</td><td>' + (total ? S.fLen(total) : '–') + '</td></tr>');
+        }
+        $('aheadTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Day</th><th scope="col">Mars time when work starts<span class="sm-sub">' + esc(s.name) + '</span></th><th scope="col">Mars daylight in working hours<span class="sm-sub">' + esc(l.name) + ' time</span></th><th scope="col">Length</th></tr></thead><tbody>' + rows.join('') + '</tbody>';
+        $('aheadNote').textContent = 'Working hours in ' + l.name + ' that fall in daylight at ' + s.name + '. Each day the Mars clock is about 40 minutes further behind, so the shared window moves and then disappears for a while.';
+    }
+    function hourOptions() {
+        var h = '';
+        for (var m = 0; m <= 1440; m += 30) { var p = { h: Math.floor(m / 60) % 24, mi: m % 60 }; h += '<option value="' + m + '">' + (m === 1440 ? (state.h12 ? 'Midnight' : '24:00') : S.fTime(p)) + '</option>'; }
+        $('oeFrom').innerHTML = h; $('oeTo').innerHTML = h;
+        $('oeFrom').value = String(cfg.from); $('oeTo').value = String(cfg.to);
+    }
+    function renderChips() {
+        $('oeChips').innerHTML = cfg.places.map(function (l, i) {
+            return '<span class="badge rounded-pill text-bg-light border oe-chip">' + esc(l.name) + (i ? '' : ' <span class="text-body-secondary fw-normal">(first)</span>') +
+                (cfg.places.length > 1 ? '<button type="button" class="btn-close ms-1" data-i="' + i + '" aria-label="Remove ' + esc(l.name) + '"></button>' : '') + '</span>';
+        }).join('');
+    }
+    function siteOptions(sel, val) { $(sel).innerHTML = SITES.map(function (s) { return '<option value="' + s.id + '">' + esc(s.name + (s.who ? ' (' + s.who + ')' : '')) + '</option>'; }).join(''); $(sel).value = val; }
+
+    function vsub(a, b) { return [a.x - b.x, a.y - b.y, a.z - b.z]; }
+    function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+    function len(a) { return Math.sqrt(dot(a, a)); }
+
+    /* ── Earth from Mars ── */
+    function angle(a, b) { return Math.acos(Math.max(-1, Math.min(1, dot(a, b) / (len(a) * len(b))))) / RAD; }
+    function renderEarth(now) {
+        var t = AT(now), mH = A.HelioVector('Mars', t), eH = A.HelioVector('Earth', t), gm = A.GeoMoon(t);
+        var toSun = [-mH.x, -mH.y, -mH.z], toEarth = vsub(eH, mH), toMoon = [eH.x + gm.x - mH.x, eH.y + gm.y - mH.y, eH.z + gm.z - mH.z];
+        var el = angle(toSun, toEarth), ph = angle([-eH.x, -eH.y, -eH.z], [mH.x - eH.x, mH.y - eH.y, mH.z - eH.z]), lit = (1 + Math.cos(ph * RAD)) / 2;
+        var dE = len(toEarth), mag = -3.99 + 5 * Math.log10(eH.Length() * dE) - 1.060e-3 * ph + 2.054e-4 * ph * ph;
+        var rot = A.Rotation_EQJ_ECL(), ve = A.RotateVector(rot, new A.Vector(toEarth[0], toEarth[1], toEarth[2], t)), vs = A.RotateVector(rot, new A.Vector(toSun[0], toSun[1], toSun[2], t));
+        var east = mod(Math.atan2(ve.y, ve.x) - Math.atan2(vs.y, vs.x), 2 * Math.PI) < Math.PI, sep = angle(toEarth, toMoon) * 60;
+        var seen = el < 15 ? 'Lost in the glare' : east ? 'Evening star' : 'Morning star';
+        var items = [
+            ['Earth is', seen, el < 15 ? 'Too close to the Sun to see' : east ? 'Low in the west after sunset' : 'Low in the east before sunrise'],
+            ['From the Sun', el.toFixed(1) + '°', 'It never gets more than about 47° away'],
+            ['Brightness', 'Magnitude ' + (mag < 0 ? '−' : '') + Math.abs(mag).toFixed(1), mag < -1.46 ? 'Brighter than any star in Earth’s sky' : 'Like a bright star'],
+            ['Lit', Math.round(lit * 100) + '%', lit > 0.5 ? 'Gibbous, like a moon past half' : 'A crescent in a telescope'],
+            ['Distance', (dE * AU_KM / 1e6).toFixed(0) + ' million km', dE.toFixed(2) + ' AU'],
+            ['The Moon', sep.toFixed(sep < 10 ? 1 : 0) + '′ from Earth', 'Our full moon is 31′ across, for scale']
+        ];
+        $('earthFacts').innerHTML = items.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '<small>' + esc(x[2]) + '</small></dd></div>'; }).join('');
+        $('earthNote').textContent = 'Magnitude: lower numbers are brighter. Sirius, the brightest star seen from Earth, is −1.5. The Moon shows as a much fainter star beside Earth.';
+    }
+
+    /* ── Wiring ── */
+    function renderAll() {
+        var now = Date.now();
+        renderFacts(now); drawSky(now); renderRovers(now); renderGrid(); renderAhead(); renderEarth(now);
+        renderChips(); save();
+    }
+    function tickClock() { var m = mars(Date.now()), txt = fMars(m.mtc, true); if ($('mtc').textContent !== txt) { $('mtc').textContent = txt; } }
+    load();
+    siteOptions('oeSite', cfg.site);
+    hourOptions();
+    $('oeWeekend').checked = cfg.weekend;
+    $('oeSite').addEventListener('change', function () { var now = Date.now(); cfg.site = site(this.value).id; cfg.pick = null; renderFacts(now); drawSky(now); renderGrid(); renderAhead(); renderRovers(now); save(); });
+    $('oeFrom').addEventListener('change', function () { cfg.from = +this.value; if (cfg.to <= cfg.from) { S.toast('Work must end after it starts.'); } cfg.pick = null; renderGrid(); renderAhead(); save(); });
+    $('oeTo').addEventListener('change', function () { cfg.to = +this.value; if (cfg.to <= cfg.from) { S.toast('Work must end after it starts.'); } cfg.pick = null; renderGrid(); renderAhead(); save(); });
+    $('oeWeekend').addEventListener('change', function () { cfg.weekend = this.checked; cfg.pick = null; renderGrid(); renderAhead(); save(); });
+    function moveDay(n) { var d = dayStart(), x = S.ymd(d.y, d.m, d.d + n); cfg.day = { y: x.y, m: x.m, d: x.d }; cfg.pick = null; save(); renderGrid(); renderAhead(); }
+    $('oePrev').addEventListener('click', function () { moveDay(-1); });
+    $('oeNext').addEventListener('click', function () { moveDay(1); });
+    $('oeToday').addEventListener('click', function () { cfg.day = null; cfg.pick = null; save(); renderGrid(); renderAhead(); });
+    $('oeDate').addEventListener('change', function () { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(this.value); if (m && +m[1] >= 1900 && +m[1] <= 2200) { cfg.day = { y: +m[1], m: +m[2], d: +m[3] }; cfg.pick = null; save(); renderGrid(); renderAhead(); } });
+    $('oeGrid').addEventListener('click', function (e) {
+        var el = e.target.closest('[data-k]');
+        if (!el) { return; }
+        cfg.pick = +el.getAttribute('data-k');
+        [].forEach.call($('oeGrid').querySelectorAll('.oe-cell'), function (td) { td.classList.toggle('oe-sel', +td.getAttribute('data-k') === cfg.pick); });
+        [].forEach.call($('oeGrid').querySelectorAll('.oe-colbtn'), function (b) { var on = +b.getAttribute('data-k') === cfg.pick; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
+        renderDetail();
+    });
+    $('oeChips').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-i]');
+        if (!b || cfg.places.length < 2) { return; }
+        var gone = cfg.places.splice(+b.getAttribute('data-i'), 1)[0];
+        S.toast('Removed ' + gone.name + '.');
+        cfg.pick = null; renderAll();
+    });
+    S.citySearch($('oeAdd'), $('oeList'), function (l) {
+        if (cfg.places.some(function (x) { return x.name === l.name && x.tz === l.tz; })) { S.toast(l.name + ' is already in the planner.'); return; }
+        if (cfg.places.length >= MAX) { S.toast('Up to ' + MAX + ' places. Remove one first.'); return; }
+        cfg.places.push(clean(l));
+        cfg.pick = null; renderAll();
+        S.toast('Added ' + l.name + '.');
+    }, { zones: true });
+    $('copyLink').addEventListener('click', function () {
+        var q = new URLSearchParams();
+        q.set('p', cfg.places.map(function (l) { return l.name.replace(/[~|]/g, ' ') + '~' + l.tz + '~' + (l.lat !== null ? l.lat.toFixed(3) : '') + '~' + (l.lon !== null ? l.lon.toFixed(3) : ''); }).join('|'));
+        q.set('s', cfg.site); q.set('w', cfg.from + '-' + cfg.to); q.set('e', cfg.weekend ? '1' : '0');
+        S.copy(location.origin + location.pathname + '?' + q.toString() + '#planner', 'Link copied.');
+    });
+    $('printBtn').addEventListener('click', function () { window.print(); });
+    S.hostOnly('shareNote', 'Copy link and Print work on your own site, not in this preview.');
+    renderAll();
+    tickClock();
+    setInterval(tickClock, 250);
+    var lastMin = Math.floor(Date.now() / MIN);
+    setInterval(function () {
+        var now = Date.now(), mi = Math.floor(now / MIN);
+        if (mi === lastMin) { return; }
+        lastMin = mi;
+        renderFacts(now); drawSky(now);
+        if (mi % 5 === 0) { renderRovers(now); renderEarth(now); }
+    }, 1000);
+    window.OFFEARTH = { mars: mars, ltst: ltst, lmst: lmst, sunAlt: sunAlt, solOf: solOf, marsYear: marsYear, site: site };   /* for checks */
+    if (window.ResizeObserver) { var lw = 0; new ResizeObserver(function () { var w = $('skyBox').clientWidth; if (w !== lw) { lw = w; drawSky(Date.now()); } }).observe($('skyBox')); }
+})();
+});
+</script>
+<script src="calculators.js" defer></script>
+<script src="site.js" defer></script>
+
+</body>
+</html>
