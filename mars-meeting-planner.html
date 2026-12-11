@@ -34,7 +34,7 @@
     <link rel="home" href="index.html">
 
     <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/mars-meeting-planner.html#app", "name": "Mars Meeting Planner", "url": "https://www.sunrisesomewhere.com/mars-meeting-planner.html", "description": "Plan a meeting between Earth and Mars with the light delay, see Coordinated Mars Time, rover and lander sol counts, and how Earth looks from Mars.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-09", "dateModified": "2026-12-10", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Mars Meeting Planner", "item": "https://www.sunrisesomewhere.com/mars-meeting-planner.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/mars-meeting-planner.html#app", "name": "Mars Meeting Planner", "url": "https://www.sunrisesomewhere.com/mars-meeting-planner.html", "description": "Plan a meeting between Earth and Mars with the light delay, see Coordinated Mars Time, rover and lander sol counts, and how Earth looks from Mars.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-09", "dateModified": "2026-12-11", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Mars Meeting Planner", "item": "https://www.sunrisesomewhere.com/mars-meeting-planner.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
     </script>
 
     <script>
@@ -51,8 +51,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="sky.css">
+    <link rel="stylesheet" href="site.css?v=45a4a8761b">
+    <link rel="stylesheet" href="sky.css?v=45a4a8761b">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -195,7 +195,7 @@
         <p>Copy a link to the planner with these places, the Mars site and the working hours.</p>
         <div class="d-flex flex-wrap gap-2">
             <button type="button" class="btn btn-outline-primary" id="copyLink" data-host-only>Copy link</button>
-            <button type="button" class="btn btn-outline-secondary" id="printBtn" data-host-only>Print</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn" data-host-only>Print</button>
         </div>
         <p class="small text-body-secondary mt-2 mb-0" id="shareNote"></p>
     </section>
@@ -206,7 +206,7 @@
             <li><a href="solar-system.html">Solar System</a><span class="text-body-secondary">A map of the planets around the Sun today, with distances and light time.</span></li>
             <li><a href="launch-windows.html">Launch Windows</a><span class="text-body-secondary">When to launch to Mars and the planets, with trip times and speeds.</span></li>
             <li><a href="age-on-other-planets.html">Age on Other Planets</a><span class="text-body-secondary">Your age in Mars, Jupiter and other planet years, with each next birthday.</span></li>
-            <li><a href="time-zone-converter.html">Time Zone Converter</a><span class="text-body-secondary">Convert a time to cities worldwide, with an hour-by-hour meeting planner.</span></li>
+            <li><a href="time-zone-converter.html">Time Zone Converter</a><span class="text-body-secondary">Convert a time to cities worldwide, with the times side by side, hour by hour.</span></li>
         </ul>
     </section>
 
@@ -219,7 +219,7 @@
     </div>
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
-        Published <time datetime="2026-12-09">9 December 2026</time>. Updated <time datetime="2026-12-10">10 December 2026</time><br>
+        Published <time datetime="2026-12-09">9 December 2026</time>. Updated <time datetime="2026-12-11">11 December 2026</time><br>
         Mars time: the Mars24 algorithm by Allison and McEwen, NASA Goddard Institute for Space Studies. Planet positions and rotation: Astronomy Engine by Don Cross (MIT licence). City data: Natural Earth (public domain).<br>
         &copy; 2026 Sunrise Somewhere. All rights reserved.
     </footer>
@@ -236,10 +236,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js" defer></script>
+<script src="city-top.js?v=45a4a8761b" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js" defer></script>
+<script src="sky-core.js?v=45a4a8761b" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Mars Meeting Planner: a meeting planner for Earth and Mars, Mars time, rover sols and the planets right now. Shared code: sky-core.js.
@@ -349,6 +349,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     var w = /^(\d+)-(\d+)$/.exec(q.get('w') || '');
                     if (w && +w[1] < +w[2] && +w[2] <= 1440) { cfg.from = +w[1]; cfg.to = +w[2]; }
                     cfg.weekend = q.get('e') === '1';
+                    var dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(q.get('d') || ''); if (dm && +dm[1] >= 1900 && +dm[1] <= 2200 && +dm[2] >= 1 && +dm[2] <= 12 && +dm[3] >= 1 && +dm[3] <= 31) { cfg.day = { y: +dm[1], m: +dm[2], d: +dm[3] }; }
                     history.replaceState(null, '', location.pathname + location.hash);
                 }
             } catch (e) { shared = null; }
@@ -620,6 +621,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var q = new URLSearchParams();
         q.set('p', cfg.places.map(function (l) { return l.name.replace(/[~|]/g, ' ') + '~' + l.tz + '~' + (l.lat !== null ? l.lat.toFixed(3) : '') + '~' + (l.lon !== null ? l.lon.toFixed(3) : ''); }).join('|'));
         q.set('s', cfg.site); q.set('w', cfg.from + '-' + cfg.to); q.set('e', cfg.weekend ? '1' : '0');
+        if (cfg.day) { q.set('d', cfg.day.y + '-' + pad(cfg.day.m) + '-' + pad(cfg.day.d)); }   /* the day shown too */
         S.copy(location.origin + location.pathname + '?' + q.toString() + '#planner', 'Link copied.');
     });
     $('printBtn').addEventListener('click', function () { window.print(); });
@@ -640,8 +642,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js" defer></script>
-<script src="site.js" defer></script>
+<script src="calculators.js?v=45a4a8761b" defer></script>
+<script src="site.js?v=45a4a8761b" defer></script>
 
 </body>
 </html>

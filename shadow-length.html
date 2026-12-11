@@ -34,7 +34,7 @@
     <link rel="home" href="index.html">
 
     <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/shadow-length.html#app", "name": "Shadow Length", "url": "https://www.sunrisesomewhere.com/shadow-length.html", "description": "Shadow length and direction for any height, place and time, with the path of the shadow tip, noon shadows through the year and height from a shadow.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-10", "dateModified": "2026-12-10", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Shadow Length", "item": "https://www.sunrisesomewhere.com/shadow-length.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/shadow-length.html#app", "name": "Shadow Length", "url": "https://www.sunrisesomewhere.com/shadow-length.html", "description": "Shadow length and direction for any height, place and time, with the path of the shadow tip, noon shadows through the year and height from a shadow.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-10", "dateModified": "2026-12-11", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Shadow Length", "item": "https://www.sunrisesomewhere.com/shadow-length.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
     </script>
 
     <script>
@@ -51,8 +51,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="sky.css">
+    <link rel="stylesheet" href="site.css?v=45a4a8761b">
+    <link rel="stylesheet" href="sky.css?v=45a4a8761b">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -77,7 +77,8 @@
     <p class="sidebar-heading mb-2">Table of Contents</p>
     <div class="toc">
         <a href="#shadow-length">Shadow Length</a>
-        <a href="#place">Location and Date</a>
+        <a href="#place">Settings</a>
+        <a href="#object">Your Object</a>
         <a href="#day">Through the Day</a>
         <a href="#year">Through the Year</a>
         <a href="#measure">Height From a Shadow</a>
@@ -104,16 +105,6 @@
                 <a href="#place" class="small d-print-none" id="changePlace">Change</a>
             </div>
             <dl class="sm-facts sm-4" id="facts"></dl>
-            <div class="d-flex flex-wrap align-items-end column-gap-3 row-gap-2 mb-3 d-print-none">
-                <div>
-                    <label for="shHeight" class="form-label small mb-1">Height of the object</label>
-                    <div class="input-group sh-input"><input type="number" class="form-control" id="shHeight" min="0.01" max="3300" step="0.01" inputmode="decimal" value="1.8"><span class="input-group-text unit-word">m</span></div>
-                </div>
-                <div class="btn-group" role="group" aria-label="Units">
-                    <input type="radio" class="btn-check" name="units" id="unitM" value="m" autocomplete="off"><label class="btn btn-outline-secondary" for="unitM">Metres</label>
-                    <input type="radio" class="btn-check" name="units" id="unitFt" value="ft" autocomplete="off"><label class="btn btn-outline-secondary" for="unitFt">Feet and inches</label>
-                </div>
-            </div>
             <p class="fs-5 fw-semibold mb-1" id="skyTime" aria-live="polite"></p>
             <p class="small text-body-secondary mb-2" id="skyPos"></p>
             <div class="d-flex flex-wrap align-items-center column-gap-3 row-gap-2 mb-2 sm-scrub d-print-none">
@@ -158,9 +149,8 @@
 
     <form id="calcForm" autocomplete="off" novalidate>
     <section id="place" class="d-print-none">
-        <h2 class="border-top pt-4 mt-5">Location and Date</h2>
+        <h2 class="border-top pt-4 mt-5">Settings</h2>
 
-        <h3 class="h5 calc-group">Location</h3>
         <div class="calc-row">
             <label for="placeInput">Location<span class="calc-hint" id="placeHint">City or town</span></label>
             <div class="d-flex flex-wrap gap-2 sm-place-row">
@@ -173,7 +163,6 @@
             </div>
         </div>
 
-        <h3 class="h5 calc-group">Date and Time</h3>
         <div class="calc-row">
             <label for="date">Date<span class="calc-hint" id="dateHint"></span></label>
             <div class="input-group">
@@ -187,7 +176,6 @@
             <label for="time">Time<span class="calc-hint">Moves the chart</span></label>
             <input type="time" class="form-control" id="time" step="60">
         </div>
-        <h3 class="h5 calc-group">Display</h3>
         <div class="calc-row">
             <span class="calc-label" id="clockLabel">Clock</span>
             <div class="btn-group" role="group" aria-labelledby="clockLabel">
@@ -199,6 +187,21 @@
         </div>
     </section>
     </form>
+
+    <section id="object">
+        <h2 class="border-top pt-4 mt-5">Your Object</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitM" value="m" autocomplete="off"><label class="btn btn-outline-secondary" for="unitM">Metres</label>
+                <input type="radio" class="btn-check" name="units" id="unitFt" value="ft" autocomplete="off"><label class="btn btn-outline-secondary" for="unitFt">Feet and inches</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="shHeight">Height of the object<span class="calc-hint">A person, a pole, a tree or a building</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="shHeight" min="0.01" max="3300" step="0.01" inputmode="decimal" value="1.8"><span class="input-group-text unit-word">m</span></div>
+        </div>
+    </section>
 
     <section id="day">
         <h2 class="border-top pt-4 mt-5">Through the Day</h2>
@@ -271,7 +274,7 @@
     </div>
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
-        Published <time datetime="2026-12-10">10 December 2026</time><br>
+        Published <time datetime="2026-12-10">10 December 2026</time>. Updated <time datetime="2026-12-11">11 December 2026</time><br>
         Calculations: Astronomy Engine by Don Cross (MIT licence), within about a minute. Shadows are for level ground. Sun heights allow for refraction at sea level.<br>
         City data: Natural Earth (public domain).<br>
         &copy; 2026 Sunrise Somewhere. All rights reserved.
@@ -289,10 +292,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js" defer></script>
+<script src="city-top.js?v=45a4a8761b" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js" defer></script>
+<script src="sky-core.js?v=45a4a8761b" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Shadow Length: how long a shadow is at any time and place, which way it points, the path of its tip through the day, and noon shadows through the year.
@@ -593,8 +596,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js" defer></script>
-<script src="site.js" defer></script>
+<script src="calculators.js?v=45a4a8761b" defer></script>
+<script src="site.js?v=45a4a8761b" defer></script>
 
 </body>
 </html>

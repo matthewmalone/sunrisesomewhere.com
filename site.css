@@ -307,14 +307,14 @@ section[id] { scroll-margin-top: 1rem; }
     main .sm-more-btn, #cvUse, #plannerBtn { width: 100%; }
     main .d-flex > .form-select { flex: 1 1 0; min-width: 0; }
     main .form-select.w-auto:not(.d-flex > *) { width: 100% !important; }
-    main .input-group:not(.sm-db-date) { width: 100% !important; max-width: none !important; }
+    main .input-group { width: 100% !important; max-width: none !important; }
     main .input-group.w-auto { width: 100% !important; }
     main .sm-place-row > #geoBtn { flex: 1 1 100%; }
     main .d-flex.flex-wrap > div:not(.btn-group):not(.dropdown):has(.input-group, .form-select, .form-control, .btn-group),
     main .d-flex.flex-wrap > .d-flex:not(.btn-group) { flex: 1 1 100%; min-width: 0; }
     main .d-flex.flex-wrap > .form-control { flex: 1 1 calc(50% - 0.5rem); max-width: none; min-width: 0; }
     main .input-group > .form-control, main .input-group > .form-select { flex: 1 1 auto !important; }
-    #yearPrev, #yearNext { flex: 1 1 0; }
+    main .d-flex > #yearPrev, main .d-flex > #yearNext { flex: 1 1 0; }   /* the week number year row; in a year box the year itself takes the room */
     main .d-flex.flex-wrap.justify-content-between > .btn-group,
     main .d-flex.flex-wrap > .btn-group.order-sm-last,
     main .d-flex.flex-wrap > .btn-group:has(#fullBtn) { flex: 1 1 100%; }
@@ -329,3 +329,12 @@ section[id] { scroll-margin-top: 1rem; }
 .chapter-menu a .ss-ico, #calcIndex .ss-ico { margin-right: 0.5rem; }
 
 #calcIndex .chapter-index .small { line-height: 1.35; }
+
+/* ── Related pages at the foot of every page, the meeting planner included ── */
+.sm-related li { display: flex; flex-wrap: wrap; column-gap: 0.6rem; padding: 0.3rem 0; border-bottom: 1px solid var(--bs-border-color-translucent); }
+.sm-related li span { color: var(--bs-secondary-color); }
+
+/* ── The day box at the top of each result: full width on phones and small tablets ── */
+@media (max-width: 767.98px) {
+    main .sm-datebar > .sm-db-date { flex: 1 1 100%; max-width: none; width: 100%; }
+}

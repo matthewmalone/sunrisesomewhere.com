@@ -34,7 +34,7 @@
     <link rel="home" href="index.html">
 
     <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/time-zone-converter.html#app", "name": "Time Zone Converter", "url": "https://www.sunrisesomewhere.com/time-zone-converter.html", "description": "Convert a time in one city to time zones around the world, with daylight saving, and find a meeting hour that falls in working hours for everyone.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-10", "dateModified": "2026-12-10", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Time Zone Converter", "item": "https://www.sunrisesomewhere.com/time-zone-converter.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/time-zone-converter.html#app", "name": "Time Zone Converter", "url": "https://www.sunrisesomewhere.com/time-zone-converter.html", "description": "Convert a time in one city to time zones around the world, with daylight saving, and find a meeting hour that falls in working hours for everyone.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-10", "dateModified": "2026-12-11", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Time Zone Converter", "item": "https://www.sunrisesomewhere.com/time-zone-converter.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
     </script>
 
     <script>
@@ -51,8 +51,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="sky.css">
+    <link rel="stylesheet" href="site.css?v=45a4a8761b">
+    <link rel="stylesheet" href="sky.css?v=45a4a8761b">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -77,8 +77,8 @@
     <p class="sidebar-heading mb-2">Table of Contents</p>
     <div class="toc">
         <a href="#time-zone-converter">Time Zone Converter</a>
-        <a href="#place">Location and Date</a>
-        <a href="#planner">Planner</a>
+        <a href="#place">Settings</a>
+        <a href="#planner">Times Side by Side</a>
         <a href="#how">How It Works</a>
         <a href="#share">Share</a>
         <a href="#related">Related</a>
@@ -91,7 +91,7 @@
 
     <section id="time-zone-converter">
         <h1 class="mb-3">Time Zone Converter</h1>
-        <p>Convert a time in one city to time zones around the world, with daylight saving. Use the planner to find a meeting hour that suits everyone.</p>
+        <p>Convert a time in one city to time zones around the world, with daylight saving. Compare the times side by side to find a meeting hour that suits everyone.</p>
         <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
 
         <div class="sm-plate sm-stage" id="skyStage">
@@ -135,9 +135,8 @@
 
     <form id="calcForm" autocomplete="off" novalidate>
     <section id="place" class="d-print-none">
-        <h2 class="border-top pt-4 mt-5">Location and Date</h2>
+        <h2 class="border-top pt-4 mt-5">Settings</h2>
 
-        <h3 class="h5 calc-group">Location</h3>
         <div class="calc-row">
             <label for="placeInput">Location<span class="calc-hint" id="placeHint">City or town</span></label>
             <div class="d-flex flex-wrap gap-2 sm-place-row">
@@ -150,7 +149,6 @@
             </div>
         </div>
 
-        <h3 class="h5 calc-group">Date and Time</h3>
         <div class="calc-row">
             <label for="date">Date<span class="calc-hint" id="dateHint"></span></label>
             <div class="input-group">
@@ -164,7 +162,6 @@
             <label for="time">Time<span class="calc-hint">Moves the chart</span></label>
             <input type="time" class="form-control" id="time" step="60">
         </div>
-        <h3 class="h5 calc-group">Display</h3>
         <div class="calc-row">
             <span class="calc-label" id="clockLabel">Clock</span>
             <div class="btn-group" role="group" aria-labelledby="clockLabel">
@@ -178,7 +175,7 @@
     </form>
 
     <section id="planner">
-        <h2 class="border-top pt-4 mt-5">Planner</h2>
+        <h2 class="border-top pt-4 mt-5">Times Side by Side</h2>
         <p class="mb-3">Local times across the day in each place. A solid line marks midnight. Select an hour to choose it.</p>
         <div class="table-responsive" id="gridWrap" tabindex="0" role="region" aria-label="Meeting time grid">
             <table class="table table-bordered table-sm mb-0 mp-grid" id="tzGrid"></table>
@@ -193,9 +190,9 @@
     <section id="how">
         <h2 class="border-top pt-4 mt-5">How It Works</h2>
         <ul class="mb-0">
-            <li>The first place is where the time is set. Change it with Change, or with the date and time under Location and Date.</li>
+            <li>The first place is where the time is set. Change it with Change, or with the date and time under Settings.</li>
             <li>Each place shows its own local time from the time zone database that phones and computers use, with daylight saving.</li>
-            <li>The planner shows each hour of the chosen day in the first place, and what time that is everywhere else. Green hours are 9 am to 5 pm on the local clock.</li>
+            <li>Times Side by Side shows each hour of the chosen day in the first place, and what time that is everywhere else. Green hours are 9 am to 5 pm on the local clock.</li>
             <li>Some places are 30 or 45 minutes off the whole hour, such as India, Nepal and parts of Australia.</li>
             <li>Daylight saving starts and ends on different dates around the world, so the gap between two places can change during the year.</li>
         </ul>
@@ -229,7 +226,7 @@
     </div>
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
-        Published <time datetime="2026-12-10">10 December 2026</time><br>
+        Published <time datetime="2026-12-10">10 December 2026</time>. Updated <time datetime="2026-12-11">11 December 2026</time><br>
         Clock times use your browser's time zone rules. City data: Natural Earth (public domain).<br>
         &copy; 2026 Sunrise Somewhere. All rights reserved.
     </footer>
@@ -246,10 +243,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js" defer></script>
+<script src="city-top.js?v=45a4a8761b" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js" defer></script>
+<script src="sky-core.js?v=45a4a8761b" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Time Zone Converter: a time in one place shown in other places, with an hour-by-hour planner for meetings. Shared code: sky-core.js. */
@@ -360,8 +357,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js" defer></script>
-<script src="site.js" defer></script>
+<script src="calculators.js?v=45a4a8761b" defer></script>
+<script src="site.js?v=45a4a8761b" defer></script>
 
 </body>
 </html>

@@ -34,7 +34,7 @@
     <link rel="home" href="index.html">
 
     <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/jet-lag-planner.html#app", "name": "Jet Lag Planner", "url": "https://www.sunrisesomewhere.com/jet-lag-planner.html", "description": "Plan for jet lag before and after a flight, with stopovers. A day-by-day guide to sleep and bright light, with sunrise and sunset each day.", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-09", "dateModified": "2026-12-10", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Jet Lag Planner", "item": "https://www.sunrisesomewhere.com/jet-lag-planner.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/jet-lag-planner.html#app", "name": "Jet Lag Planner", "url": "https://www.sunrisesomewhere.com/jet-lag-planner.html", "description": "Plan for jet lag before and after a flight, with stopovers. A day-by-day guide to sleep and bright light, with sunrise and sunset each day.", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-09", "dateModified": "2026-12-11", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Jet Lag Planner", "item": "https://www.sunrisesomewhere.com/jet-lag-planner.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
     </script>
 
     <script>
@@ -51,8 +51,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="sky.css">
+    <link rel="stylesheet" href="site.css?v=45a4a8761b">
+    <link rel="stylesheet" href="sky.css?v=45a4a8761b">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -211,8 +211,8 @@
         <h2 class="border-top pt-4 mt-5">Share</h2>
         <div class="d-flex flex-wrap gap-2 my-3">
             <button type="button" class="btn btn-primary" id="copyLink" data-host-only>Copy link</button>
-            <button type="button" class="btn btn-outline-primary" id="icsBtn">Plan to calendar (.ics)</button>
-            <button type="button" class="btn btn-outline-secondary" id="printBtn" data-host-only>Print</button>
+            <button type="button" class="btn btn-outline-primary" id="icsBtn">Add plan to calendar (.ics)</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn" data-host-only>Print</button>
         </div>
         <p class="small text-body-secondary mb-0" id="shareNote">The calendar file adds each light and sleep block as an event.</p>
     </section>
@@ -220,7 +220,7 @@
     <section id="related" class="d-print-none">
         <h2 class="border-top pt-4 mt-5">Related</h2>
         <ul class="list-unstyled mb-0 sm-related">
-            <li><a href="time-zone-converter.html">Time Zone Converter</a><span class="text-body-secondary">Convert a time to cities worldwide, with an hour-by-hour meeting planner.</span></li>
+            <li><a href="time-zone-converter.html">Time Zone Converter</a><span class="text-body-secondary">Convert a time to cities worldwide, with the times side by side, hour by hour.</span></li>
             <li><a href="world-meeting-planner.html">World Meeting Planner</a><span class="text-body-secondary">Find a meeting time across time zones, with a world map of day and night.</span></li>
             <li><a href="sunrise-and-sunset.html">Sunrise and Sunset</a><span class="text-body-secondary">Sunrise, sunset, twilight and day length for any place and date.</span></li>
             <li><a href="daylight-saving-dates.html">Daylight Saving Dates</a><span class="text-body-secondary">Every country's daylight saving clock changes this year in one table.</span></li>
@@ -236,7 +236,7 @@
     </div>
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
-        Published <time datetime="2026-12-09">9 December 2026</time>. Updated <time datetime="2026-12-10">10 December 2026</time><br>
+        Published <time datetime="2026-12-09">9 December 2026</time>. Updated <time datetime="2026-12-11">11 December 2026</time><br>
         Based on published advice on light and the body clock. General guidance, not medical advice. City data: Natural Earth (public domain).<br>
         &copy; 2026 Sunrise Somewhere. All rights reserved.
     </footer>
@@ -253,9 +253,9 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js" defer></script>
+<script src="city-top.js?v=45a4a8761b" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js" defer></script>
+<script src="sky-core.js?v=45a4a8761b" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Jet Lag Planner. The body clock is followed as a time zone of its own. It moves toward the new zone about an hour
@@ -554,6 +554,7 @@ document.addEventListener('DOMContentLoaded', function () {
         q.set('f', trip.fh + ':' + trip.fm);
         q.set('s', trip.bed + '-' + trip.wake);
         if (trip.stop) { q.set('v', [trip.stop.name, trip.stop.tz, trip.stop.lat, trip.stop.lon, trip.f1h, trip.f1m, trip.lh, trip.lm].join('~')); }
+        q.set('e', String(trip.pre)); q.set('c', state.h12 ? '12' : '24');   /* the early start and the clock too */
         S.copy(location.origin + location.pathname + '?' + q.toString(), 'Link copied.');
     });
     $('printBtn').addEventListener('click', function () { window.print(); });
@@ -593,6 +594,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (S.validZone(fa[1]) && S.validZone(fb[1])) {
                     trip.from = { name: fa[0], sub: '', tz: fa[1], lat: +fa[2], lon: +fa[3] }; trip.to = { name: fb[0], sub: '', tz: fb[1], lat: +fb[2], lon: +fb[3] };
                     trip.dep = Date.parse(q.get('d')) || trip.dep; trip.fh = +ff[0] || 0; trip.fm = +ff[1] || 0; trip.bed = +fs[0]; trip.wake = +fs[1];
+                    if (/^[0-3]$/.test(q.get('e') || '')) { trip.pre = +q.get('e'); }
+                    if (q.get('c') === '12' || q.get('c') === '24') { state.h12 = q.get('c') === '12'; $('clock12').checked = state.h12; $('clock24').checked = !state.h12; }
                     var fv = (q.get('v') || '').split('~');
                     if (fv.length === 8 && S.validZone(fv[1]) && isFinite(+fv[2]) && isFinite(+fv[3])) {
                         trip.stop = { name: fv[0].slice(0, 60), sub: '', tz: fv[1], lat: +fv[2], lon: +fv[3] };
@@ -611,8 +614,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js" defer></script>
-<script src="site.js" defer></script>
+<script src="calculators.js?v=45a4a8761b" defer></script>
+<script src="site.js?v=45a4a8761b" defer></script>
 
 </body>
 </html>

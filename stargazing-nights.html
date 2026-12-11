@@ -34,7 +34,7 @@
     <link rel="home" href="index.html">
 
     <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/stargazing-nights.html#app", "name": "Stargazing Nights", "url": "https://www.sunrisesomewhere.com/stargazing-nights.html", "description": "A dark sky calendar for any place, with the hours of full darkness and no moon each night, the best nights to stargaze and when the Milky Way centre is up.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-10", "dateModified": "2026-12-10", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Stargazing Nights", "item": "https://www.sunrisesomewhere.com/stargazing-nights.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/stargazing-nights.html#app", "name": "Stargazing Nights", "url": "https://www.sunrisesomewhere.com/stargazing-nights.html", "description": "A dark sky calendar for any place, with the hours of full darkness and no moon each night, the best nights to stargaze and when the Milky Way centre is up.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-10", "dateModified": "2026-12-11", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Stargazing Nights", "item": "https://www.sunrisesomewhere.com/stargazing-nights.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
     </script>
 
     <script>
@@ -51,8 +51,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="sky.css">
+    <link rel="stylesheet" href="site.css?v=45a4a8761b">
+    <link rel="stylesheet" href="sky.css?v=45a4a8761b">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -77,7 +77,7 @@
     <p class="sidebar-heading mb-2">Table of Contents</p>
     <div class="toc">
         <a href="#stargazing-nights">Stargazing Nights</a>
-        <a href="#place">Location and Date</a>
+        <a href="#place">Settings</a>
         <a href="#best">Best Nights Ahead</a>
         <a href="#how">How It Works</a>
         <a href="#share">Share</a>
@@ -128,9 +128,8 @@
 
     <form id="calcForm" autocomplete="off" novalidate>
     <section id="place" class="d-print-none">
-        <h2 class="border-top pt-4 mt-5">Location and Date</h2>
+        <h2 class="border-top pt-4 mt-5">Settings</h2>
 
-        <h3 class="h5 calc-group">Location</h3>
         <div class="calc-row">
             <label for="placeInput">Location<span class="calc-hint" id="placeHint">City or town</span></label>
             <div class="d-flex flex-wrap gap-2 sm-place-row">
@@ -143,7 +142,6 @@
             </div>
         </div>
 
-        <h3 class="h5 calc-group">Date</h3>
         <div class="calc-row">
             <label for="date">Night of<span class="calc-hint" id="dateHint"></span></label>
             <div class="input-group">
@@ -153,7 +151,6 @@
                 <button type="button" class="btn btn-outline-secondary" id="todayBtn">Today</button>
             </div>
         </div>
-        <h3 class="h5 calc-group">Display</h3>
         <div class="calc-row">
             <span class="calc-label" id="clockLabel">Clock</span>
             <div class="btn-group" role="group" aria-labelledby="clockLabel">
@@ -213,7 +210,7 @@
     </div>
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
-        Published <time datetime="2026-12-10">10 December 2026</time><br>
+        Published <time datetime="2026-12-10">10 December 2026</time>. Updated <time datetime="2026-12-11">11 December 2026</time><br>
         Calculations: Astronomy Engine by Don Cross (MIT licence), within about a minute. Darkness and moon times allow for refraction at sea level. Clouds and light from towns are not included.<br>
         City data: Natural Earth (public domain).<br>
         &copy; 2026 Sunrise Somewhere. All rights reserved.
@@ -231,10 +228,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js" defer></script>
+<script src="city-top.js?v=45a4a8761b" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js" defer></script>
+<script src="sky-core.js?v=45a4a8761b" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Stargazing Nights: a dark sky calendar. For each night, the hours of full darkness with no moon, the Milky Way centre, and the best nights ahead.
@@ -499,8 +496,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js" defer></script>
-<script src="site.js" defer></script>
+<script src="calculators.js?v=45a4a8761b" defer></script>
+<script src="site.js?v=45a4a8761b" defer></script>
 
 </body>
 </html>

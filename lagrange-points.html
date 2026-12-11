@@ -34,7 +34,7 @@
     <link rel="home" href="index.html">
 
     <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/lagrange-points.html#app", "name": "Lagrange Points", "url": "https://www.sunrisesomewhere.com/lagrange-points.html", "description": "Where the five Lagrange points of the Sun and Earth and of the Earth and Moon are on any date, how far away, and the spacecraft that use them.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-10", "dateModified": "2026-12-10", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Lagrange Points", "item": "https://www.sunrisesomewhere.com/lagrange-points.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/lagrange-points.html#app", "name": "Lagrange Points", "url": "https://www.sunrisesomewhere.com/lagrange-points.html", "description": "Where the five Lagrange points of the Sun and Earth and of the Earth and Moon are on any date, how far away, and the spacecraft that use them.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-10", "dateModified": "2026-12-11", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Lagrange Points", "item": "https://www.sunrisesomewhere.com/lagrange-points.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
     </script>
 
     <script>
@@ -51,8 +51,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="sky.css">
+    <link rel="stylesheet" href="site.css?v=45a4a8761b">
+    <link rel="stylesheet" href="sky.css?v=45a4a8761b">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -77,7 +77,7 @@
     <p class="sidebar-heading mb-2">Table of Contents</p>
     <div class="toc">
         <a href="#lagrange-points">Lagrange Points</a>
-        <a href="#place">Location and Date</a>
+        <a href="#place">Settings</a>
         <a href="#sun-earth">Sun and Earth Points</a>
         <a href="#earth-moon">Earth and Moon Points</a>
         <a href="#trojans">Other Planets</a>
@@ -150,9 +150,8 @@
 
     <form id="calcForm" autocomplete="off" novalidate>
     <section id="place" class="d-print-none">
-        <h2 class="border-top pt-4 mt-5">Location and Date</h2>
+        <h2 class="border-top pt-4 mt-5">Settings</h2>
 
-        <h3 class="h5 calc-group">Location</h3>
         <div class="calc-row">
             <label for="placeInput">Location<span class="calc-hint" id="placeHint">City or town</span></label>
             <div class="d-flex flex-wrap gap-2 sm-place-row">
@@ -165,7 +164,6 @@
             </div>
         </div>
 
-        <h3 class="h5 calc-group">Date and Time</h3>
         <div class="calc-row">
             <label for="date">Date<span class="calc-hint" id="dateHint"></span></label>
             <div class="input-group">
@@ -179,7 +177,6 @@
             <label for="time">Time<span class="calc-hint">Moves the chart</span></label>
             <input type="time" class="form-control" id="time" step="60">
         </div>
-        <h3 class="h5 calc-group">Display</h3>
         <div class="calc-row">
             <span class="calc-label" id="clockLabel">Clock</span>
             <div class="btn-group" role="group" aria-labelledby="clockLabel">
@@ -240,9 +237,11 @@
 
     <section id="how">
         <h2 class="border-top pt-4 mt-5">How It Works</h2>
-        <p>At each Lagrange point the pull of the two bodies and the swing of the orbit balance. A spacecraft there circles at the same rate as the smaller body, so it stays in the same place beside it.</p>
-        <p>L1, L2 and L3 lie on the line through the two bodies. Like a ball on a hilltop, a spacecraft there drifts away unless it fires its thrusters now and then. Most fly large halo orbits around the point.</p>
-        <p>L4 and L5 sit 60&deg; ahead of and behind the smaller body. They are like a ball in a bowl, so dust and asteroids collect there and stay.</p>
+        <ul class="mb-0">
+            <li>At each Lagrange point the pull of the two bodies and the swing of the orbit balance. A spacecraft there circles at the same rate as the smaller body, so it stays in the same place beside it.</li>
+            <li>L1, L2 and L3 lie on the line through the two bodies. Like a ball on a hilltop, a spacecraft there drifts away unless it fires its thrusters now and then. Most fly large halo orbits around the point.</li>
+            <li>L4 and L5 sit 60&deg; ahead of and behind the smaller body. They are like a ball in a bowl, so dust and asteroids collect there and stay.</li>
+        </ul>
         <figure class="jm-fig lg-hill my-3">
             <svg viewBox="0 0 640 196" width="640" height="196" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="L1, L2 and L3 are like a ball on a hilltop, which rolls off. L4 and L5 are like a ball in a bowl, which rolls back.">
                 <defs><marker id="lgHillArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="lag-arr"/></marker></defs>
@@ -261,8 +260,10 @@
                 <text x="480" y="188" text-anchor="middle" class="lag-t lag-dim">Rolls back, so dust and asteroids gather</text>
             </svg>
         </figure>
-        <p>L1 gives an unbroken view of the Sun and about an hour's warning of solar storms. At L2 the Sun, Earth and Moon are all on one side, so one sunshield keeps a telescope cold.</p>
-        <p class="mb-0">Leonhard Euler found the three points on the line in 1767. Joseph-Louis Lagrange found all five in 1772.</p>
+        <ul class="mb-0">
+            <li>L1 gives an unbroken view of the Sun and about an hour's warning of solar storms. At L2 the Sun, Earth and Moon are all on one side, so one sunshield keeps a telescope cold.</li>
+            <li>Leonhard Euler found the three points on the line in 1767. Joseph-Louis Lagrange found all five in 1772.</li>
+        </ul>
     </section>
 
     <section id="share" class="d-print-none">
@@ -293,7 +294,7 @@
     </div>
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
-        Published <time datetime="2026-12-10">10 December 2026</time><br>
+        Published <time datetime="2026-12-10">10 December 2026</time>. Updated <time datetime="2026-12-11">11 December 2026</time><br>
         Calculations: Astronomy Engine by Don Cross (MIT licence), within about a minute. Lagrange points from Astronomy Engine. Spacecraft lists are as at December 2026.<br>
         City data: Natural Earth (public domain).<br>
         &copy; 2026 Sunrise Somewhere. All rights reserved.
@@ -311,10 +312,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js" defer></script>
+<script src="city-top.js?v=45a4a8761b" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js" defer></script>
+<script src="sky-core.js?v=45a4a8761b" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Lagrange Points: the five points of the Sun and Earth, of the Earth and Moon, and the L4 and L5 points of other planets, on any date.
@@ -542,8 +543,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js" defer></script>
-<script src="site.js" defer></script>
+<script src="calculators.js?v=45a4a8761b" defer></script>
+<script src="site.js?v=45a4a8761b" defer></script>
 
 </body>
 </html>

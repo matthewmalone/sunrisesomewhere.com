@@ -34,7 +34,7 @@
     <link rel="home" href="index.html">
 
     <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/star-chart.html#app", "name": "Star Chart", "url": "https://www.sunrisesomewhere.com/star-chart.html", "description": "A printable star chart of the night sky for any place, date and time, with the planets, the moon, bright stars and constellation figures.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-10", "dateModified": "2026-12-10", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Star Chart", "item": "https://www.sunrisesomewhere.com/star-chart.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/star-chart.html#app", "name": "Star Chart", "url": "https://www.sunrisesomewhere.com/star-chart.html", "description": "A printable star chart of the night sky for any place, date and time, with the planets, the moon, bright stars and constellation figures.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-10", "dateModified": "2026-12-11", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Star Chart", "item": "https://www.sunrisesomewhere.com/star-chart.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
     </script>
 
     <script>
@@ -51,8 +51,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="sky.css">
+    <link rel="stylesheet" href="site.css?v=45a4a8761b">
+    <link rel="stylesheet" href="sky.css?v=45a4a8761b">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -77,7 +77,7 @@
     <p class="sidebar-heading mb-2">Table of Contents</p>
     <div class="toc">
         <a href="#star-chart">Star Chart</a>
-        <a href="#place">Location and Date</a>
+        <a href="#place">Settings</a>
         <a href="#bright">Bright Stars Tonight</a>
         <a href="#how">How It Works</a>
         <a href="#share">Share</a>
@@ -109,17 +109,11 @@
                     <button type="button" class="btn btn-outline-secondary" id="nowBtn">Now</button>
                     <button type="button" class="btn btn-outline-primary" id="playBtn">Play</button>
                 </div>
-                <div class="btn-group" role="group" aria-label="Quick times">
-                    <button type="button" class="btn btn-outline-secondary" data-at="21">9 pm</button>
-                    <button type="button" class="btn btn-outline-secondary" data-at="24">Midnight</button>
-                    <button type="button" class="btn btn-outline-secondary" data-at="28">4 am</button>
-                </div>
                 <div class="btn-group" role="group" aria-label="Move the time">
                     <button type="button" class="btn btn-outline-secondary" data-step="-1" aria-label="One hour earlier">&minus;1 h</button>
                     <button type="button" class="btn btn-outline-secondary" data-step="1" aria-label="One hour later">+1 h</button>
                 </div>
-                <div class="btn-group ms-sm-auto" role="group" aria-label="Chart view">
-                    <button type="button" class="btn btn-outline-secondary" id="nightBtn" aria-pressed="false">Night vision</button>
+                <div class="btn-group" role="group" aria-label="Chart view">
                     <button type="button" class="btn btn-outline-secondary" id="fullBtn" aria-pressed="false">Full screen</button>
                     <button type="button" class="btn btn-outline-secondary" id="starImgBtn">Save image</button>
                 </div>
@@ -147,9 +141,8 @@
 
     <form id="calcForm" autocomplete="off" novalidate>
     <section id="place" class="d-print-none">
-        <h2 class="border-top pt-4 mt-5">Location and Date</h2>
+        <h2 class="border-top pt-4 mt-5">Settings</h2>
 
-        <h3 class="h5 calc-group">Location</h3>
         <div class="calc-row">
             <label for="placeInput">Location<span class="calc-hint" id="placeHint">City or town</span></label>
             <div class="d-flex flex-wrap gap-2 sm-place-row">
@@ -162,7 +155,6 @@
             </div>
         </div>
 
-        <h3 class="h5 calc-group">Date and Time</h3>
         <div class="calc-row">
             <label for="date">Date<span class="calc-hint" id="dateHint"></span></label>
             <div class="input-group">
@@ -176,7 +168,6 @@
             <label for="time">Time<span class="calc-hint">Moves the chart</span></label>
             <input type="time" class="form-control" id="time" step="60">
         </div>
-        <h3 class="h5 calc-group">Display</h3>
         <div class="calc-row">
             <span class="calc-label" id="clockLabel">Clock</span>
             <div class="btn-group" role="group" aria-labelledby="clockLabel">
@@ -200,10 +191,11 @@
 
     <section id="how">
         <h2 class="border-top pt-4 mt-5">How It Works</h2>
-        <p>Hold the chart overhead with N towards north. The centre is straight overhead and the edge is the horizon, so east is on the left. Dashed rings are 30&deg; and 60&deg; up. The orange dashes are the path of the sun and planets.</p>
-        <p>Stars are shown to magnitude 5, which is about what you can see from a dark suburb. Planets are drawn in colour and the moon in grey.</p>
-        <p>Night vision shows the page in red on black. Red light keeps your eyes used to the dark, so faint stars stay visible after you look at the screen.</p>
-        <p class="mb-0">The shaded band is the Milky Way, our own galaxy seen from inside. It is brightest towards Sagittarius and Scorpius, where its centre lies. It needs a dark sky away from city lights.</p>
+        <ul class="mb-0">
+            <li>Hold the chart overhead with N towards north. The centre is straight overhead and the edge is the horizon, so east is on the left. Dashed rings are 30&deg; and 60&deg; up. The orange dashes are the path of the sun and planets.</li>
+            <li>Stars are shown to magnitude 5, which is about what you can see from a dark suburb. Planets are drawn in colour and the moon in grey.</li>
+            <li>The shaded band is the Milky Way, our own galaxy seen from inside. It is brightest towards Sagittarius and Scorpius, where its centre lies. It needs a dark sky away from city lights.</li>
+        </ul>
     </section>
 
     <section id="share" class="d-print-none">
@@ -233,7 +225,7 @@
     </div>
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
-        Published <time datetime="2026-12-10">10 December 2026</time><br>
+        Published <time datetime="2026-12-10">10 December 2026</time>. Updated <time datetime="2026-12-11">11 December 2026</time><br>
         Calculations: Astronomy Engine by Don Cross (MIT licence), within about a minute. Star positions: Yale Bright Star Catalogue. Star chart data: d3-celestial by Olaf Frohn (BSD licence).<br>
         City data: Natural Earth (public domain).<br>
         &copy; 2026 Sunrise Somewhere. All rights reserved.
@@ -251,12 +243,11 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js" defer></script>
+<script src="city-top.js?v=45a4a8761b" defer></script>
 <script src="astronomy.min.js" defer></script>
-<script src="starchart-data.js" defer></script>
-<script src="jspdf.min.js" defer></script>
+<script src="starchart-data.js?v=45a4a8761b" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js" defer></script>
+<script src="sky-core.js?v=45a4a8761b" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Star Chart: the whole sky for a place, date and time, drawn for paper. Shared code: sky-core.js. */
@@ -403,10 +394,9 @@ document.addEventListener('DOMContentLoaded', function () {
         box.style.height = H + 'px';
         var c = S.prep($('starCanvas'), W, H), p = P(state.t), sun = S.pos('Sun', state.t);
         drawStarChart(c, W, H, state.t, mode);
-        if (document.documentElement.classList.contains('ss-red')) { redChart($('starCanvas')); }
         $('skyTime').textContent = S.fDayLong(p) + ', ' + S.fTime(p) + ' ' + S.zoneAbbr(state.t);
         syncSlider();
-        $('starNote').textContent = sun.alt > -6 ? 'The sun is ' + (sun.alt > 0 ? 'up' : 'just below the horizon') + ' at this time, so only the brightest planets would show. Try 9 pm or midnight.' : sun.alt > -18 ? 'Twilight. The brighter stars and planets are out.' : 'Full dark. Change the time with the buttons or the time box below.';
+        $('starNote').textContent = sun.alt > -6 ? 'The sun is ' + (sun.alt > 0 ? 'up' : 'just below the horizon') + ' at this time, so only the brightest planets would show. Try a time after dark.' : sun.alt > -18 ? 'Twilight. The brighter stars and planets are out.' : 'Full dark. Change the time with the buttons or the time box below.';
         var mn = S.moonNow(state.t), mp = S.pos('Moon', state.t), up = ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'].filter(function (b) { return S.pos(b, state.t).alt > 0; });
         var core = A.Horizon(S.AT(state.t), S.obs(), 17.761, -29.008, 'normal').altitude;
         $('facts').innerHTML = [
@@ -427,16 +417,14 @@ document.addEventListener('DOMContentLoaded', function () {
         var p = P(state.t);
         chartImage(1800).toBlob(function (b) { S.saveFile(b, S.stem() + '-star-chart-' + p.y + '-' + pad(p.m) + '-' + pad(p.d) + '-' + pad(p.h) + pad(p.mi) + '.png', 'image/png', 'Star chart saved.'); }, 'image/png');
     });
-    $('starPdfBtn').addEventListener('click', function () {      /* the chart on an A4 page, ready to print */
+    $('starPdfBtn').addEventListener('click', function () { S.loadPdf().then(starPdf, S.pdfFail); });
+    function starPdf() {                                          /* the chart on an A4 page, ready to print */
         var J = window.jspdf && window.jspdf.jsPDF;
         if (!J) { S.toast('The PDF library did not load. Reload the page to try again.'); return; }
         var p = P(state.t), doc = new J({ orientation: 'portrait', unit: 'mm', format: 'a4', compress: true }), w = 186;
         doc.addImage(chartImage(1800).toDataURL('image/jpeg', 0.92), 'JPEG', 12, 12, w, w * 1.18);
         S.saveFile(doc.output('blob'), S.stem() + '-star-chart-' + p.y + '-' + pad(p.m) + '-' + pad(p.d) + '-' + pad(p.h) + pad(p.mi) + '.pdf', 'application/pdf', 'PDF saved.');
-    });
-    [].forEach.call(document.querySelectorAll('[data-at]'), function (b) {          /* 9 pm, midnight or 4 am on the night of the date shown */
-        b.addEventListener('click', function () { var d = S.cur(), h = +b.getAttribute('data-at'); state.live = false; S.setT(S.zoned(S.TZ(), d.y, d.m, d.d, h % 24, 0) + (h >= 24 ? (S.zoned(S.TZ(), d.y, d.m, d.d + 1, 0, 0) - S.zoned(S.TZ(), d.y, d.m, d.d, 0, 0)) : 0), 'time'); });
-    });
+    }
     /* ── Bright stars tonight: rise, highest and set from noon on the date shown, through Astronomy Engine's user-defined stars ── */
     var BRIGHT = [   /* name, right ascension (hours, J2000), declination (degrees), distance (light years), magnitude */
         ['Sirius', 6.7525, -16.7161, 8.6, -1.46], ['Canopus', 6.3992, -52.6957, 310, -0.74], ['Alpha Centauri', 14.6601, -60.8340, 4.37, -0.27], ['Arcturus', 14.2610, 19.1825, 36.7, -0.05],
@@ -481,32 +469,6 @@ document.addEventListener('DOMContentLoaded', function () {
     S.play($('playBtn'), { step: 4 * S.MIN, from: function () { return nightSpan()[0]; }, until: function () { return nightSpan()[1]; } });
     var stage = $('skyStage');
     S.fullscreen(stage, $('fullBtn'), function () { renderStarChart(); });
-    /* ── Night vision: the whole page in red on black, which keeps eyes used to the dark. Kept in this browser, not in shared links ── */
-    var NKEY = 'worldTime.starchart.night.v1';
-    function redChart(cv) {                                       /* the white chart turned over and drawn in red, pixel by pixel, so it stays sharp */
-        var g = cv.getContext('2d'), im = g.getImageData(0, 0, cv.width, cv.height), d = im.data;
-        for (var i = 0, T = S.redTurn; i < d.length; i += 4) { d[i] = T[(54 * d[i] + 183 * d[i + 1] + 19 * d[i + 2]) >> 8]; d[i + 1] = 0; d[i + 2] = 0; }
-        g.putImageData(im, 0, 0);
-    }
-    function redKey(on) {                                         /* the key beside the chart in the same reds */
-        [].forEach.call(document.querySelectorAll('#skyStage .sm-dot, #skyStage .sm-ln, #skyStage .sm-sw'), function (el) {
-            if (!el.hasAttribute('data-day')) { el.setAttribute('data-day', el.getAttribute('style') || ''); }
-            el.setAttribute('style', el.getAttribute('data-day'));
-            if (!on) { return; }
-            var cs = getComputedStyle(el), set = {};
-            ['backgroundColor', 'borderTopColor', 'outlineColor'].forEach(function (k) { if (el.style[k] || (k === 'backgroundColor' && el.style.background)) { set[k] = S.redColour(cs[k], true); } });
-            Object.keys(set).forEach(function (k) { if (set[k]) { el.style[k] = set[k]; } });
-        });
-    }
-    function nightVision(on) {
-        document.documentElement.classList.toggle('ss-red', on);
-        redKey(on);
-        $('nightBtn').setAttribute('aria-pressed', on ? 'true' : 'false');
-        $('nightBtn').textContent = on ? 'Normal colours' : 'Night vision';
-        try { localStorage.setItem(NKEY, on ? '1' : '0'); } catch (e) { /* storage unavailable */ }
-    }
-    $('nightBtn').addEventListener('click', function () { nightVision(!document.documentElement.classList.contains('ss-red')); renderStarChart(); });
-    try { if (localStorage.getItem(NKEY) === '1') { nightVision(true); } } catch (e) { /* storage unavailable */ }
 
     S.start({
         stage: stage,
@@ -518,8 +480,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js" defer></script>
-<script src="site.js" defer></script>
+<script src="calculators.js?v=45a4a8761b" defer></script>
+<script src="site.js?v=45a4a8761b" defer></script>
 
 </body>
 </html>

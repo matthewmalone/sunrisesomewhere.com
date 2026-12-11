@@ -34,7 +34,7 @@
     <link rel="home" href="index.html">
 
     <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/world-meeting-planner.html#app", "name": "World Meeting Planner", "url": "https://www.sunrisesomewhere.com/world-meeting-planner.html", "description": "Find the fairest meeting time across time zones. Compare working hours, see clock changes and sunrise times, and view day and night on a world map.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-09", "dateModified": "2026-12-10", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "World Meeting Planner", "item": "https://www.sunrisesomewhere.com/world-meeting-planner.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/world-meeting-planner.html#app", "name": "World Meeting Planner", "url": "https://www.sunrisesomewhere.com/world-meeting-planner.html", "description": "Find the fairest meeting time across time zones. Compare working hours, see clock changes and sunrise times, and view day and night on a world map.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-09", "dateModified": "2026-12-11", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "World Meeting Planner", "item": "https://www.sunrisesomewhere.com/world-meeting-planner.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
     </script>
 
     <script>
@@ -51,7 +51,7 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="site.css?v=45a4a8761b">
     <style>
         .mp-fair-row { cursor: pointer; }
         /* Meeting planner page: only what Bootstrap's classes and site.css do not cover */
@@ -232,9 +232,11 @@
     <p class="sidebar-heading mb-2">Table of Contents</p>
     <div class="toc">
         <a href="#world-meeting-planner">World Meeting Planner</a>
-        <a href="#locations">Locations and Meeting</a>
+        <a href="#locations">Settings</a>
         <a href="#planner">Planner</a>
-        <a href="#share">Share and Export</a>
+        <a href="#how">How It Works</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
     </div>
 </nav>
 
@@ -293,9 +295,8 @@
 
     <form id="calcForm" autocomplete="off" novalidate>
     <section id="locations">
-        <h2 class="border-top pt-4 mt-5">Locations and Meeting</h2>
+        <h2 class="border-top pt-4 mt-5">Settings</h2>
 
-        <h3 class="h5 calc-group">Locations</h3>
         <div class="calc-row d-print-none">
             <label for="addCity">Add a location<span class="calc-hint">City, country or time zone. Up to 12.</span></label>
             <div class="position-relative">
@@ -324,7 +325,6 @@
         </div>
 
         <div class="d-print-none">
-        <h3 class="h5 calc-group">Meeting</h3>
         <div class="calc-row">
             <label for="date">Date<span class="calc-hint" id="dateHint"></span></label>
             <div class="input-group">
@@ -368,7 +368,6 @@
             </div>
         </div>
 
-        <h3 class="h5 calc-group">Display</h3>
         <div class="calc-row">
             <span class="calc-label" id="clockLabel">Clock</span>
             <div class="btn-group" role="group" aria-labelledby="clockLabel">
@@ -396,26 +395,46 @@
         </div>
     </section>
 
+    <section id="how">
+        <h2 class="border-top pt-4 mt-5">How It Works</h2>
+        <ul class="mb-0">
+            <li>Each place uses its own time zone, with daylight saving on the date you choose.</li>
+            <li>Each hour is marked as working hours, early or late, or night at each place, from the working hours you set.</li>
+            <li>Fair means the fewest people meeting at night, then the most in working hours.</li>
+            <li>Sunrise and sunset come from the position of the sun at each place.</li>
+        </ul>
+    </section>
+
     <section id="share" class="d-print-none">
-        <h2 class="border-top pt-4 mt-5">Share and Export</h2>
+        <h2 class="border-top pt-4 mt-5">Share</h2>
         <div class="calc-row mt-3">
             <label for="title">Event title<span class="calc-hint">For calendar exports</span></label>
             <input type="text" class="form-control" id="title" value="Team meeting" maxlength="120">
         </div>
         <div class="d-flex flex-wrap gap-2 my-3">
             <button type="button" class="btn btn-primary" id="copyLink" data-host-only>Copy link</button>
-            <button type="button" class="btn btn-outline-primary" id="icsBtn">Calendar file (.ics)</button>
-            <button type="button" class="btn btn-outline-secondary" id="printBtn" data-host-only>Print</button>
+            <button type="button" class="btn btn-outline-primary" id="icsBtn">Add meeting to calendar (.ics)</button>
             <div class="dropdown">
-                <button type="button" class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Online calendar</button>
+                <button type="button" class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Add meeting to online calendar</button>
                 <ul class="dropdown-menu">
                     <li><a class="dropdown-item" id="gcal" href="#" target="_blank" rel="noopener">Google Calendar</a></li>
                     <li><a class="dropdown-item" id="o365" href="#" target="_blank" rel="noopener">Outlook, Microsoft 365</a></li>
                     <li><a class="dropdown-item" id="olive" href="#" target="_blank" rel="noopener">Outlook.com</a></li>
                 </ul>
             </div>
+            <button type="button" class="btn btn-outline-primary" id="printBtn" data-host-only>Print</button>
         </div>
         <p class="small text-body-secondary mb-0" id="shareNote">The link reopens this plan. The calendar file works in Outlook, Apple and Google calendars.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="time-zone-converter.html">Time Zone Converter</a><span class="text-body-secondary">Convert a time to cities worldwide, with the times side by side, hour by hour.</span></li>
+            <li><a href="world-clock-board.html">World Clock Board</a><span class="text-body-secondary">Big world clocks for a meeting room screen, shaded for day and night.</span></li>
+            <li><a href="jet-lag-planner.html">Jet Lag Planner</a><span class="text-body-secondary">A day-by-day plan of sleep and light to beat jet lag.</span></li>
+            <li><a href="daylight-saving-dates.html">Daylight Saving Dates</a><span class="text-body-secondary">Every country's daylight saving clock changes this year in one table.</span></li>
+        </ul>
     </section>
 
     <div class="calc-bar d-print-none" id="calcBar">
@@ -427,7 +446,7 @@
     </div>
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
-        Published <time datetime="2026-12-09">9 December 2026</time>. Updated <time datetime="2026-12-10">10 December 2026</time><br>
+        Published <time datetime="2026-12-09">9 December 2026</time>. Updated <time datetime="2026-12-11">11 December 2026</time><br>
         Times use your browser's time zone rules. Confirm them with attendees.<br>
         Map and city data: Natural Earth (public domain). Time zones: timezone-boundary-builder, &copy; OpenStreetMap contributors (ODbL).<br>
         &copy; 2026 Sunrise Somewhere. All rights reserved.
@@ -445,9 +464,9 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-data.js"></script>
-<script src="planner-data.js"></script>
-<script src="planner-zones.js"></script>
+<script src="city-data.js?v=45a4a8761b"></script>
+<script src="planner-data.js?v=45a4a8761b"></script>
+<script src="planner-zones.js?v=45a4a8761b"></script>
 <script>
 /* World Meeting Planner. Plain JavaScript; time zone rules come from the browser's Intl API (IANA database).
    Instants are held in milliseconds UTC. The first location is the reference: its local day sets the planner columns.
@@ -660,7 +679,7 @@
         }).filter(Boolean);
         if (!locs.length) { return null; }
         var w = (q.get('w') || '9-17').split('-');
-        return { locs: locs, t: Date.parse(q.get('t') || ''), dur: +q.get('d'), ws: +w[0], we: +w[1], h12: q.get('c') !== '24', title: q.get('n') || '', shared: true };
+        return { locs: locs, t: Date.parse(q.get('t') || ''), dur: +q.get('d'), ws: +w[0], we: +w[1], h12: q.get('c') !== '24', title: q.get('n') || '', zones: q.get('z') !== '0', shared: true };
     }
     function shareLink() {
         var q = new URLSearchParams();
@@ -670,6 +689,7 @@
         q.set('w', state.ws + '-' + state.we);
         q.set('c', state.h12 ? '12' : '24');
         q.set('n', state.title);
+        q.set('z', state.zones ? '1' : '0');                   /* the map's time zone lines too */
         return location.origin + location.pathname + '?' + q.toString();
     }
     function save() {
@@ -1660,8 +1680,8 @@
     scrollGrid();
 })();
 </script>
-<script src="calculators.js"></script>
-<script src="site.js"></script>
+<script src="calculators.js?v=45a4a8761b"></script>
+<script src="site.js?v=45a4a8761b"></script>
 
 </body>
 </html>

@@ -34,7 +34,7 @@
     <link rel="home" href="index.html">
 
     <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/calendar.html#app", "name": "Calendar", "url": "https://www.sunrisesomewhere.com/calendar.html", "description": "Make a printable calendar, week planner or wall calendar for any year, with moon phases, solstices, clock changes and your own dates, as a PDF.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-09", "dateModified": "2026-12-10", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Calendar", "item": "https://www.sunrisesomewhere.com/calendar.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/calendar.html#app", "name": "Calendar", "url": "https://www.sunrisesomewhere.com/calendar.html", "description": "Make a printable calendar, week planner or wall calendar for any year, with moon phases, solstices, clock changes and your own dates, as a PDF.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-09", "dateModified": "2026-12-11", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Calendar", "item": "https://www.sunrisesomewhere.com/calendar.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
     </script>
 
     <script>
@@ -51,8 +51,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="sky.css">
+    <link rel="stylesheet" href="site.css?v=45a4a8761b">
+    <link rel="stylesheet" href="sky.css?v=45a4a8761b">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -77,10 +77,9 @@
     <p class="sidebar-heading mb-2">Table of Contents</p>
     <div class="toc">
         <a href="#calendar">Calendar</a>
-        <a href="#place">Location</a>
-        <a href="#options">What to Show</a>
+        <a href="#place">Settings</a>
         <a href="#dates">Your Dates</a>
-        <a href="#pdf">PDF</a>
+        <a href="#pdf">Export</a>
         <a href="#how">How It Works</a>
         <a href="#share">Share</a>
         <a href="#related">Related</a>
@@ -118,9 +117,8 @@
 
     <form id="calcForm" autocomplete="off" novalidate>
     <section id="place" class="d-print-none">
-        <h2 class="border-top pt-4 mt-5">Location</h2>
+        <h2 class="border-top pt-4 mt-5">Settings</h2>
 
-        <h3 class="h5 calc-group">Location</h3>
         <div class="calc-row">
             <label for="placeInput">Location<span class="calc-hint" id="placeHint">City or town</span></label>
             <div class="d-flex flex-wrap gap-2 sm-place-row">
@@ -133,22 +131,6 @@
             </div>
         </div>
 
-        <h3 class="h5 calc-group">Display</h3>
-        <div class="calc-row">
-            <span class="calc-label" id="clockLabel">Clock</span>
-            <div class="btn-group" role="group" aria-labelledby="clockLabel">
-                <input type="radio" class="btn-check" name="clock" id="clock12" value="12" autocomplete="off" checked>
-                <label class="btn btn-outline-secondary" for="clock12">12-hour</label>
-                <input type="radio" class="btn-check" name="clock" id="clock24" value="24" autocomplete="off">
-                <label class="btn btn-outline-secondary" for="clock24">24-hour</label>
-            </div>
-        </div>
-    </section>
-    </form>
-
-    <form id="calForm" autocomplete="off" novalidate>
-    <section id="options" class="d-print-none">
-        <h2 class="border-top pt-4 mt-5">What to Show</h2>
         <div class="calc-row">
             <label for="calYear">Year</label>
             <div class="input-group">
@@ -186,7 +168,15 @@
                 <optgroup label="On coloured paper"><option value="paper">Paper</option><option value="sand">Sand</option><option value="mint">Mint</option><option value="lavender">Lavender</option><option value="sunrise">Sunrise</option><option value="rose">Rose</option></optgroup>
             </select>
         </div>
-        <h3 class="h5 calc-group">On the Calendar</h3>
+        <div class="calc-row">
+            <span class="calc-label" id="clClockLabel">Clock<span class="calc-hint">For clock change times</span></span>
+            <div class="btn-group" role="group" aria-labelledby="clClockLabel">
+                <input type="radio" class="btn-check" name="clock" id="clock12" value="12" autocomplete="off" checked>
+                <label class="btn btn-outline-secondary" for="clock12">12-hour</label>
+                <input type="radio" class="btn-check" name="clock" id="clock24" value="24" autocomplete="off">
+                <label class="btn btn-outline-secondary" for="clock24">24-hour</label>
+            </div>
+        </div>
         <div class="calc-row"><label for="optWeek">Week numbers<span class="calc-hint">ISO 8601</span></label><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="optWeek"></div></div>
         <div class="calc-row"><label for="optMoon">Moon phases<span class="calc-hint">New, first quarter, full and last quarter, on the local date</span></label><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="optMoon" checked></div></div>
         <div class="calc-row"><label for="optMList">Moon phase times<span class="calc-hint">List each phase and its time under the month. Off shows the symbols only.</span></label><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="optMList"></div></div>
@@ -198,7 +188,9 @@
         <div class="calc-row"><label for="optToday">Mark today</label><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="optToday" checked></div></div>
         <div class="calc-row"><label for="optList">List each month's events<span class="calc-hint">Under each month</span></label><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="optList" checked></div></div>
     </section>
+    </form>
 
+    <form id="calForm" autocomplete="off" novalidate>
     <section id="dates" class="d-print-none">
         <h2 class="border-top pt-4 mt-5">Your Dates</h2>
         <p>Birthdays, trips or deadlines. They show on the calendar and in the PDF.</p>
@@ -223,7 +215,7 @@
     </section>
 
     <section id="pdf" class="d-print-none">
-        <h2 class="border-top pt-4 mt-5">PDF</h2>
+        <h2 class="border-top pt-4 mt-5">Export</h2>
         <div class="calc-row">
             <label for="pdfSize">Paper size</label>
             <select class="form-select" id="pdfSize"><option value="a4">A4 (210 &times; 297 mm)</option><option value="a3">A3 (297 &times; 420 mm)</option><option value="a5">A5 (148 &times; 210 mm)</option><option value="letter">US Letter (8.5 &times; 11 in)</option><option value="legal">US Legal (8.5 &times; 14 in)</option><option value="tabloid">Tabloid (11 &times; 17 in)</option></select>
@@ -248,6 +240,10 @@
             <select class="form-select" id="pdfFont">
                 <optgroup label="Standard">
                     <option value="helvetica">Helvetica, sans serif</option><option value="times">Times, serif</option><option value="courier">Courier, typewriter</option>
+                </optgroup>
+                <optgroup label="Device fonts, no download">
+                    <option value="dev-rounded">Rounded</option><option value="dev-industrial">Industrial</option><option value="dev-oldstyle">Old style serif</option><option value="dev-didone">Didone, elegant serif</option>
+                    <option value="dev-humanist">Humanist sans</option><option value="dev-geometric">Geometric sans</option><option value="dev-mono">Monospace</option><option value="dev-hand">Handwritten</option>
                 </optgroup>
                 <optgroup label="More fonts, downloaded when chosen">
                     <option value="lato">Lato, clean sans serif</option><option value="opensans">Open Sans, friendly sans serif</option><option value="montserrat">Montserrat, geometric</option>
@@ -278,7 +274,7 @@
         <div class="d-flex flex-wrap gap-2 my-3">
             <button type="button" class="btn btn-primary" id="copyLink2" data-host-only>Copy link</button>
         </div>
-        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this calendar with the same settings and location. Your dates stay in this browser.</p>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this calendar with the same settings, location and your dates.</p>
     </section>
 
     <section id="related" class="d-print-none">
@@ -300,7 +296,7 @@
     </div>
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
-        Published <time datetime="2026-12-09">9 December 2026</time>. Updated <time datetime="2026-12-10">10 December 2026</time><br>
+        Published <time datetime="2026-12-09">9 December 2026</time>. Updated <time datetime="2026-12-11">11 December 2026</time><br>
         Calculations: Astronomy Engine by Don Cross (MIT licence), within about a minute. Moon phases, equinoxes and solstices are on the local date of the location. PDF: jsPDF (MIT licence). Extra fonts: Google Fonts, SIL Open Font License.<br>
         City data: Natural Earth (public domain).<br>
         &copy; 2026 Sunrise Somewhere. All rights reserved.
@@ -318,11 +314,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js" defer></script>
+<script src="city-top.js?v=45a4a8761b" defer></script>
 <script src="astronomy.min.js" defer></script>
-<script src="jspdf.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js" defer></script>
+<script src="sky-core.js?v=45a4a8761b" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Calendar: months for any year with moon phases, equinoxes and solstices, clock changes and your own dates, on the page
@@ -441,8 +436,8 @@ document.addEventListener('DOMContentLoaded', function () {
         if (opt.clock) { leg.push('<li>' + mark({ kind: 'clock', fwd: true }) + 'Clocks go forward</li><li>' + mark({ kind: 'clock', fwd: false }) + 'Clocks go back</li>'); }
         $('calLegend').innerHTML = leg.join('');
         var pages = pageCount(), pp = PAPER[opt.size];
-        $('pdfInfo').textContent = pp[2] + ' ' + (opt.orient === 'l' ? 'landscape' : 'portrait') + ', ' + pages + (pages === 1 ? ' page' : ' pages') + '.';
-        $('pdfNote').innerHTML = esc($('pdfInfo').textContent) + ' <a href="#pdf">Download the PDF</a> and change the paper and layout in section 4.';
+        $('pdfInfo').textContent = pp[2] + ' ' + (opt.orient === 'l' ? 'landscape' : 'portrait') + ', ' + pages + (pages === 1 ? ' page' : ' pages') + '.' + (DEVICE_PDF[opt.font] ? ' The PDF uses ' + { helvetica: 'Helvetica', times: 'Times', courier: 'Courier' }[DEVICE_PDF[opt.font]] + ', as device fonts cannot go into a PDF.' : '');
+        $('pdfNote').innerHTML = esc(pp[2] + ' ' + (opt.orient === 'l' ? 'landscape' : 'portrait') + ', ' + pages + (pages === 1 ? ' page' : ' pages') + '.') + ' <a href="#pdf">Download the PDF</a> and change the paper and layout under Export.';
         $('picRow').hidden = +opt.layout !== 8;
         $('topClock').textContent = 'Calendar ' + title();
         $('optMList').disabled = !opt.moon || !opt.list;
@@ -516,14 +511,14 @@ document.addEventListener('DOMContentLoaded', function () {
         var listLines = !big && opt.list ? Math.min(list.length, 6) : 0, lineH = Math.max(2.4, Math.min(4, h * 0.035)), lh = listLines ? listLines * lineH + 1.5 : 0;
         if (!big && opt.list && list.length > 6) { lh += lineH; }
         var gw = w - wkW, cw = gw / 7, rh = (h - hh - wh - lh) / 6;
-        doc.setFont(opt.font, 'bold');
+        doc.setFont(pf, 'bold');
         doc.setFillColor.apply(doc, acc);
         doc.rect(x, y, w, hh, 'F');
         doc.setTextColor(255, 255, 255);
         var mt = MONL[mo.m - 1] + (opt.n > 1 && months()[0].y !== months()[opt.n - 1].y || opt.title ? ' ' + mo.y : '');
         fitText(doc, txt(mt), w - 4, Math.min(hh * 0.62 * PT, big ? 22 : 16));
         doc.text(txt(mt), x + (big ? 3 : w / 2), y + hh / 2, { align: big ? 'left' : 'center', baseline: 'middle' });
-        doc.setFont(opt.font, 'normal');
+        doc.setFont(pf, 'normal');
         doc.setFontSize(Math.min(wh * 0.62 * PT, big ? 10 : 8));
         for (var c = 0; c < 7; c++) {
             var wd = weekday(c), cx = x + wkW + c * cw;
@@ -547,13 +542,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 var cr = big ? em * 0.72 : Math.min(rh, cw) * 0.4, nx = big ? cx + 1.2 + cr : cx + cw / 2, ny = big ? ry + 1.2 + cr : ry + rh / 2;   /* the number is centred in its circle */
                 if (my.length) { doc.setFillColor.apply(doc, rgb(my[0].colour)); doc.circle(nx, ny, cr, 'F'); }
                 if (isToday) { doc.setDrawColor.apply(doc, acc); doc.setLineWidth(0.35); doc.circle(nx, ny, cr, 'S'); doc.setLineWidth(0.1); doc.setDrawColor(206, 212, 218); }
-                doc.setFont(opt.font, my.length || isToday ? 'bold' : 'normal');
+                doc.setFont(pf, my.length || isToday ? 'bold' : 'normal');
                 doc.setFontSize(dsz);
                 doc.setTextColor.apply(doc, my.length ? [255, 255, 255] : opt.weekend && (wd === 0 || wd === 6) ? acc : ink);
-                doc.text(String(d), nx, ny + em * (opt.font === 'courier' ? 0.29 : 0.35), { align: 'center' });
+                doc.text(String(d), nx, ny + em * (pf === 'courier' ? 0.29 : 0.35), { align: 'center' });
                 var marks = es.filter(function (e) { return e.kind !== 'mine'; });
                 if (big) {
-                    doc.setFont(opt.font, 'normal');
+                    doc.setFont(pf, 'normal');
                     var fs = Math.min(8, rh * 0.11 * PT), ly = ry + 2.4 + 2 * cr, r0 = fs / PT * 0.38, mi = 0;
                     es.forEach(function (e) {                    /* moon, season and clock change symbols alone, top right, unless their text is asked for */
                         if (e.kind !== 'mine' && !listed(e)) { var mr = Math.min(cr * 0.55, cw * 0.08); pdfMark(doc, e, cx + cw - 1.2 - mr - mi * mr * 2.6, ry + 1.2 + mr, mr, acc, ink); mi++; }
@@ -574,7 +569,7 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
         if (lh) {
-            doc.setFont(opt.font, 'normal');
+            doc.setFont(pf, 'normal');
             var fsz = Math.min(lineH * 0.72 * PT, 8), ly2 = top + 6 * rh + 1.2;
             doc.setFontSize(fsz);
             list.slice(0, listLines).forEach(function (it) {
@@ -596,7 +591,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return { a: a, n: Math.ceil((b - a + 1) / 7) };
     }
     function pageFoot(doc, i, n, PW, PH, margin) {
-        doc.setFont(opt.font, 'normal'); doc.setFontSize(7.5); doc.setTextColor(108, 117, 125);
+        doc.setFont(pf, 'normal'); doc.setFontSize(7.5); doc.setTextColor(108, 117, 125);
         doc.text(txt('Times are local to ' + state.loc.name + '.'), margin, PH - margin + 3, { baseline: 'middle' });
         doc.text(txt('Page ' + (i + 1) + ' of ' + n), PW - margin, PH - margin + 3, { align: 'right', baseline: 'middle' });
     }
@@ -606,9 +601,9 @@ document.addEventListener('DOMContentLoaded', function () {
             if (w) { doc.addPage([pp[0], pp[1]], land ? 'landscape' : 'portrait'); }
             var d0 = R.a + w * 7, p0 = ymd(d0), p6 = ymd(d0 + 6);
             var range = p0.d + (p0.m !== p6.m ? ' ' + MONL[p0.m - 1] : '') + (p0.y !== p6.y ? ' ' + p0.y : '') + ' to ' + p6.d + ' ' + MONL[p6.m - 1] + ' ' + p6.y;
-            doc.setFont(opt.font, 'bold'); doc.setTextColor.apply(doc, acc); doc.setFontSize(20);
+            doc.setFont(pf, 'bold'); doc.setTextColor.apply(doc, acc); doc.setFontSize(20);
             doc.text(txt('Week ' + isoWeek(d0 + ((8 - opt.ws) % 7))), margin, margin + 5, { baseline: 'middle' });
-            doc.setFont(opt.font, 'normal'); doc.setFontSize(11); doc.setTextColor.apply(doc, ink);
+            doc.setFont(pf, 'normal'); doc.setFontSize(11); doc.setTextColor.apply(doc, ink);
             doc.text(txt(range), margin + doc.getTextWidth('Week 00') * 20 / 11 + 6, margin + 5.4, { baseline: 'middle' });
             doc.setFontSize(8.5); doc.setTextColor.apply(doc, grey);
             doc.text(txt(title() + ', ' + state.loc.name), PW - margin, margin + 5.4, { align: 'right', baseline: 'middle' });
@@ -617,14 +612,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 var dd = ymd(d0 + k), y = top + k * rowH, kk = key(dd.y, dd.m, dd.d), es = ev[kk] || [], my = es.filter(function (e) { return e.kind === 'mine'; }), we = dd.wd === 0 || dd.wd === 6;
                 if (opt.weekend && we) { doc.setFillColor.apply(doc, light); doc.rect(margin, y, PW - 2 * margin, rowH, 'F'); }
                 doc.setDrawColor(173, 181, 189); doc.setLineWidth(0.3); doc.line(margin, y, PW - margin, y);
-                doc.setFont(opt.font, 'normal'); doc.setFontSize(8.5); doc.setTextColor.apply(doc, opt.weekend && we ? acc : grey);
+                doc.setFont(pf, 'normal'); doc.setFontSize(8.5); doc.setTextColor.apply(doc, opt.weekend && we ? acc : grey);
                 doc.text(txt(DL[dd.wd].toUpperCase()), margin + 1.5, y + 4.5, { baseline: 'middle' });
                 var nr = Math.min(rowH * 0.22, 6.5), nx = margin + 1.5 + nr, ny = y + 6.5 + nr;
                 if (my.length) { doc.setFillColor.apply(doc, rgb(my[0].colour)); doc.circle(nx, ny, nr, 'F'); }
                 else if (opt.today && kk === tkey) { doc.setDrawColor.apply(doc, acc); doc.setLineWidth(0.4); doc.circle(nx, ny, nr, 'S'); }
-                doc.setFont(opt.font, 'bold'); doc.setFontSize(nr * 1.15 * PT); doc.setTextColor.apply(doc, my.length ? [255, 255, 255] : ink);
+                doc.setFont(pf, 'bold'); doc.setFontSize(nr * 1.15 * PT); doc.setTextColor.apply(doc, my.length ? [255, 255, 255] : ink);
                 doc.text(String(dd.d), nx, ny + nr * 0.4, { align: 'center' });
-                doc.setFont(opt.font, 'normal'); doc.setFontSize(8); doc.setTextColor.apply(doc, grey);
+                doc.setFont(pf, 'normal'); doc.setFontSize(8); doc.setTextColor.apply(doc, grey);
                 doc.text(txt(S.MON[dd.m - 1]), nx + nr + 2, ny + 1, { baseline: 'middle' });
                 /* the day's events, then ruled lines to write on */
                 var ex = margin + lw, ly = y + 4.5;
@@ -675,10 +670,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 doc.restoreGraphicsState();
             } else {
                 doc.setFillColor.apply(doc, light); doc.roundedRect(margin, margin, W, ph, 2, 2, 'F');
-                doc.setFont(opt.font, 'bold'); doc.setTextColor.apply(doc, acc);
+                doc.setFont(pf, 'bold'); doc.setTextColor.apply(doc, acc);
                 fitText(doc, txt(MONL[mo.m - 1]), W - 20, Math.min(ph * 0.34 * PT, 96));
                 doc.text(txt(MONL[mo.m - 1]), PW / 2, margin + ph * 0.48, { align: 'center', baseline: 'middle' });
-                doc.setFont(opt.font, 'normal'); doc.setFontSize(Math.min(ph * 0.09 * PT, 24));
+                doc.setFont(pf, 'normal'); doc.setFontSize(Math.min(ph * 0.09 * PT, 24));
                 doc.text(String(mo.y), PW / 2, margin + ph * 0.78, { align: 'center', baseline: 'middle' });
             }
             drawMonth(doc, mo, margin, gy, W, gh, ev, true);
@@ -688,25 +683,31 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /* ── Fonts: three built into every PDF reader, and more from Google Fonts, loaded when chosen and embedded in the PDF ── */
     var BUILTIN = S.FONT_BUILTIN, loadFont = S.loadFont;
-    var PDF_FONTS = { helvetica: 1, times: 1, courier: 1, lato: 1, opensans: 1, montserrat: 1, nunito: 1, oswald: 1, robotoslab: 1, merriweather: 1, lora: 1, playfair: 1, caveat: 1, dancing: 1 };   /* only fonts a PDF can carry */
+    var PDF_FONTS = { helvetica: 1, times: 1, courier: 1, lato: 1, opensans: 1, montserrat: 1, nunito: 1, oswald: 1, robotoslab: 1, merriweather: 1, lora: 1, playfair: 1, caveat: 1, dancing: 1 };   /* fonts a PDF can carry */
+    /* A device font cannot go into a PDF, so the PDF uses the closest of the three standard fonts */
+    var DEVICE_PDF = { 'dev-rounded': 'helvetica', 'dev-industrial': 'helvetica', 'dev-oldstyle': 'times', 'dev-didone': 'times', 'dev-humanist': 'helvetica', 'dev-geometric': 'helvetica', 'dev-mono': 'courier', 'dev-hand': 'helvetica' }, pf = 'helvetica';
+    Object.keys(DEVICE_PDF).forEach(function (k) { PDF_FONTS[k] = 1; });
     function showFont() {                                         /* the calendar on the page in the chosen font */
         var id = opt.font, sheet = $('calSheet');
         S.useFont(id).then(function (fam) { if (opt.font === id) { sheet.style.fontFamily = fam; } })
             .catch(function () { S.toast('That font did not load. Check the connection and try again.'); });
     }
     function makePdf() {
-        if (BUILTIN[opt.font]) { buildPdf(); return; }
-        loadFont(opt.font).then(function () { buildPdf(); }).catch(function () { S.toast('That font did not load. Check the connection and try again.'); });
+        pf = DEVICE_PDF[opt.font] || opt.font;
+        S.loadPdf().then(function () {
+            if (BUILTIN[pf]) { buildPdf(); return; }
+            loadFont(pf).then(function () { buildPdf(); }, function () { S.toast('That font did not load. Check the connection and try again.'); });
+        }, S.pdfFail);
     }
     function buildPdf() {
         var J = window.jspdf && window.jspdf.jsPDF;
         if (!J) { S.toast('The PDF library did not load. Reload the page to try again.'); return; }
         var pp = PAPER[opt.size], land = opt.orient === 'l', PW = land ? pp[1] : pp[0], PH = land ? pp[0] : pp[1];
         var doc = new J({ orientation: land ? 'landscape' : 'portrait', unit: 'mm', format: [pp[0], pp[1]], compress: true });
-        if (!BUILTIN[opt.font]) {                                 /* embed the chosen font, regular and bold */
-            var F = window.SS_FONTS[opt.font];
-            doc.addFileToVFS(opt.font + '-normal.ttf', F.normal); doc.addFont(opt.font + '-normal.ttf', opt.font, 'normal');
-            doc.addFileToVFS(opt.font + '-bold.ttf', F.bold); doc.addFont(opt.font + '-bold.ttf', opt.font, 'bold');
+        if (!BUILTIN[pf]) {                                       /* embed the chosen font, regular and bold */
+            var F = window.SS_FONTS[pf];
+            doc.addFileToVFS(pf + '-normal.ttf', F.normal); doc.addFont(pf + '-normal.ttf', pf, 'normal');
+            doc.addFileToVFS(pf + '-bold.ttf', F.bold); doc.addFont(pf + '-bold.ttf', pf, 'bold');
         }
         var M = months(), ev = events(), per = +opt.layout || M.length, big = +opt.layout === 1, margin = Math.max(7, Math.min(14, PW * 0.045)), th = THEMES[opt.colour] || THEMES.blue, PT = 2.835;
         paperRGB = th[2] ? rgb(th[2]) : [255, 255, 255];
@@ -723,14 +724,14 @@ document.addEventListener('DOMContentLoaded', function () {
             if (opt.moon) { [0, 1, 2, 3].forEach(function (q) { items.push([{ kind: 'moon', q: q }, QN[q]]); }); }
             if (opt.season) { items.push([{ kind: 'season' }, 'Equinox or solstice']); }
             if (opt.clock) { items.push([{ kind: 'clock', fwd: true }, 'Clocks forward'], [{ kind: 'clock', fwd: false }, 'Clocks back']); }
-            doc.setFont(opt.font, 'normal'); doc.setFontSize(7.5);
+            doc.setFont(pf, 'normal'); doc.setFontSize(7.5);
             var legW = items.reduce(function (a, it) { return a + 4.5 + doc.getTextWidth(it[1]); }, 0), twoLines = legW + doc.getTextWidth(foot) + 6 > PW - 2 * margin;
             var chunk = M.slice(pg * per, pg * per + per), titleH = big ? 0 : Math.min(18, PH * 0.06), legendH = twoLines ? 10 : 6, top = margin + titleH;
             if (!big) {
-                doc.setFont(opt.font, 'bold'); doc.setTextColor.apply(doc, rgb(th[0]));
+                doc.setFont(pf, 'bold'); doc.setTextColor.apply(doc, rgb(th[0]));
                 fitText(doc, txt(title()), PW - 2 * margin, Math.min(titleH * 0.62 * PT, 30));
                 doc.text(txt(title()), margin, margin + titleH * 0.45, { baseline: 'middle' });
-                doc.setFont(opt.font, 'normal'); doc.setFontSize(Math.min(9, titleH * 0.28 * PT)); doc.setTextColor(108, 117, 125);
+                doc.setFont(pf, 'normal'); doc.setFontSize(Math.min(9, titleH * 0.28 * PT)); doc.setTextColor(108, 117, 125);
                 doc.text(txt(state.loc.name + (state.loc.sub ? ', ' + state.loc.sub : '')), PW - margin, margin + titleH * 0.45, { align: 'right', baseline: 'middle' });
             }
             var W = PW - 2 * margin, H = PH - top - margin - legendH, gap = big ? 0 : Math.max(3, W * 0.025), best = null;
@@ -747,7 +748,7 @@ document.addEventListener('DOMContentLoaded', function () {
             });
             /* legend and footer */
             var lx = margin, ly = PH - margin - (twoLines ? 6.5 : 3), fs = 7.5, acc = rgb(th[0]), ink = [33, 37, 41];
-            doc.setFont(opt.font, 'normal'); doc.setFontSize(fs); doc.setTextColor(108, 117, 125);
+            doc.setFont(pf, 'normal'); doc.setFontSize(fs); doc.setTextColor(108, 117, 125);
             items.forEach(function (it) {
                 if (lx + 4.5 + doc.getTextWidth(it[1]) > PW - margin) { lx = margin; ly += 3.6; } pdfMark(doc, it[0], lx + 1.2, ly, 1.1, acc, ink); doc.setTextColor(108, 117, 125); doc.text(it[1], lx + 3, ly, { baseline: 'middle' }); lx += 4.5 + doc.getTextWidth(it[1]); });
             doc.setTextColor(108, 117, 125);
@@ -805,6 +806,8 @@ document.addEventListener('DOMContentLoaded', function () {
         var q = new URLSearchParams(), l = state.loc;
         q.set('p', [l.name, l.sub, l.lat.toFixed(4), l.lon.toFixed(4), l.tz].join('~'));
         Object.keys(DEF).forEach(function (k) { if (opt[k] !== DEF[k]) { q.set(k, typeof opt[k] === 'boolean' ? (opt[k] ? '1' : '0') : String(opt[k])); } });
+        q.set('c', state.h12 ? '12' : '24');                       /* the clock and your own dates too, so the link makes the same calendar */
+        if (mine.length) { q.set('my', mine.map(function (d) { return [d.y, d.m, d.d, d.colour.slice(1), d.yearly ? 1 : 0, d.label.replace(/\|/g, '/')].join('~'); }).join('|')); }
         S.copy(location.origin + location.pathname + '?' + q.toString(), 'Link copied.');
     });
     function save() { try { localStorage.setItem(KEY, JSON.stringify({ opt: opt, mine: mine })); } catch (e) { /* storage unavailable */ } }
@@ -832,6 +835,11 @@ document.addEventListener('DOMContentLoaded', function () {
             var q0 = new URLSearchParams(location.search), o = {};
             Object.keys(DEF).forEach(function (k) { if (q0.has(k)) { o[k] = typeof DEF[k] === 'number' ? +q0.get(k) : typeof DEF[k] === 'boolean' ? q0.get(k) === '1' : q0.get(k); } });
             if (Object.keys(o).length) { clean(o); }
+            if (q0.get('my')) {                                   /* the dates in a copied link replace the ones kept here */
+                mine = q0.get('my').split('|').map(function (s) { var f = s.split('~'); return { y: +f[0], m: +f[1], d: +f[2], colour: '#' + (f[3] || ''), yearly: f[4] === '1', label: f.slice(5).join('~').slice(0, 40) || 'My date' }; })
+                    .filter(function (d) { return d.m >= 1 && d.m <= 12 && d.d >= 1 && d.d <= 31 && d.y >= 1 && d.y <= 9999 && /^#[0-9a-f]{6}$/i.test(d.colour); }).slice(0, 60);
+                save();
+            }
         } catch (e) { /* ignore */ }
     }
 
@@ -851,8 +859,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js" defer></script>
-<script src="site.js" defer></script>
+<script src="calculators.js?v=45a4a8761b" defer></script>
+<script src="site.js?v=45a4a8761b" defer></script>
 
 </body>
 </html>

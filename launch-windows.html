@@ -34,7 +34,7 @@
     <link rel="home" href="index.html">
 
     <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/launch-windows.html#app", "name": "Launch Windows", "url": "https://www.sunrisesomewhere.com/launch-windows.html", "description": "When to launch from Earth to Mars, Venus, Jupiter and the other planets, with flight times, launch energy, a porkchop plot and the way home.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-10", "dateModified": "2026-12-10", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Launch Windows", "item": "https://www.sunrisesomewhere.com/launch-windows.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/launch-windows.html#app", "name": "Launch Windows", "url": "https://www.sunrisesomewhere.com/launch-windows.html", "description": "When to launch from Earth to Mars, Venus, Jupiter and the other planets, with flight times, launch energy, a porkchop plot and the way home.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-10", "dateModified": "2026-12-11", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Launch Windows", "item": "https://www.sunrisesomewhere.com/launch-windows.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free world time, date, sun and sky calculators. Plan meetings across time zones, count days and working hours, and find sunrise, moon phases and panel tilt.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
     </script>
 
     <script>
@@ -51,8 +51,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="sky.css">
+    <link rel="stylesheet" href="site.css?v=45a4a8761b">
+    <link rel="stylesheet" href="sky.css?v=45a4a8761b">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -77,7 +77,7 @@
     <p class="sidebar-heading mb-2">Table of Contents</p>
     <div class="toc">
         <a href="#launch-windows">Launch Windows</a>
-        <a href="#place">Location and Date</a>
+        <a href="#place">Settings</a>
         <a href="#windows">Windows and Routes</a>
         <a href="#planets">Every Planet</a>
         <a href="#how">How It Works</a>
@@ -122,9 +122,8 @@
 
     <form id="calcForm" autocomplete="off" novalidate>
     <section id="place" class="d-print-none">
-        <h2 class="border-top pt-4 mt-5">Location and Date</h2>
+        <h2 class="border-top pt-4 mt-5">Settings</h2>
 
-        <h3 class="h5 calc-group">Location</h3>
         <div class="calc-row">
             <label for="placeInput">Location<span class="calc-hint" id="placeHint">City or town</span></label>
             <div class="d-flex flex-wrap gap-2 sm-place-row">
@@ -137,7 +136,6 @@
             </div>
         </div>
 
-        <h3 class="h5 calc-group">Start Date</h3>
         <div class="calc-row">
             <label for="date">Search from<span class="calc-hint" id="dateHint"></span></label>
             <div class="input-group">
@@ -147,7 +145,6 @@
                 <button type="button" class="btn btn-outline-secondary" id="todayBtn">Today</button>
             </div>
         </div>
-        <h3 class="h5 calc-group">Display</h3>
         <div class="calc-row">
             <span class="calc-label" id="clockLabel">Clock</span>
             <div class="btn-group" role="group" aria-labelledby="clockLabel">
@@ -180,10 +177,12 @@
 
     <section id="how">
         <h2 class="border-top pt-4 mt-5">How It Works</h2>
-        <p>Each route is a path around the Sun from Earth on one date to the planet on another. For every pair of dates the page solves for that path from the real planet positions, then compares the craft's speed with Earth's and the planet's. Low costs mark the windows.</p>
-        <p>Launch energy, C3, is the square of the speed left once the craft has escaped Earth. Routes less than half way around the Sun are the short way. Routes more than half way are the long way.</p>
-        <p>Where you launch from does not change a window. It depends only on where Earth and the planet are around the Sun. The launch site sets the time of day of a launch, which this page does not cover. Your place here only sets the time zone of the dates.</p>
-        <p class="mb-0">The page includes the tilt of each orbit but not flybys of other planets or their pull on the way. Real missions use far finer models, so treat these dates as a guide to within a few weeks.</p>
+        <ul class="mb-0">
+            <li>Each route is a path around the Sun from Earth on one date to the planet on another. For every pair of dates the page solves for that path from the real planet positions, then compares the craft's speed with Earth's and the planet's. Low costs mark the windows.</li>
+            <li>Launch energy, C3, is the square of the speed left once the craft has escaped Earth. Routes less than half way around the Sun are the short way. Routes more than half way are the long way.</li>
+            <li>Where you launch from does not change a window. It depends only on where Earth and the planet are around the Sun. The launch site sets the time of day of a launch, which this page does not cover. Your place here only sets the time zone of the dates.</li>
+            <li>The page includes the tilt of each orbit but not flybys of other planets or their pull on the way. Real missions use far finer models, so treat these dates as a guide to within a few weeks.</li>
+        </ul>
     </section>
 
     <section id="share" class="d-print-none">
@@ -214,7 +213,7 @@
     </div>
 
     <footer class="mt-5 pt-3 pb-4 border-top text-body-secondary small">
-        Published <time datetime="2026-12-10">10 December 2026</time><br>
+        Published <time datetime="2026-12-10">10 December 2026</time>. Updated <time datetime="2026-12-11">11 December 2026</time><br>
         Calculations: Astronomy Engine by Don Cross (MIT licence), within about a minute. Routes are Lambert transfers between the real positions of the planets, with the Sun's gravity only.<br>
         City data: Natural Earth (public domain).<br>
         &copy; 2026 Sunrise Somewhere. All rights reserved.
@@ -232,10 +231,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js" defer></script>
+<script src="city-top.js?v=45a4a8761b" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js" defer></script>
+<script src="sky-core.js?v=45a4a8761b" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Launch Windows: when to leave Earth for each planet on a direct transfer, how long the trip takes and how much speed it needs, and when to come home.
@@ -531,8 +530,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js" defer></script>
-<script src="site.js" defer></script>
+<script src="calculators.js?v=45a4a8761b" defer></script>
+<script src="site.js?v=45a4a8761b" defer></script>
 
 </body>
 </html>

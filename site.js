@@ -246,7 +246,7 @@
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', start); } else { start(); }
 })();
 
-/* ── Keys on date and time pages: left and right arrows change the day, T goes to today, N goes to now ── */
+/* ── Keys on date and time pages: left and right arrows change the day, T goes to today, N goes to now. No hint is shown ── */
 (function () {
     var prev = document.getElementById('prevDay'), next = document.getElementById('nextDay'), today = document.getElementById('todayBtn'), now = document.getElementById('nowBtn');
     if (!prev && !next && !today && !now) { return; }
@@ -257,15 +257,6 @@
         var b = e.key === 'ArrowLeft' ? prev : e.key === 'ArrowRight' ? next : (e.key === 't' || e.key === 'T') ? today : (e.key === 'n' || e.key === 'N') ? now : null;
         if (b && !b.disabled && b.offsetParent !== null) { e.preventDefault(); b.click(); }
     });
-    var row = prev && prev.closest('.calc-row');
-    if (row) {
-        var hint = document.createElement('p'), parts = ['\u2190 and \u2192 change the day'];
-        if (today) { parts.push('T goes to today'); }
-        if (now) { parts.push('N goes to now'); }
-        hint.className = 'small text-body-secondary mb-0 mt-1 d-none d-lg-block key-hint';
-        hint.textContent = 'Keyboard: ' + parts.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.';
-        row.parentNode.insertBefore(hint, row.nextSibling);
-    }
 })();
 
 /* ── Ready mark: set once the page has loaded and drawn twice, so automated checks know when to look ── */
