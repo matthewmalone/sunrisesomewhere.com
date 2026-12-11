@@ -79,6 +79,7 @@
         <a href="#event-countdown">Event Countdown</a>
         <a href="#place">Location</a>
         <a href="#events">Events</a>
+        <a href="#settings">Settings</a>
         <a href="#how">How It Works</a>
         <a href="#share">Share</a>
         <a href="#related">Related</a>
@@ -118,31 +119,6 @@
                 <label class="visually-hidden" for="cdPick">Count down to</label>
                 <select class="form-select w-auto" id="cdPick"></select>
                 <button type="button" class="btn btn-outline-secondary" id="fullBtn" aria-pressed="false">Full screen</button>
-                <div class="d-flex flex-wrap align-items-center gap-2 cd-colours">
-                    <label class="small text-body-secondary" for="cdTheme">Full screen colours</label>
-                    <select class="form-select w-auto" id="cdTheme">
-                        <option value="page">Same as the page</option><option value="night">Night</option><option value="dusk">Dusk</option><option value="ocean">Ocean</option>
-                        <option value="forest">Forest</option><option value="paper">Paper</option><option value="contrast">High contrast</option><option value="custom">Your own</option>
-                    </select>
-                    <span class="d-flex align-items-center gap-1" id="cdCustom" hidden>
-                        <input type="color" class="form-control form-control-color" id="cdBg" title="Background" aria-label="Background colour">
-                        <input type="color" class="form-control form-control-color" id="cdInk" title="Text" aria-label="Text colour">
-                    </span>
-                </div>
-                <div class="d-flex flex-wrap align-items-center gap-2 cd-colours">
-                    <label class="small text-body-secondary" for="cdFont">Font</label>
-                    <select class="form-select w-auto" id="cdFont">
-                        <optgroup label="Standard">
-                            <option value="page">Same as the page</option><option value="helvetica">Helvetica, sans serif</option><option value="times">Times, serif</option><option value="courier">Courier, typewriter</option>
-                        </optgroup>
-                        <optgroup label="More fonts">
-                            <option value="lato">Lato, clean sans serif</option><option value="opensans">Open Sans, friendly sans serif</option><option value="montserrat">Montserrat, geometric</option>
-                            <option value="nunito">Nunito, rounded</option><option value="oswald">Oswald, tall and narrow</option><option value="robotoslab">Roboto Slab, slab serif</option>
-                            <option value="merriweather">Merriweather, sturdy serif</option><option value="lora">Lora, book serif</option><option value="playfair">Playfair Display, elegant serif</option>
-                            <option value="caveat">Caveat, handwritten</option><option value="dancing">Dancing Script, flowing script</option>
-                        </optgroup>
-                    </select>
-                </div>
             </div>
         </div>
     </section>
@@ -201,6 +177,12 @@
         <div class="d-flex justify-content-end"><button type="submit" class="btn btn-primary" id="evAdd">Add event</button></div>
         </form>
         <ul class="list-group mt-3" id="myList"></ul>
+    </section>
+
+    <section id="settings">
+        <h2 class="border-top pt-4 mt-5">Settings</h2>
+        <div class="calc-row"><label for="cdTheme">Colours<span class="calc-hint">For the countdown, on the page and in full screen</span></label><div class="d-flex align-items-center gap-2"><select class="form-select" id="cdTheme"><option value="page">Same as the page</option></select><span class="d-flex align-items-center gap-1" id="cdCustom" hidden><input type="color" class="form-control form-control-color" id="cdBg" title="Background" aria-label="Background colour"><input type="color" class="form-control form-control-color" id="cdInk" title="Text" aria-label="Text colour"></span></div></div>
+        <div class="calc-row"><label for="cdFont">Font<span class="calc-hint">For the countdown. Device fonts need no download</span></label><select class="form-select" id="cdFont"><option value="page">Same as the page</option></select></div>
     </section>
 
     <section id="how">
@@ -350,7 +332,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (wasKey === e.key && wasLeft > 0 && left <= 0) { S.burst($('cdFace')); S.toast(e.title + ' is here.'); }   /* the moment it arrives */
         wasKey = e.key; wasLeft = left;
         if (past && !e.mine && left < -2000) { refresh(); return; }       /* sky events roll on to the next one */
-        $('cdIcon').innerHTML = e.icon;
+        $('cdIcon').innerHTML = $('skyStage').classList.contains('ss-redstage') ? S.redSvg(e.icon) : e.icon;   /* night vision: the icon in red */
         $('cdTitle').textContent = (past && e.mine ? 'Since ' : '') + e.title;
         var p = P(e.t);
         $('cdWhen').textContent = S.fDayLong(p) + ', ' + S.fTime(p) + ' ' + S.zoneAbbr(e.t) + (e.note ? '. ' + e.note + '.' : '.');
@@ -453,35 +435,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     S.fullscreen($('skyStage'), $('fullBtn'), function () { face(); });
 
-    /* ── Colours for full screen: a few sets, or your own background and text ── */
-    var CKEY = 'worldTime.countdown.colours.v1', THEMES = { night: ['#0b1426', '#f1f3f5'], dusk: ['#3b2a5a', '#ffe8cc'], ocean: ['#0b4058', '#e3fafc'], forest: ['#16351f', '#ebfbee'], paper: ['#fffaf0', '#212529'], contrast: ['#000000', '#ffd43b'] };
-    var col = { theme: 'page', bg: '#0b1426', ink: '#f1f3f5' };
-    function applyColours() {
-        var st = $('skyStage'), c = col.theme === 'custom' ? [col.bg, col.ink] : THEMES[col.theme];
-        st.classList.toggle('cd-themed', !!c);
-        if (c) { st.style.setProperty('--cd-bg', c[0]); st.style.setProperty('--cd-ink', c[1]); }
-        $('cdTheme').value = col.theme; $('cdBg').value = col.bg; $('cdInk').value = col.ink;
-        $('cdCustom').hidden = col.theme !== 'custom';
-        try { localStorage.setItem(CKEY, JSON.stringify(col)); } catch (e) { /* storage unavailable */ }
-    }
-    try { var cv = JSON.parse(localStorage.getItem(CKEY) || 'null'); if (cv && typeof cv === 'object') { if (cv.theme === 'page' || cv.theme === 'custom' || THEMES.hasOwnProperty(cv.theme)) { col.theme = cv.theme; } ['bg', 'ink'].forEach(function (k) { if (/^#[0-9a-f]{6}$/i.test(cv[k] || '')) { col[k] = cv[k]; } }); } } catch (e) { /* storage unavailable */ }
-    $('cdTheme').addEventListener('change', function () { col.theme = this.value; if (THEMES[col.theme]) { col.bg = THEMES[col.theme][0]; col.ink = THEMES[col.theme][1]; } applyColours(); });
-    $('cdBg').addEventListener('input', function () { col.theme = 'custom'; col.bg = this.value; applyColours(); });
-    $('cdInk').addEventListener('input', function () { col.theme = 'custom'; col.ink = this.value; applyColours(); });
-    applyColours();
-
-    /* ── Font for the countdown: the page font, a standard one, or one of the fonts the calendar uses (loaded when chosen) ── */
-    function applyFont() {
-        var id = col.font, faceEl = $('cdFace');
-        $('cdFont').value = id;
-        try { localStorage.setItem(CKEY, JSON.stringify(col)); } catch (e) { /* storage unavailable */ }
-        if (id === 'page') { faceEl.style.fontFamily = ''; return; }
-        S.useFont(id, 'system-ui, sans-serif').then(function (fam) { if (col.font === id) { faceEl.style.fontFamily = fam; } })
-            .catch(function () { S.toast('That font did not load. Check the connection and try again.'); });
-    }
-    col.font = cv && typeof cv === 'object' && (cv.font === 'page' || S.FONTCSS.hasOwnProperty(cv.font)) ? cv.font : 'page';
-    $('cdFont').addEventListener('change', function () { col.font = this.value; applyFont(); });
-    applyFont();
+    /* ── Colours for full screen and the font of the countdown: the shared themes and fonts, or your own colours ── */
+    S.stageLook({ stage: $('skyStage'), face: $('cdFace'), theme: $('cdTheme'), bg: $('cdBg'), ink: $('cdInk'), custom: $('cdCustom'), font: $('cdFont'), key: 'worldTime.countdown.colours.v1', cls: 'cd-themed' });
+    $('cdTheme').addEventListener('change', function () { if (current()) { face(); } });   /* the icon in the new colours at once */
 
     /* the shared link's event, read before the core tidies the address */
     var linkEvent = null;

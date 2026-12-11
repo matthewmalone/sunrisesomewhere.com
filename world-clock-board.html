@@ -78,6 +78,7 @@
     <div class="toc">
         <a href="#board">World Clock Board</a>
         <a href="#clocks">Clocks</a>
+        <a href="#settings">Settings</a>
         <a href="#how">How It Works</a>
         <a href="#share">Share</a>
         <a href="#related">Related</a>
@@ -97,13 +98,6 @@
             <div class="wc-board" id="boardGrid"></div>
             <div class="d-flex flex-wrap align-items-center column-gap-3 row-gap-2 mt-3 sm-scrub">
                 <button type="button" class="btn btn-outline-secondary" id="fullBtn" aria-pressed="false">Full screen</button>
-                <div class="d-flex align-items-center gap-2">
-                    <label class="small text-body-secondary" for="schemeSel">Colours</label>
-                    <select class="form-select w-auto" id="schemeSel">
-                        <option value="sky">Sky, day and night</option><option value="sunrise">Sunrise</option><option value="ocean">Ocean</option><option value="forest">Forest</option>
-                        <option value="grey">Grey</option><option value="dark">Dark</option><option value="light">Light</option><option value="contrast">High contrast</option>
-                    </select>
-                </div>
                 <span class="small text-body-secondary" id="boardNote"></span>
             </div>
             <ul class="sm-legend small text-body-secondary mt-2">
@@ -136,7 +130,13 @@
         </div>
         <button type="button" class="btn btn-outline-secondary" id="plannerBtn">Use the World Meeting Planner's places</button>
 
-        <h3 class="h5 calc-group">Display</h3>
+    </section>
+    </form>
+
+    <section id="settings" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Settings</h2>
+        <div class="calc-row"><label for="schemeSel">Colours<span class="calc-hint">For the clocks, on the page and in full screen</span></label><div class="d-flex align-items-center gap-2"><select class="form-select" id="schemeSel"><option value="sky">Sky, day and night</option></select><span class="d-flex align-items-center gap-1" id="wcCustom" hidden><input type="color" class="form-control form-control-color" id="wcBg" title="Background" aria-label="Background colour"><input type="color" class="form-control form-control-color" id="wcInk" title="Text" aria-label="Text colour"></span></div></div>
+        <div class="calc-row"><label for="wcFont">Font<span class="calc-hint">For the clocks. Device fonts need no download</span></label><select class="form-select" id="wcFont"><option value="page">Same as the page</option></select></div>
         <div class="calc-row">
             <span class="calc-label" id="styleLabel">Clock face</span>
             <div class="btn-group wc-toggle" role="group" aria-labelledby="styleLabel">
@@ -164,7 +164,6 @@
             <div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="workOn" checked></div>
         </div>
     </section>
-    </form>
 
     <section id="how">
         <h2 class="border-top pt-4 mt-5">How It Works</h2>
@@ -230,34 +229,29 @@ document.addEventListener('DOMContentLoaded', function () {
     'use strict';
     var S = window.SKY, $ = S.$, state = S.state, KEY = 'worldTime.board.v1', MAX = 12;
     var DAY = S.DAY, MON = S.MON, BANDS = S.BANDS, esc = S.esc, pad = S.pad;
-    var board = { locs: [], sec: false, face: 'digital', work: true, scheme: 'sky', from: 540, to: 1020, days: [1, 2, 3, 4, 5] };
+    var board = { locs: [], sec: false, face: 'digital', work: true, scheme: 'sky', bg: '#0b1426', ink: '#f1f3f5', font: 'page', from: 540, to: 1020, days: [1, 2, 3, 4, 5] };
     /* Colour schemes. Shaded ones run from night to daylight: night, astronomical, nautical and civil twilight, daylight.
        Solid ones keep one card colour and show the sky in a strip down the left edge. */
-    var SCHEMES = {
-        sky: null,
-        sunrise: { bands: ['#2b2140', '#46305a', '#7d4a6e', '#e3906c', '#ffe6b3'] },
-        ocean: { bands: ['#06283a', '#0b4058', '#14647c', '#62b2c6', '#d6f0f5'] },
-        forest: { bands: ['#10261a', '#1c3b28', '#2e5c3d', '#7fb68f', '#e2f2e4'] },
-        grey: { bands: ['#1f2328', '#33393f', '#575e66', '#adb5bd', '#f1f3f5'] },
-        dark: { solid: '#161b22' },
-        light: { solid: '#ffffff' },
-        contrast: { solid: '#000000', strip: ['#4dabf7', '#4dabf7', '#4dabf7', '#ff922b', '#ffd43b'] }
-    };
+    var SCHEMES = { sky: null, custom: null };                    /* the shared themes, plus your own colours */
+    Object.keys(S.THEMES).forEach(function (k) { SCHEMES[k] = S.THEMES[k]; });
     var STRIP = ['#364fc7', '#4c6ef5', '#748ffc', '#ff922b', '#fcc419'];
     function lum(hex) { var n = parseInt(hex.slice(1), 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
     function colours(band) {                                     /* card background, whether it is dark, and the left strip */
-        var sc = SCHEMES[board.scheme];
+        var sc = board.scheme === 'custom' ? { solid: board.bg, ink: board.ink } : SCHEMES[board.scheme];
         if (!sc) { return { bg: band >= 0 ? 'var(--wc-b' + band + ')' : 'var(--bs-tertiary-bg)', dark: (band >= 0 && band <= 1) || document.documentElement.getAttribute('data-bs-theme') === 'dark', strip: '' }; }   /* in the dark theme every sky shade is dark */
-        if (sc.bands) { var b = sc.bands[band >= 0 ? band : 4]; return { bg: b, dark: lum(b) < 0.2, strip: '' }; }
-        return { bg: sc.solid, dark: lum(sc.solid) < 0.2, strip: band >= 0 ? (sc.strip || STRIP)[band] : '' };
+        if (sc.bands) { var b = sc.bands[band >= 0 ? band : 4]; return { bg: b, dark: lum(b) < 0.2, strip: '', ink: lum(b) < 0.2 ? '' : '#212529' }; }   /* light shades keep dark text, also in the dark theme */
+        return { bg: sc.solid, dark: lum(sc.solid) < 0.2, strip: band >= 0 ? (sc.strip || STRIP)[band] : '', ink: board.scheme === 'contrast' || board.scheme === 'bw' || board.scheme === 'red' ? '' : sc.ink || '' };
     }
     function legend() {
-        var sc = SCHEMES[board.scheme], pick = function (i, v) { return !sc ? 'var(' + v + ')' : sc.bands ? sc.bands[i] : (sc.strip || STRIP)[i]; };
+        var sc = board.scheme === 'custom' ? { solid: board.bg } : SCHEMES[board.scheme], pick = function (i, v) { return !sc ? 'var(' + v + ')' : sc.bands ? sc.bands[i] : (sc.strip || STRIP)[i]; };
         $('swDay').style.background = pick(4, '--wc-b4'); $('swTw').style.background = pick(3, '--wc-b3'); $('swNight').style.background = pick(0, '--wc-b0');
         $('schemeSel').value = board.scheme;
+        $('wcCustom').hidden = board.scheme !== 'custom'; $('wcBg').value = board.bg; $('wcInk').value = board.ink;
         $('skyStage').classList.toggle('wc-contrast', board.scheme === 'contrast');
+        $('skyStage').classList.toggle('wc-red', board.scheme === 'red');   /* night vision: the clocks all in red */
+        $('skyStage').classList.toggle('wc-bw', board.scheme === 'bw');
     }
-    function save() { try { localStorage.setItem(KEY, JSON.stringify({ locs: board.locs, sec: board.sec, face: board.face, work: board.work, scheme: board.scheme, h12: state.h12 })); } catch (e) { /* storage unavailable */ } }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify({ locs: board.locs, sec: board.sec, face: board.face, work: board.work, scheme: board.scheme, bg: board.bg, ink: board.ink, font: board.font, h12: state.h12 })); } catch (e) { /* storage unavailable */ } }
     function clean(l) {
         if (!l || !S.validZone(l.tz)) { return null; }
         return { name: String(l.name || l.tz).slice(0, 60), sub: String(l.sub || '').slice(0, 100), tz: l.tz, lat: typeof l.lat === 'number' ? l.lat : null, lon: typeof l.lon === 'number' ? l.lon : null, label: typeof l.label === 'string' ? l.label.trim().slice(0, 40) : '',
@@ -352,7 +346,8 @@ document.addEventListener('DOMContentLoaded', function () {
             if (el.dataset.strip !== strip) { el.style.boxShadow = strip; el.style.paddingLeft = strip ? '1.5rem' : ''; el.dataset.strip = strip; }
             dark = col.dark;
             el.classList.toggle('wc-dark', dark);
-            el.classList.toggle('wc-mid', !SCHEMES[board.scheme] && (sh.band === 1 || sh.band === 2) && document.documentElement.getAttribute('data-bs-theme') !== 'dark');   /* mid-tone twilight shades: small text at full strength */
+            if (el.dataset.ink !== (col.ink || '')) { el.style.color = col.ink || ''; el.dataset.ink = col.ink || ''; }
+            el.classList.toggle('wc-mid', board.scheme === 'sky' && (sh.band === 1 || sh.band === 2) && document.documentElement.getAttribute('data-bs-theme') !== 'dark');   /* mid-tone twilight shades: small text at full strength */
             el.querySelector('.wc-work').hidden = !work;
             if (board.face === 'analogue') {
                 turn(el, '.wc-h', (p.h % 12 + p.mi / 60) * 30);
@@ -463,7 +458,17 @@ document.addEventListener('DOMContentLoaded', function () {
     ['clock12', 'clock24'].forEach(function (id) { $(id).addEventListener('change', function () { state.h12 = $('clock12').checked; all(); }); });
     $('secOn').addEventListener('change', function () { board.sec = this.checked; all(); restart(); });
     $('workOn').addEventListener('change', function () { board.work = this.checked; all(); });
-    $('schemeSel').addEventListener('change', function () { board.scheme = SCHEMES.hasOwnProperty(this.value) ? this.value : 'sky'; all(); });
+    $('schemeSel').addEventListener('change', function () { board.scheme = SCHEMES.hasOwnProperty(this.value) ? this.value : 'sky'; var p = S.themePair(board.scheme); if (p) { board.bg = p[0]; board.ink = p[1]; } all(); });
+    $('wcBg').addEventListener('input', function () { board.scheme = 'custom'; board.bg = this.value; all(); });
+    $('wcInk').addEventListener('input', function () { board.scheme = 'custom'; board.ink = this.value; all(); });
+    function applyFont() {                                        /* the clocks in the font chosen, loaded when it is first used */
+        var id = board.font, g = $('boardGrid');
+        $('wcFont').value = id;
+        if (id === 'page') { g.style.fontFamily = ''; return; }
+        S.useFont(id, 'system-ui, sans-serif').then(function (fam) { if (board.font === id) { g.style.fontFamily = fam; } })
+            .catch(function () { S.toast('That font did not load. Check the connection and try again.'); });
+    }
+    $('wcFont').addEventListener('change', function () { board.font = this.value; applyFont(); save(); });
     $('copyLink').addEventListener('click', function () {
         var q = new URLSearchParams();
         q.set('c', board.locs.map(function (l) { return l.name.replace(/[~|]/g, ' ') + '~' + l.tz + '~' + (l.lat !== null ? l.lat.toFixed(3) : '') + '~' + (l.lon !== null ? l.lon.toFixed(3) : '') + '~' + (l.label || '').replace(/[~|]/g, ' ') + '~' + l.from + '-' + l.to + '~' + (l.days.join('') || 'x'); }).join('|'));
@@ -471,6 +476,7 @@ document.addEventListener('DOMContentLoaded', function () {
         q.set('s', board.sec ? '1' : '0');
         q.set('h', state.h12 ? '12' : '24');
         if (board.scheme !== 'sky') { q.set('k', board.scheme); }
+        if (board.scheme === 'custom') { q.set('kc', board.bg.slice(1) + board.ink.slice(1)); }
         S.copy(location.origin + location.pathname + '?' + q.toString(), 'Link copied.');
     });
 
@@ -511,6 +517,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 board.sec = q.get('s') === '1';
                 state.h12 = q.get('h') !== '24';
                 if (SCHEMES.hasOwnProperty(q.get('k'))) { board.scheme = q.get('k'); }
+                var kc = /^([0-9a-f]{6})([0-9a-f]{6})$/i.exec(q.get('kc') || '');
+                if (kc) { board.bg = '#' + kc[1]; board.ink = '#' + kc[2]; } else if (board.scheme === 'custom') { board.scheme = 'sky'; }
                 history.replaceState(null, '', location.pathname + location.hash);
             }
         } catch (e) { shared = null; }
@@ -522,6 +530,8 @@ document.addEventListener('DOMContentLoaded', function () {
         board.locs = saved.locs.map(clean).filter(Boolean).slice(0, MAX);
         board.sec = !!saved.sec; board.face = saved.face === 'analogue' ? 'analogue' : 'digital'; board.work = saved.work !== false; state.h12 = saved.h12 !== false;
         if (typeof saved.scheme === 'string' && SCHEMES.hasOwnProperty(saved.scheme)) { board.scheme = saved.scheme; }
+        ['bg', 'ink'].forEach(function (k) { if (/^#[0-9a-f]{6}$/i.test(saved[k] || '')) { board[k] = saved[k]; } });
+        if (saved.font === 'page' || S.FONTCSS.hasOwnProperty(saved.font)) { board.font = saved.font; }
     }
     if (!board.locs.length) { board.locs = defaults(); }
     $('faceAnalogue').checked = board.face === 'analogue';
@@ -531,6 +541,9 @@ document.addEventListener('DOMContentLoaded', function () {
     $('secOn').checked = board.sec;
     $('workOn').checked = board.work;
     S.hostOnly('shareNote', 'Copy link works on your own site, not in this preview.');
+    S.themeOptions($('schemeSel'), ['sky', 'Sky, day and night']);
+    $('wcFont').innerHTML = S.FONT_OPTIONS;
+    applyFont();
     all();
     restart();
 })();

@@ -956,6 +956,88 @@
         el.classList.add('ss-burst-host'); el.appendChild(b);
         setTimeout(function () { if (b.parentNode) { b.parentNode.removeChild(b); } if (!el.querySelector('.ss-burst')) { el.classList.remove('ss-burst-host'); } }, 3400);
     };
+    /* ── Colour themes and fonts for full screen, shared by the countdown, timer and clock board pages.
+       Each theme runs through five shades from night to daylight. Alone, a dark theme uses its deepest shade with its palest for the text, and a light theme the other way round ── */
+    S.THEMES = {
+        night: { name: 'Night', bands: ['#070d1a', '#0f1c36', '#1b3157', '#7c9bd0', '#dbe4ff'] },
+        red: { name: 'Night vision, red on black', solid: '#000000', ink: '#ff0000', strip: ['#330000', '#4d0000', '#660000', '#990000', '#ff0000'] },
+        dusk: { name: 'Dusk', bands: ['#2b2140', '#46305a', '#7d4a6e', '#e3906c', '#ffe6b3'] },
+        sunrise: { name: 'Sunrise', bands: ['#4a1d2f', '#7a2e3a', '#a8423f', '#f59f6b', '#ffe8d1'], light: true },
+        ocean: { name: 'Ocean', bands: ['#06283a', '#0b4058', '#14647c', '#62b2c6', '#d6f0f5'] },
+        forest: { name: 'Forest', bands: ['#10261a', '#1c3b28', '#2e5c3d', '#7fb68f', '#e2f2e4'] },
+        rose: { name: 'Rose', bands: ['#3d0f22', '#5a1e33', '#8c3557', '#e892b0', '#ffe3ec'] },
+        lavender: { name: 'Lavender', bands: ['#241a47', '#3b2d6b', '#5f4b9e', '#b4a5f0', '#ede7ff'], light: true },
+        sand: { name: 'Sand', bands: ['#3a2a12', '#5c4420', '#7d5f2c', '#d9b77a', '#f7ecd6'], light: true },
+        mint: { name: 'Mint', bands: ['#0b3027', '#134a3c', '#1d6b56', '#7fd8b9', '#e3fbf1'], light: true },
+        grey: { name: 'Grey', bands: ['#1f2328', '#33393f', '#575e66', '#adb5bd', '#f1f3f5'] },
+        paper: { name: 'Paper', bands: ['#2b2418', '#4a4030', '#6e634c', '#e6dcc4', '#fffaf0'], light: true },
+        dark: { name: 'Dark', solid: '#161b22', ink: '#f1f3f5' },
+        light: { name: 'Light', solid: '#ffffff', ink: '#212529' },
+        bw: { name: 'Black and white', solid: '#000000', ink: '#ffffff', strip: ['#333333', '#4d4d4d', '#737373', '#b3b3b3', '#ffffff'] },
+        contrast: { name: 'High contrast', solid: '#000000', ink: '#ffd43b', strip: ['#4dabf7', '#4dabf7', '#4dabf7', '#ff922b', '#ffd43b'] }
+    };
+    /* Night vision without colour filters: a colour becomes pure red of the same brightness. turn: dark becomes bright, as on the white star chart */
+    S.redColour = function (c, turn) {
+        var m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c || ''), v;
+        if (m) { var h = m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1]; v = [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), 1]; }
+        else { m = /^rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)$/.exec(c || ''); if (!m) { return ''; } v = [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]]; }
+        if (v[3] === 0) { return ''; }
+        var back = turn ? 255 : 0, lum = [0, 1, 2].map(function (i) { return v[3] * v[i] + (1 - v[3]) * back; }), L = Math.round(0.2126 * lum[0] + 0.7152 * lum[1] + 0.0722 * lum[2]);
+        return 'rgb(' + (turn ? S.redTurn[L] : L) + ', 0, 0)';
+    };
+    S.redTurn = [];                                               /* white to black, black to full red, with faint lines lifted so thin ones stay whole */
+    for (var rt = 0; rt < 256; rt++) { S.redTurn[rt] = Math.round(255 * Math.pow(1 - rt / 255, 0.6)); }
+    var redN = 0;
+    S.redSvg = function (svg) {                                   /* a small picture's colours in red; a photo inside it goes through a red step of its own */
+        svg = svg.replace(/(fill|stroke|stop-color)="(#[0-9a-f]{3,6})"/gi, function (m, a, c) { return a + '="' + (S.redColour(c) || c) + '"'; });
+        if (svg.indexOf('<image') >= 0) {
+            var id = 'ss-redimg' + (++redN);
+            svg = svg.replace(/<svg([^>]*)>/, '<svg$1><filter id="' + id + '" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/></filter>').replace(/<image /g, '<image filter="url(#' + id + ')" ');
+        }
+        return svg;
+    };
+    S.themePair = function (k) {                                  /* [background, text] for one colour */
+        var t = S.THEMES.hasOwnProperty(k) ? S.THEMES[k] : null;
+        return !t ? null : t.solid ? [t.solid, t.ink] : t.light ? [t.bands[4], t.bands[0]] : [t.bands[0], t.bands[4]];
+    };
+    S.themeOptions = function (sel, first) {                      /* the page's own colours, every theme, then your own */
+        sel.innerHTML = '<option value="' + first[0] + '">' + first[1] + '</option>' + Object.keys(S.THEMES).map(function (k) { return '<option value="' + k + '">' + S.THEMES[k].name + '</option>'; }).join('') + '<option value="custom">Your own</option>';
+    };
+    S.FONT_OPTIONS = "<optgroup label=\"Standard\"><option value=\"page\">Same as the page</option><option value=\"helvetica\">Helvetica, sans serif</option><option value=\"times\">Times, serif</option><option value=\"courier\">Courier, typewriter</option></optgroup><optgroup label=\"Device fonts, no download\"><option value=\"dev-rounded\">Rounded</option><option value=\"dev-industrial\">Industrial</option><option value=\"dev-oldstyle\">Old style serif</option><option value=\"dev-didone\">Didone, elegant serif</option><option value=\"dev-humanist\">Humanist sans</option><option value=\"dev-geometric\">Geometric sans</option><option value=\"dev-mono\">Monospace</option><option value=\"dev-hand\">Handwritten</option></optgroup>";
+    S.stageLook = function (o) {                                  /* colours for full screen and a font for the time: o.stage, o.face, o.theme, o.bg, o.ink, o.custom, o.font, o.key, o.cls */
+        var col = { theme: 'page', bg: '#0b1426', ink: '#f1f3f5', font: 'page' }, sv = null;
+        try { sv = JSON.parse(localStorage.getItem(o.key) || 'null'); } catch (e) { sv = null; }
+        if (sv && typeof sv === 'object') {
+            if (sv.theme === 'page' || sv.theme === 'custom' || S.THEMES.hasOwnProperty(sv.theme)) { col.theme = sv.theme; }
+            ['bg', 'ink'].forEach(function (k) { if (/^#[0-9a-f]{6}$/i.test(sv[k] || '')) { col[k] = sv[k]; } });
+            if (sv.font === 'page' || S.FONTCSS.hasOwnProperty(sv.font)) { col.font = sv.font; }
+        }
+        S.themeOptions(o.theme, ['page', 'Same as the page']);
+        o.font.innerHTML = S.FONT_OPTIONS;
+        function keep() { try { localStorage.setItem(o.key, JSON.stringify(col)); } catch (e) { /* storage unavailable */ } }
+        function colours() {
+            var c = col.theme === 'custom' ? [col.bg, col.ink] : S.themePair(col.theme);
+            o.stage.classList.toggle(o.cls, !!c);
+            o.stage.classList.toggle('ss-redstage', col.theme === 'red');
+            o.stage.classList.toggle('ss-bwstage', col.theme === 'bw');
+            if (c) { o.stage.style.setProperty('--cd-bg', c[0]); o.stage.style.setProperty('--cd-ink', c[1]); }
+            o.theme.value = col.theme; o.bg.value = col.bg; o.ink.value = col.ink; o.custom.hidden = col.theme !== 'custom';
+            keep();
+        }
+        function font() {
+            var id = col.font;
+            o.font.value = id; keep();
+            if (id === 'page') { o.face.style.fontFamily = ''; return; }
+            S.useFont(id, 'system-ui, sans-serif').then(function (fam) { if (col.font === id) { o.face.style.fontFamily = fam; } })
+                .catch(function () { S.toast('That font did not load. Check the connection and try again.'); });
+        }
+        o.theme.addEventListener('change', function () { col.theme = this.value; var p = S.themePair(col.theme); if (p) { col.bg = p[0]; col.ink = p[1]; } colours(); });
+        o.bg.addEventListener('input', function () { col.theme = 'custom'; col.bg = this.value; colours(); });
+        o.ink.addEventListener('input', function () { col.theme = 'custom'; col.ink = this.value; colours(); });
+        o.font.addEventListener('change', function () { col.font = this.value; font(); });
+        colours(); font();
+        return col;
+    };
     S.steady = function (els, stage) {
         var w = 0;
         function clear() { els.forEach(function (e) { if (e) { e.style.minHeight = ''; e.smMax = 0; } }); }
@@ -1599,10 +1681,20 @@
         return sync;
     };
     /* ── Fonts: three built into every browser and PDF reader, and more from Google Fonts (font-<id>.js), loaded when chosen ── */
-    S.FONTCSS = { helvetica: 'Helvetica, Arial, sans-serif', times: '"Times New Roman", Times, serif', courier: '"Courier New", Courier, monospace',
-        lato: 'Lato', opensans: 'Open Sans', montserrat: 'Montserrat', nunito: 'Nunito', oswald: 'Oswald', robotoslab: 'Roboto Slab', merriweather: 'Merriweather', lora: 'Lora',
-        playfair: 'Playfair Display', caveat: 'Caveat', dancing: 'Dancing Script' };
+    S.FONTCSS = { helvetica: 'Helvetica, Arial, sans-serif', times: '"Times New Roman", Times, serif', courier: '"Courier New", Courier, monospace' };   /* built into the PDF maker too */
     S.FONT_BUILTIN = { helvetica: 1, times: 1, courier: 1 };
+    /* Device fonts: the closest font each device already has, so nothing is downloaded. From Modern Font Stacks (public domain). Screen only: a PDF needs the font file */
+    S.FONT_DEVICE = {
+        'dev-rounded': ['Rounded', 'ui-rounded, "Hiragino Maru Gothic ProN", Quicksand, Comfortaa, Manjari, "Arial Rounded MT", "Arial Rounded MT Bold", Calibri, source-sans-pro, sans-serif'],
+        'dev-industrial': ['Industrial', 'Bahnschrift, "DIN Alternate", "Franklin Gothic Medium", "Nimbus Sans Narrow", sans-serif-condensed, sans-serif'],
+        'dev-oldstyle': ['Old style serif', '"Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, serif'],
+        'dev-didone': ['Didone, elegant serif', 'Didot, "Bodoni MT", "Noto Serif Display", "URW Palladio L", P052, Sylfaen, serif'],
+        'dev-humanist': ['Humanist sans', 'Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif'],
+        'dev-geometric': ['Geometric sans', 'Avenir, Montserrat, Corbel, "URW Gothic", source-sans-pro, sans-serif'],
+        'dev-mono': ['Monospace', 'ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace'],
+        'dev-hand': ['Handwritten', '"Segoe Print", "Bradley Hand", Chilanka, TSCu_Comic, casual, cursive']
+    };
+    Object.keys(S.FONT_DEVICE).forEach(function (k) { S.FONTCSS[k] = S.FONT_DEVICE[k][1]; });
     var fontWait = {}, fontShown = {};
     S.loadFont = function (id) {                                  /* resolves once the font file has arrived */
         if (S.FONT_BUILTIN[id] || (window.SS_FONTS && window.SS_FONTS[id])) { return Promise.resolve(); }
@@ -1619,7 +1711,7 @@
     };
     function fontBytes(b64) { var bin = atob(b64), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) { out[i] = bin.charCodeAt(i); } return out.buffer; }
     S.useFont = function (id, fallback) {                         /* resolves to a CSS font-family for the font, loading it for the page first */
-        if (S.FONT_BUILTIN[id]) { return Promise.resolve(S.FONTCSS[id]); }
+        if (S.FONT_BUILTIN[id] || S.FONT_DEVICE[id]) { return Promise.resolve(S.FONTCSS[id]); }
         return S.loadFont(id).then(function () {
             var f = window.SS_FONTS[id], fam = 'SS ' + f.name;
             if (!fontShown[id] && window.FontFace && document.fonts) {

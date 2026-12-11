@@ -219,6 +219,8 @@
         <div class="calc-row"><label for="optNewest">Newest lap first</label><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="optNewest" checked></div></div>
         <div class="calc-row"><label for="lapEvery">Lap alert<span class="calc-hint">A double beep every so many laps, such as the last lap of a race. 0 is off.</span></label><div class="input-group"><span class="input-group-text">Every</span><input type="number" class="form-control" id="lapEvery" min="0" max="100" step="1" inputmode="numeric"><span class="input-group-text">laps</span></div></div>
         <div class="calc-row"><label for="optSound">Sound<span class="calc-hint">A short beep on start, lap and pause</span></label><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="optSound"></div></div>
+        <div class="calc-row"><label for="tmTheme">Colours<span class="calc-hint">For the timer, on the page and in full screen. The same themes as the World Clock Board and Event Countdown</span></label><div class="d-flex align-items-center gap-2"><select class="form-select" id="tmTheme"><option value="page">Same as the page</option></select><span class="d-flex align-items-center gap-1" id="tmCustom" hidden><input type="color" class="form-control form-control-color" id="tmBg" title="Background" aria-label="Background colour"><input type="color" class="form-control form-control-color" id="tmInk" title="Text" aria-label="Text colour"></span></div></div>
+        <div class="calc-row"><label for="tmFont">Font<span class="calc-hint">For the time. Device fonts need no download</span></label><select class="form-select" id="tmFont"><option value="page">Same as the page</option></select></div>
         <div class="calc-row"><label for="optWake">Keep the screen on<span class="calc-hint">While a stopwatch runs and this page is open</span></label><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="optWake"></div></div>
         <div class="calc-row"><label for="optTitle">Time in the browser tab<span class="calc-hint">Shows the running time in the tab title</span></label><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="optTitle" checked></div></div>
     </section>
@@ -876,6 +878,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $('optNewest').checked = opt.newest; $('optSound').checked = opt.sound; $('optWake').checked = opt.wake; $('optTitle').checked = opt.title;
     S.localClock();
     all();
+    S.stageLook({ stage: $('skyStage'), face: document.querySelector('.sw-face'), theme: $('tmTheme'), bg: $('tmBg'), ink: $('tmInk'), custom: $('tmCustom'), font: $('tmFont'), key: 'worldTime.timer.look.v1', cls: 'sw-themed' });   /* full screen colours and the font of the time */
     var steady = S.steady([$('facts'), document.querySelector('.sw-face')], $('skyStage'));
     setInterval(function () { title(); if (document.hidden) { return; } facts(); if (!raf) { face(); } steady(); }, 1000);
     setInterval(tCheck, 250);

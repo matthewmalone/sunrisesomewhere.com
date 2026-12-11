@@ -228,6 +228,12 @@ body.sm-noscroll { overflow: hidden; }
 .wc-contrast .wc-card { border-color: #495057; }
 .wc-contrast .wc-card.wc-dark { --wc-hour: #ffffff; --wc-min: #ffd43b; --wc-sec: #ff6b6b; --wc-dial: #000000; --wc-mark: #ffffff; color: #ffffff; }
 .wc-contrast .wc-card .wc-country, .wc-contrast .wc-card .wc-band, .wc-contrast .wc-card .wc-foot { opacity: 1; }
+.wc-red .wc-card { border-color: #cc0000; }
+.wc-red .wc-card.wc-dark { --wc-hour: #ff0000; --wc-min: #e60000; --wc-sec: #ff0000; --wc-dial: #000000; --wc-mark: #cc0000; color: #ff0000; }
+.wc-red .wc-face .wc-hub { fill: #ff0000; stroke: #660000; }
+.wc-bw .wc-card { border-color: #6c757d; }
+.wc-bw .wc-card.wc-dark { --wc-hour: #ffffff; --wc-min: #ffffff; --wc-sec: #adb5bd; --wc-dial: #000000; --wc-mark: #ffffff; color: #ffffff; }
+.wc-red .wc-card .wc-country, .wc-red .wc-card .wc-band, .wc-red .wc-card .wc-foot, .wc-bw .wc-card .wc-country, .wc-bw .wc-card .wc-band, .wc-bw .wc-card .wc-foot { opacity: 1; }
 .wc-card.wc-mid .wc-country, .wc-card.wc-mid .wc-band, .wc-card.wc-mid .wc-foot { opacity: 1; }
 .sm-stage.wc-stage:fullscreen, .sm-stage.wc-stage.sm-full { justify-content: flex-start; }
 .wc-stage:fullscreen .wc-board, .wc-stage.sm-full .wc-board { flex: 1 1 auto; }
@@ -256,7 +262,7 @@ body.sm-noscroll { overflow: hidden; }
 .cd-when { color: var(--bs-secondary-color); margin: 0.35rem 0 1rem; }
 .cd-digits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; font-variant-numeric: tabular-nums; }
 .cd-digits > div { background: var(--bs-tertiary-bg); border-radius: 0.5rem; padding: 0.7rem 0.4rem 0.6rem; text-align: center; min-width: 0; }
-.cd-digits span { display: block; font-size: clamp(2rem, 11cqi, 6rem); font-weight: 700; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+.cd-digits span { display: block; font-size: clamp(2rem, 11cqi, 6rem); font-weight: 700; line-height: 1.1; padding-bottom: 0.08em; letter-spacing: -0.02em; white-space: nowrap; }   /* room for digits that dip below the line in some fonts */
 .cd-digits small { display: block; margin-top: 0.4rem; font-size: 0.8rem; color: var(--bs-secondary-color); }
 .cd-digits.cd-past span { color: var(--bs-secondary-color); }
 .cd-track { height: 6px; border-radius: 3px; background: var(--bs-tertiary-bg); margin: 1rem 0 0.4rem; overflow: hidden; }
@@ -417,14 +423,14 @@ body.sm-noscroll { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .sw-stage.sw-alarm { animation: none; background: color-mix(in srgb, #e03131 16%, var(--bs-body-bg)); } }
 .sw-stage { padding: 0.75rem; border-radius: 0.6rem; transition: background-color 0.3s ease; }
 /* Event Countdown: colours chosen for full screen */
-.cd-stage.cd-themed:fullscreen, .cd-stage.cd-themed.sm-full { background: var(--cd-bg) !important; color: var(--cd-ink); }
-.cd-stage.cd-themed:fullscreen .cd-when, .cd-stage.cd-themed.sm-full .cd-when, .cd-stage.cd-themed:fullscreen .cd-meta, .cd-stage.cd-themed.sm-full .cd-meta,
-.cd-stage.cd-themed:fullscreen .cd-digits small, .cd-stage.cd-themed.sm-full .cd-digits small, .cd-stage.cd-themed:fullscreen label, .cd-stage.cd-themed.sm-full label { color: color-mix(in srgb, var(--cd-ink) 72%, var(--cd-bg)); }
-.cd-stage.cd-themed:fullscreen .cd-digits > div, .cd-stage.cd-themed.sm-full .cd-digits > div { background: color-mix(in srgb, var(--cd-ink) 9%, var(--cd-bg)); }
-.cd-stage.cd-themed:fullscreen .cd-digits span, .cd-stage.cd-themed.sm-full .cd-digits span { color: var(--cd-ink); }
-.cd-stage.cd-themed:fullscreen .cd-track, .cd-stage.cd-themed.sm-full .cd-track { background: color-mix(in srgb, var(--cd-ink) 14%, var(--cd-bg)); }
-.cd-stage.cd-themed:fullscreen .cd-fill, .cd-stage.cd-themed.sm-full .cd-fill { background: var(--cd-ink); }
-.cd-stage.cd-themed:fullscreen .btn-outline-secondary, .cd-stage.cd-themed.sm-full .btn-outline-secondary { --bs-btn-color: var(--cd-ink); --bs-btn-border-color: color-mix(in srgb, var(--cd-ink) 50%, var(--cd-bg)); }
+.cd-stage.cd-themed { background: var(--cd-bg) !important; color: var(--cd-ink); }
+.cd-stage.cd-themed .cd-when, .cd-stage.cd-themed .cd-meta,
+.cd-stage.cd-themed .cd-digits small, .cd-stage.cd-themed label { color: color-mix(in srgb, var(--cd-ink) 72%, var(--cd-bg)); }
+.cd-stage.cd-themed .cd-digits > div { background: color-mix(in srgb, var(--cd-ink) 9%, var(--cd-bg)); }
+.cd-stage.cd-themed .cd-digits span { color: var(--cd-ink); }
+.cd-stage.cd-themed .cd-track { background: color-mix(in srgb, var(--cd-ink) 14%, var(--cd-bg)); }
+.cd-stage.cd-themed .cd-fill { background: var(--cd-ink); }
+.cd-stage.cd-themed .btn-outline-secondary { --bs-btn-color: var(--cd-ink); --bs-btn-border-color: color-mix(in srgb, var(--cd-ink) 50%, var(--cd-bg)); }
 .dc-days { max-width: 100%; }
 .dc-days .btn { min-width: 3.1rem; }
 .wc-band { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
@@ -865,3 +871,76 @@ tr.lw-alt th, tr.lw-alt td { color: var(--bs-secondary-color); }
 .ss-bday { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; font-weight: 600; color: #a61e4d; }
 [data-bs-theme="dark"] .ss-bday { color: #faa2c1; }
 .ss-cake { flex: 0 0 auto; }
+
+/* ── Timers in full screen with a colour theme ── */
+.sw-stage.sw-themed { background: var(--cd-bg); color: var(--cd-ink); }
+.sw-stage.sw-themed.sw-work { background: color-mix(in srgb, #2f9e44 16%, var(--cd-bg)); }
+.sw-stage.sw-themed.sw-rest { background: color-mix(in srgb, #1c7ed6 16%, var(--cd-bg)); }
+.sw-stage.sw-themed.sw-alarm { animation-name: swflash-t; }
+@keyframes swflash-t { 50% { background: color-mix(in srgb, #e03131 30%, var(--cd-bg)); } }
+.sw-stage.sw-themed .sw-name, .sw-stage.sw-themed .sw-sub, .sw-stage.sw-themed .sw-frac { color: color-mix(in srgb, var(--cd-ink) 75%, var(--cd-bg)); }
+.sw-stage.sw-themed .btn-outline-secondary { --bs-btn-color: var(--cd-ink); --bs-btn-border-color: color-mix(in srgb, var(--cd-ink) 50%, var(--cd-bg)); --bs-btn-hover-color: var(--cd-ink); --bs-btn-hover-bg: color-mix(in srgb, var(--cd-ink) 14%, var(--cd-bg)); --bs-btn-hover-border-color: var(--cd-ink); --bs-btn-active-color: var(--cd-ink); --bs-btn-active-bg: color-mix(in srgb, var(--cd-ink) 22%, var(--cd-bg)); --bs-btn-disabled-color: color-mix(in srgb, var(--cd-ink) 45%, var(--cd-bg)); --bs-btn-disabled-border-color: color-mix(in srgb, var(--cd-ink) 30%, var(--cd-bg)); }
+.sw-stage.sw-themed .sw-table { --bs-table-bg: transparent; --bs-table-color: var(--cd-ink); --bs-table-striped-color: var(--cd-ink); --bs-table-hover-color: var(--cd-ink); --bs-border-color: color-mix(in srgb, var(--cd-ink) 22%, var(--cd-bg)); color: var(--cd-ink); }
+.sw-stage.sw-themed .sw-table thead th { background: color-mix(in srgb, var(--cd-ink) 10%, var(--cd-bg)); color: var(--cd-ink); }
+.sw-stage.sw-themed .text-body-secondary { color: color-mix(in srgb, var(--cd-ink) 72%, var(--cd-bg)) !important; }
+.cd-stage.cd-themed .text-body-secondary { color: color-mix(in srgb, var(--cd-ink) 72%, var(--cd-bg)) !important; }
+.cal-sheet.cal-paper { background: var(--cal-paper) !important; }   /* the coloured paper themes, as they print */
+
+.cd-stage.cd-themed .form-select { background-color: color-mix(in srgb, var(--cd-ink) 8%, var(--cd-bg)); color: var(--cd-ink); border-color: color-mix(in srgb, var(--cd-ink) 35%, var(--cd-bg)); }
+
+/* Themes also colour the clock panel on the page: facts, fields and labels follow the theme */
+.cd-stage.cd-themed, .sw-stage.sw-themed { color: var(--cd-ink); }
+.cd-stage.cd-themed { background: var(--cd-bg) !important; }
+.cd-themed .sm-facts dd, .sw-themed .sm-facts dd { color: var(--cd-ink); }
+.cd-themed .sm-facts dt, .cd-themed .sm-facts small, .sw-themed .sm-facts dt, .sw-themed .sm-facts small, .sw-themed label, .sw-themed .form-label { color: color-mix(in srgb, var(--cd-ink) 75%, var(--cd-bg)); }
+.sw-themed .form-control, .sw-themed .form-select { background-color: color-mix(in srgb, var(--cd-ink) 8%, var(--cd-bg)); color: var(--cd-ink); border-color: color-mix(in srgb, var(--cd-ink) 35%, var(--cd-bg)); }
+.sw-themed .form-control::placeholder { color: color-mix(in srgb, var(--cd-ink) 55%, var(--cd-bg)); }
+.cd-themed a:not(.btn), .sw-themed a:not(.btn) { color: var(--cd-ink); }
+.cd-stage.cd-themed:not(:fullscreen):not(.sm-full) { padding: 0.75rem; border-radius: 0.6rem; }   /* a coloured panel on the page, like the timers */
+
+/* ── Night vision, on Star Chart and in the Night vision theme: pure red on black, with no green or blue light at all.
+   Every part is drawn in red colours of its own, with no colour filter, so thin lines and edges stay sharp on every screen.
+   The star chart, its key and the event icons are turned red by the page scripts ── */
+html.ss-red, html.ss-red [data-bs-theme], .ss-redstage {
+    color-scheme: dark;
+    --bs-body-bg: #000000; --bs-body-bg-rgb: 0, 0, 0; --bs-body-color: #ff0000; --bs-body-color-rgb: 255, 0, 0;
+    --bs-emphasis-color: #ff0000; --bs-emphasis-color-rgb: 255, 0, 0; --bs-heading-color: #ff0000;
+    --bs-secondary-color: #e60000; --bs-secondary-color-rgb: 230, 0, 0; --bs-tertiary-color: #cc0000; --bs-tertiary-color-rgb: 204, 0, 0;
+    --bs-secondary-bg: #1a0000; --bs-secondary-bg-rgb: 26, 0, 0; --bs-tertiary-bg: #0d0000; --bs-tertiary-bg-rgb: 13, 0, 0;
+    --bs-border-color: #b30000; --bs-border-color-translucent: #990000; --bs-secondary-border-subtle: #b30000;
+    --bs-link-color: #ff0000; --bs-link-color-rgb: 255, 0, 0; --bs-link-hover-color: #ff0000; --bs-link-hover-color-rgb: 255, 0, 0;
+    --bs-primary: #ff0000; --bs-primary-rgb: 255, 0, 0; --bs-success: #ff0000; --bs-success-rgb: 255, 0, 0; --bs-info: #ff0000; --bs-info-rgb: 255, 0, 0;
+    --bs-warning: #ff0000; --bs-warning-rgb: 255, 0, 0; --bs-danger: #ff0000; --bs-danger-rgb: 255, 0, 0;
+    --bs-primary-text-emphasis: #ff0000; --bs-success-text-emphasis: #ff0000; --bs-warning-text-emphasis: #ff0000; --bs-danger-text-emphasis: #ff0000;
+    --bs-primary-bg-subtle: #260000; --bs-success-bg-subtle: #260000; --bs-warning-bg-subtle: #260000; --bs-danger-bg-subtle: #260000;
+    --bs-primary-border-subtle: #b30000; --bs-success-border-subtle: #b30000; --bs-warning-border-subtle: #b30000; --bs-danger-border-subtle: #b30000;
+    --bs-focus-ring-color: rgba(255, 0, 0, 0.35); --bs-btn-close-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ff0000'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e"); --bs-btn-close-white-filter: none;
+    --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ff0000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    --sm-sun: #b30000; --cd-bg: #000000; --cd-ink: #ff0000;
+}
+html.ss-red body { background: #000000; }
+/* red on black looks soft to the eye, so letters get a hair-thin outline of their own colour to keep their edges firm */
+html.ss-red body, .ss-redstage { -webkit-text-stroke: 0.25px currentColor; }
+html.ss-red .btn-outline-secondary, .ss-redstage .btn-outline-secondary, html.ss-red .btn-outline-primary, .ss-redstage .btn-outline-primary, html.ss-red .btn-outline-danger, .ss-redstage .btn-outline-danger, html.ss-red .btn-light, .ss-redstage .btn-light { --bs-btn-color: #ff0000; --bs-btn-bg: transparent; --bs-btn-border-color: #cc0000; --bs-btn-hover-color: #ff0000; --bs-btn-hover-bg: #260000; --bs-btn-hover-border-color: #ff0000; --bs-btn-active-color: #ff0000; --bs-btn-active-bg: #4d0000; --bs-btn-active-border-color: #ff0000; --bs-btn-disabled-color: #800000; --bs-btn-disabled-bg: transparent; --bs-btn-disabled-border-color: #4d0000; --bs-btn-focus-shadow-rgb: 255, 0, 0; }
+html.ss-red .btn-primary, .ss-redstage .btn-primary, html.ss-red .btn-success, .ss-redstage .btn-success, html.ss-red .btn-warning, .ss-redstage .btn-warning, html.ss-red .btn-danger, .ss-redstage .btn-danger { --bs-btn-color: #ff0000; --bs-btn-bg: #330000; --bs-btn-border-color: #ff0000; --bs-btn-hover-color: #ff0000; --bs-btn-hover-bg: #4d0000; --bs-btn-hover-border-color: #ff0000; --bs-btn-active-color: #ff0000; --bs-btn-active-bg: #660000; --bs-btn-active-border-color: #ff0000; --bs-btn-disabled-color: #800000; --bs-btn-disabled-bg: #1a0000; --bs-btn-disabled-border-color: #4d0000; --bs-btn-focus-shadow-rgb: 255, 0, 0; }
+html.ss-red .form-control, .ss-redstage .form-control, html.ss-red .form-select, .ss-redstage .form-select { background-color: #0d0000; color: #ff0000; border-color: #cc0000; }
+html.ss-red .form-control::placeholder, .ss-redstage .form-control::placeholder { color: #b30000; }
+html.ss-red .form-control:focus, .ss-redstage .form-control:focus, html.ss-red .form-select:focus, .ss-redstage .form-select:focus, html.ss-red .form-check-input:focus, .ss-redstage .form-check-input:focus, html.ss-red .btn:focus-visible, .ss-redstage .btn:focus-visible { border-color: #ff0000; box-shadow: 0 0 0 0.25rem rgba(255, 0, 0, 0.35); outline: 0; }
+html.ss-red .input-group-text, .ss-redstage .input-group-text { background-color: #1a0000; color: #ff0000; border-color: #cc0000; }
+html.ss-red .form-check-input, .ss-redstage .form-check-input { background-color: #0d0000; border-color: #cc0000; }
+html.ss-red .form-check-input:checked, .ss-redstage .form-check-input:checked { background-color: #ff0000; border-color: #ff0000; }
+html.ss-red .form-check-input:checked[type=checkbox], .ss-redstage .form-check-input:checked[type=checkbox] { --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23000000' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e"); }
+html.ss-red .form-check-input:checked[type=radio], .ss-redstage .form-check-input:checked[type=radio] { --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23000000'/%3e%3c/svg%3e"); }
+html.ss-red .form-switch .form-check-input, .ss-redstage .form-switch .form-check-input { --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23cc0000'/%3e%3c/svg%3e"); }
+html.ss-red .form-switch .form-check-input:checked, .ss-redstage .form-switch .form-check-input:checked { --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23000000'/%3e%3c/svg%3e"); }
+html.ss-red .sm-facts > div, .ss-redstage .sm-facts > div { border-left-color: #b30000 !important; }
+html.ss-red .badge, .ss-redstage .badge { background-color: #260000 !important; color: #ff0000 !important; }
+html.ss-red .btn-close, .ss-redstage .btn-close { filter: none; }
+html.ss-red .ss-ico { color: #b30000; }
+html.ss-red .sm-whitefig { background: #000000 !important; }
+html.ss-red .form-range::-webkit-slider-thumb, .ss-redstage .form-range::-webkit-slider-thumb { background-color: #ff0000; }
+html.ss-red .form-range::-moz-range-thumb, .ss-redstage .form-range::-moz-range-thumb { background-color: #ff0000; }
+html.ss-red .form-range::-webkit-slider-runnable-track, .ss-redstage .form-range::-webkit-slider-runnable-track { background-color: #260000; }
+html.ss-red .form-range::-moz-range-track, .ss-redstage .form-range::-moz-range-track { background-color: #260000; }
+/* Black and white theme: grey accents instead of the sun colour */
+.ss-bwstage { --sm-sun: #ffffff; --bs-secondary-border-subtle: #6c757d; }

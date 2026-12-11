@@ -181,8 +181,9 @@
         <div class="calc-row">
             <label for="calColour">Colour</label>
             <select class="form-select" id="calColour">
-                <option value="blue">Blue</option><option value="green">Green</option><option value="red">Red</option><option value="purple">Purple</option>
-                <option value="teal">Teal</option><option value="orange">Orange</option><option value="grey">Grey</option><option value="mono">Black and white</option>
+                <optgroup label="On white paper"><option value="blue">Blue</option><option value="green">Green</option><option value="red">Red</option><option value="purple">Purple</option>
+                <option value="teal">Teal</option><option value="orange">Orange</option><option value="grey">Grey</option><option value="mono">Black and white</option></optgroup>
+                <optgroup label="On coloured paper"><option value="paper">Paper</option><option value="sand">Sand</option><option value="mint">Mint</option><option value="lavender">Lavender</option><option value="sunrise">Sunrise</option><option value="rose">Rose</option></optgroup>
             </select>
         </div>
         <h3 class="h5 calc-group">On the Calendar</h3>
@@ -248,7 +249,7 @@
                 <optgroup label="Standard">
                     <option value="helvetica">Helvetica, sans serif</option><option value="times">Times, serif</option><option value="courier">Courier, typewriter</option>
                 </optgroup>
-                <optgroup label="More fonts">
+                <optgroup label="More fonts, downloaded when chosen">
                     <option value="lato">Lato, clean sans serif</option><option value="opensans">Open Sans, friendly sans serif</option><option value="montserrat">Montserrat, geometric</option>
                     <option value="nunito">Nunito, rounded</option><option value="oswald">Oswald, tall and narrow</option><option value="robotoslab">Roboto Slab, slab serif</option>
                     <option value="merriweather">Merriweather, sturdy serif</option><option value="lora">Lora, book serif</option><option value="playfair">Playfair Display, elegant serif</option>
@@ -331,7 +332,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var S = window.SKY, A = S.A, $ = S.$, esc = S.esc, pad = S.pad, state = S.state, P = S.P, DAYMS = S.DAYMS;
     var KEY = 'worldTime.calendar.v1', MONL = S.MONL, DS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'], DL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     var QN = ['New moon', 'First quarter', 'Full moon', 'Last quarter'];
-    var THEMES = { blue: ['#1f4e8c', '#e8eef8'], green: ['#2b7a3d', '#e7f2e9'], red: ['#a61e2c', '#f9e8ea'], purple: ['#5f3dc4', '#efeafc'], teal: ['#0b7285', '#e3f3f5'], orange: ['#c2410c', '#fdeee4'], grey: ['#495057', '#eef0f2'], mono: ['#000000', '#efefef'] };
+    /* accent, light accent and, for the coloured papers, the paper itself */
+    var THEMES = { blue: ['#1f4e8c', '#e8eef8'], green: ['#2b7a3d', '#e7f2e9'], red: ['#a61e2c', '#f9e8ea'], purple: ['#5f3dc4', '#efeafc'], teal: ['#0b7285', '#e3f3f5'], orange: ['#c2410c', '#fdeee4'], grey: ['#495057', '#eef0f2'], mono: ['#000000', '#efefef'] , paper: ['#6e634c', '#efe7d6', '#fffaf0'], sand: ['#7d5f2c', '#eddcb8', '#f7ecd6'], mint: ['#1d6b56', '#c9f0e0', '#e3fbf1'], lavender: ['#5f4b9e', '#ddd3fb', '#ede7ff'], sunrise: ['#a8423f', '#fbd3b4', '#ffe8d1'], rose: ['#8c3557', '#f9cadb', '#ffe3ec'] };
     var PAPER = { a4: [210, 297, 'A4'], a3: [297, 420, 'A3'], a5: [148, 210, 'A5'], letter: [215.9, 279.4, 'US Letter'], legal: [215.9, 355.6, 'US Legal'], tabloid: [279.4, 431.8, 'Tabloid'] };
     var Y0 = new Date().getFullYear();
     var DEF = { y: Y0, sm: 1, n: 12, ws: 1, title: '', colour: 'blue', week: false, moon: true, mlist: false, season: true, slist: true, clock: true, clist: true, weekend: true, today: true, list: true, size: 'a4', orient: 'p', layout: 0, font: 'helvetica' };
@@ -401,6 +403,8 @@ document.addEventListener('DOMContentLoaded', function () {
         showFont();
         sheet.style.setProperty('--cal-c', th[0]);
         sheet.style.setProperty('--cal-l', th[1]);
+        if (th[2]) { sheet.style.setProperty('--cal-paper', th[2]); } else { sheet.style.removeProperty('--cal-paper'); }
+        sheet.classList.toggle('cal-paper', !!th[2]);
         $('calTitle').textContent = title();
         var all = [].concat.apply([], Object.keys(ev).map(function (k) { return ev[k]; })), M = months(), now2 = Date.now();
         function count(kind, f) { return all.filter(function (e) { return e.kind === kind && (!f || f(e)); }).length; }
@@ -477,7 +481,8 @@ document.addEventListener('DOMContentLoaded', function () {
     function pageCount() { if (+opt.layout === 7) { return weekRange().n; } if (+opt.layout === 8) { return opt.n; } var per = +opt.layout || opt.n; return Math.ceil(opt.n / per); }
     function txt(s) { return String(s).replace(/[–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/ /g, ' ').replace(/[^\x20-\x7e\xa0-\xff]/g, '?'); }
     function rgb(hex) { var n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
-    function tint(hex, k) { var c = rgb(hex); return c.map(function (v) { return Math.round(v + (255 - v) * k); }); }
+    var paperRGB = [255, 255, 255];
+    function tint(hex, k) { var c = rgb(hex); return c.map(function (v, i) { return Math.round(v + (paperRGB[i] - v) * k); }); }   /* towards the paper colour */
     function poly(doc, pts, style) {                              /* a closed polygon from absolute points */
         var segs = [];
         for (var i = 1; i < pts.length; i++) { segs.push([pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]]); }
@@ -682,7 +687,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     /* ── Fonts: three built into every PDF reader, and more from Google Fonts, loaded when chosen and embedded in the PDF ── */
-    var FONTCSS = S.FONTCSS, BUILTIN = S.FONT_BUILTIN, loadFont = S.loadFont;
+    var BUILTIN = S.FONT_BUILTIN, loadFont = S.loadFont;
+    var PDF_FONTS = { helvetica: 1, times: 1, courier: 1, lato: 1, opensans: 1, montserrat: 1, nunito: 1, oswald: 1, robotoslab: 1, merriweather: 1, lora: 1, playfair: 1, caveat: 1, dancing: 1 };   /* only fonts a PDF can carry */
     function showFont() {                                         /* the calendar on the page in the chosen font */
         var id = opt.font, sheet = $('calSheet');
         S.useFont(id).then(function (fam) { if (opt.font === id) { sheet.style.fontFamily = fam; } })
@@ -703,6 +709,11 @@ document.addEventListener('DOMContentLoaded', function () {
             doc.addFileToVFS(opt.font + '-bold.ttf', F.bold); doc.addFont(opt.font + '-bold.ttf', opt.font, 'bold');
         }
         var M = months(), ev = events(), per = +opt.layout || M.length, big = +opt.layout === 1, margin = Math.max(7, Math.min(14, PW * 0.045)), th = THEMES[opt.colour] || THEMES.blue, PT = 2.835;
+        paperRGB = th[2] ? rgb(th[2]) : [255, 255, 255];
+        function paper() { if (th[2]) { doc.setFillColor.apply(doc, paperRGB); doc.rect(0, 0, PW, PH, 'F'); } }   /* coloured paper under every page */
+        var addPage = doc.addPage;
+        doc.addPage = function () { var r = addPage.apply(doc, arguments); paper(); return r; };
+        paper();
         doc.setProperties({ title: txt('Calendar ' + title()), creator: 'Sunrise Somewhere (sunrisesomewhere.com)', author: 'Sunrise Somewhere' });
         if (+opt.layout === 7) { weekPages(doc, pp, land, PW, PH, margin, ev); }
         else if (+opt.layout === 8) { wallPages(doc, pp, land, PW, PH, margin, ev, M); }
@@ -806,7 +817,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!PAPER[opt.size]) { opt.size = 'a4'; }
         if (opt.orient !== 'l') { opt.orient = 'p'; }
         if ([0, 1, 2, 3, 4, 6, 7, 8].indexOf(opt.layout) < 0) { opt.layout = 0; }
-        if (!FONTCSS[opt.font]) { opt.font = 'helvetica'; }
+        if (!PDF_FONTS[opt.font]) { opt.font = 'helvetica'; }
         opt.title = String(opt.title).slice(0, 60);
     }
     try {

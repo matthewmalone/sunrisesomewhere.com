@@ -163,6 +163,8 @@
     <section id="settings">
         <h2 class="border-top pt-4 mt-5">Settings</h2>
         <p>When the time is up, the alarm plays three short beeps and a higher one, and the timer flashes. Use <b>+1 min</b> to add a minute while it runs.</p>
+        <div class="calc-row"><label for="tmTheme">Colours<span class="calc-hint">For the timer, on the page and in full screen. The same themes as the World Clock Board and Event Countdown</span></label><div class="d-flex align-items-center gap-2"><select class="form-select" id="tmTheme"><option value="page">Same as the page</option></select><span class="d-flex align-items-center gap-1" id="tmCustom" hidden><input type="color" class="form-control form-control-color" id="tmBg" title="Background" aria-label="Background colour"><input type="color" class="form-control form-control-color" id="tmInk" title="Text" aria-label="Text colour"></span></div></div>
+        <div class="calc-row"><label for="tmFont">Font<span class="calc-hint">For the time. Device fonts need no download</span></label><select class="form-select" id="tmFont"><option value="page">Same as the page</option></select></div>
         <div class="calc-row"><label for="optWake">Keep the screen on<span class="calc-hint">While the timer runs and this page is open</span></label><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="optWake"></div></div>
         <div class="calc-row"><label for="optSpeak">Speak the countdown<span class="calc-hint">Says one minute, ten seconds and the last three seconds aloud</span></label><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="optSpeak"></div></div>
         <div class="calc-row"><label for="optTitle">Time in the browser tab<span class="calc-hint">Shows the time left in the tab title</span></label><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" role="switch" id="optTitle" checked></div></div>
@@ -820,6 +822,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $('optNewest').checked = opt.newest; $('optSound').checked = opt.sound; $('optWake').checked = opt.wake; $('optTitle').checked = opt.title;
     S.localClock();
     all();
+    S.stageLook({ stage: $('skyStage'), face: document.querySelector('.sw-face'), theme: $('tmTheme'), bg: $('tmBg'), ink: $('tmInk'), custom: $('tmCustom'), font: $('tmFont'), key: 'worldTime.timer.look.v1', cls: 'sw-themed' });   /* full screen colours and the font of the time */
     var steady = S.steady([$('facts'), document.querySelector('.sw-face')], $('skyStage'));
     setInterval(function () { title(); if (document.hidden) { return; } facts(); if (!raf) { face(); } steady(); }, 1000);
     setInterval(tCheck, 250);
