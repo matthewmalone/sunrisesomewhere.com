@@ -281,7 +281,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 bestClear = Math.max(bestClear, clear);
             }
             var ilPeak = A.Illumination('Moon', pk).phase_fraction, spoil = best && bestClear > 0 ? 1 - best.rate / bestClear : 0;
-            var outlook = !best || maxAlt < 10 ? 'Radiant too low here' : spoil < 0.2 ? 'Good' : spoil < 0.5 ? 'Fair' : 'Poor, bright moon';
+            var outlook = maxAlt < 10 ? 'Radiant too low here' : !best ? 'No dark sky here' : spoil < 0.2 ? 'Good' : spoil < 0.5 ? 'Fair' : 'Poor, bright moon';
             return { s: s, peak: peak, best: best, il: ilPeak, spoil: spoil, outlook: outlook, maxAlt: maxAlt };
         }).filter(Boolean).sort(function (a, b) { return a.peak - b.peak; });
     }
@@ -305,7 +305,7 @@ document.addEventListener('DOMContentLoaded', function () {
     /* ── The year at a glance: when each shower is active, its peak, and the outlook here ── */
     var MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], CUM = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
     function doy(txt) { var m = /^(\w{3}) (\d+)$/.exec(txt); return m ? CUM[MONS.indexOf(m[1])] + +m[2] - 1 : 0; }
-    var COL = { 'Good': '#2f9e44', 'Fair': '#f08c00', 'Poor, bright moon': '#c92a2a', 'Radiant too low here': '#adb5bd' };
+    var COL = { 'Good': '#2f9e44', 'Fair': '#f08c00', 'Poor, bright moon': '#c92a2a', 'Radiant too low here': '#adb5bd', 'No dark sky here': '#adb5bd' };
     var lastList = null, lastW = 0;
     function renderYear(list) {                                    /* drawn at the width of the page, so the text stays full size */
         var W = Math.max(300, Math.round($('yearFig').clientWidth || 900)), narrow = W < 600, row = 22, top = 26, H = top + list.length * row + 8, L = narrow ? 150 : 190, pw = W - L - 12;
@@ -327,7 +327,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!next) { $('facts').innerHTML = ''; return; }
         var b = next.best, bp = b ? P(b.t) : null;
         $('facts').innerHTML = [['Next big shower', next.s[0], 'Up to ' + next.s[4] + ' an hour'], ['Peak', S.fDayY(P(next.peak)), S.fTime(P(next.peak))],
-            ['Best time here', b && next.maxAlt >= 10 ? S.fDay(bp) + ', ' + S.fTime(bp) : 'None', b && next.maxAlt >= 10 ? 'About ' + Math.max(1, Math.round(b.rate)) + ' an hour' : 'The radiant stays too low'],
+            ['Best time here', b && next.maxAlt >= 10 ? S.fDay(bp) + ', ' + S.fTime(bp) : 'None', b && next.maxAlt >= 10 ? 'About ' + Math.max(1, Math.round(b.rate)) + ' an hour' : next.maxAlt >= 10 ? 'The sky does not get dark' : 'It stays low in your sky'],
             ['Outlook', next.outlook, Math.round(next.il * 100) + '% of the moon lit']].map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
     }
     /* ── The peak night, hour by hour: meteors an hour with a dark sky and with the moon, every 10 minutes ── */
@@ -381,9 +381,10 @@ document.addEventListener('DOMContentLoaded', function () {
             },
             label: 'Meteors an hour through the peak night of the ' + s[0]
         });
-        var bp = x.best ? P(x.best.t) : null, moonUp = win.filter(function (q) { return q.moon > 0 && q.sun < -12; }).length;
-        $('nightNote').textContent = 'The ' + s[0] + ' peak on ' + S.fDayY(P(x.peak)) + '. ' + (bp && x.maxAlt >= 10 ? 'The best time here is ' + S.fTime(bp) + ', with about ' + Math.max(1, Math.round(x.best.rate)) + ' an hour. ' : 'The radiant stays too low here for a good show. ') +
-            (moonUp ? 'The moon is up for part of the dark hours, ' + Math.round(x.il * 100) + '% lit.' : 'The moon is down through the dark hours.');
+        var bp = x.best ? P(x.best.t) : null, moonUp = win.filter(function (q) { return q.moon > 0 && q.sun < -12; }).length, anyDark = win.some(function (q) { return q.sun < -12; });
+        $('nightNote').textContent = 'The ' + s[0] + ' peak on ' + S.fDayY(P(x.peak)) + '. ' + (!anyDark ? 'The sky stays light here that night, so meteors are hard to see.' :
+            (bp && x.maxAlt >= 10 ? 'The best time here is ' + S.fTime(bp) + ', with about ' + Math.max(1, Math.round(x.best.rate)) + ' an hour. ' : 'This shower stays low in your sky. ') +
+            (moonUp ? 'The moon is up for part of the dark hours, ' + Math.round(x.il * 100) + '% lit.' : 'The moon is down through the dark hours.'));
     }
     $('msPick').addEventListener('change', function () { var x = showers()[+this.value]; if (x) { S.prefs.msPick = x.s[0]; S.save(); renderNight(showers()); } });
     S.start({

@@ -17,7 +17,7 @@ body { background: var(--bs-body-bg); overflow-x: clip; }
     overscroll-behavior: contain;
     border-right: 1px solid var(--bs-border-color);
     background: var(--bs-tertiary-bg);
-    padding: 1.25rem 1rem;
+    padding: 1rem 0.85rem;
     z-index: 1000;
 }
 .sidebar:focus { outline: none; }
@@ -74,7 +74,7 @@ body { background: var(--bs-body-bg); overflow-x: clip; }
 .chapter-toggle[aria-expanded="true"]::after { transform: translateY(-0.12em) rotate(45deg); }
 
 /* Sidebar links: calculator menu, world clocks and table of contents */
-.chapter-menu { display: none; padding: 0.4rem 0; }
+.chapter-menu { display: none; padding: 0.2rem 0; }
 .chapter-menu.open { display: block; }
 .chapter-menu a,
 .toc a {
@@ -86,7 +86,7 @@ body { background: var(--bs-body-bg); overflow-x: clip; }
     border-radius: var(--bs-border-radius-sm);
     border-left: 3px solid transparent;
 }
-.chapter-menu a, .toc a { padding-top: 4px; padding-bottom: 4px; font-size: 0.82rem; }   /* the page contents match the calculators list */
+.chapter-menu a, .toc a { padding-top: 3px; padding-bottom: 3px; font-size: 0.82rem; line-height: 1.4; }   /* the page contents match the calculators list */
 .toc a { transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
 .chapter-menu a:hover,
 .toc a:hover { background: var(--bs-secondary-bg); color: var(--bs-body-color); }
@@ -221,7 +221,7 @@ section[id] { scroll-margin-top: 1rem; }
     /* Larger tap targets */
     .chapter-menu a,
     .toc a,
-    .clock { padding-top: 7px; padding-bottom: 7px; }
+    .clock { padding-top: 5px; padding-bottom: 5px; }
 
     .main-content {
         margin-left: 0;
@@ -271,13 +271,13 @@ section[id] { scroll-margin-top: 1rem; }
 [data-bs-theme="dark"] .btn-outline-danger { --bs-btn-color: #ea868f; --bs-btn-border-color: #ea868f; --bs-btn-hover-color: #ffffff; --bs-btn-hover-bg: #dc3545; --bs-btn-hover-border-color: #dc3545; }
 [data-bs-theme="dark"] .btn-outline-success { --bs-btn-color: #75b798; --bs-btn-border-color: #75b798; --bs-btn-hover-color: #ffffff; --bs-btn-hover-bg: #198754; --bs-btn-hover-border-color: #198754; }
 /* Group headings in the calculator menu and on the contents page */
-.chapter-menu .chapter-group { display: block; margin-top: 0.9rem; padding: 0.7rem 13px 0.3rem; border-top: 1px solid var(--bs-border-color); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--bs-emphasis-color); }
+.chapter-menu .chapter-group { display: block; margin-top: 0.5rem; padding: 0.45rem 13px 0.15rem; border-top: 1px solid var(--bs-border-color); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--bs-emphasis-color); }
 .chapter-menu .chapter-group:first-child, .chapter-menu .calc-search + .chapter-group { margin-top: 0; padding-top: 0.1rem; border-top: 0; }
-.index-group { margin-top: 2.5rem !important; padding-bottom: 0.4rem; border-bottom: 2px solid #ff8a1f; letter-spacing: 0.06em; font-size: 0.9rem; font-weight: 700 !important; color: var(--bs-emphasis-color) !important; }   /* each group of calculators stands apart, with the brand orange under its name */
+.index-group { margin-top: 1.6rem !important; padding-bottom: 0.3rem; border-bottom: 2px solid #ff8a1f; letter-spacing: 0.06em; font-size: 0.9rem; font-weight: 700 !important; color: var(--bs-emphasis-color) !important; }   /* each group of calculators stands apart, with the brand orange under its name */
 #calcIndex section:first-child .index-group { margin-top: 0 !important; }
 
 /* Search boxes in the menu and on the contents page */
-.calc-search-menu { padding: 0 13px 0.6rem; }
+.calc-search-menu { padding: 0 13px 0.4rem; }
 .calc-search-menu .form-control { font-size: 0.85rem; padding: 0.35rem 0.6rem; }
 .chapter-menu a[hidden], .chapter-menu .chapter-group[hidden] { display: none !important; }
 
@@ -291,3 +291,41 @@ section[id] { scroll-margin-top: 1rem; }
     table.sm-collapsed tr.sm-more { display: none; }
 }
 @media print { table.sm-collapsed tr.sm-more { display: table-row !important; } }
+
+/* ── Phones: buttons, lists and fields run the full width. Buttons in a row share it equally, two to a line; one alone fills its line ── */
+@media (max-width: 575.98px) {
+    main .d-flex.flex-wrap > .btn:not(.btn-close),
+    main .d-flex.flex-wrap > .dropdown,
+    main .d-flex.flex-wrap > .btn-group,
+    main .d-flex.justify-content-end > .btn,
+    main .sw-tabs > .btn { flex: 1 1 calc(50% - 0.5rem); min-width: 0; margin-left: 0 !important; }
+    main .d-flex.flex-wrap > .btn-group { min-width: auto; }                 /* a group too wide for half the row takes a line of its own */
+    main .d-flex.flex-wrap > .dropdown > .btn { width: 100%; }
+    main .d-flex.flex-wrap > .btn-group > .btn,
+    main .sm-nav > .btn-group > .btn { flex: 1 1 0; }
+    main .sm-nav > .btn-group { width: 100%; }
+    main .sm-more-btn, #cvUse, #plannerBtn { width: 100%; }
+    main .d-flex > .form-select { flex: 1 1 0; min-width: 0; }
+    main .form-select.w-auto:not(.d-flex > *) { width: 100% !important; }
+    main .input-group:not(.sm-db-date) { width: 100% !important; max-width: none !important; }
+    main .input-group.w-auto { width: 100% !important; }
+    main .sm-place-row > #geoBtn { flex: 1 1 100%; }
+    main .d-flex.flex-wrap > div:not(.btn-group):not(.dropdown):has(.input-group, .form-select, .form-control, .btn-group),
+    main .d-flex.flex-wrap > .d-flex:not(.btn-group) { flex: 1 1 100%; min-width: 0; }
+    main .d-flex.flex-wrap > .form-control { flex: 1 1 calc(50% - 0.5rem); max-width: none; min-width: 0; }
+    main .input-group > .form-control, main .input-group > .form-select { flex: 1 1 auto !important; }
+    #yearPrev, #yearNext { flex: 1 1 0; }
+    main .d-flex.flex-wrap.justify-content-between > .btn-group,
+    main .d-flex.flex-wrap > .btn-group.order-sm-last,
+    main .d-flex.flex-wrap > .btn-group:has(#fullBtn) { flex: 1 1 100%; }
+    main .list-group-item.d-flex:has(> .btn) { flex-wrap: wrap; }          /* list rows: the title on its own line, the buttons below sharing the width */
+    main .list-group-item.d-flex:has(> .btn) > .flex-grow-1 { flex: 1 1 calc(100% - 2rem); min-width: 0; }
+    main .list-group-item.d-flex:has(> .btn) > .btn { flex: 1 1 0; }
+}
+
+/* ── Page icons in the menu and on the contents page ── */
+.ss-ico { width: 1em; height: 1em; flex: 0 0 auto; vertical-align: -0.125em; color: #d9480f; }
+[data-bs-theme="dark"] .ss-ico { color: #ffa94d; }
+.chapter-menu a .ss-ico, #calcIndex .ss-ico { margin-right: 0.5rem; }
+
+#calcIndex .chapter-index .small { line-height: 1.35; }

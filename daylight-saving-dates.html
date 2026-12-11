@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 '<td>' + (o.fwd.map(changeCell).join('') || (o.none ? 'No change' : '–')) + '</td><td>' + (o.back.map(changeCell).join('') || (o.none ? 'No change' : o.fwd.length ? '<span class="text-body-secondary">Stays on the<br>later clock</span>' : '–')) + '</td>' +
                 '<td>' + ch + '</td><td>' + offText(o) + '</td><td>' + (o.none ? '' : yearBar(o, y)) + '</td></tr>';
         });
-        if (!rows.length) { html += '<tr><td colspan="7" class="text-body-secondary">No places match.</td></tr>'; }
+        if (!rows.length) { html += '<tr><td colspan="7" class="text-body-secondary">No place by that name. Try another.</td></tr>'; }
         $('dsTable').innerHTML = html + '</tbody>';
         $('tableNote').textContent = rows.length + (rows.length === 1 ? ' row' : ' rows') + '. A country with more than one set of dates has a row for each. Shaded bars show the months on the later clock.';
         renderSoon();

@@ -453,7 +453,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }, { zones: true });
     $('plannerBtn').addEventListener('click', function () {
         var pl = S.plannerLocs().map(clean).filter(Boolean);
-        if (!pl.length) { S.toast('No places saved in the World Meeting Planner yet.'); return; }
+        if (!pl.length) { S.toast('No places in the World Meeting Planner yet.'); return; }
         board.locs = pl.slice(0, MAX);
         all();
         S.toast('Using ' + board.locs.length + ' places from the planner.');

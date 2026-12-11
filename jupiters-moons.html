@@ -512,7 +512,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function jupiterNight(done) {
         var o = night(), key = o.a + '|' + state.loc.lat + '|' + state.loc.lon;
         if (nightCache[key]) { done(nightCache[key]); return; }
-        $('jupEvents').innerHTML = '<tbody><tr><td class="text-body-secondary">Working out tonight’s events…</td></tr></tbody>';
+        $('jupEvents').innerHTML = '<tbody><tr><td class="text-body-secondary">Watching Jupiter…</td></tr></tbody>';
         S.work(nightWork, { a: o.a, b: o.b, lat: state.loc.lat, lon: state.loc.lon }, function (list) {
             list.forEach(function (x) { x.m = JM[x.i]; });
             nightCache[key] = list;
@@ -527,7 +527,7 @@ document.addEventListener('DOMContentLoaded', function () {
             (list.length ? list.map(function (x) {
                 var when = x.a === null ? 'Until ' + tm(x.b, P(o.a)) : x.b === null ? 'From ' + tm(x.a, P(o.a)) : tm(x.a, P(o.a)) + ' to ' + tm(x.b, P(o.a));
                 return '<tr' + (x.seen ? '' : ' class="text-body-secondary"') + '><td class="text-nowrap">' + esc(when) + '</td><td class="text-wrap"><span class="jm-dot jm-' + x.m[0] + '"></span>' + esc(x.m[1] + WHAT[x.kind]) + '</td><td>' + (x.seen === x.n ? 'All of it' : x.seen ? 'Part of it' : 'No') + '</td></tr>';
-            }).join('') : '<tr><td colspan="3">No crossings, shadows or hidden moons tonight.</td></tr>') + '</tbody>';
+            }).join('') : '<tr><td colspan="3">A quiet night for the moons.</td></tr>') + '</tbody>';
     }
 
 

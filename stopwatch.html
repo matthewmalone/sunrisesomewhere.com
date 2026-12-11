@@ -612,11 +612,35 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         } catch (e) { /* no sound here */ }
     }
-    var spoken = '';
+    var spoken = '', voice = null;
+    function bestVoice() {                                         /* an Australian female voice if the device has one, the most natural first */
+        var vs = [];
+        try { vs = window.speechSynthesis.getVoices() || []; } catch (e) { vs = []; }
+        var best = null, top = -999;
+        vs.forEach(function (v) {
+            var n = (v.name || '') + ' ' + (v.voiceURI || ''), l = (v.lang || '').replace('_', '-').toLowerCase(), sc = 0;
+            if (l.indexOf('en') !== 0) { return; }
+            if (l === 'en-au') { sc += 20; } else if (l === 'en-gb' || l === 'en-nz') { sc += 2; }
+            if (/female|karen|catherine|matilda|natasha|annette|carly|elsie|freya|joanne|\bkim\b|tina/i.test(n)) { sc += 8; }
+            if (/\bmale\b|\blee\b|gordon|william|darren|duncan|\bken\b|\bneil\b|\btim\b|james/i.test(n)) { sc -= 8; }
+            if (/natural|neural|enhanced|premium|siri/i.test(n)) { sc += 6; }
+            if (/online|google/i.test(n)) { sc += 1; }
+            if (/compact|eloquence|novelty|zarvox|trinoids|whisper|bells|bubbles|boing|cellos|organ|jester|superstar|wobble|bahh|bad news|good news|albert|fred|junior|ralph/i.test(n)) { sc -= 30; }
+            if (sc > top) { top = sc; best = v; }
+        });
+        return best;
+    }
+    try { if (window.speechSynthesis) { window.speechSynthesis.onvoiceschanged = function () { voice = bestVoice(); }; } } catch (e) { /* no speech here */ }
     function say(text, key) {                                      /* the countdown read aloud, once for each moment */
         if (!opt.speak || key === spoken || !window.speechSynthesis || !window.SpeechSynthesisUtterance) { return; }
         spoken = key;
-        try { window.speechSynthesis.cancel(); var u = new window.SpeechSynthesisUtterance(text); u.rate = 1.05; window.speechSynthesis.speak(u); } catch (e) { /* no speech here */ }
+        try {
+            window.speechSynthesis.cancel();
+            var u = new window.SpeechSynthesisUtterance(text);
+            if (!voice) { voice = bestVoice(); }
+            if (voice) { u.voice = voice; u.lang = voice.lang; }
+            u.rate = 1.05; window.speechSynthesis.speak(u);
+        } catch (e) { /* no speech here */ }
     }
     function tCheck() {                                          /* alarms, whichever mode is on screen */
         var now = Date.now();
@@ -624,10 +648,10 @@ document.addEventListener('DOMContentLoaded', function () {
             var sl = Math.ceil((T.end - now) / 1000);
             if (sl === 60) { say('One minute', 'm' + T.end); } else if (sl === 10) { say('Ten seconds', 't' + T.end); } else if (sl >= 1 && sl <= 3) { say(String(sl), sl + '|' + T.end); }
         }
-        if (T.end && now >= T.end) { T.done = T.end; T.end = 0; T.left = 0; tSave(); tones([988, 0, 988, 0, 988, 0, 1319, 1319]); say('Time is up', 'up' + T.done); S.toast('Time is up.'); all(); }
+        if (T.end && now >= T.end) { T.done = T.end; T.end = 0; T.left = 0; tSave(); tones([988, 0, 988, 0, 988, 0, 1319, 1319]); say('Time is up', 'up' + T.done); S.toast('Time is up.'); all(); S.burst(document.querySelector('.sw-face')); }
         if (T.iStart) {
             var s = iState(now), key = s.round + s.phase;
-            if (s.done) { T.iAcc = iTotal(); T.iStart = 0; T.iDone = now; lastKey = ''; tSave(); tones([1319, 0, 1319, 0, 1319, 1568]); say('Finished', 'f' + now); S.toast('Intervals finished.'); all(); return; }
+            if (s.done) { T.iAcc = iTotal(); T.iStart = 0; T.iDone = now; lastKey = ''; tSave(); tones([1319, 0, 1319, 0, 1319, 1568]); say('Finished', 'f' + now); S.toast('All rounds done. Well done.'); all(); S.burst(document.querySelector('.sw-face')); return; }
             if (lastKey && key !== lastKey) { tones(s.phase === 'Work' ? [1319, 1319] : [659]); say(s.phase === 'Work' ? 'Round ' + s.round + ', work' : 'Rest', 'p' + key); }
             else if (!lastKey) { say('Round ' + s.round + ', ' + s.phase.toLowerCase(), 'p' + key); }
             var il = Math.ceil(s.left / 1000);
@@ -852,7 +876,8 @@ document.addEventListener('DOMContentLoaded', function () {
     $('optNewest').checked = opt.newest; $('optSound').checked = opt.sound; $('optWake').checked = opt.wake; $('optTitle').checked = opt.title;
     S.localClock();
     all();
-    setInterval(function () { title(); if (document.hidden) { return; } facts(); if (!raf) { face(); } }, 1000);
+    var steady = S.steady([$('facts'), document.querySelector('.sw-face')], $('skyStage'));
+    setInterval(function () { title(); if (document.hidden) { return; } facts(); if (!raf) { face(); } steady(); }, 1000);
     setInterval(tCheck, 250);
     if (S.$('copyLink')) { S.$('copyLink').addEventListener('click', function () { S.copy(location.href.split('#')[0].split('?')[0], 'Link copied.'); }); }
 })();

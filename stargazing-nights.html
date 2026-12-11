@@ -399,7 +399,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function drawNight() {
         var d = S.cur(), x = S.ymd(d.y, d.m, d.d), nt = night(x), box = $('nightFig');
         $('nightTitle').textContent = 'The night of ' + S.fDayLong(dayOf(x));
-        if (!nt) { box.innerHTML = ''; $('nightNote').textContent = 'Working out the night…'; return; }
+        if (!nt) { box.innerHTML = ''; $('nightNote').textContent = 'Checking the sky…'; return; }
         var W = Math.round(Math.max(300, Math.min(2000, box.clientWidth || 760))), L = 0, R = W, fr = frame(x), a = fr[0], b = fr[1], LANE = 44, top = 6, H = top + LANE * 4 + 30;
         function X(t) { return L + (Math.min(b, Math.max(a, t)) - a) / (b - a) * (R - L); }
         function bar(y, s, e, fill, tip, text, ink) {

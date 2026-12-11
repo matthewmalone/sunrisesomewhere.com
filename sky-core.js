@@ -945,6 +945,28 @@
 
     /* ── Toasts, files and sharing ── */
     var toastEl = $('toast');
+    /* Live parts that change every second keep the tallest height they have had, so the page below never jumps up and down.
+       Phones without scroll anchoring (Safari) would otherwise move the text being read when a line above wraps differently. */
+    S.burst = function (el) {                                     /* a short burst of sun rays behind a count that has reached zero */
+        if (!el) { return; }
+        var b = document.createElement('div'), rays = '';
+        for (var i = 0; i < 16; i++) { var a = i * Math.PI / 8, r0 = i % 2 ? 30 : 26; rays += 'M' + (50 + r0 * Math.cos(a)).toFixed(1) + ' ' + (50 + r0 * Math.sin(a)).toFixed(1) + 'L' + (50 + 49 * Math.cos(a)).toFixed(1) + ' ' + (50 + 49 * Math.sin(a)).toFixed(1); }
+        b.className = 'ss-burst'; b.setAttribute('aria-hidden', 'true');
+        b.innerHTML = '<svg viewBox="0 0 100 100"><path d="' + rays + '" stroke="#f59f00" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="50" cy="50" r="19" fill="#fcc419" opacity="0.35"/></svg>';
+        el.classList.add('ss-burst-host'); el.appendChild(b);
+        setTimeout(function () { if (b.parentNode) { b.parentNode.removeChild(b); } if (!el.querySelector('.ss-burst')) { el.classList.remove('ss-burst-host'); } }, 3400);
+    };
+    S.steady = function (els, stage) {
+        var w = 0;
+        function clear() { els.forEach(function (e) { if (e) { e.style.minHeight = ''; e.smMax = 0; } }); }
+        function run() {
+            var full = stage && (stage.classList.contains('sm-full') || document.fullscreenElement === stage);
+            if (full || window.innerWidth !== w) { w = full ? 0 : window.innerWidth; clear(); if (full) { return; } }
+            els.forEach(function (e) { if (!e || !e.offsetParent) { return; } var h = e.offsetHeight; if (h > (e.smMax || 0)) { e.smMax = h; e.style.minHeight = h + 'px'; } });
+        }
+        run.reset = function () { w = 0; };
+        return run;
+    };
     function toast(msg) {
         $('toastBody').textContent = msg;
         if (window.bootstrap && window.bootstrap.Toast) { window.bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 3500 }).show(); }
@@ -1274,7 +1296,7 @@
             var now = Date.now();
             input.setAttribute('aria-expanded', input.value.trim() ? 'true' : 'false');
             list.hidden = !input.value.trim();
-            if (!found.length) { list.innerHTML = '<div class="list-group-item small text-body-secondary">No matches</div>'; input.removeAttribute('aria-activedescendant'); return; }
+            if (!found.length) { list.innerHTML = '<div class="list-group-item small text-body-secondary">No place by that name. Try another.</div>'; input.removeAttribute('aria-activedescendant'); return; }
             list.innerHTML = found.map(function (l, i) {
                 var p = parts(l.tz, now), on = i === active;
                 return '<button type="button" role="option" id="' + pre + i + '" aria-selected="' + on + '" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center gap-3' + (on ? ' active' : '') + '" data-i="' + i + '">' +

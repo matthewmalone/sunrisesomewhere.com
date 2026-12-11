@@ -692,7 +692,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var d = S.cur(), o = S.obs(), start = S.zoned(S.TZ(), d.y, d.m, d.d, 0, 0), key = [state.loc.lat, state.loc.lon, d.key].join('|');
         if (key === pyKey && PY) { renderYear(); return; }
         pyKey = key; var mine = pyTicket = {};
-        $('pyChart').innerHTML = '<p class="text-body-secondary">Working out the year…</p>';
+        $('pyChart').innerHTML = '<p class="text-body-secondary">Counting the stars…</p>';
         S.work(yearWork, { lat: o.latitude, lon: o.longitude, h: o.height, start: start, days: 366, step: 3, names: PL.map(function (p) { return p.name; }) }, function (r) { if (mine !== pyTicket) { return; } PY = r; renderYear(); });
     }
     function renderYear() {
@@ -727,7 +727,8 @@ document.addEventListener('DOMContentLoaded', function () {
         $('pyTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Planet</th><th scope="col">Best ' + (mode === 'dusk' ? 'evenings' : 'mornings') + '</th><th scope="col" class="text-end">Highest</th></tr></thead><tbody>' +
             PL.map(function (p) {
                 var r = runs(p.name), hi = PY[mode][p.name].reduce(function (b, h, i) { return h !== null && (b === null || h > PY[mode][p.name][b]) ? i : b; }, null);
-                var best = r.length ? r.map(function (x) { return mon(x[0]) === mon(x[1]) ? mon(x[0]) : mon(x[0]) + ' to ' + mon(x[1]); }).join(', ') : '<span class="text-body-secondary">Not well placed in the coming year</span>';
+                var best = r.length ? r.map(function (x) { return mon(x[0]) === mon(x[1]) ? mon(x[0]) : mon(x[0]) + ' to ' + mon(x[1]); }).join(', ') :
+                    hi !== null && PY[mode][p.name][hi] >= 15 ? '<span class="text-body-secondary">Briefly, around ' + esc(mon(hi)) + '</span>' : '<span class="text-body-secondary">Shy this year</span>';
                 var top1 = hi !== null && PY[mode][p.name][hi] > 0 ? Math.round(PY[mode][p.name][hi]) + '°<span class="sm-sub">' + esc(S.fDay(P(PY.t[hi]))) + '</span>' : '–';
                 return '<tr><th scope="row" class="fw-normal"><span class="sm-dot" style="background:' + p.color + '"></span> ' + p.name + '</th><td>' + best + '</td><td class="text-end">' + top1 + '</td></tr>';
             }).join('') + '</tbody>';
@@ -746,7 +747,7 @@ document.addEventListener('DOMContentLoaded', function () {
             renderFacts();
             renderTime();
             var vis = seen(o);
-            S.bar(state.loc.name + ', night of ' + S.fDay(o.baseP), vis.length ? 'Seen tonight: ' + vis.map(function (x) { return x.pl.name; }).join(', ') + '.' : 'No planets to see with the eye tonight.');
+            S.bar(state.loc.name + ', night of ' + S.fDay(o.baseP), vis.length ? 'Seen tonight: ' + vis.map(function (x) { return x.pl.name; }).join(', ') + '.' : 'The planets are hiding tonight.');
         },
         renderTime: function () { renderTime(); renderFacts(); },
         onResize: function () { renderTime(); renderYear(); }

@@ -7,49 +7,49 @@
         ['time-zone-converter.html', 'Time Zone Converter', 'Convert a time to cities worldwide, with an hour-by-hour meeting planner.', 'Time Zones'],
         ['jet-lag-planner.html', 'Jet Lag Planner', 'A day-by-day plan of sleep and light to beat jet lag.', 'Time Zones'],
         ['daylight-saving-dates.html', 'Daylight Saving Dates', 'Every country\'s daylight saving clock changes this year in one table.', 'Time Zones'],
-        ['mars-meeting-planner.html', 'Mars Meeting Planner', 'Meet a team on Mars, with the light delay and the time on Mars.', 'Time Zones'],
         ['world-clock-board.html', 'World Clock Board', 'Big world clocks for a meeting room screen, shaded for day and night.', 'Clocks and Timers'],
         ['event-countdown.html', 'Event Countdown', 'A live countdown to any date, or to the next full moon or solstice.', 'Clocks and Timers'],
         ['stopwatch.html', 'Stopwatch', 'An online stopwatch with laps, lap analysis and several timers at once.', 'Clocks and Timers'],
         ['countdown-timer.html', 'Countdown Timer', 'A countdown timer with an alarm and quick minute buttons.', 'Clocks and Timers'],
         ['interval-timer.html', 'Interval Timer', 'Work and rest rounds for workouts, with Tabata and other sets.', 'Clocks and Timers'],
-        ['unix-timestamp-converter.html', 'Unix Timestamp Converter', 'Convert Unix timestamps to dates and back, in seconds or milliseconds.', 'Clocks and Timers'],
-        ['time-between-dates.html', 'Time Between Dates', 'Days, weeks and months between dates, and adding or subtracting time.', 'Dates and Calendars'],
-        ['week-number-of-the-year.html', 'Week Number of the Year', 'The ISO week number and day of the year for any date.', 'Dates and Calendars'],
-        ['age-calculator.html', 'Age Calculator', 'Exact age in years, months and days, with the next birthday and milestones.', 'Dates and Calendars'],
-        ['age-on-other-planets.html', 'Age on Other Planets', 'Your age in Mars, Jupiter and other planet years, with each next birthday.', 'Dates and Calendars'],
-        ['working-hours.html', 'Working Hours', 'Working time between two dates, on working days only, less breaks.', 'Dates and Calendars'],
-        ['financial-year.html', 'Financial Year', 'Financial and tax years and quarters for Australia, the UK, the US and more.', 'Dates and Calendars'],
-        ['calendar-converter.html', 'Calendar Converter', 'Convert dates to Hijri, Hebrew, Chinese, Persian and other calendars.', 'Dates and Calendars'],
-        ['calendar.html', 'Calendar', 'Printable calendars and planners with moon phases, seasons and clock changes.', 'Dates and Calendars'],
-        ['sunrise-and-sunset.html', 'Sunrise and Sunset', 'Sunrise, sunset, twilight and day length for any place and date.', 'Sun'],
-        ['golden-hour.html', 'Golden Hour', 'Golden hour and blue hour times for photographers, with sun directions.', 'Sun'],
-        ['rainbow-times.html', 'Rainbow Times', 'When a rainbow can appear at your location, and where to look.', 'Sun'],
-        ['sun-and-moon-alignment.html', 'Sun and Moon Alignment', 'When the sun or moon rises or sets behind a landmark, for photographers.', 'Sun'],
-        ['sun-glare-on-the-road.html', 'Sun Glare on the Road', 'When the low sun lines up with a road you drive, through the year.', 'Sun'],
-        ['shadow-length.html', 'Shadow Length', 'How long a shadow is and which way it points, through the day and year.', 'Sun'],
-        ['sundial.html', 'Sundial', 'Sundial hour lines for your latitude, with a dial and gnomon to print.', 'Sun'],
-        ['sun-analemma.html', 'Sun Analemma', 'The analemma, sundial time and the equation of time for your location.', 'Sun'],
-        ['sun-path.html', 'Sun Path', 'The sun\'s angle and direction at any time, with a sun path diagram for every month.', 'Sun'],
-        ['seasons.html', 'Seasons', 'Equinox and solstice dates, season lengths and day length through the year.', 'Sun'],
-        ['moon-phases.html', 'Moon Phases', 'Moon phase today, moonrise and moonset, and a moon calendar for any month.', 'Moon and Sky'],
-        ['stargazing-nights.html', 'Stargazing Nights', 'A dark sky calendar of the best moonless nights for stargazing.', 'Moon and Sky'],
-        ['supermoons.html', 'Supermoons', 'Every full moon of the year, with supermoon and micromoon dates.', 'Moon and Sky'],
-        ['blue-moons.html', 'Blue Moons', 'The next monthly and seasonal blue moons, with the full moons of each month.', 'Moon and Sky'],
-        ['eclipses.html', 'Eclipses', 'Solar and lunar eclipses visible from your location, with times and maps.', 'Moon and Sky'],
-        ['planet-movements.html', 'Planet Movements', 'Which planets you can see tonight, with rise and set times and coming events.', 'Moon and Sky'],
-        ['conjunctions.html', 'Conjunctions', 'Planets close together in the sky, and the moon passing the planets.', 'Moon and Sky'],
-        ['jupiters-moons.html', 'Jupiter\'s Moons', 'Where Jupiter\'s four big moons are tonight, with crossings and shadows.', 'Moon and Sky'],
-        ['saturns-rings.html', 'Saturn\'s Rings', 'How far Saturn\'s rings are tipped now, and when they turn edge-on.', 'Moon and Sky'],
-        ['solar-system.html', 'Solar System', 'A map of the planets around the Sun today, with distances and light time.', 'Moon and Sky'],
-        ['lagrange-points.html', 'Lagrange Points', 'Where the Lagrange points are, and the spacecraft that use them.', 'Moon and Sky'],
-        ['launch-windows.html', 'Launch Windows', 'When to launch to Mars and the planets, with trip times and speeds.', 'Moon and Sky'],
-        ['star-chart.html', 'Star Chart', 'A printable star chart of the night sky for any place and time.', 'Moon and Sky'],
-        ['meteor-showers.html', 'Meteor Showers', 'This year\'s meteor showers, with peak dates and the best time to watch.', 'Moon and Sky'],
-        ['solar-panel-output.html', 'Solar Panel Output', 'The best panel angle for your site, with monthly sun hours and energy.', 'Solar and Building'],
-        ['solar-panel-best-tilt.html', 'Solar Panel Best Tilt', 'The best solar panel tilt for the year, each season or each month.', 'Solar and Building'],
-        ['solar-panel-row-spacing.html', 'Solar Panel Row Spacing', 'Row spacing for solar panels with no shading on the shortest day.', 'Solar and Building'],
-        ['eaves-and-overhangs.html', 'Eaves and Overhangs', 'Eave depth to shade windows in summer and let the winter sun in.', 'Solar and Building']
+        ['time-between-dates.html', 'Time Between Dates', 'Days, weeks and months between dates, and adding or subtracting time.', 'Counting Days'],
+        ['age-calculator.html', 'Age Calculator', 'Exact age in years, months and days, with the next birthday and milestones.', 'Counting Days'],
+        ['working-hours.html', 'Working Hours', 'Working time between two dates, on working days only, less breaks.', 'Counting Days'],
+        ['week-number-of-the-year.html', 'Week Number of the Year', 'The ISO week number and day of the year for any date.', 'Counting Days'],
+        ['calendar.html', 'Calendar', 'Printable calendars and planners with moon phases, seasons and clock changes.', 'Calendars and Formats'],
+        ['calendar-converter.html', 'Calendar Converter', 'Convert dates to Hijri, Hebrew, Chinese, Persian and other calendars.', 'Calendars and Formats'],
+        ['financial-year.html', 'Financial Year', 'Financial and tax years and quarters for Australia, the UK, the US and more.', 'Calendars and Formats'],
+        ['unix-timestamp-converter.html', 'Unix Timestamp Converter', 'Convert Unix timestamps to dates and back, in seconds or milliseconds.', 'Calendars and Formats'],
+        ['sunrise-and-sunset.html', 'Sunrise and Sunset', 'Sunrise, sunset, twilight and day length for any place and date.', 'Sunrise and Light'],
+        ['golden-hour.html', 'Golden Hour', 'Golden hour and blue hour times for photographers, with sun directions.', 'Sunrise and Light'],
+        ['seasons.html', 'Seasons', 'Equinox and solstice dates, season lengths and day length through the year.', 'Sunrise and Light'],
+        ['rainbow-times.html', 'Rainbow Times', 'When a rainbow can appear at your location, and where to look.', 'Sunrise and Light'],
+        ['sun-path.html', 'Sun Path', 'The sun\'s angle and direction at any time, with a sun path diagram for every month.', 'Sun Position and Shadows'],
+        ['shadow-length.html', 'Shadow Length', 'How long a shadow is and which way it points, through the day and year.', 'Sun Position and Shadows'],
+        ['sundial.html', 'Sundial', 'Sundial hour lines for your latitude, with a dial and gnomon to print.', 'Sun Position and Shadows'],
+        ['sun-analemma.html', 'Sun Analemma', 'The analemma, sundial time and the equation of time for your location.', 'Sun Position and Shadows'],
+        ['sun-glare-on-the-road.html', 'Sun Glare on the Road', 'When the low sun lines up with a road you drive, through the year.', 'Sun Position and Shadows'],
+        ['sun-and-moon-alignment.html', 'Sun and Moon Alignment', 'When the sun or moon rises or sets behind a landmark, for photographers.', 'Sun Position and Shadows'],
+        ['moon-phases.html', 'Moon Phases', 'Moon phase today, moonrise and moonset, and a moon calendar for any month.', 'The Moon'],
+        ['supermoons.html', 'Supermoons', 'Every full moon of the year, with supermoon and micromoon dates.', 'The Moon'],
+        ['blue-moons.html', 'Blue Moons', 'The next monthly and seasonal blue moons, with the full moons of each month.', 'The Moon'],
+        ['eclipses.html', 'Eclipses', 'Solar and lunar eclipses visible from your location, with times and maps.', 'The Moon'],
+        ['stargazing-nights.html', 'Stargazing Nights', 'A dark sky calendar of the best moonless nights for stargazing.', 'Night Sky'],
+        ['star-chart.html', 'Star Chart', 'A printable star chart of the night sky for any place and time.', 'Night Sky'],
+        ['meteor-showers.html', 'Meteor Showers', 'This year\'s meteor showers, with peak dates and the best time to watch.', 'Night Sky'],
+        ['planet-movements.html', 'Planet Movements', 'Which planets you can see tonight, with rise and set times and coming events.', 'Planets'],
+        ['conjunctions.html', 'Conjunctions', 'Planets close together in the sky, and the moon passing the planets.', 'Planets'],
+        ['jupiters-moons.html', 'Jupiter\'s Moons', 'Where Jupiter\'s four big moons are tonight, with crossings and shadows.', 'Planets'],
+        ['saturns-rings.html', 'Saturn\'s Rings', 'How far Saturn\'s rings are tipped now, and when they turn edge-on.', 'Planets'],
+        ['solar-system.html', 'Solar System', 'A map of the planets around the Sun today, with distances and light time.', 'Planets'],
+        ['launch-windows.html', 'Launch Windows', 'When to launch to Mars and the planets, with trip times and speeds.', 'Space Travel'],
+        ['lagrange-points.html', 'Lagrange Points', 'Where the Lagrange points are, and the spacecraft that use them.', 'Space Travel'],
+        ['mars-meeting-planner.html', 'Mars Meeting Planner', 'Meet a team on Mars, with the light delay and the time on Mars.', 'Space Travel'],
+        ['age-on-other-planets.html', 'Age on Other Planets', 'Your age in Mars, Jupiter and other planet years, with each next birthday.', 'Space Travel'],
+        ['solar-panel-output.html', 'Solar Panel Output', 'The best panel angle for your site, with monthly sun hours and energy.', 'Solar Panels and Homes'],
+        ['solar-panel-best-tilt.html', 'Solar Panel Best Tilt', 'The best solar panel tilt for the year, each season or each month.', 'Solar Panels and Homes'],
+        ['solar-panel-row-spacing.html', 'Solar Panel Row Spacing', 'Row spacing for solar panels with no shading on the shortest day.', 'Solar Panels and Homes'],
+        ['eaves-and-overhangs.html', 'Eaves and Overhangs', 'Eave depth to shade windows in summer and let the winter sun in.', 'Solar Panels and Homes']
     ];
 
     /* "page.html", "page" (clean URLs) and "/" all resolve sensibly */
@@ -75,7 +75,7 @@
         var box = document.createElement('div'), input = document.createElement('input'), none = document.createElement('p');
         box.className = 'calc-search';
         input.type = 'search'; input.id = id; input.className = 'form-control'; input.placeholder = 'Search'; input.setAttribute('aria-label', label); input.autocomplete = 'off';
-        none.className = 'small text-body-secondary calc-search-none mb-0 mt-2'; none.textContent = 'No calculators match.'; none.hidden = true; none.setAttribute('aria-live', 'polite');
+        none.className = 'small text-body-secondary calc-search-none mb-0 mt-2'; none.textContent = 'Nothing found. Try another word.'; none.hidden = true; none.setAttribute('aria-live', 'polite');
         box.appendChild(input); box.appendChild(none);
         return { box: box, input: input, none: none };
     }
@@ -84,6 +84,10 @@
         if (pageName(calculators[i][0]) === current) { currentCalc = i; }
     }
 
+    function icon(page) {                                         /* a page's line icon, in the text colour */
+        var n = PAGE_ICON[page];
+        return n ? '<svg class="ss-ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICON_SHAPES[n] + '</svg>' : '';
+    }
     function span(className, text) {
         var s = document.createElement('span');
         s.className = className;
@@ -92,6 +96,11 @@
     }
 
     /* ── Sidebar calculator menu ── */
+/*ICONS*/
+    /* Page icons: Tabler Icons (MIT licence), drawn as lines in the text colour */
+    var ICON_SHAPES = {"arrows-exchange":"<path d=\"M7 10h14l-4 -4\"/><path d=\"M17 14h-14l4 4\"/>","atom-2":"<path d=\"M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\"/><path d=\"M12 21l0 .01\"/><path d=\"M3 9l0 .01\"/><path d=\"M21 9l0 .01\"/><path d=\"M8 20.1a9 9 0 0 1 -5 -7.1\"/><path d=\"M16 20.1a9 9 0 0 0 5 -7.1\"/><path d=\"M6.2 5a9 9 0 0 1 11.4 0\"/>","bolt":"<path d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\"/>","briefcase":"<path d=\"M3 7m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z\"/><path d=\"M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2\"/><path d=\"M12 12l0 .01\"/><path d=\"M3 13a20 20 0 0 0 18 0\"/>","cake":"<path d=\"M3 20h18v-8a3 3 0 0 0 -3 -3h-12a3 3 0 0 0 -3 3v8z\"/><path d=\"M3 14.803c.312 .135 .654 .204 1 .197a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1c.35 .007 .692 -.062 1 -.197\"/><path d=\"M12 4l1.465 1.638a2 2 0 1 1 -3.015 .099l1.55 -1.737z\"/>","calendar":"<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z\"/><path d=\"M16 3v4\"/><path d=\"M8 3v4\"/><path d=\"M4 11h16\"/><path d=\"M11 15h1\"/><path d=\"M12 15v3\"/>","calendar-stats":"<path d=\"M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4\"/><path d=\"M18 14v4h4\"/><path d=\"M18 18m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\"/><path d=\"M15 3v4\"/><path d=\"M7 3v4\"/><path d=\"M3 11h16\"/>","calendar-week":"<path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z\"/><path d=\"M16 3v4\"/><path d=\"M8 3v4\"/><path d=\"M4 11h16\"/><path d=\"M8 14v4\"/><path d=\"M12 14v4\"/><path d=\"M16 14v4\"/>","camera":"<path d=\"M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2\"/><path d=\"M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\"/>","circle-half-2":"<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\"/><path d=\"M12 3v18\"/><path d=\"M12 14l7 -7\"/><path d=\"M12 19l8.5 -8.5\"/><path d=\"M12 9l4.5 -4.5\"/>","circles":"<path d=\"M12 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\"/><path d=\"M6.5 17m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\"/><path d=\"M17.5 17m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\"/>","clock":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\"/><path d=\"M12 7v5l3 3\"/>","clock-edit":"<path d=\"M21 12a9 9 0 1 0 -9.972 8.948c.32 .034 .644 .052 .972 .052\"/><path d=\"M12 7v5l2 2\"/><path d=\"M18.42 15.61a2.1 2.1 0 0 1 2.97 2.97l-3.39 3.42h-3v-3l3.42 -3.39z\"/>","clock-hour-4":"<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\"/><path d=\"M12 12l3 2\"/><path d=\"M12 7v5\"/>","code":"<path d=\"M7 8l-4 4l4 4\"/><path d=\"M17 8l4 4l-4 4\"/><path d=\"M14 4l-4 16\"/>","coin":"<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\"/><path d=\"M14.8 9a2 2 0 0 0 -1.8 -1h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1 -1.8 -1\"/><path d=\"M12 7v10\"/>","confetti":"<path d=\"M4 5h2\"/><path d=\"M5 4v2\"/><path d=\"M11.5 4l-.5 2\"/><path d=\"M18 5h2\"/><path d=\"M19 4v2\"/><path d=\"M15 9l-1 1\"/><path d=\"M18 13l2 -.5\"/><path d=\"M18 19h2\"/><path d=\"M19 18v2\"/><path d=\"M14 16.518l-6.518 -6.518l-4.39 9.58a1 1 0 0 0 1.329 1.329l9.579 -4.39z\"/>","gift":"<path d=\"M3 8m0 1a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1z\"/><path d=\"M12 8l0 13\"/><path d=\"M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7\"/><path d=\"M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5\"/>","home":"<path d=\"M5 12l-2 0l9 -9l9 9l-2 0\"/><path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7\"/><path d=\"M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6\"/>","hourglass":"<path d=\"M6.5 7h11\"/><path d=\"M6.5 17h11\"/><path d=\"M6 20v-2a6 6 0 1 1 12 0v2a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1z\"/><path d=\"M6 4v2a6 6 0 1 0 12 0v-2a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1z\"/>","infinity":"<path d=\"M9.828 9.172a4 4 0 1 0 0 5.656a10 10 0 0 0 2.172 -2.828a10 10 0 0 1 2.172 -2.828a4 4 0 1 1 0 5.656a10 10 0 0 1 -2.172 -2.828a10 10 0 0 0 -2.172 -2.828\"/>","leaf":"<path d=\"M5 21c.5 -4.5 2.5 -8 7 -10\"/><path d=\"M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3z\"/>","meteor":"<path d=\"M21 3l-5 9h5l-6.891 7.086a6.5 6.5 0 1 1 -8.855 -9.506l7.746 -6.58l-1 5l9 -5z\"/><path d=\"M9.5 14.5m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0\"/>","moon":"<path d=\"M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z\"/>","moon-2":"<path d=\"M16.418 4.157a8 8 0 0 0 0 15.686\"/><path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\"/>","moon-stars":"<path d=\"M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z\"/><path d=\"M17 4a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2\"/><path d=\"M19 11h2m-1 -1v2\"/>","mountain":"<path d=\"M3 20h18l-6.921 -14.612a2.3 2.3 0 0 0 -4.158 0l-6.921 14.612z\"/><path d=\"M7.5 11l2 2.5l2.5 -2.5l2 3l2.5 -2\"/>","plane-departure":"<path d=\"M14.639 10.258l4.83 -1.294a2 2 0 1 1 1.035 3.863l-14.489 3.883l-4.45 -5.02l2.897 -.776l2.45 1.414l2.897 -.776l-3.743 -6.244l2.898 -.777l5.675 5.727z\"/><path d=\"M3 21h18\"/>","planet":"<path d=\"M18.816 13.58c2.292 2.138 3.546 4 3.092 4.9c-.745 1.46 -5.783 -.259 -11.255 -3.838c-5.47 -3.579 -9.304 -7.664 -8.56 -9.123c.464 -.91 2.926 -.444 5.803 .805\"/><path d=\"M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\"/>","rainbow":"<path d=\"M22 17c0 -5.523 -4.477 -10 -10 -10s-10 4.477 -10 10\"/><path d=\"M18 17a6 6 0 1 0 -12 0\"/><path d=\"M14 17a2 2 0 1 0 -4 0\"/>","repeat":"<path d=\"M4 12v-3a3 3 0 0 1 3 -3h13m-3 -3l3 3l-3 3\"/><path d=\"M20 12v3a3 3 0 0 1 -3 3h-13m3 3l-3 -3l3 -3\"/>","road":"<path d=\"M4 19l4 -14\"/><path d=\"M16 5l4 14\"/><path d=\"M12 8v-2\"/><path d=\"M12 13v-2\"/><path d=\"M12 18v-2\"/>","rocket":"<path d=\"M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3\"/><path d=\"M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3\"/><path d=\"M15 9m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\"/>","satellite":"<path d=\"M3.707 6.293l2.586 -2.586a1 1 0 0 1 1.414 0l5.586 5.586a1 1 0 0 1 0 1.414l-2.586 2.586a1 1 0 0 1 -1.414 0l-5.586 -5.586a1 1 0 0 1 0 -1.414z\"/><path d=\"M6 10l-3 3l3 3l3 -3\"/><path d=\"M10 6l3 -3l3 3l-3 3\"/><path d=\"M12 12l1.5 1.5\"/><path d=\"M14.5 17a2.5 2.5 0 0 0 2.5 -2.5\"/><path d=\"M15 21a6 6 0 0 0 6 -6\"/>","shadow":"<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\"/><path d=\"M13 12h5\"/><path d=\"M13 15h4\"/><path d=\"M13 18h1\"/><path d=\"M13 9h4\"/><path d=\"M13 6h1\"/>","solar-panel":"<path d=\"M4.28 14h15.44a1 1 0 0 0 .97 -1.243l-1.5 -6a1 1 0 0 0 -.97 -.757h-12.44a1 1 0 0 0 -.97 .757l-1.5 6a1 1 0 0 0 .97 1.243z\"/><path d=\"M4 10h16\"/><path d=\"M10 6l-1 8\"/><path d=\"M14 6l1 8\"/><path d=\"M12 14v4\"/><path d=\"M7 18h10\"/>","solar-panel-2":"<path d=\"M8 2a4 4 0 1 0 8 0\"/><path d=\"M4 3h1\"/><path d=\"M19 3h1\"/><path d=\"M12 9v1\"/><path d=\"M17.2 7.2l.707 .707\"/><path d=\"M6.8 7.2l-.7 .7\"/><path d=\"M4.28 21h15.44a1 1 0 0 0 .97 -1.243l-1.5 -6a1 1 0 0 0 -.97 -.757h-12.44a1 1 0 0 0 -.97 .757l-1.5 6a1 1 0 0 0 .97 1.243z\"/><path d=\"M4 17h16\"/><path d=\"M10 13l-1 8\"/><path d=\"M14 13l1 8\"/>","sparkles":"<path d=\"M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2zm-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z\"/>","stars":"<path d=\"M17.8 19.817l-2.172 1.138a.392 .392 0 0 1 -.568 -.41l.415 -2.411l-1.757 -1.707a.389 .389 0 0 1 .217 -.665l2.428 -.352l1.086 -2.193a.392 .392 0 0 1 .702 0l1.086 2.193l2.428 .352a.39 .39 0 0 1 .217 .665l-1.757 1.707l.414 2.41a.39 .39 0 0 1 -.567 .411l-2.172 -1.138z\"/><path d=\"M6.2 19.817l-2.172 1.138a.392 .392 0 0 1 -.568 -.41l.415 -2.411l-1.757 -1.707a.389 .389 0 0 1 .217 -.665l2.428 -.352l1.086 -2.193a.392 .392 0 0 1 .702 0l1.086 2.193l2.428 .352a.39 .39 0 0 1 .217 .665l-1.757 1.707l.414 2.41a.39 .39 0 0 1 -.567 .411l-2.172 -1.138z\"/><path d=\"M12 9.817l-2.172 1.138a.392 .392 0 0 1 -.568 -.41l.415 -2.411l-1.757 -1.707a.389 .389 0 0 1 .217 -.665l2.428 -.352l1.086 -2.193a.392 .392 0 0 1 .702 0l1.086 2.193l2.428 .352a.39 .39 0 0 1 .217 .665l-1.757 1.707l.414 2.41a.39 .39 0 0 1 -.567 .411l-2.172 -1.138z\"/>","stopwatch":"<path d=\"M5 13a7 7 0 1 0 14 0a7 7 0 0 0 -14 0z\"/><path d=\"M14.5 10.5l-2.5 2.5\"/><path d=\"M17 8l1 -1\"/><path d=\"M14 3h-4\"/>","sun":"<path d=\"M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\"/><path d=\"M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7\"/>","sun-high":"<path d=\"M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656z\"/><path d=\"M6.343 17.657l-1.414 1.414\"/><path d=\"M6.343 6.343l-1.414 -1.414\"/><path d=\"M17.657 6.343l1.414 -1.414\"/><path d=\"M17.657 17.657l1.414 1.414\"/><path d=\"M4 12h-2\"/><path d=\"M12 4v-2\"/><path d=\"M20 12h2\"/><path d=\"M12 20v2\"/>","sunrise":"<path d=\"M3 17h1m16 0h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7m-9.7 5.7a4 4 0 0 1 8 0\"/><path d=\"M3 21l18 0\"/><path d=\"M12 9v-6l3 3m-6 0l3 -3\"/>","telescope":"<path d=\"M6 21l6 -5l6 5\"/><path d=\"M12 13v8\"/><path d=\"M3.294 13.678l.166 .281c.52 .88 1.624 1.265 2.605 .91l14.242 -5.165a1.023 1.023 0 0 0 .565 -1.456l-2.62 -4.705a1.087 1.087 0 0 0 -1.447 -.42l-.056 .032l-12.694 7.618c-1.02 .613 -1.357 1.897 -.76 2.905z\"/><path d=\"M14 5l3 5.5\"/>","triangle":"<path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z\"/>","users-group":"<path d=\"M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\"/><path d=\"M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1\"/><path d=\"M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\"/><path d=\"M17 10h2a2 2 0 0 1 2 2v1\"/><path d=\"M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0\"/><path d=\"M3 13v-1a2 2 0 0 1 2 -2h2\"/>","world":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\"/><path d=\"M3.6 9h16.8\"/><path d=\"M3.6 15h16.8\"/><path d=\"M11.5 3a17 17 0 0 0 0 18\"/><path d=\"M12.5 3a17 17 0 0 1 0 18\"/>"};
+    var PAGE_ICON = {"world-meeting-planner.html":"users-group","time-zone-converter.html":"world","jet-lag-planner.html":"plane-departure","daylight-saving-dates.html":"clock-edit","mars-meeting-planner.html":"satellite","world-clock-board.html":"clock","event-countdown.html":"confetti","stopwatch.html":"stopwatch","countdown-timer.html":"hourglass","interval-timer.html":"repeat","unix-timestamp-converter.html":"code","time-between-dates.html":"calendar-stats","week-number-of-the-year.html":"calendar-week","age-calculator.html":"cake","age-on-other-planets.html":"gift","working-hours.html":"briefcase","financial-year.html":"coin","calendar-converter.html":"arrows-exchange","calendar.html":"calendar","sunrise-and-sunset.html":"sunrise","golden-hour.html":"camera","rainbow-times.html":"rainbow","sun-and-moon-alignment.html":"mountain","sun-glare-on-the-road.html":"road","shadow-length.html":"shadow","sundial.html":"clock-hour-4","sun-analemma.html":"infinity","sun-path.html":"sun-high","seasons.html":"leaf","moon-phases.html":"moon","stargazing-nights.html":"telescope","supermoons.html":"moon-stars","blue-moons.html":"moon-2","eclipses.html":"circle-half-2","planet-movements.html":"sparkles","conjunctions.html":"circles","jupiters-moons.html":"atom-2","saturns-rings.html":"planet","solar-system.html":"sun","lagrange-points.html":"triangle","launch-windows.html":"rocket","star-chart.html":"stars","meteor-showers.html":"meteor","solar-panel-output.html":"bolt","solar-panel-best-tilt.html":"solar-panel","solar-panel-row-spacing.html":"solar-panel-2","eaves-and-overhangs.html":"home"};
+    /*/ICONS*/
     var menu = document.getElementById('calcMenu');
     if (menu) {
         var ms = searchBox('menuSearch', 'Search calculators');
@@ -102,6 +111,7 @@
             var a = document.createElement('a');
             a.href = calc[0];
             a.textContent = calc[1];
+            a.insertAdjacentHTML('afterbegin', icon(calc[0]));
             if (i === currentCalc) {
                 a.className = 'chapter-active';
                 a.setAttribute('aria-current', 'page');
@@ -161,5 +171,8 @@
             li.appendChild(a);
             index.appendChild(li);
         });
+    }
+    if (index) {                                                  /* each page's icon beside its name on the contents page */
+        Array.prototype.forEach.call(index.querySelectorAll('a[href] .fw-medium'), function (t) { t.insertAdjacentHTML('afterbegin', icon(t.parentNode.getAttribute('href'))); });
     }
 })();

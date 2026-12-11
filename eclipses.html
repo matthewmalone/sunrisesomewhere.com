@@ -988,7 +988,7 @@ document.addEventListener('DOMContentLoaded', function () {
         render: function (why, ch) {
             if (ch.loc || why === 'date') { sel = null; vt = null; }
             if (ch.day || ch.loc) {
-                $('eclHead').innerHTML = '<p class="text-body-secondary mb-0">Finding eclipses…</p>';
+                $('eclHead').innerHTML = '<p class="text-body-secondary mb-0">Chasing eclipses…</p>';
                 loadEclipses(function () { renderAll(); renderTransits(); var e = current(); S.bar(state.loc.name, e ? kindName(e.body, shown(e)) + ', ' + S.fDayY(P(e.peak)) + '.' : 'No eclipses in this range.'); });
             } else { renderViewer(); }
         },

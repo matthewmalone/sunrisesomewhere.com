@@ -342,10 +342,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     /* ── The big counter ── */
+    var wasKey = '', wasLeft = 0;
     function face() {
         var e = current(), now = Date.now();
         if (!e) { return; }
         var left = e.t - now, past = left < 0, s = Math.floor(Math.abs(left) / 1000), d = Math.floor(s / 86400);
+        if (wasKey === e.key && wasLeft > 0 && left <= 0) { S.burst($('cdFace')); S.toast(e.title + ' is here.'); }   /* the moment it arrives */
+        wasKey = e.key; wasLeft = left;
         if (past && !e.mine && left < -2000) { refresh(); return; }       /* sky events roll on to the next one */
         $('cdIcon').innerHTML = e.icon;
         $('cdTitle').textContent = (past && e.mine ? 'Since ' : '') + e.title;
@@ -408,10 +411,10 @@ document.addEventListener('DOMContentLoaded', function () {
         $('myList').innerHTML = mine.length ? mine.map(function (m, i) {
             return '<li class="list-group-item d-flex align-items-center gap-2"><span class="flex-grow-1 text-truncate">' + esc(m.title) + '<span class="d-block small text-body-secondary">' + dayText(m) + ', ' + S.fTime({ h: m.h, mi: m.mi }) + (m.start ? '. From ' + dayText(m.start) : '') + '</span></span>' +
                 '<button type="button" class="btn btn-outline-primary" data-pick="my' + i + '">Count down</button><button type="button" class="btn btn-outline-danger" data-del="' + i + '" aria-label="Remove ' + esc(m.title) + '">Remove</button></li>';
-        }).join('') : '<li class="list-group-item small text-body-secondary">No events yet. Add a title, date and time above.</li>';
+        }).join('') : '<li class="list-group-item small text-body-secondary">No events yet. What are you looking forward to?</li>';
     }
     function saveMine() { try { localStorage.setItem(MY_KEY, JSON.stringify({ mine: mine, pick: pick })); } catch (e) { /* storage unavailable */ } }
-    function choose(k) { pick = k; $('cdPick').value = k; renderTable(); face(); saveMine(); }
+    function choose(k) { pick = k; $('cdPick').value = k; if (steady) { steady.reset(); } renderTable(); face(); saveMine(); }
 
     /* ── Wiring ── */
     $('cdPick').addEventListener('change', function () { choose(this.value); });
@@ -515,9 +518,11 @@ document.addEventListener('DOMContentLoaded', function () {
         renderTime: function () { face(); },
         onResize: function () { }
     });
+    var steady = S.steady([$('facts'), document.querySelector('.cd-face')], $('skyStage'));
     setInterval(function () {
         tick++;
         if (!S.ok) { return; }
+        steady();
         var k = state.loc.name + '|' + state.loc.tz + '|' + Math.floor(Date.now() / (10 * MIN));
         if (k !== evKey) { refresh(); } else { face(); }
         if (tick % 30 === 0) { renderTable(); }

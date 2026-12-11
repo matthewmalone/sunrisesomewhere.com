@@ -370,7 +370,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function renderTime() {
         var p = P(state.t), s = solarNow();
         $('skyTime').textContent = S.fDayLong(p) + ', ' + S.fTime(p) + ' ' + S.zoneAbbr(state.t);
-        $('skyPos').textContent = 'Sundial time ' + fH(s) + '. ' + (lit() ? 'The shadow falls on the ' + fH(Math.round(s * 2) / 2) + ' line.' : 'No sun on the dial now.');
+        $('skyPos').textContent = 'Sundial time ' + fH(s) + '. ' + (lit() ? 'The shadow falls on the ' + fH(Math.round(s * 2) / 2) + ' line.' : 'The dial is resting. No sun now.');
         syncSlider();
         renderFacts();
         draw();

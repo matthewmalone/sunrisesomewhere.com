@@ -1429,7 +1429,7 @@
         var now = Date.now();
         input.setAttribute('aria-expanded', input.value.trim() ? 'true' : 'false');
         list.hidden = !input.value.trim();
-        if (!found.length) { list.innerHTML = '<div class="list-group-item small text-body-secondary">No matches</div>'; input.removeAttribute('aria-activedescendant'); return; }
+        if (!found.length) { list.innerHTML = '<div class="list-group-item small text-body-secondary">No place by that name. Try another.</div>'; input.removeAttribute('aria-activedescendant'); return; }
         list.innerHTML = found.map(function (r, i) {
             var l = r.loc, p = parts(l.tz, now), on = i === active;
             return '<button type="button" role="option" id="opt' + i + '" aria-selected="' + on + '" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center gap-3' + (on ? ' active' : '') + '" data-i="' + i + '">' +

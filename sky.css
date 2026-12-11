@@ -347,6 +347,7 @@ body.sm-noscroll { overflow: hidden; }
 .sw-sub { color: var(--bs-secondary-color); margin-top: 0.4rem; font-variant-numeric: tabular-nums; min-height: 1.5em; }
 .sw-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
 .sw-btns .btn { min-width: 6.5rem; }
+#eventTable td:nth-child(3) { white-space: nowrap; }
 .sw-go { min-width: 8rem !important; font-weight: 600; }
 .sw-laps { max-height: 22rem; overflow: auto; margin-top: 1rem; overflow-anchor: none; }
 .sw-table thead th { position: sticky; top: 0; z-index: 1; }
@@ -367,6 +368,16 @@ body.sm-noscroll { overflow: hidden; }
 .sw-stage:fullscreen .sw-btns, .sw-stage.sm-full .sw-btns { gap: clamp(0.5rem, 1.4cqi, 1.5rem); margin-top: 1vh; }
 .sw-stage:fullscreen .sw-btns .btn, .sw-stage.sm-full .sw-btns .btn { font-size: clamp(1.2rem, min(2.4cqi, 3.6cqb), 2.4rem); padding: 0.55em 1.5em; min-width: 8em; border-radius: 0.6rem; }
 .sw-stage:fullscreen .sw-go, .sw-stage.sm-full .sw-go { min-width: 9em !important; }
+@media (max-width: 575.98px) {                                     /* phones: the timer buttons share the full width equally, two to a row */
+    .sw-btns .btn { flex: 1 1 calc(50% - 0.25rem); min-width: 0; }
+    .sw-stage:fullscreen .sw-btns .btn, .sw-stage.sm-full .sw-btns .btn { flex: 1 1 calc(50% - 0.5rem); min-width: 0; padding-left: 0.4em; padding-right: 0.4em; }
+    .sw-btns .sw-go, .sw-stage:fullscreen .sw-btns .sw-go, .sw-stage.sm-full .sw-btns .sw-go { min-width: 0 !important; }
+    #event-countdown .sm-scrub > #cdPick { flex: 1 1 0; min-width: 0; }   /* event countdown: each row of settings runs the full width */
+    #event-countdown .sm-scrub > #fullBtn { flex: 0 0 auto; }
+    #event-countdown .cd-colours { flex: 1 1 100%; flex-wrap: nowrap !important; }
+    #event-countdown .cd-colours > label { flex: 0 0 7.9rem; }
+    #event-countdown .cd-colours > .form-select { flex: 1 1 0; min-width: 0; }
+}
 .sw-stage:fullscreen .sw-tab, .sw-stage.sm-full .sw-tab { font-size: clamp(0.95rem, 1.5cqi, 1.4rem); padding: 0.35em 0.9em; }
 .sw-stage:fullscreen .sw-laps, .sw-stage.sm-full .sw-laps { flex: 1 1 0; max-height: none; min-height: 0; width: min(100%, 64rem); margin-left: auto; margin-right: auto; }
 .sw-stage:fullscreen .sw-table, .sw-stage.sm-full .sw-table { font-size: clamp(1rem, min(1.7cqi, 2.6cqb), 1.6rem); }
@@ -464,8 +475,6 @@ body.sm-noscroll { overflow: hidden; }
 .oe-chip .btn-close { width: 0.75rem; height: 0.75rem; padding: 0.8rem; margin: -0.6rem -0.5rem -0.6rem 0.1rem; background-size: 0.7rem; box-sizing: content-box; }
 .oe-leg-k { font-size: 0.8rem; font-weight: 600; color: var(--bs-secondary-color); }
 .oe-leg-v { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.oe-dot { display: inline-block; width: 1rem; height: 1rem; border-radius: 50%; box-shadow: inset -3px -3px 4px rgba(0, 0, 0, 0.35); }
-.oe-dot-sm { width: 0.75rem; height: 0.75rem; flex: 0 0 auto; }
 .oe-worlds td { min-width: 6.5rem; }
 @media (max-width: 575.98px) { .oe-grid { --head: 7rem; } }
 @media print { .oe-grid td, .oe-key, .oe-mday, .oe-mtwi, .oe-mnight { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
@@ -845,3 +854,14 @@ tr.lw-alt th, tr.lw-alt td { color: var(--bs-secondary-color); }
 @media print { .mp-grid td, .mp-legend, .mp-key { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 
 .input-group > .form-control.ss-speed { width: 5.5rem; flex: 0 0 auto; }   /* Solar System: days a second while playing */
+
+/* ── Celebrations: sun rays when a count reaches zero, and a birthday note ── */
+.ss-burst-host { position: relative; isolation: isolate; overflow: clip; }
+.ss-burst { position: absolute; left: 50%; top: 50%; width: min(100%, 19rem); aspect-ratio: 1; z-index: -1; pointer-events: none; transform: translate(-50%, -50%); animation: ss-burst 3.2s ease-out forwards; }
+.ss-burst svg { width: 100%; height: 100%; display: block; }
+@keyframes ss-burst { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.55) rotate(0deg); } 20% { opacity: 0.7; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.1) rotate(30deg); } }
+@keyframes ss-burst-fade { 0% { opacity: 0; } 20% { opacity: 0.6; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ss-burst { animation-name: ss-burst-fade; } }
+.ss-bday { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem; font-weight: 600; color: #a61e4d; }
+[data-bs-theme="dark"] .ss-bday { color: #faa2c1; }
+.ss-cake { flex: 0 0 auto; }

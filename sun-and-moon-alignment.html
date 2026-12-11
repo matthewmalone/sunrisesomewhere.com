@@ -304,7 +304,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (key === last && found) { show(); return; }
         last = key; found = null; ticket = {};
         var mine = ticket;
-        $('facts').innerHTML = '<div><dt>Working</dt><dd>Searching the year…</dd></div>';
+        $('facts').innerHTML = '<div><dt>Working</dt><dd>Scanning the horizon…</dd></div>';
         S.work(alignWork, { lat: o.latitude, lon: o.longitude, h: o.height, az: q.az, alt: q.alt, tol: q.tol, bodies: bodies(), from: start(), days: 732 }, function (r) {   /* two years, so the next date in line is found from any date chosen in the year shown */
             if (mine !== ticket) { return; }
             found = r; show();

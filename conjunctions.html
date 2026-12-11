@@ -282,7 +282,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 var p = P(x.t), where = x.elong < 12 ? 'Too close to the sun' : x.best ? tm(x.best.t, p) + ', ' + S.deg(x.best.alt, 0) + ' up, ' + S.dir(x.best.az) : 'Not in a dark sky here';
                 return '<tr data-at="' + (x.best ? x.best.t : x.t) + '" data-a="' + x.p + '" data-b="' + x.q + '" data-sep="' + x.sep.toFixed(2) + '"><td>' + S.fDayY(p) + '</td><td><span class="sm-dot me-1" style="background:' + color[x.p] + '"></span>' + x.p + ' and <span class="sm-dot mx-1" style="background:' + color[x.q] + '"></span>' + x.q + '</td>' +
                     '<td>' + S.deg(x.sep) + '</td><td class="text-wrap">' + esc(where) + '</td></tr>';
-            }).join('') : '<tr><td colspan="4" class="text-body-secondary">No close pairs in the next year.</td></tr>') + '</tbody>';
+            }).join('') : '<tr><td colspan="4" class="text-body-secondary">No close pairs this year. Check back soon.</td></tr>') + '</tbody>';
     }
     $('pairTable').addEventListener('click', function (e) { var tr = e.target.closest('tr[data-at]'); if (tr) { pick(tr); } });
 
@@ -464,7 +464,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 chosen = null;
                 var d = S.cur(), o = S.obs(), key = d.key + '|' + state.loc.lat + '|' + state.loc.lon, mine = cjTicket = {};
                 if (key === cjKey && CJ) { renderPairs(); renderNear(); renderFacts(); return; }
-                $('facts').innerHTML = '<div><dt>Working</dt><dd>Finding conjunctions\u2026</dd></div>';
+                $('facts').innerHTML = '<div><dt>Working</dt><dd>Lining up the planets\u2026</dd></div>';
                 S.work(conjWork, { lat: o.latitude, lon: o.longitude, h: o.height, a: S.zoned(S.TZ(), d.y, d.m, d.d, 12, 0), na: S.zoned(S.TZ(), d.y, d.m, d.d, 0, 0) }, function (r) {
                     if (mine !== cjTicket) { return; }
                     CJ = r; cjKey = key; renderPairs(); renderNear(); renderFacts();

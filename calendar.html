@@ -752,7 +752,7 @@ document.addEventListener('DOMContentLoaded', function () {
             return '<li class="list-group-item d-flex align-items-center gap-2"><span class="cal-dot" style="background:' + esc(d.colour) + '"></span><span class="flex-grow-1 text-truncate">' + esc(d.label) +
                 '<span class="d-block small text-body-secondary">' + d.d + ' ' + MONL[d.m - 1] + (d.yearly ? ', every year' : ' ' + d.y) + '</span></span>' +
                 '<button type="button" class="btn btn-outline-danger" data-del="' + i + '" aria-label="Remove ' + esc(d.label) + '">Remove</button></li>';
-        }).join('') : '<li class="list-group-item small text-body-secondary">No dates yet. Add one above.</li>';
+        }).join('') : '<li class="list-group-item small text-body-secondary">No dates yet. Which days matter to you?</li>';
     }
     $('dtAdd').addEventListener('click', function () {
         var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec($('dtDate').value), label = $('dtLabel').value.trim();

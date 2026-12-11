@@ -287,7 +287,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function renderOut() {
         var r = readStamp(st.ts, st.unit), tz = st.zone;
         if (!r || !valid(r.ms)) {
-            $('outTable').innerHTML = '<tbody><tr><td class="text-body-secondary">' + (st.ts.trim() ? 'That is not a timestamp this page can read. Use digits, with an optional minus sign and decimal point.' : 'Type a timestamp above.') + '</td></tr></tbody>';
+            $('outTable').innerHTML = '<tbody><tr><td class="text-body-secondary">' + (st.ts.trim() ? 'That is not a timestamp this page can read. Use digits, with an optional minus sign and decimal point.' : 'Add a timestamp above to begin.') + '</td></tr></tbody>';
             $('tsHint').textContent = 'Seconds, milliseconds, microseconds or nanoseconds';
             results = '';
             return;

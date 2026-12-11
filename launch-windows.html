@@ -435,7 +435,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (cache[key]) { show(name, pl, cache[key]); return; }
         if (busy === key) { return; }
         busy = key;
-        $('lwNote').textContent = 'Working out the routes to ' + name + '…';
+        $('lwNote').textContent = 'Plotting a course to ' + name + '…';
         $('lwFacts').innerHTML = '';
         var q = { from: 'Earth', to: name, t0: t0, span: pl.span, nd: 150, tofMin: pl.tofMin, tofMax: pl.tofMax, nt: 64 };
         S.work(porkWork, q, function (G) {
@@ -482,7 +482,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var t0 = start();
         if (allDone === String(t0)) { return; }
         allDone = String(t0);
-        $('allTable').innerHTML = '<tbody><tr><td class="text-body-secondary">Working out the next window for each planet…</td></tr></tbody>';
+        $('allTable').innerHTML = '<tbody><tr><td class="text-body-secondary">Plotting the courses…</td></tr></tbody>';
         var list = NAMES.map(function (n) { var pl = plan(n); return { from: 'Earth', to: n, t0: t0, span: pl.span, nd: 70, tofMin: pl.tofMin, tofMax: pl.tofMax, nt: 26 }; });
         var res = [];
         (function next(k) {

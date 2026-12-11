@@ -250,9 +250,9 @@ document.addEventListener('DOMContentLoaded', function () {
         clearTimeout(tick);
         var b = parse(st.birth), bt = parseT(st.birthT), ot = parseT(st.ageOnT), live = st.ageOn === '' && ot === null, timed = bt !== null || ot !== null;
         var on = parse(st.ageOn) !== null ? parse(st.ageOn) : today();
-        if (b === null) { blank('Enter a date of birth.'); return; }
+        if (b === null) { blank('Add a date of birth to begin.'); return; }
         var Bs = b * 86400 + (bt || 0), Os = on * 86400 + (ot !== null ? ot : live && timed ? nowSec() : 0);
-        if (Os < Bs) { blank('The age date is before the date of birth.'); return; }
+        if (Os < Bs) { blank('That date is before the birth. Pick a later one.'); return; }
         var x = split(Bs, Os), total = x.total, days = Math.floor(total / 86400), pb = ymd(b), po = ymd(Math.floor(Os / 86400));
         var oDay = Math.floor(Os / 86400), birthdayToday = po.m === pb.m && (po.d === pb.d || (pb.m === 2 && pb.d === 29 && !leap(po.y) && po.d === 28));
         var nb = nextBirthday(b, timed ? oDay : on + 1);             /* the next birthday after this moment */
@@ -264,7 +264,9 @@ document.addEventListener('DOMContentLoaded', function () {
             ['Next birthday', nb ? (timed && left < 86400 ? until(left) : 'In ' + plural(nb.n - oDay, 'day')) : '', nb ? 'Turning ' + (nb.y - pb.y) + ' on ' + DAYS[ymd(nb.n).wd] : ''],
             ['Born on a', DAYS[pb.wd], pb.d + ' ' + MONTHS[pb.m - 1] + ' ' + pb.y]
         ].map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
-        $('ageOut').innerHTML = '<div class="dc-big">' + esc(words(x, timed).replace(/^0 days$/, timed ? '0 seconds' : '0 days')) + '</div><div class="text-body-secondary small">' + (live ? (timed ? 'Now, ' : 'Today, ') : 'On ') + esc(timed ? when(Os, true) : long(on)) + (birthdayToday ? '. Happy birthday!' : '') + '</div>';
+        var cake = '<svg class="ss-cake" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true" focusable="false"><rect x="7" y="17" width="22" height="13" rx="3" fill="#f4a6b8"/><rect x="7" y="21" width="22" height="3" fill="#ffffff" opacity="0.85"/><rect x="16.8" y="9" width="2.4" height="8" rx="1" fill="#74c0fc"/><path d="M18 3Q20.4 6 18 8.2Q15.6 6 18 3Z" fill="#f59f00"/></svg>';
+        var party = birthdayToday && x.r.y > 0 ? '<div class="ss-bday">' + cake + '<span>Happy birthday! ' + (live ? 'You are ' + x.r.y + ' today.' : x.r.y + ' on this day.') + '</span></div>' : '';
+        $('ageOut').innerHTML = party + '<div class="dc-big">' + esc(words(x, timed).replace(/^0 days$/, timed ? '0 seconds' : '0 days')) + '</div><div class="text-body-secondary small">' + (live ? (timed ? 'Now, ' : 'Today, ') : 'On ') + esc(timed ? when(Os, true) : long(on)) + '</div>';
         var units = [['Years', plural(x.r.y, 'year')], ['Months', plural(x.r.months, 'month') + (x.r.d ? ' and ' + plural(x.r.d, 'day') : '')], ['Weeks', plural(Math.floor(days / 7), 'week') + (days % 7 ? ' and ' + plural(days % 7, 'day') : '')],
             ['Days', plural(days, 'day')], ['Hours', plural(Math.floor(total / 3600), 'hour')], ['Minutes', plural(Math.floor(total / 60), 'minute')], ['Seconds', plural(total, 'second')],
             ['Years (decimal)', (total / 86400 / 365.2425).toFixed(4) + ' years']];
