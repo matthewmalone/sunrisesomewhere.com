@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9WG7BFZ"></script>
+<script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launch to Earth Orbit: Satellite Orbits, Ground Tracks and Fuel</title>
+    <meta name="description" content="Launch a satellite from any place: the launch direction, help from Earth&#x27;s spin, the orbit and its ground track, the speed to reach orbit and the fuel.">
+    <meta name="author" content="Matthew Malone">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.sunrisesomewhere.com/launch-to-earth-orbit.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sunrise Somewhere">
+    <meta property="og:title" content="Launch to Earth Orbit: Satellite Orbits, Ground Tracks and Fuel">
+    <meta property="og:description" content="Launch a satellite from any place: the launch direction, help from Earth&#x27;s spin, the orbit and its ground track, the speed to reach orbit and the fuel.">
+    <meta property="og:url" content="https://www.sunrisesomewhere.com/launch-to-earth-orbit.html">
+    <meta property="og:image" content="https://www.sunrisesomewhere.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sunrise Somewhere: World time, sun and sky calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Launch to Earth Orbit: Satellite Orbits, Ground Tracks and Fuel">
+    <meta name="twitter:description" content="Launch a satellite from any place: the launch direction, help from Earth&#x27;s spin, the orbit and its ground track, the speed to reach orbit and the fuel.">
+    <meta name="twitter:image" content="https://www.sunrisesomewhere.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/launch-to-earth-orbit.html#app", "name": "Launch to Earth Orbit", "url": "https://www.sunrisesomewhere.com/launch-to-earth-orbit.html", "description": "Launch a satellite from any place: the launch direction, help from Earth's spin, the orbit and its ground track, the speed to reach orbit and the fuel.", "applicationCategory": "ReferenceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-12", "dateModified": "2026-12-12", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Launch to Earth Orbit", "item": "https://www.sunrisesomewhere.com/launch-to-earth-orbit.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free calculators for time zones, dates, the sun and the night sky. Plan meetings, count days, find sunrise and moon phases, and print a star chart.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="site.css?v=d333643019">
+    <link rel="stylesheet" href="sky.css?v=d333643019">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+    <span class="ms-auto small fw-semibold text-truncate calc-num" id="topClock"></span>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.5 20a6.5 6.5 0 0 1 13 0z" fill="#ff8a1f"/><path d="M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51" stroke="#ff8a1f" stroke-width="1.9" stroke-linecap="round"/><path d="M4.5 22.6h23" stroke="#1c2f55" stroke-width="1.9" stroke-linecap="round"/></svg>Sunrise Somewhere</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#launch-to-earth-orbit">Launch to Earth Orbit</a>
+        <a href="#place">Settings</a>
+        <a href="#direction">Launch Direction</a>
+        <a href="#orbit">Your Orbit</a>
+        <a href="#budget">Speed Budget</a>
+        <a href="#sizes">Orbit Sizes</a>
+        <a href="#sites">Launch Sites Compared</a>
+        <a href="#fuel">Rocket Fuel</a>
+        <a href="#how">How It Works</a>
+        <a href="#assumptions">Assumptions</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="launch-to-earth-orbit">
+        <h1 class="mb-3">Launch to Earth Orbit</h1>
+        <p>Launch a satellite from your place into orbit around Earth. See which way to launch, how much Earth's spin helps, the satellite's orbit and ground track, and the speed and fuel it takes.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The astronomy library did not load. Reload the page to try again.</div>
+        <div class="sm-plate sm-stage" id="skyStage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#place" class="small d-print-none" id="changePlace">Change</a>
+            </div>
+            <p class="fs-5 fw-semibold mb-2" id="slTitle" aria-live="polite"></p>
+            <dl class="sm-facts sm-5" id="slFacts"></dl>
+            <div class="d-flex flex-wrap align-items-center column-gap-3 row-gap-2 mb-2 sm-scrub d-print-none">
+                <div class="btn-group ms-auto" role="group" aria-label="Map view">
+                    <button type="button" class="btn btn-outline-secondary" id="fullBtn" aria-pressed="false">Full screen</button>
+                    <button type="button" class="btn btn-outline-secondary" id="imgBtn">Save image</button>
+                </div>
+            </div>
+            <figure class="mb-2 lw-chart" id="gtBox"><canvas id="gtCanvas" role="img" aria-label="Ground track of the satellite"></canvas></figure>
+            <div class="d-flex align-items-center gap-3 d-print-none">
+                <button type="button" class="btn btn-outline-primary" id="gtPlay" aria-pressed="false">Play</button>
+                <input type="range" class="form-range flex-grow-1" id="gtTime" min="0" max="1000" step="1" value="0" aria-label="Time after launch">
+            </div>
+            <ul class="sm-legend small text-body-secondary mt-2 mb-1">
+                <li><span class="sm-dot" style="background:#ff8a1f"></span>Path in sunlight</li>
+                <li><span class="sm-dot" style="background:#6c757d"></span>In Earth's shadow</li>
+                <li><span class="sm-dot" style="background:rgba(13,110,253,0.35)"></span>Ground that can see the satellite</li>
+            </ul>
+            <p class="small text-body-secondary mb-0 sm-hide-full" id="gtNote"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate>
+    <section id="place" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Settings</h2>
+
+        <div class="calc-row">
+            <label for="slOrbit">Orbit<span class="calc-hint">Sets the height and tilt</span></label>
+            <select class="form-select" id="slOrbit"></select>
+        </div>
+        <div class="calc-row">
+            <label for="slAlt">Height<span class="calc-hint">Above the ground</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="slAlt" min="160" max="40000" step="10" inputmode="numeric"><span class="input-group-text">km</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="slInc">Tilt<span class="calc-hint">The orbit's angle to the equator: 0° east round the equator, 90° over the poles</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="slInc" min="0" max="180" step="0.1" inputmode="decimal"><span class="input-group-text">&deg;</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="slDirLabel">Head off<span class="calc-hint">Two directions reach the same tilt</span></span>
+            <div class="btn-group" role="group" aria-labelledby="slDirLabel">
+                <input type="radio" class="btn-check" name="slDir" id="slDirN" value="n" autocomplete="off" checked>
+                <label class="btn btn-outline-secondary" for="slDirN">Northward</label>
+                <input type="radio" class="btn-check" name="slDir" id="slDirS" value="s" autocomplete="off">
+                <label class="btn btn-outline-secondary" for="slDirS">Southward</label>
+            </div>
+        </div>
+
+        <div class="calc-row">
+            <label for="placeInput">Location<span class="calc-hint" id="placeHint">City or town</span></label>
+            <div class="d-flex flex-wrap gap-2 sm-place-row">
+                <div class="position-relative sm-place-box">
+                    <input type="search" class="form-control" id="placeInput" placeholder="Sydney or Tokyo" autocomplete="off" spellcheck="false"
+                        role="combobox" aria-expanded="false" aria-controls="placeList" aria-autocomplete="list">
+                    <div class="list-group position-absolute w-100 shadow sm-results" id="placeList" role="listbox" aria-label="Matching places" hidden></div>
+                </div>
+                <button type="button" class="btn btn-outline-primary text-nowrap" id="geoBtn" data-host-only>Use my location</button>
+            </div>
+        </div>
+
+        <div class="calc-row">
+            <label for="date">Launch date<span class="calc-hint" id="dateHint"></span></label>
+            <div class="input-group">
+                <button type="button" class="btn btn-outline-secondary" id="prevDay" aria-label="Previous day">&lsaquo;</button>
+                <input type="date" class="form-control" id="date" data-unit="day">
+                <button type="button" class="btn btn-outline-secondary" id="nextDay" aria-label="Next day">&rsaquo;</button>
+                <button type="button" class="btn btn-outline-secondary" id="todayBtn">Today</button>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="time">Time<span class="calc-hint">The launch time</span></label>
+            <input type="time" class="form-control" id="time" step="60">
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="clockLabel">Clock</span>
+            <div class="btn-group" role="group" aria-labelledby="clockLabel">
+                <input type="radio" class="btn-check" name="clock" id="clock12" value="12" autocomplete="off" checked>
+                <label class="btn btn-outline-secondary" for="clock12">12-hour</label>
+                <input type="radio" class="btn-check" name="clock" id="clock24" value="24" autocomplete="off">
+                <label class="btn btn-outline-secondary" for="clock24">24-hour</label>
+            </div>
+        </div>
+    </section>
+    </form>
+
+    <section id="direction">
+        <h2 class="border-top pt-4 mt-5">Launch Direction</h2>
+        <p id="dirIntro"></p>
+        <figure class="mb-2 lw-chart" id="dirBox"><canvas id="dirCanvas" role="img" aria-label="Launch direction on a compass"></canvas></figure>
+        <p class="small text-body-secondary mb-0">Real launches also avoid flying over towns and other countries, so a site may not use every direction. A rocket heading east gets a free push from Earth's spin. A rocket heading west into a backward orbit must first cancel it.</p>
+    </section>
+
+    <section id="orbit">
+        <h2 class="border-top pt-4 mt-5">Your Orbit</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table lw-about" id="orTable"></table>
+        </div>
+    </section>
+
+    <section id="budget">
+        <h2 class="border-top pt-4 mt-5">Speed Budget</h2>
+        <p id="bdIntro"></p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table lw-about" id="bdTable"></table>
+        </div>
+        <p class="small text-body-secondary mt-2 mb-0">The rocket first reaches a low parking orbit 200 km up, then raises the orbit with two burns, one at each end of an oval transfer orbit. Any change of tilt is made with the second burn, at the highest point, where the craft moves slowest and turning costs least.</p>
+    </section>
+
+    <section id="sizes">
+        <h2 class="border-top pt-4 mt-5">Orbit Sizes</h2>
+        <p>Your orbit to scale with the best-known orbits around Earth.</p>
+        <figure class="mb-2 lw-chart" id="szBox"><canvas id="szCanvas" role="img" aria-label="Orbit sizes to scale"></canvas></figure>
+        <ul class="sm-legend small text-body-secondary mt-2 mb-1" id="szLegend"></ul>
+        <p class="small text-body-secondary mb-0">The Moon is about 384,400 km away, nine times farther than geostationary orbit, and well off this drawing.</p>
+    </section>
+
+    <section id="sites">
+        <h2 class="border-top pt-4 mt-5">Launch Sites Compared</h2>
+        <p>The nearer the equator, the more Earth's spin helps, and the less it costs to reach geostationary orbit.</p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table lw-fuel" id="stTable"></table>
+        </div>
+        <p class="small text-body-secondary mt-2 mb-0">Earth's spin is the push from a launch due east. The speeds are from the ground, with the same typical losses for every site. Where a site is too far from the equator for a tilt, the turn needed is shown under the speed.</p>
+    </section>
+
+    <section id="fuel">
+        <h2 class="border-top pt-4 mt-5">Rocket Fuel</h2>
+        <p>How much fuel each kind of engine needs for the whole speed budget above, from the ground to the final orbit.</p>
+        <div class="calc-row">
+            <label for="fuMass">Satellite mass<span class="calc-hint">What reaches the final orbit, without fuel</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="fuMass" min="0.01" max="100000" step="0.1" inputmode="decimal"><span class="input-group-text">t</span></div>
+        </div>
+        <p class="mt-3 mb-2" id="fuIntro"></p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table lw-fuel" id="fuTable"></table>
+        </div>
+        <ul class="small text-body-secondary mt-2 mb-0">
+            <li>Specific impulse is how long one kilogram of propellant can push with one kilogram of force. Higher means less fuel for the same speed change.</li>
+            <li>Oxidiser to fuel by mass: kerosene 2.6, methane 3.6, hydrogen 6.0. A solid rocket grain is about 70% ammonium perchlorate, with aluminium and a rubber binder.</li>
+            <li>Volumes use liquid kerosene at 810 kg/m³, methane 422, hydrogen 71, oxygen 1,141, a solid grain at 1,800 and xenon stored at 1,600.</li>
+            <li>This is one rocket stage with nothing counted but propellant and the satellite. Real rockets carry tanks and engines, and drop empty stages on the way up, so a real rocket is heavier. An ion engine is far too weak to lift off, but satellites use them to raise their own orbits slowly.</li>
+        </ul>
+    </section>
+
+    <section id="how">
+        <h2 class="border-top pt-4 mt-5">How It Works</h2>
+        <ul class="mb-0">
+            <li>From a launch site at latitude L, the lowest tilt a rocket can reach directly is L. The launch direction for a tilt i comes from sin(direction) = cos(i) / cos(L), measured from north, then turned a little to allow for the eastward speed the rocket already has from Earth's spin.</li>
+            <li>Orbit speed and the time for one orbit come from Kepler's laws. The speed budget adds the orbit speed of the parking orbit, takes off the help from Earth's spin, adds the losses on the way up, then adds the two burns of the transfer orbit.</li>
+            <li>A change of tilt costs the least at the highest point, where the craft moves slowest, so it is folded into the second burn there.</li>
+            <li>The map follows the satellite round its orbit while Earth turns beneath it. Earth's bulge at the equator turns a tilted orbit slowly, which is what keeps a sun-synchronous orbit in step with the Sun, and the map includes that turning.</li>
+            <li>The satellite is in Earth's shadow when it is on the night side and inside a cylinder the width of Earth. The time in shadow depends on the angle between the orbit and the Sun.</li>
+        </ul>
+    </section>
+
+    <section id="assumptions">
+        <h2 class="border-top pt-4 mt-5">Assumptions</h2>
+        <ul class="mb-0">
+            <li>Earth is a ball 6,378 km in radius, its radius at the equator, with the gravity of a single point. Real Earth is 21 km flatter at the poles, so heights near the poles are a little more than the height above the ground.</li>
+            <li>Every orbit is a circle. Real orbits are slightly oval.</li>
+            <li>The rocket reaches a circular parking orbit 200 km up, or the final height if that is lower, then climbs with two burns at opposite ends of an oval transfer orbit (a Hohmann transfer). All burns are instant.</li>
+            <li>Gravity, air drag and steering cost a fixed 2.0 km/s on the way up. Real rockets lose about 1.5 to 2.0 km/s, depending on their size and how hard they push.</li>
+            <li>Earth's spin is taken at sea level: 465 m/s at the equator, times the cosine of the latitude.</li>
+            <li>Range safety, flying over towns or other countries, and where spent stages fall are not considered. A real site may not allow every direction.</li>
+            <li>For high orbits, the rocket does every burn here. In practice many rockets leave a satellite in the oval transfer orbit, and its own engine makes the last burn, often splitting the change of tilt between burns to save fuel.</li>
+            <li>The map places the final orbit over your place at the launch time. It leaves out the climb, about 9 minutes to a parking orbit and hours more to a high orbit, and the wait in the parking orbit.</li>
+            <li>The map leaves out air drag, which slowly lowers orbits below about 600 km, the pull of the Moon and Sun, and the smaller lumps in Earth's gravity.</li>
+            <li>Earth's shadow has a sharp edge: no partial shadow (penumbra) and no bending of sunlight by the air. The Sun's direction is the one at launch.</li>
+            <li>Ground that can see it counts every place with the satellite above the horizon. Back in view from here needs it at least 10° up, within three days of launch.</li>
+            <li>Radio delays are straight lines at the speed of light, with no time for relays or processing.</li>
+            <li>The rocket fuel table is one stage, counting only propellant and the satellite.</li>
+            <li>Launch site latitudes are rounded to 0.1°. Latitudes on a map and from Earth's centre are treated as the same, a difference of 0.2° at most.</li>
+        </ul>
+    </section>
+
+    <section id="sources">
+        <h2 class="border-top pt-4 mt-5">Data Sources</h2>
+        <ul class="mb-0">
+            <li>Calculations: Astronomy Engine by Don Cross (MIT licence), within about a minute.</li>
+            <li>Launch site positions: published coordinates.</li>
+            <li>City data and map: Natural Earth (public domain).</li>
+        </ul>
+    </section>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink" data-host-only>Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn" data-host-only>Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same place, launch time and orbit.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="launch-to-the-planets.html">Launch to the Planets</a><span class="text-body-secondary">When to launch to Mars and the planets, with trip times and speeds.</span></li>
+            <li><a href="lagrange-points.html">Lagrange Points</a><span class="text-body-secondary">Where the Lagrange points are, and the spacecraft that use them.</span></li>
+            <li><a href="eclipses.html">Eclipses</a><span class="text-body-secondary">Solar and lunar eclipses visible from your location, with times and maps.</span></li>
+            <li><a href="moon-phases.html">Moon Phases</a><span class="text-body-secondary">Moon phase today, moonrise and moonset, and a moon calendar for any month.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#launch-to-earth-orbit" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-12">12 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Sunrise Somewhere. All rights reserved.</p>
+    </footer>
+
+</main>
+
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script src="city-top.js?v=d333643019" defer></script>
+<script src="astronomy.min.js" defer></script>
+<script src="planner-data.js?v=d333643019" defer></script>
+<script src="map.lib.js" defer></script>
+<script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
+<script src="sky-core.js?v=d333643019" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Launch to Earth Orbit: a launch from any place into a circular orbit around Earth. The launch direction, the help from Earth's spin,
+   the path over the ground, the speed budget, the fuel and how the launch sites compare. Orbits are circles around a round Earth
+   with its gravity only. Sun position: Astronomy Engine. World map: map.lib.js. Shared code: sky-core.js. */
+(function () {
+    'use strict';
+    var S = window.SKY, $ = S.$;
+    if (!S.ok) { $('libAlert').hidden = false; return; }
+    var state = S.state, A = S.A, RAD = S.RAD, P = S.P, esc = S.esc, css = S.css, M = window.WMAP;
+    var MU = 398600.4418, RE = 6378.137, WE = 7.2921159e-5, J2 = 1.08263e-3, LIGHT = 299792.458, PARK = 200, LOSS = 2.0, SIDEREAL = 86164.0905, MIN_EL = 10;
+    var ORANGE = '#ff8a1f', SHADE = '#6c757d', EARTH = '#3b82f6', HERE = '#0d6efd';
+    var ORBITS = {   /* name, height in km, tilt in degrees ('low': the lowest from the launch site, 'sun': sun-synchronous) */
+        low: ['Low Earth orbit, lowest tilt from here', 400, 'low'], station: ['Space station', 420, 51.6], sun: ['Sun-synchronous', 600, 'sun'],
+        polar: ['Polar', 500, 90], gps: ['Navigation (GPS)', 20180, 55], geo: ['Geostationary', 35786, 0], own: ['Your own', null, null]
+    };
+    var RINGS = [['Space station', 420, '#20c997'], ['Navigation (GPS)', 20180, '#9b59d0'], ['Geostationary', 35786, '#d63384']];
+    var SITES = [   /* launch sites: name, country, latitude, longitude */
+        ['Kennedy Space Center', 'USA', 28.573, -80.649], ['Vandenberg', 'USA', 34.742, -120.572], ['Starbase, Boca Chica', 'USA', 25.997, -97.157],
+        ['Guiana Space Centre, Kourou', 'French Guiana', 5.236, -52.768], ['Baikonur', 'Kazakhstan', 45.965, 63.305], ['Plesetsk', 'Russia', 62.927, 40.577],
+        ['Wenchang', 'China', 19.614, 110.951], ['Satish Dhawan, Sriharikota', 'India', 13.720, 80.230], ['Tanegashima', 'Japan', 30.400, 130.970],
+        ['Mahia Peninsula', 'New Zealand', -39.262, 177.865], ['Woomera', 'Australia', -30.950, 136.530]];
+
+    /* ── Formatting ── */
+    function kms(v) { return v.toFixed(2) + ' km/s'; }
+    function km(v) { return Math.round(v).toLocaleString('en-AU') + ' km'; }
+    function dg(v, n) { n = n === undefined ? 1 : n; return (+v.toFixed(n)).toLocaleString('en-AU', { minimumFractionDigits: n, maximumFractionDigits: n }) + '°'; }
+    function latText(lat) { return dg(Math.abs(lat)) + (lat >= 0 ? ' N' : ' S'); }
+    function dur(s) {                                              /* seconds as minutes, hours or days */
+        var m = Math.round(s / 60);
+        if (m < 60) { return m + ' min'; }
+        if (m < 48 * 60) { return Math.floor(m / 60) + ' h ' + (m % 60 ? (m % 60) + ' min' : '').trim(); }
+        return (s / 86400).toFixed(1) + ' days';
+    }
+    function when(ms) { var p = P(ms); return S.fDay(p) + ', ' + S.fTime(p); }
+
+    /* ── The orbit chosen, and everything worked out from it ── */
+    function ssoTilt(h) {                                          /* the tilt at which Earth's bulge turns the orbit once a year, in step with the Sun */
+        var a = RE + h, n = Math.sqrt(MU / (a * a * a)), c = -(2 * Math.PI / (365.2422 * 86400)) / (1.5 * J2 * Math.pow(RE / a, 2) * n);
+        return c >= -1 ? Math.acos(c) / RAD : null;
+    }
+    function preset() {
+        var k = ORBITS[S.prefs.slOrbit] ? S.prefs.slOrbit : 'station', o = ORBITS[k];
+        if (k === 'own') { return { h: S.prefs.slAlt, i: S.prefs.slInc }; }
+        return { h: o[1], i: o[2] === 'low' ? +Math.abs(state.loc.lat).toFixed(1) : o[2] === 'sun' ? +ssoTilt(o[1]).toFixed(1) : o[2] };
+    }
+    function hohmann(r1, r2, turn) {                               /* raise a circular orbit from r1 to r2, turning it by turn (radians) in the second burn */
+        var at = (r1 + r2) / 2, v1 = Math.sqrt(MU / r1), v2 = Math.sqrt(MU / r2), vp = Math.sqrt(MU * (2 / r1 - 1 / at)), va = Math.sqrt(MU * (2 / r2 - 1 / at));
+        return { d1: vp - v1, d2: Math.sqrt(va * va + v2 * v2 - 2 * va * v2 * Math.cos(turn)), t: Math.PI * Math.sqrt(at * at * at / MU), va: va };
+    }
+    function climb(lat, iL, south, hp) {                           /* from the ground to a parking orbit hp km up at tilt iL: the heading, the help from Earth's spin */
+        var phi = lat * RAD, cp = Math.max(1e-6, Math.cos(phi)), s = Math.max(-1, Math.min(1, Math.cos(iL * RAD) / cp)), b = Math.asin(s);
+        if (south) { b = Math.PI - b; }
+        var vp = Math.sqrt(MU / (RE + hp)), vrot = WE * RE * cp, e = vp * Math.sin(b) - vrot, n = vp * Math.cos(b), rel = Math.hypot(e, n);
+        return { orbitAz: (b / RAD + 360) % 360, az: (Math.atan2(e, n) / RAD + 360) % 360, vp: vp, vrot: vrot, boost: vp - rel, need: rel + LOSS };
+    }
+    function budget(lat, h, i, south) {                            /* every step from the ground to the final orbit, in km/s */
+        var aLat = Math.abs(lat), iL = Math.min(Math.max(i, aLat), 180 - aLat), turn = Math.abs(i - iL), cl = climb(lat, iL, south, Math.min(PARK, h)), r = RE + h, rp = RE + Math.min(PARK, h);
+        var tr = h > PARK ? hohmann(rp, r, turn * RAD) : { d1: 0, d2: 2 * Math.sqrt(MU / r) * Math.sin(turn * RAD / 2), t: 0 };
+        var plain = h > PARK ? hohmann(rp, r, 0).d2 : 0;
+        return { iL: iL, turn: turn, cl: cl, tr: tr, turnCost: tr.d2 - plain, total: cl.need + tr.d1 + tr.d2 };
+    }
+    function orbit() {
+        var p = preset(), h = Math.max(160, Math.min(50000, +p.h || 400)), i = Math.max(0, Math.min(180, +p.i || 0)), lat = state.loc.lat, r = RE + h, v = Math.sqrt(MU / r);
+        var o = { h: h, i: i, r: r, v: v, T: 2 * Math.PI * Math.sqrt(r * r * r / MU), south: S.prefs.slDir === 's', lat: lat };
+        o.b = budget(lat, h, i, o.south);
+        o.over = o.b.turn < 0.05;                                  /* the orbit can pass straight over the launch site */
+        o.both = o.over && Math.abs(lat) < 89.9 && Math.abs(i - Math.abs(lat)) > 0.05 && Math.abs(180 - i - Math.abs(lat)) > 0.05;   /* a northward and a southward launch both reach it */
+        if (!o.both) { o.south = false; o.b = budget(lat, h, i, false); }
+        o.other = o.both ? budget(lat, h, i, !o.south) : null;
+        o.view = Math.acos(RE / r);                                /* the angle from the point below to the edge of the ground that can see it */
+        o.drift = -1.5 * J2 * Math.pow(RE / r, 2) * (2 * Math.PI / o.T) * Math.cos(i * RAD) * 86400 / RAD;   /* degrees a day that Earth's bulge turns the orbit */
+        return o;
+    }
+
+    /* ── Where the satellite is: a circle in space, with Earth turning beneath it ── */
+    function geometry(o) {
+        var t0 = state.t, at = S.AT(t0), th0 = A.SiderealTime(at) * 15 * RAD, rot = A.Rotation_EQJ_EQD(at), sv = A.RotateVector(rot, A.GeoVector('Sun', at, true)), sl = Math.hypot(sv.x, sv.y, sv.z);
+        var i = o.i * RAD, phi = o.lat * RAD, u0;
+        if (o.over && Math.sin(i) > 1e-9) { u0 = Math.asin(Math.max(-1, Math.min(1, Math.sin(phi) / Math.sin(i)))); if (o.south) { u0 = Math.PI - u0; } }
+        else { u0 = Math.sin(i) > 1e-9 ? (phi >= 0 ? 1 : -1) * Math.PI / 2 : 0; }   /* the nearest the orbit comes: its farthest point north or south, due north or south of the site */
+        var node = th0 + state.loc.lon * RAD - Math.atan2(Math.cos(i) * Math.sin(u0), Math.cos(u0));
+        var g = { t0: t0, th0: th0, u0: u0, node: node, nd: o.drift * RAD / 86400, ci: Math.cos(i), si: Math.sin(i), cn: Math.cos(node), sn: Math.sin(node), n: 2 * Math.PI / o.T, r: o.r, sun: [sv.x / sl, sv.y / sl, sv.z / sl] };
+        g.normal = [g.sn * g.si, -g.cn * g.si, g.ci];
+        g.beta = Math.asin(g.normal[0] * g.sun[0] + g.normal[1] * g.sun[1] + g.normal[2] * g.sun[2]) / RAD;   /* the Sun's angle to the plane of the orbit */
+        return g;
+    }
+    function at(g, s) {                                            /* s seconds after launch: the point below, and whether it is in sunlight */
+        var u = g.u0 + g.n * s, cu = Math.cos(u), su = Math.sin(u), nd = g.node + g.nd * s, cn = Math.cos(nd), sn = Math.sin(nd);   /* the orbit turns slowly with Earth's bulge */
+        var x = cu * cn - su * g.ci * sn, y = cu * sn + su * g.ci * cn, z = su * g.si;
+        var d = x * g.sun[0] + y * g.sun[1] + z * g.sun[2], lit = d >= 0 || g.r * Math.sqrt(Math.max(0, 1 - d * d)) > RE;
+        var lon = Math.atan2(y, x) - g.th0 - WE * s;
+        lon = ((lon / RAD + 540) % 360 + 360) % 360 - 180;
+        return { lon: lon, lat: Math.asin(z) / RAD, lit: lit };
+    }
+    function span(o) { return o.T < 4 * 3600 ? 3 * o.T : Math.max(o.T, SIDEREAL); }
+    var gt = { key: '', pts: [], f: 0, raf: 0, last: 0 };
+    function trackKey(o) { return [o.h, o.i, o.south, o.lat, state.loc.lon, Math.floor(state.t / 60000)].join('|'); }
+    function makeTrack(o) {
+        var key = trackKey(o);
+        if (gt.key === key) { return; }
+        gt.key = key; gt.g = geometry(o); gt.span = span(o); gt.pts = [];
+        var n = Math.min(2400, Math.max(600, Math.round(gt.span / 20)));
+        for (var k = 0; k <= n; k++) { var s = gt.span * k / n, q = at(gt.g, s); q.s = s; gt.pts.push(q); }
+        gt.pass = passes(o, gt.g);
+    }
+    function elevation(g, s, site) {                               /* the satellite's height above the horizon at the site, in degrees */
+        var q = at(g, s), la = q.lat * RAD, lo = q.lon * RAD, p = [g.r * Math.cos(la) * Math.cos(lo), g.r * Math.cos(la) * Math.sin(lo), g.r * Math.sin(la)];
+        var d = [p[0] - site[0], p[1] - site[1], p[2] - site[2]], dl = Math.hypot(d[0], d[1], d[2]);
+        if (dl < 1e-6) { return 90; }
+        return Math.asin(Math.max(-1, Math.min(1, (d[0] * site[0] + d[1] * site[1] + d[2] * site[2]) / (dl * RE)))) / RAD;   /* kept within ±1, or straight overhead gives no number */
+    }
+    function passes(o, g) {                                        /* after launch: when the satellite next rises 10° above the horizon at the site, within three days */
+        var la = o.lat * RAD, lo = state.loc.lon * RAD, site = [RE * Math.cos(la) * Math.cos(lo), RE * Math.cos(la) * Math.sin(lo), RE * Math.sin(la)];
+        var step = Math.max(5, Math.min(60, o.T / 400)), end = 3 * 86400, phase = elevation(g, 0, site) >= MIN_EL ? 0 : 1, rise = null, top = -90;
+        for (var s = step; s <= end; s += step) {
+            var e = elevation(g, s, site), up = e >= MIN_EL;
+            if (phase === 0 && !up) { phase = 1; }
+            else if (phase === 1 && up) { phase = 2; rise = s; top = e; }
+            else if (phase === 2) { if (up) { top = Math.max(top, e); } else { return { rise: rise, len: s - rise, top: top }; } }
+        }
+        if (phase === 0) { return { always: true }; }
+        return phase === 2 ? { rise: rise, len: null, top: top } : { none: true };
+    }
+
+    /* ── The map: the path over the ground, in sunlight and in Earth's shadow ── */
+    function wrapX(v, lon, lat) { var x = lon - M.LON0; x -= 360 * Math.round(x / 360); return M.rawXY(v, M.LON0 + x, lat); }
+    function footprint(c, v, lon, lat, ang) {                     /* the ground that can see the satellite: a circle of angle ang around the point below */
+        var la = lat * RAD, pts = [], prev = null, acc = 0, lon0 = lon - 360 * Math.round((lon - M.LON0) / 360);
+        for (var k = 0; k <= 72; k++) {
+            var b = k * 5 * RAD, la2 = Math.asin(Math.sin(la) * Math.cos(ang) + Math.cos(la) * Math.sin(ang) * Math.cos(b));
+            var lo2 = lon0 + Math.atan2(Math.sin(b) * Math.sin(ang) * Math.cos(la), Math.cos(ang) - Math.sin(la) * Math.sin(la2)) / RAD;
+            if (prev !== null) { var dl = lo2 - prev; dl -= 360 * Math.round(dl / 360); acc += dl; lo2 = pts[pts.length - 1][0] + dl; }
+            prev = lo2; pts.push([lo2, la2 / RAD]);
+        }
+        var pole = Math.abs(acc) > 180;                            /* the circle runs right round a pole */
+        c.save();
+        c.fillStyle = 'rgba(13, 110, 253, 0.13)'; c.strokeStyle = 'rgba(13, 110, 253, 0.7)'; c.lineWidth = 1.2;
+        [-v.W, 0, v.W].forEach(function (dx) {
+            c.beginPath();
+            pts.forEach(function (p, k) { var xy = M.rawXY(v, p[0], p[1]); if (k) { c.lineTo(xy[0] + dx, xy[1]); } else { c.moveTo(xy[0] + dx, xy[1]); } });
+            if (pole) {
+                var y = lat > 0 ? -20 : v.H + 20, a = M.rawXY(v, pts[pts.length - 1][0], 0), b = M.rawXY(v, pts[0][0], 0);
+                c.lineTo(a[0] + dx, y); c.lineTo(b[0] + dx, y); c.closePath(); c.fill();
+                c.beginPath(); pts.forEach(function (p, k) { var xy = M.rawXY(v, p[0], p[1]); if (k) { c.lineTo(xy[0] + dx, xy[1]); } else { c.moveTo(xy[0] + dx, xy[1]); } });
+                c.stroke();
+            } else { c.closePath(); c.fill(); c.stroke(); }
+        });
+        c.restore();
+    }
+    function drawMap(o) {
+        var box = $('gtBox'), W = box.clientWidth, v;
+        if (W < 10) { return; }
+        v = M.view(W);
+        box.style.height = v.H + 'px';
+        var cv = $('gtCanvas'), c = S.prep(cv, W, v.H), dpr = cv.width / W, pts = gt.pts, k = Math.round(gt.f * (pts.length - 1)), small = W < 560;
+        M.drawBase(c, v, dpr);
+        c.save();
+        c.beginPath(); c.rect(0, 0, v.W, v.H); c.clip();
+        c.lineJoin = 'round'; c.lineCap = 'round';
+        function path(from, to, alpha, width) {                    /* the path between two points, in runs of sunlight and shadow, broken where it wraps round the map */
+            c.globalAlpha = alpha; c.lineWidth = width;
+            var lit = null, p = null;
+            for (var j = from; j < to; j++) {
+                var a = pts[j], b = pts[j + 1], q = wrapX(v, b.lon, b.lat);
+                if (a.lit !== lit) { if (lit !== null) { c.stroke(); } lit = a.lit; c.strokeStyle = lit ? ORANGE : SHADE; c.beginPath(); p = wrapX(v, a.lon, a.lat); c.moveTo(p[0], p[1]); }
+                if (Math.abs(q[0] - p[0]) > v.W / 2) { var sh = q[0] < p[0] ? v.W : -v.W; c.lineTo(q[0] + sh, q[1]); c.moveTo(p[0] - sh, p[1]); }
+                c.lineTo(q[0], q[1]);
+                p = q;
+            }
+            if (lit !== null) { c.stroke(); }
+        }
+        path(0, pts.length - 1, 0.35, small ? 1.2 : 1.5);
+        path(0, k, 1, small ? 2 : 2.6);
+        c.globalAlpha = 1;
+        var now = pts[k];
+        footprint(c, v, now.lon, now.lat, o.view);
+        var here = wrapX(v, state.loc.lon, state.loc.lat), sat = wrapX(v, now.lon, now.lat);
+        c.beginPath(); c.arc(here[0], here[1], 5, 0, 2 * Math.PI); c.fillStyle = HERE; c.fill(); c.lineWidth = 2; c.strokeStyle = '#ffffff'; c.stroke();
+        c.beginPath(); c.arc(sat[0], sat[1], 5.5, 0, 2 * Math.PI); c.fillStyle = now.lit ? ORANGE : SHADE; c.fill(); c.lineWidth = 2; c.strokeStyle = '#ffffff'; c.stroke();
+        c.font = '600 12px ' + S.font();
+        var right = here[0] + 12 + c.measureText(state.loc.name).width > v.W;
+        if (Math.hypot(here[0] - sat[0], here[1] - sat[1]) > 14 || k === 0) { S.label(c, state.loc.name, here[0] + (right ? -9 : 9), here[1] + (k === 0 ? 14 : 0), right ? 'right' : 'left', 600, small ? 11 : 12); }
+        c.restore();
+        var orbitNo = Math.min(Math.floor(now.s / o.T) + 1, Math.ceil(gt.span / o.T - 1e-6)), of = Math.round(gt.span / o.T * 10) / 10;
+        var line1 = (now.s < 60 ? 'Launch' : dur(now.s) + ' after launch') + (o.T < gt.span - 60 ? ', orbit ' + orbitNo + ' of ' + (of % 1 ? of.toFixed(1) : of) : '');
+        S.label(c, line1, 8, 14, 'left', 700, small ? 11 : 12);
+        S.label(c, (now.lit ? 'In sunlight' : 'In Earth\'s shadow') + ', over ' + S.fLatLon(now.lat, now.lon), 8, small ? 29 : 31, 'left', 500, small ? 10 : 11);
+        $('gtTime').setAttribute('aria-valuetext', line1);
+        cv.setAttribute('aria-label', 'World map of the path over the ground. ' + line1 + ', the satellite is over ' + S.fLatLon(now.lat, now.lon) + (now.lit ? ', in sunlight.' : ', in Earth\'s shadow.'));
+    }
+
+    /* ── Launch direction: a compass seen from above ── */
+    function arrow(c, x0, y0, x1, y1, color, width, dash) {
+        var a = Math.atan2(y1 - y0, x1 - x0), hl = 7 + width * 2;
+        c.save(); c.strokeStyle = color; c.fillStyle = color; c.lineWidth = width; c.lineCap = 'round';
+        if (dash) { c.setLineDash(dash); }
+        c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1 - Math.cos(a) * hl * 0.6, y1 - Math.sin(a) * hl * 0.6); c.stroke();
+        c.setLineDash([]);
+        c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 - hl * Math.cos(a - 0.4), y1 - hl * Math.sin(a - 0.4)); c.lineTo(x1 - hl * Math.cos(a + 0.4), y1 - hl * Math.sin(a + 0.4)); c.closePath(); c.fill();
+        c.restore();
+    }
+    function drawDial(o) {
+        var box = $('dirBox'), W = Math.max(280, box.clientWidth || 600), H = W < 560 ? 280 : 320, c;
+        box.style.height = H + 'px';
+        c = S.prep($('dirCanvas'), W, H);
+        var R = Math.min(H / 2 - 34, W / 2 - 70), cx = W / 2, cy = H / 2 + 6, sec = css('--bs-secondary-color') || '#6c757d';
+        function pt(az, r) { return [cx + r * Math.sin(az * RAD), cy - r * Math.cos(az * RAD)]; }
+        c.strokeStyle = css('--bs-border-color') || '#dee2e6'; c.lineWidth = 1.2;
+        c.beginPath(); c.arc(cx, cy, R, 0, 2 * Math.PI); c.stroke();
+        c.strokeStyle = sec; c.lineWidth = 1;
+        for (var a = 0; a < 360; a += 10) { var p1 = pt(a, R), p2 = pt(a, R - (a % 30 ? 4 : 8)); c.beginPath(); c.moveTo(p1[0], p1[1]); c.lineTo(p2[0], p2[1]); c.stroke(); }
+        [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(function (d) { var p = pt(d[1], R - 18); S.label(c, d[0], p[0], p[1], 'center', 700, 12); });
+        var b = o.b.cl, spin = Math.max(6, R * 0.5 * b.vrot / (WE * RE));
+        arrow(c, cx, cy, cx + spin, cy, EARTH, 2);
+        S.label(c, 'Earth\'s spin', cx + spin / 2, cy + 14, 'center', 500, 10);
+        function tip(az, text, weight) {                    /* a label just beyond the arrow's tip, kept inside the canvas */
+            var p = pt(az, R + 16), right = Math.sin(az * RAD) >= -0.05;
+            c.font = weight + ' 12px ' + S.font();
+            var w = c.measureText(text).width;
+            if (right && p[0] + w > W - 4) { right = false; } else if (!right && p[0] - w < 4) { right = true; }
+            if (Math.abs(Math.sin(az * RAD)) < 0.3) { S.label(c, text, p[0], p[1] + (Math.cos(az * RAD) > 0 ? -2 : 2), 'center', weight, 12); }
+            else { S.label(c, text, p[0], p[1], right ? 'left' : 'right', weight, 12); }
+        }
+        if (o.other) {
+            var q = pt(o.other.cl.az, R - 2);
+            arrow(c, cx, cy, q[0], q[1], sec, 1.6, [5, 4]);
+            tip(o.other.cl.az, S.dir(o.other.cl.az), 500);
+        }
+        var e = pt(b.az, R - 2);
+        arrow(c, cx, cy, e[0], e[1], ORANGE, 3);
+        tip(b.az, S.dir(b.az), 700);
+        c.beginPath(); c.arc(cx, cy, 4, 0, 2 * Math.PI); c.fillStyle = HERE; c.fill();
+        S.label(c, 'Seen from above, north up', 8, H - 12, 'left', 500, 11);
+        $('dirCanvas').setAttribute('aria-label', 'Compass. Launch heading ' + S.dir(b.az) + (o.other ? ', or ' + S.dir(o.other.cl.az) + ' the other way' : '') + '.');
+    }
+
+    /* ── Orbit sizes, to scale ── */
+    function drawSizes(o) {
+        var box = $('szBox'), W = Math.max(280, box.clientWidth || 600), H = Math.round(Math.min(Math.max(W * 0.7, 300), 460)), c;
+        box.style.height = H + 'px';
+        c = S.prep($('szCanvas'), W, H);
+        var maxR = Math.max(RE + 35786, o.r), k = (Math.min(W, H) / 2 - 22) / maxR, cx = W / 2, cy = H / 2, boxes = [];
+        var sx = cx, sy = cy - o.r * k, view = o.view, ex = RE * k * Math.sin(view), ey = RE * k * Math.cos(view);
+        c.beginPath(); c.moveTo(sx, sy); c.lineTo(cx - ex, cy - ey); c.arc(cx, cy, RE * k, -Math.PI / 2 - view, -Math.PI / 2 + view); c.closePath();
+        c.fillStyle = 'rgba(13, 110, 253, 0.12)'; c.fill();
+        c.beginPath(); c.arc(cx, cy, RE * k, 0, 2 * Math.PI); c.fillStyle = EARTH; c.globalAlpha = 0.85; c.fill(); c.globalAlpha = 1;
+        c.beginPath(); c.arc(cx, cy, RE * k, -Math.PI / 2 - view, -Math.PI / 2 + view); c.strokeStyle = '#9ec5fe'; c.lineWidth = 3; c.stroke();
+        c.strokeStyle = 'rgba(13, 110, 253, 0.6)'; c.lineWidth = 1; c.beginPath(); c.moveTo(cx - ex, cy - ey); c.lineTo(sx, sy); c.lineTo(cx + ex, cy - ey); c.stroke();
+        boxes.push([cx - RE * k, cy - RE * k, cx + RE * k, cy + RE * k]);
+        function ring(name, h, color, width) {
+            var r = (RE + h) * k;
+            c.beginPath(); c.arc(cx, cy, r, 0, 2 * Math.PI); c.strokeStyle = color; c.lineWidth = width; c.stroke();
+            c.font = '600 12px ' + S.font();
+            var w = c.measureText(name).width, tries = [35, 55, 18, 72, 325, 305, 145, 125, 215, 235];
+            for (var j = 0; j < tries.length; j++) {
+                var a = tries[j] * RAD, right = Math.cos(a) >= 0, x = cx + (r + 6) * Math.cos(a), y = cy - (r + 6) * Math.sin(a) + (Math.sin(a) > 0 ? -6 : 6), x0 = right ? x : x - w;
+                var bx = [x0 - 2, y - 8, x0 + w + 2, y + 8];
+                if (bx[0] < 2 || bx[2] > W - 2 || bx[1] < 2 || bx[3] > H - 2) { continue; }
+                if (boxes.some(function (q) { return bx[0] < q[2] && bx[2] > q[0] && bx[1] < q[3] && bx[3] > q[1]; })) { continue; }
+                boxes.push(bx);
+                S.label(c, name, right ? x : x + w, y, right ? 'left' : 'right', 600, 12);
+                return;
+            }
+        }
+        RINGS.forEach(function (q) { ring(q[0], q[1], q[2], 1.4); });
+        ring('Your orbit', o.h, ORANGE, 2.6);
+        c.beginPath(); c.arc(sx, sy, 4.5, 0, 2 * Math.PI); c.fillStyle = ORANGE; c.fill(); c.lineWidth = 1.5; c.strokeStyle = '#ffffff'; c.stroke();
+        S.label(c, 'To scale', 8, H - 12, 'left', 500, 11);
+        $('szLegend').innerHTML = '<li><span class="sm-dot" style="background:' + EARTH + '"></span>Earth, ' + km(2 * RE) + ' across</li>' +
+            RINGS.map(function (q) { return '<li><span class="sm-dot" style="background:' + q[2] + '"></span>' + esc(q[0]) + ', ' + km(q[1]) + ' up</li>'; }).join('') +
+            '<li><span class="sm-dot" style="background:' + ORANGE + '"></span>Your orbit, ' + km(o.h) + ' up</li><li><span class="sm-dot" style="background:rgba(13, 110, 253, 0.35)"></span>The part of Earth your satellite can see</li>';
+        $('szCanvas').setAttribute('aria-label', 'Orbit sizes to scale: your orbit ' + km(o.h) + ' up, with the space station, navigation satellites and geostationary orbit.');
+    }
+
+    /* ── Facts and tables ── */
+    function headingText(o, b) {
+        if (!o.over) { return 'Due ' + (o.b.iL < 90 ? 'east' : 'west'); }
+        return S.dir(b.cl.az);
+    }
+    function renderFacts(o) {
+        var b = o.b, p = P(state.t), spin = b.cl.boost;
+        $('slTitle').textContent = km(o.h) + ' orbit tilted ' + dg(o.i) + ', launching ' + S.fDayLong(p) + ', ' + S.fTime(p) + ' ' + S.zoneAbbr(state.t);
+        var f = [
+            ['Launch heading', headingText(o, b), o.both ? (o.south ? 'Heading southward' : 'Heading northward') : o.over ? 'The only way to this tilt' : 'Then a turn of ' + dg(b.turn)],
+            ['Orbit speed', kms(o.v), Math.round(o.v * 3600).toLocaleString('en-AU') + ' km/h'],
+            ['Once round', dur(o.T), (86400 / o.T).toFixed(o.T > 43200 ? 2 : 1) + ' orbits a day'],
+            ['Speed to reach it', b.total.toFixed(1) + ' km/s', 'From the ground, with typical losses'],
+            [spin >= 0 ? 'Earth\'s spin helps' : 'Earth\'s spin costs', kms(Math.abs(spin)), Math.round(b.cl.vrot * 1000) + ' m/s due east here']];
+        $('slFacts').innerHTML = f.map(function (v) { return '<div><dt>' + esc(v[0]) + '</dt><dd>' + esc(v[1]) + '<small>' + esc(v[2]) + '</small></dd></div>'; }).join('');
+        var shift = WE * o.T / RAD, geoLike = Math.abs(o.T - SIDEREAL) < 120;
+        $('gtNote').textContent = geoLike ? (o.i < 0.5 ? 'A geostationary satellite goes round once a day, as Earth turns, so it stays over one point on the equator. It is shown due ' + (o.lat >= 0 ? 'south' : 'north') + ' of ' + state.loc.name + '.' : 'It goes round once a day, as Earth turns, so its path traces the same figure of eight north and south of one point on the equator.')
+            : 'The map shows ' + (gt.span > o.T + 60 ? Math.round(gt.span / o.T * 10) / 10 + ' orbits' : 'one orbit') + ' from launch. Earth turns ' + dg(shift) + ' beneath the satellite each time round, so the path moves ' + dg(shift) + ' west on every orbit.' + (o.over ? '' : ' The orbit cannot pass over ' + state.loc.name + ' at this tilt, so it is shown passing due ' + (o.lat >= 0 ? 'south' : 'north') + ' of it.');
+    }
+    function renderDirection(o) {
+        var b = o.b, aLat = Math.abs(o.lat), name = state.loc.name, txt;
+        if (!o.over) {
+            txt = 'From ' + name + ', at ' + latText(o.lat) + ', the lowest tilt a rocket can reach directly is ' + dg(aLat) + ', launching due east' + (o.i > 90 ? ', and the steepest backward tilt is ' + dg(180 - aLat) + ', launching due west' : '') + '. A tilt of ' + dg(o.i) +
+                ' needs a turn of ' + dg(b.turn) + ' later, made with the last burn. That turn adds ' + kms(b.turnCost) + '.';
+        } else if (!o.both) {
+            txt = 'From ' + name + ', at ' + latText(o.lat) + ', a tilt of ' + dg(o.i) + ' means launching due ' + (o.i < 90 ? 'east' : 'west') + '. ' + (o.i < 90 ? 'This is the lowest tilt that can be reached from here, and it gets the most help from Earth\'s spin.' : 'This is the steepest backward tilt from here, and it fights Earth\'s spin the most.');
+        } else {
+            txt = 'From ' + name + ', at ' + latText(o.lat) + ', a tilt of ' + dg(o.i) + ' needs a launch heading of ' + S.dir(b.cl.az) + ' ' + (o.south ? 'southward' : 'northward') + ', or ' + S.dir(o.other.cl.az) + ' ' + (o.south ? 'northward' : 'southward') + '. ' +
+                'The orbit itself crosses the sky here at ' + S.dir(b.cl.orbitAz) + '. ' + (o.i < 90 ? 'The rocket aims a little further from due east, as Earth\'s spin already gives it some eastward speed.' : 'The rocket aims a little further west, to cancel the eastward speed Earth\'s spin gives it.');
+        }
+        txt += ' Earth\'s surface moves east at ' + Math.round(b.cl.vrot * 1000) + ' m/s here, ' + (b.cl.boost >= 0 ? 'which saves ' + kms(b.cl.boost) + ' on the way up.' : 'which costs ' + kms(-b.cl.boost) + ' extra on the way up.');
+        $('dirIntro').textContent = txt;
+    }
+    function rows(list) { return '<tbody>' + list.map(function (r) { return '<tr><th scope="row" class="fw-normal">' + esc(r[0]) + '</th><td class="fw-semibold">' + esc(r[1]) + '</td><td class="text-body-secondary small">' + esc(r[2]) + '</td></tr>'; }).join('') + '</tbody>'; }
+    function renderOrbit(o) {
+        var g = gt.g, cb = Math.cos(g.beta * RAD), hh = Math.sqrt(o.h * o.h + 2 * RE * o.h), lim = Math.asin(RE / o.r) / RAD;
+        var shade = Math.abs(g.beta) >= lim ? 0 : Math.acos(Math.min(1, hh / (o.r * cb))) / Math.PI * o.T, most = Math.acos(hh / o.r) / Math.PI * o.T;
+        var shift = WE * o.T / RAD, slant = Math.sqrt(o.r * o.r - RE * RE), cap = (1 - Math.cos(o.view)) / 2, top = o.i <= 90 ? o.i : 180 - o.i, pass = gt.pass, sso = Math.abs(o.drift - 360 / 365.2422) < 0.03;
+        var dir = o.i < 0.05 ? 'Round the equator, moving east with Earth\'s spin' : o.i > 179.95 ? 'Round the equator, moving west against Earth\'s spin' : Math.abs(o.i - 90) < 0.05 ? 'Over the poles' : o.i < 90 ? 'Moving east, with Earth\'s spin' : 'Moving west, against Earth\'s spin (a backward orbit)';
+        var seen = pass.always ? ['Always in view', 'It stays above ' + MIN_EL + '° in the sky from here'] : pass.none ? ['Not within 3 days', 'It does not rise ' + MIN_EL + '° above the horizon here again in that time'] :
+            ['After ' + dur(pass.rise), 'Rising ' + MIN_EL + '° above the horizon at ' + when(state.t + pass.rise * 1000) + (pass.len ? ', in view for ' + dur(pass.len) + ', up to ' + dg(pass.top, 0) + ' high' : '')];
+        $('orTable').innerHTML = rows([
+            ['Height', km(o.h), km(o.r) + ' from Earth\'s centre'],
+            ['Orbit speed', kms(o.v), Math.round(o.v * 3600).toLocaleString('en-AU') + ' km/h'],
+            ['Once round', dur(o.T), (86400 / o.T).toFixed(2) + ' orbits a day'],
+            ['Tilt', dg(o.i), dir],
+            ['Reaches', top < 0.05 ? 'The equator only' : top > 89.95 ? 'Both poles' : latText(top).replace(' N', '') + ' north and south', top < 0.05 ? 'It never leaves the equator' : top > 89.95 ? 'In time it passes over every place on Earth' : 'It passes over every place between ' + latText(top) + ' and ' + latText(-top)],
+            ['Path moves each orbit', Math.abs(o.T - SIDEREAL) < 120 ? 'Stays in place' : dg(shift) + ' west', Math.abs(o.T - SIDEREAL) < 120 ? 'Once round each day, matching Earth' : km(shift * RAD * RE) + ' at the equator'],
+            top < 0.05 ? ['Orbit turns', 'Not at all', 'Earth\'s bulge turns tilted orbits only'] : Math.abs(o.drift) < 0.005 ? ['Orbit turns', 'Not at all', 'Earth\'s bulge does not turn an orbit over the poles'] :
+                ['Orbit turns', (o.drift >= 0 ? '+' : '−') + Math.abs(o.drift).toFixed(2) + '° a day', sso ? 'In step with the Sun: sun-synchronous' : (o.drift > 0 ? 'Eastward' : 'Westward') + ', from Earth\'s bulge at the equator'],
+            ['Sun angle to the orbit', dg(Math.abs(g.beta), 0), 'On the launch date, with the orbit as launched'],
+            ['Time in Earth\'s shadow', shade < 30 ? 'None' : dur(shade) + ' each orbit', (shade < 30 ? 'Sunlit all the way round on the launch date' : Math.round(shade / o.T * 100) + '% of each orbit on the launch date') + '. Up to ' + dur(most) + ' when the Sun is in the plane of the orbit'],
+            ['Ground that can see it', km(2 * o.view * RE) + ' across', (cap * 100).toFixed(cap < 0.1 ? 1 : 0) + '% of Earth\'s surface'],
+            ['Distance to the horizon', km(slant), 'From the satellite'],
+            ['Radio delay, one way', (o.h / LIGHT * 1000).toFixed(o.h < 3000 ? 1 : 0) + ' ms', 'Straight down. ' + (slant / LIGHT * 1000).toFixed(slant < 3000 ? 1 : 0) + ' ms to the horizon'],
+            ['Escape speed at this height', kms(Math.SQRT2 * o.v), kms((Math.SQRT2 - 1) * o.v) + ' more than the orbit speed'],
+            ['Back in view from here', seen[0], seen[1]]]);
+    }
+    function renderBudget(o) {
+        var b = o.b, cl = b.cl, rows2 = [], hp = Math.min(PARK, o.h);
+        rows2.push(['Orbit speed ' + km(hp) + ' up', kms(cl.vp), 'The speed to stay in a circular parking orbit']);
+        rows2.push([cl.boost >= 0 ? 'Help from Earth\'s spin' : 'Against Earth\'s spin', (cl.boost >= 0 ? '−' : '+') + kms(Math.abs(cl.boost)), 'Launching at ' + S.dir(cl.az) + ', with the ground moving east at ' + Math.round(cl.vrot * 1000) + ' m/s']);
+        rows2.push(['Lost to gravity and air', '+' + kms(LOSS), 'A typical figure. It varies from rocket to rocket']);
+        rows2.push(['Reach the parking orbit', kms(cl.need), 'About 9 minutes after lift-off']);
+        if (o.h > PARK) {
+            rows2.push(['Raise the orbit', kms(b.tr.d1), 'A burn in the parking orbit onto an oval orbit reaching ' + km(o.h) + ' up, taking ' + dur(b.tr.t) + ' to get there']);
+            rows2.push([b.turn > 0.05 ? 'Round off the orbit and turn it ' + dg(b.turn) : 'Round off the orbit', kms(b.tr.d2), b.turn > 0.05 ? 'At the top of the oval orbit. The turn adds ' + kms(b.turnCost) : 'At the top of the oval orbit, ' + km(o.h) + ' up']);
+        } else if (b.turn > 0.05) {
+            rows2.push(['Turn the orbit ' + dg(b.turn), kms(b.tr.d2), 'Turning at full orbit speed costs a lot']);
+        }
+        $('bdIntro').textContent = 'From ' + state.loc.name + ' to a ' + km(o.h) + ' orbit tilted ' + dg(o.i) + ' takes about ' + b.total.toFixed(1) + ' km/s of speed change in all, ' + (o.h > PARK ? 'arriving about ' + dur(540 + b.tr.t) + ' after lift-off, plus any time waiting in the parking orbit.' : 'reaching orbit about 9 minutes after lift-off.');
+        $('bdTable').innerHTML = rows(rows2).replace('</tbody>', '<tr class="table-primary"><th scope="row">Total from the ground</th><td class="fw-semibold">' + esc(kms(b.total)) + '</td><td class="small">' + esc(Math.round(b.total * 3600).toLocaleString('en-AU') + ' km/h') + '</td></tr></tbody>');
+    }
+    function renderSites(o) {
+        var list = SITES.map(function (s) { return { name: s[0], sub: s[1], lat: s[2] }; });
+        list.push({ name: state.loc.name, sub: 'Your place', lat: state.loc.lat, me: true });
+        list.sort(function (a, b) { return Math.abs(a.lat) - Math.abs(b.lat); });
+        $('stTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Launch Site</th><th scope="col" class="text-end">Latitude</th><th scope="col" class="text-end">Earth\'s Spin, Due East</th><th scope="col" class="text-end">Lowest Tilt</th><th scope="col" class="text-end">To Your Orbit</th><th scope="col" class="text-end">To Geostationary</th></tr></thead><tbody>' +
+            list.map(function (s) {
+                var mine = budget(s.lat, o.h, o.i, false), geo = budget(s.lat, 35786, 0, false);
+                return '<tr' + (s.me ? ' class="table-primary"' : '') + '><th scope="row" class="fw-normal">' + esc(s.name) + '<span class="sm-sub">' + esc(s.sub) + '</span></th><td class="text-end">' + esc(latText(s.lat)) + '</td><td class="text-end">' + Math.round(WE * RE * Math.cos(s.lat * RAD) * 1000) + ' m/s</td><td class="text-end">' + esc(dg(Math.abs(s.lat))) +
+                    '</td><td class="text-end">' + esc(kms(mine.total)) + (mine.turn > 0.05 ? '<span class="sm-sub">Turn ' + esc(dg(mine.turn)) + '</span>' : '') + '</td><td class="text-end">' + esc(kms(geo.total)) + '<span class="sm-sub">Turn ' + esc(dg(geo.turn)) + '</span></td></tr>';
+            }).join('') + '</tbody>';
+    }
+    function fuel(o) {
+        var M1 = Math.max(0.001, +$('fuMass').value || 1), dv = o.b.total;
+        $('fuIntro').textContent = 'To make the ' + dv.toFixed(1) + ' km/s speed change from the ground to the final orbit and leave ' + S.tonnes(M1) + ' in orbit:';
+        $('fuTable').innerHTML = S.fuelTable(dv, M1, true);
+    }
+
+    /* ── Drawing it all ── */
+    var cur = null;
+    function update() {
+        cur = orbit();
+        makeTrack(cur);
+        renderFacts(cur); renderDirection(cur); renderOrbit(cur); renderBudget(cur); renderSites(cur); fuel(cur);
+        drawMap(cur); drawDial(cur); drawSizes(cur);
+        S.bar(state.loc.name + ', ' + S.fDay(P(state.t)), km(cur.h) + ' orbit tilted ' + dg(cur.i) + ': launch heading ' + headingText(cur, cur.b) + ', ' + cur.b.total.toFixed(1) + ' km/s from the ground.');
+    }
+    function stopPlay() { if (gt.raf) { cancelAnimationFrame(gt.raf); gt.raf = 0; } $('gtPlay').textContent = 'Play'; $('gtPlay').setAttribute('aria-pressed', 'false'); }
+    function stepPlay(ts) {
+        var dt = gt.last ? Math.min(100, ts - gt.last) : 0;
+        gt.last = ts;
+        gt.f = Math.min(1, gt.f + dt / 12000);                    /* the whole span in about twelve seconds */
+        $('gtTime').value = String(Math.round(gt.f * 1000));
+        drawMap(cur);
+        if (gt.f >= 1) { stopPlay(); return; }
+        gt.raf = requestAnimationFrame(stepPlay);
+    }
+    $('gtPlay').addEventListener('click', function () {
+        if (gt.raf) { stopPlay(); return; }
+        if (gt.f >= 0.999) { gt.f = 0; }
+        gt.last = 0; this.textContent = 'Pause'; this.setAttribute('aria-pressed', 'true');
+        gt.raf = requestAnimationFrame(stepPlay);
+    });
+    $('gtTime').addEventListener('input', function () { stopPlay(); gt.f = +this.value / 1000; drawMap(cur); });
+
+    /* ── Controls ── */
+    $('slOrbit').innerHTML = Object.keys(ORBITS).map(function (k) {
+        var o = ORBITS[k], h = o[1] ? ', ' + km(o[1]) : '', i = o[2] === 'low' || o[2] === null ? '' : o[2] === 'sun' ? ', ' + dg(ssoTilt(o[1])) : ', ' + dg(o[2]);
+        return '<option value="' + k + '">' + esc(o[0] + h + i) + '</option>';
+    }).join('');
+    function fillInputs() {
+        var p = preset();
+        $('slOrbit').value = ORBITS[S.prefs.slOrbit] ? S.prefs.slOrbit : 'station';
+        if (document.activeElement !== $('slAlt')) { $('slAlt').value = String(p.h); }
+        if (document.activeElement !== $('slInc')) { $('slInc').value = String(p.i); }
+        $(S.prefs.slDir === 's' ? 'slDirS' : 'slDirN').checked = true;
+    }
+    function syncDir() {                                           /* the north and south choice only matters when both reach the orbit */
+        var o = orbit(), off = !o.both;
+        $('slDirN').disabled = off; $('slDirS').disabled = off;
+        if (off) { $('slDirN').checked = true; } else { $(S.prefs.slDir === 's' ? 'slDirS' : 'slDirN').checked = true; }
+    }
+    function own(id, key, lo, hi) {
+        $(id).addEventListener('input', function () {
+            var v = +this.value, ok = this.value !== '' && v >= lo && v <= hi;
+            this.classList.toggle('is-invalid', !ok);
+            if (!ok) { return; }
+            if (S.prefs.slOrbit !== 'own') { var p = preset(); S.prefs.slAlt = p.h; S.prefs.slInc = p.i; S.prefs.slOrbit = 'own'; $('slOrbit').value = 'own'; }
+            S.prefs[key] = v;
+            S.save(); syncDir(); stopPlay(); update();
+        });
+    }
+    own('slAlt', 'slAlt', 160, 50000);
+    own('slInc', 'slInc', 0, 180);
+    $('slOrbit').addEventListener('change', function () {
+        if (this.value === 'own') { var p = preset(); S.prefs.slAlt = p.h; S.prefs.slInc = p.i; }
+        S.prefs.slOrbit = this.value; $('slAlt').classList.remove('is-invalid'); $('slInc').classList.remove('is-invalid');
+        fillInputs(); S.save(); syncDir(); stopPlay(); gt.f = 0; $('gtTime').value = '0'; update();
+    });
+    ['slDirN', 'slDirS'].forEach(function (id) { $(id).addEventListener('change', function () { S.prefs.slDir = this.value; S.save(); stopPlay(); update(); }); });
+    $('fuMass').addEventListener('input', function () { if (+this.value > 0) { S.prefs.fuMass = +this.value; S.save(); } if (cur) { fuel(cur); } });
+    $('imgBtn').addEventListener('click', function () {
+        S.saveImage(function () {
+            var cv = $('gtCanvas'), r = cv.getBoundingClientRect(), p = P(state.t);
+            return { W: Math.round(r.width), H: Math.round(r.height), title: $('slTitle').textContent, sub: 'From ' + state.loc.name + '. Orange in sunlight, grey in Earth\'s shadow.', parts: [{ cv: cv, x: 0, y: 0, w: Math.round(r.width), h: Math.round(r.height) }],
+                foot: 'Circular orbit around a round Earth. Map: Natural Earth. Sun: Astronomy Engine (MIT).', name: 'launch-to-earth-orbit-' + Math.round(cur.h) + 'km-' + p.y + '.png' };
+        });
+    });
+    S.fullscreen($('skyStage'), $('fullBtn'), function (on) {     /* full screen: the map shrinks to the height left, so the stage fits without scrolling */
+        var box = $('gtBox');
+        box.style.width = ''; box.style.marginInline = '';
+        if (on) {
+            var w = Math.floor(S.spare($('skyStage'), box) / M.aspect);
+            if (w < box.clientWidth) { box.style.width = Math.max(280, w) + 'px'; box.style.marginInline = 'auto'; }
+        }
+    });
+    S.start({
+        stage: $('skyStage'),
+        prefs: { slOrbit: 'station', slAlt: 420, slInc: 51.6, slDir: 'n', fuMass: 1 },
+        swipe: false,
+        init: function () {
+            if (!ORBITS[S.prefs.slOrbit]) { S.prefs.slOrbit = 'station'; }
+            if (!(S.prefs.slAlt >= 160 && S.prefs.slAlt <= 50000)) { S.prefs.slAlt = 420; }
+            if (!(S.prefs.slInc >= 0 && S.prefs.slInc <= 180)) { S.prefs.slInc = 51.6; }
+            if (S.prefs.slDir !== 's') { S.prefs.slDir = 'n'; }
+            $('fuMass').value = String(+S.prefs.fuMass > 0 ? +S.prefs.fuMass : 1);
+            fillInputs();
+        },
+        sandboxNote: 'Save image works here. Copy link and Print work on your own site.',
+        render: function () { fillInputs(); syncDir(); update(); },
+        renderTime: function () { update(); },
+        onResize: function () { if (cur) { drawMap(cur); drawDial(cur); drawSizes(cur); } }
+    });
+})();
+});
+</script>
+<script src="calculators.js?v=d333643019" defer></script>
+<script src="site.js?v=d333643019" defer></script>
+
+</body>
+</html>

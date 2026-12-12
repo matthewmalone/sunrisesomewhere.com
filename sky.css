@@ -751,15 +751,15 @@ body.sm-noscroll { overflow: hidden; }
     main.calc-page > :first-child svg { width: auto !important; height: auto !important; max-width: 100% !important; max-height: 95mm; }
     .sm-gtip { display: none !important; }
 }
-/* Launch Windows */
+/* Launch to the Planets */
 .lw-pork { position: relative; width: 100%; margin: 0; }
 .lw-pork canvas { display: block; width: 100%; height: 100%; }
 .lw-grad { display: inline-block; width: 10rem; height: 0.7rem; border-radius: 2px; background: linear-gradient(90deg, rgb(33,102,172), rgb(103,169,207), rgb(253,219,119), rgb(239,138,98), rgb(178,24,43)); }
 .lw-scale span:first-child::before { content: "Speed to leave low orbit plus arrival speed: "; }
-.lw-win { max-width: 44rem; }
-.lw-win th[scope="row"] { width: 40%; }
+.lw-win th[scope="row"] { width: 28%; }
+.lw-win td { width: 24%; }
 .sm-table.lw-win th, .sm-table.lw-win td { white-space: normal; }   /* three columns that fit a phone without scrolling */
-@media (max-width: 575.98px) { .lw-win th[scope="row"] { width: 34%; } }
+@media (max-width: 575.98px) { .lw-win th[scope="row"] { width: 31%; } .lw-win { font-size: 0.875rem; } .lw-win td { width: auto; } }
 /* Conjunctions */
 .sm-facts.sm-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 575.98px) { .sm-facts.sm-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -903,3 +903,16 @@ body.sm-noscroll { overflow: hidden; }
     main .btn-group.dc-days > .btn { flex: 1 1 0; min-width: 0; padding-left: 0.2rem; padding-right: 0.2rem; }
 }
 
+/* Launch to the Planets route diagram: the canvas fills its box, which the script sizes */
+.lw-route { position: relative; width: 100%; }
+.lw-route canvas { display: block; width: 100%; height: 100%; }
+.lw-chart { position: relative; width: 100%; margin: 0; }
+.lw-chart canvas { display: block; width: 100%; height: 100%; }
+.sm-table.lw-ga th, .sm-table.lw-ga td { white-space: normal; }
+.sm-table.lw-fuel th, .sm-table.lw-fuel td { white-space: normal; }   /* eight columns that fit a laptop screen */
+.sm-table.lw-fuel th[scope="row"] { min-width: 7.5rem; }
+.sm-table.lw-fuel td.text-end { white-space: nowrap; }
+@media (max-width: 575.98px) { .sm-table.lw-fuel th[scope="row"] { position: sticky; left: 0; z-index: 1; background: var(--bs-table-bg); } }   /* the engine name stays in view while the table scrolls sideways */
+.sm-table.lw-about th, .sm-table.lw-about td { white-space: normal; }
+#bdTable td.fw-semibold { white-space: nowrap; }
+.lw-about th[scope="row"] { width: 30%; }

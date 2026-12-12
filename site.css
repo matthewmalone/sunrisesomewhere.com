@@ -348,7 +348,6 @@ section[id] { scroll-margin-top: 1rem; }
 /* About, Privacy and Page Not Found: lines of text at a comfortable length */
 .sm-prose p, .sm-prose ul { max-width: 68rem; }
 .sm-prose li + li { margin-top: 0.3rem; }
-.sm-find { max-width: 28rem; }
 
 /* Footer: Published, Updated, About and Privacy, then the copyright line, all with the same line spacing */
 .sm-foot p { margin-bottom: 0; }

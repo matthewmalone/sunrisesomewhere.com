@@ -1214,6 +1214,15 @@
         };
     }
     S.fitFig = fitFig;
+    S.spare = function (stage, keep) {                           /* full screen: the height left for one part once the rest of the stage has its room */
+        var kc = getComputedStyle(keep), used = parseFloat(kc.marginTop) + parseFloat(kc.marginBottom), cs = getComputedStyle(stage);
+        Array.prototype.forEach.call(stage.children, function (el) {
+            if (el === keep) { return; }
+            var c = getComputedStyle(el);
+            if (c.display !== 'none') { used += el.offsetHeight + parseFloat(c.marginTop) + parseFloat(c.marginBottom); }
+        });
+        return stage.clientHeight - used - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 4;
+    };
     function figTools(stage, ids, o) {                            /* Full screen and Save image for pages drawn as SVG */
         if ($('fullBtn')) { fullscreen(stage, $('fullBtn'), o.fit || fitFig(stage)); }   /* o.fit: a chart beside a square uses fitSquare */
         if (!$('imgBtn')) { return; }
@@ -1485,6 +1494,32 @@
         } catch (e) { fail(); }
     }
     S.work = work;
+
+    /* ── Rocket fuel: every engine side by side for one speed change and mass delivered (Launch to Earth Orbit, Launch to the Planets) ── */
+    var ENGINES = [   /* name, specific impulse in seconds, fuel [name, density kg/m³], oxidiser [name, density], oxidiser to fuel by mass */
+        ['Solid rocket', 280, ['Aluminium and binder', 1800], ['Ammonium perchlorate', 1800], 7 / 3],
+        ['Kerosene and liquid oxygen', 340, ['Kerosene', 810], ['Liquid oxygen', 1141], 2.6],
+        ['Methane and liquid oxygen', 370, ['Liquid methane', 422], ['Liquid oxygen', 1141], 3.6],
+        ['Hydrogen and liquid oxygen', 450, ['Liquid hydrogen', 71], ['Liquid oxygen', 1141], 6.0],
+        ['Nuclear thermal rocket', 900, ['Liquid hydrogen', 71], null, 0],
+        ['Ion engine', 3000, ['Xenon', 1600], null, 0]];
+    function tonnes(m) { return m >= 1e6 ? (m / 1e6).toFixed(1) + ' million t' : m >= 1000 ? Math.round(m).toLocaleString('en-AU') + ' t' : m >= 10 ? m.toFixed(1) + ' t' : m.toFixed(2) + ' t'; }
+    S.tonnes = tonnes;
+    S.fuelTable = function (dv, M, ground) {                    /* the table's inner HTML: the speed change in km/s, the mass delivered in tonnes, and whether the climb from the ground is in it */
+        function kms(v) { return v.toFixed(1) + ' km/s'; }
+        return '<thead class="table-light"><tr><th scope="col">Engine</th><th scope="col" class="text-end">Specific Impulse</th><th scope="col" class="text-end">Fuel Share</th><th scope="col" class="text-end">Starting Mass</th><th scope="col" class="text-end">Total Propellant</th><th scope="col">Fuel</th><th scope="col">Oxidiser</th><th scope="col" class="text-end">Volume</th></tr></thead><tbody>' +
+            ENGINES.map(function (e) {
+                var ve = e[1] * 9.80665 / 1000, ratio = Math.exp(dv / ve), prop = M * (ratio - 1), share = 1 - 1 / ratio, f = prop / (1 + e[4]), o = prop - f;
+                var vol = (f / e[2][1] + (e[3] ? o / e[3][1] : 0)) * 1000, head = '<th scope="row" class="fw-normal">' + esc(e[0]) + '</th><td class="text-end">' + e[1].toLocaleString('en-AU') + ' s<span class="sm-sub">' + esc(kms(ve)) + ' exhaust</span></td>';
+                if (ground && e[0] === 'Ion engine') { return '<tr>' + head + '<td colspan="6" class="text-body-secondary">Too weak to lift off from the ground</td></tr>'; }
+                return '<tr>' + head + '<td class="text-end">' + (share * 100 >= 99.95 ? '99.9+' : (share * 100).toFixed(share > 0.99 ? 2 : 1)) + '%</td><td class="text-end">' + esc(tonnes(M * ratio)) + '</td><td class="text-end fw-semibold">' + esc(tonnes(prop)) + '</td>' +
+                    '<td>' + esc(tonnes(f)) + '<span class="sm-sub">' + esc(e[2][0]) + '</span></td><td>' + (e[3] ? esc(tonnes(o)) + '<span class="sm-sub">' + esc(e[3][0]) + '</span>' : '<span class="text-body-secondary">None</span>') + '</td>' +
+                    '<td class="text-end">' + (vol >= 1e6 ? (vol / 1e6).toFixed(1) + ' million m³' : vol >= 100 ? Math.round(vol).toLocaleString('en-AU') + ' m³' : vol.toFixed(1) + ' m³') + '</td></tr>';
+            }).join('') + '</tbody>';
+    };
+    S.FUEL_NOTES = '<li>Specific impulse is how long one kilogram of propellant can push with one kilogram of force. Higher means less fuel for the same speed change.</li>' +
+        '<li>Oxidiser to fuel by mass: kerosene 2.6, methane 3.6, hydrogen 6.0. A solid rocket grain is about 70% ammonium perchlorate, with aluminium and a rubber binder.</li>' +
+        '<li>Volumes use liquid kerosene at 810 kg/m³, methane 422, hydrogen 71, oxygen 1,141, a solid grain at 1,800 and xenon stored at 1,600.</li>';
 
     /* ── Printing: the result is shrunk, when it needs to be, so it fits on one A4 page across ── */
     function fitPrint() {
