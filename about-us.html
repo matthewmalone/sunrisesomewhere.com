@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9WG7BFZ"></script>
+<script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us, Data Sources and Accuracy – Sunrise Somewhere</title>
+    <meta name="description" content="Why Sunrise Somewhere was made, where its time zone, city, map and astronomy data comes from, how accurate the results are, and the code it is built with.">
+    <meta name="author" content="Matthew Malone">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.sunrisesomewhere.com/about-us.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sunrise Somewhere">
+    <meta property="og:title" content="About Us, Data Sources and Accuracy – Sunrise Somewhere">
+    <meta property="og:description" content="Why Sunrise Somewhere was made, where its time zone, city, map and astronomy data comes from, how accurate the results are, and the code it is built with.">
+    <meta property="og:url" content="https://www.sunrisesomewhere.com/about-us.html">
+    <meta property="og:image" content="https://www.sunrisesomewhere.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sunrise Somewhere: World time, sun and sky calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About Us, Data Sources and Accuracy – Sunrise Somewhere">
+    <meta name="twitter:description" content="Why Sunrise Somewhere was made, where its time zone, city, map and astronomy data comes from, how accurate the results are, and the code it is built with.">
+    <meta name="twitter:image" content="https://www.sunrisesomewhere.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "AboutPage", "@id": "https://www.sunrisesomewhere.com/about-us.html#page", "name": "About Us", "url": "https://www.sunrisesomewhere.com/about-us.html", "description": "Why Sunrise Somewhere was made, where its time zone, city, map and astronomy data comes from, how accurate the results are, and the code it is built with.", "inLanguage": "en-AU", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}, "about": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "About Us", "item": "https://www.sunrisesomewhere.com/about-us.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free calculators for time zones, dates, the sun and the night sky. Plan meetings, count days, find sunrise and moon phases, and print a star chart.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="site.css?v=26f554ddaf">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Calculators
+    </button>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Site navigation" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close calculators"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.5 20a6.5 6.5 0 0 1 13 0z" fill="#ff8a1f"/><path d="M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51" stroke="#ff8a1f" stroke-width="1.9" stroke-linecap="round"/><path d="M4.5 22.6h23" stroke="#1c2f55" stroke-width="1.9" stroke-linecap="round"/></svg>Sunrise Somewhere</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content sm-prose" id="main" tabindex="-1">
+
+    <h1 class="mb-3">About Us</h1>
+    <p class="lead text-body-secondary mb-4">Free calculators for time zones, dates, the sun, the moon and the night sky, in one place and with no sign-in.</p>
+
+    <section aria-labelledby="who">
+        <h2 class="h5 mt-4" id="who">Why It Was Made</h2>
+        <p>Sunrise Somewhere was made in Australia by someone frustrated with the existing ad-riddled sites. It began as a world meeting planner and grew into a set of calculators for time, dates and the sky.</p>
+    </section>
+
+    <section aria-labelledby="revenue">
+        <h2 class="h5 mt-4" id="revenue">Revenue and Data</h2>
+        <p>Sunrise Somewhere does not make any money. It has no advertising and no paid features, and it will never sell your data.</p>
+        <p>Google Analytics is used only to see which pages people use and how well they perform, so the site and its content can be improved.</p>
+    </section>
+
+    <section aria-labelledby="works">
+        <h2 class="h5 mt-4" id="works">How It Works</h2>
+        <ul>
+            <li>Every calculation runs in your browser. There is no account and no server that stores your results.</li>
+            <li>Your places and settings are kept in your browser, so they are there when you come back.</li>
+            <li>Every result can be shared as a link that opens the page with the same settings.</li>
+            <li>Pages you have opened also work offline.</li>
+        </ul>
+    </section>
+
+    <section aria-labelledby="data">
+        <h2 class="h5 mt-4" id="data">Where the Data Comes From</h2>
+        <ul>
+            <li>Sun, moon and planet positions: Astronomy Engine by Don Cross (MIT licence).</li>
+            <li>Time zones and daylight saving rules: your browser's copy of the IANA time zone database.</li>
+            <li>Time zone map shapes: timezone-boundary-builder, &copy; OpenStreetMap contributors (ODbL).</li>
+            <li>Cities and map outlines: Natural Earth (public domain).</li>
+            <li>Hijri, Hebrew, Chinese and other calendars: your browser's Unicode CLDR and ICU data.</li>
+            <li>Stars and constellation figures: the Yale Bright Star Catalogue and d3-celestial by Olaf Frohn (BSD licence).</li>
+            <li>Meteor showers: the International Meteor Organization calendar.</li>
+            <li>Mars time: the Mars24 method from the NASA Goddard Institute for Space Studies.</li>
+            <li>Clear-sky sunlight for solar panels: the ASHRAE clear-sky model.</li>
+        </ul>
+    </section>
+
+    <section aria-labelledby="accuracy">
+        <h2 class="h5 mt-4" id="accuracy">How Accurate It Is</h2>
+        <ul>
+            <li>Sunrise, sunset, moonrise and moonset are usually within a minute. They allow for refraction at sea level over a level horizon, so hills, buildings and height can move them by a few minutes.</li>
+            <li>Clock change dates are as current as your browser's time zone data. Keep your browser up to date.</li>
+            <li>Solar panel and shading results are for clear skies. Real output is lower on cloudy days.</li>
+            <li>The jet lag plan is general guidance, not medical advice.</li>
+            <li>Each page explains its method under How It Works and lists its sources under Data Sources.</li>
+        </ul>
+    </section>
+
+    <section aria-labelledby="disclaimer">
+        <h2 class="h5 mt-4" id="disclaimer">Disclaimer</h2>
+        <p>We have done our best to check and verify every calculation against trusted sources. Even so, results can contain errors, and the data behind them can change without notice.</p>
+        <p>Sunrise Somewhere is provided as is, without any warranty. To the extent the law allows, we cannot be held responsible for the accuracy of any result, or for any loss or harm from using this site. Use it at your own risk, and check anything important, such as travel, legal, financial, safety or health decisions, against an official source.</p>
+    </section>
+
+    <section aria-labelledby="built">
+        <h2 class="h5 mt-4" id="built">Built With</h2>
+        <p>Bootstrap, jsPDF and Tabler Icons (all MIT licence), with fonts from Google Fonts for the calendar PDF.</p>
+    </section>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-12">12 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Sunrise Somewhere. All rights reserved.</p>
+    </footer>
+
+</main>
+
+<script src="calculators.js?v=26f554ddaf"></script>
+<script src="site.js?v=26f554ddaf"></script>
+
+</body>
+</html>

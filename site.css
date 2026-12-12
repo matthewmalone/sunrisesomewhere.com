@@ -298,8 +298,9 @@ section[id] { scroll-margin-top: 1rem; }
     main .d-flex.flex-wrap > .dropdown,
     main .d-flex.flex-wrap > .btn-group,
     main .d-flex.justify-content-end > .btn,
-    main .sw-tabs > .btn { flex: 1 0 auto; min-width: calc(50% - 0.5rem); max-width: 100%; white-space: nowrap; margin-left: 0 !important; }   /* never narrower than its words: a long label takes its own line instead of wrapping */
-    main .d-flex.flex-wrap > .btn-group { min-width: auto; white-space: normal; }   /* a group too wide for half the row takes a line of its own */
+    main .sw-tabs > .btn { flex: 1 1 calc(50% - 0.5rem); min-width: calc(50% - 0.5rem); max-width: 100%; white-space: nowrap; margin-left: 0 !important; }   /* the same width, two to a line */
+    main .d-flex.sm-btn-full > .btn:not(.btn-close), main .d-flex.sm-btn-full > .dropdown { flex-basis: 100%; }   /* a label too long for half the line: every button in the row takes a full line (site.js) */
+    main .d-flex.flex-wrap > .btn-group { flex: 1 0 auto; min-width: auto; white-space: normal; }   /* a group too wide for half the row takes a line of its own */
     main .btn-group.sm-stack { flex-direction: column; width: 100%; flex: 1 1 100%; }   /* choices with long names: one above the other, each on one line */
     main .btn-group.sm-stack > .btn { width: 100%; margin-left: 0 !important; border-radius: 0 !important; white-space: nowrap; }
     main .btn-group.sm-stack > .btn ~ .btn { margin-top: calc(-1 * var(--bs-border-width)); }
@@ -343,3 +344,14 @@ section[id] { scroll-margin-top: 1rem; }
 @media (max-width: 767.98px) {
     main .sm-datebar > .sm-db-date { flex: 1 1 100%; max-width: none; width: 100%; }
 }
+
+/* About, Privacy and Page Not Found: lines of text at a comfortable length */
+.sm-prose p, .sm-prose ul { max-width: 68rem; }
+.sm-prose li + li { margin-top: 0.3rem; }
+.sm-find { max-width: 28rem; }
+
+/* Footer: Published, Updated, About and Privacy, then the copyright line, all with the same line spacing */
+.sm-foot p { margin-bottom: 0; }
+.sm-foot a { color: inherit; text-decoration: none; }
+.sm-foot a:hover, .sm-foot a:focus-visible { text-decoration: underline; }
+

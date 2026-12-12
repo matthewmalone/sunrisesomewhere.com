@@ -294,3 +294,32 @@
     }
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', start); } else { start(); }
 })();
+
+/* ── Phones: buttons that share a row are the same width, two to a line. If any label is too long for half the line,
+   every button in that row takes a full line, so they still match ── */
+(function () {
+    var mq = window.matchMedia ? window.matchMedia('(max-width: 575.98px)') : null, SEL = 'main .d-flex.flex-wrap, main .d-flex.justify-content-end', queued = false;
+    function fit() {
+        queued = false;
+        Array.prototype.forEach.call(document.querySelectorAll(SEL), function (row) {
+            row.classList.remove('sm-btn-full');
+            if (!mq || !mq.matches) { return; }
+            var items = Array.prototype.filter.call(row.children, function (el) { return el.offsetParent && (el.matches('.btn:not(.btn-close)') || el.matches('.dropdown')); });
+            if (items.length < 2) { return; }
+            var long = items.some(function (el) { var b = el.matches('.dropdown') ? el.querySelector('.btn') : el; return b && b.scrollWidth > b.clientWidth + 1; });
+            if (long) { row.classList.add('sm-btn-full'); }
+        });
+    }
+    function later() { if (!queued) { queued = true; requestAnimationFrame(fit); } }
+    function start() {
+        fit();
+        if (window.ResizeObserver) {                          /* buttons that appear or change later resize their row */
+            var ro = new ResizeObserver(later);
+            Array.prototype.forEach.call(document.querySelectorAll(SEL), function (row) { ro.observe(row); });
+        }
+        window.addEventListener('resize', later);
+        window.addEventListener('load', later);
+        if (document.fonts && document.fonts.ready) { document.fonts.ready.then(later); }
+    }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', start); } else { start(); }
+})();

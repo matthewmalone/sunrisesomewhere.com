@@ -1,6 +1,6 @@
 /* Sunrise Somewhere offline copy. Pages and files are kept on the device after the first visit, so the site opens at once and works without a connection.
    Pages show the kept copy straight away and refresh it in the background. Files are kept until the next version of the site. */
-var VERSION = 'ss-fba8fe3bab';
+var VERSION = 'ss-26f554ddaf';
 var CORE = ['./', 'index.html'].concat(['site.css', 'sky.css', 'site.js', 'sky-core.js', 'calculators.js', 'city-top.js', 'astronomy.min.js'].map(function (f) { return f + '?v=' + VERSION.slice(3); }));   /* the pages ask for each file by its version */
 self.addEventListener('install', function (e) {
     e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(CORE.map(function (u) { return new Request(u, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); }));   /* fresh from the server, never an old copy */

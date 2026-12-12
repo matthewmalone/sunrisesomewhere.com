@@ -1412,12 +1412,18 @@
         }
         $('geoBtn').addEventListener('click', function () {
             if (!navigator.geolocation) { toast('Location is not available in this browser.'); return; }
-            navigator.geolocation.getCurrentPosition(function (g) { loadCities(function () {
-                var lat = g.coords.latitude, lon = g.coords.longitude, best = null, bd = 1e9, tz = 'UTC';
-                CITIES.forEach(function (c) { var dd = Math.pow(c.lat - lat, 2) + Math.pow((c.lon - lon) * Math.cos(lat * RAD), 2); if (dd < bd) { bd = dd; best = c; } });
-                try { tz = modernZone(Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'); } catch (e) { /* UTC */ }
-                setPlace(cleanLoc({ name: 'My location', sub: best ? 'Near ' + best.name + ', ' + best.country : '', lat: lat, lon: lon, tz: tz }));
-            }); }, function () { toast('Location was not shared.'); }, { timeout: 10000, maximumAge: 600000 });
+            /* The position only picks the nearest city in the list. The city becomes the place, so the exact position is never kept, saved or put in a link. */
+            navigator.geolocation.getCurrentPosition(function (g) {
+                var lat = g.coords.latitude, lon = g.coords.longitude;
+                loadCities(function () {
+                    var best = null, bd = 1e9, loc;
+                    CITIES.forEach(function (c) { var dd = Math.pow(c.lat - lat, 2) + Math.pow((c.lon - lon) * Math.cos(lat * RAD), 2); if (dd < bd) { bd = dd; best = c; } });
+                    loc = best ? cleanLoc(fromCity(best)) : null;
+                    if (!loc) { toast('No city was found near you. Search for a place instead.'); return; }
+                    setPlace(loc);
+                    toast('Set to the nearest city, ' + best.name + '.');
+                });
+            }, function () { toast('Location was not shared.'); }, { timeout: 10000, maximumAge: 600000 });
         });
     }
 

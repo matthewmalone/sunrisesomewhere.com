@@ -64,7 +64,7 @@
         'daylight-saving-dates': 'dst clock change summer time', 'calendar': 'printable pdf planner year', 'calendar-converter': 'islamic hijri hebrew jewish chinese persian lunar',
         'time-between-dates': 'count days duration business weekdays', 'add-or-subtract-dates': 'add subtract plus minus days weeks months date calculator deadline due', 'age-calculator': 'birthday born old', 'working-hours': 'timesheet business hours work calculator',
         'financial-year': 'tax fiscal quarter fy', 'event-countdown': 'countdown count up date', 'stopwatch': 'laps split lap timer race', 'countdown-timer': 'timer alarm kitchen minutes egg', 'interval-timer': 'tabata hiit workout exercise interval rounds', 'week-number-of-the-year': 'week number iso what week day of the year',
-        'sunrise-and-sunset': 'dawn dusk daylight twilight', 'age-on-other-planets': 'age on other planets mars years jupiter mercury birthday planet age calculator', 'sun-glare-on-the-road': 'sun glare driving road commute low sun blinding direction', 'sun-and-moon-alignment': 'sun moon alignment landmark photography rise set direction bearing azimuth photo planner', 'rainbow-times': 'rainbow when where look 42 degrees sun angle double rainbow', 'sun-analemma': 'solar time apparent mean local equation of time analemma figure eight solar noon sundial', 'sundial': 'sundial hour lines gnomon angle make a sundial template printable school', 'time-zone-converter': 'time zone converter convert time difference meeting planner world clock utc gmt', 'golden-hour': 'blue hour photography photo', 'shadow-length': 'shadow calculator length height tree pole building sun angle measure', 'stargazing-nights': 'dark sky calendar best nights stargazing astronomy new moon milky way darkness astrophotography', 'sun-path': 'diagram chart building house garden architect solar sun angle elevation altitude azimuth position calculator zenith',
+        'sunrise-and-sunset': 'dawn dusk daylight twilight times sunset times', 'age-on-other-planets': 'age on other planets mars years jupiter mercury birthday planet age calculator', 'sun-glare-on-the-road': 'sun glare driving road commute low sun blinding direction', 'sun-and-moon-alignment': 'sun moon alignment landmark photography rise set direction bearing azimuth photo planner', 'rainbow-times': 'rainbow when where look 42 degrees sun angle double rainbow', 'sun-analemma': 'solar time apparent mean local equation of time analemma figure eight solar noon sundial', 'sundial': 'sundial hour lines gnomon angle make a sundial template printable school', 'time-zone-converter': 'time zone converter convert time difference meeting planner world clock utc gmt', 'golden-hour': 'blue hour photography photo', 'shadow-length': 'shadow calculator length height tree pole building sun angle measure', 'stargazing-nights': 'dark sky calendar best nights stargazing astronomy new moon milky way darkness astrophotography', 'sun-path': 'diagram chart building house garden architect solar sun angle elevation altitude azimuth position calculator zenith',
         'eaves-and-overhangs': 'eave overhang calculator awning shade window house passive solar', 'moon-phases': 'moonrise moonset lunar libration', 'supermoons': 'full moon micromoon perigee', 'blue-moons': 'blue moon full moon second full moon seasonal',
         'seasons': 'equinox solstice', 'eclipses': 'solar lunar eclipse transit mercury venus', 'planet-movements': 'planets visible tonight venus mars jupiter saturn opposition conjunction',
         'conjunctions': 'conjunction planets close together venus jupiter moon near planet pair', 'jupiters-moons': 'jupiter moons io europa ganymede callisto galilean transit shadow telescope', 'saturns-rings': 'saturn rings tilt edge on cassini division telescope', 'solar-system': 'planets orbit map sun distance au light delay day year season', 'launch-windows': 'mission planning rocket launch window mars transfer hohmann porkchop delta v c3 trajectory', 'lagrange-points': 'l1 l2 l3 l4 l5 webb jwst soho telescope halo orbit trojan asteroids space', 'star-chart': 'constellations night sky stars milky way sirius bright star rise set', 'meteor-showers': 'shooting stars perseids geminids', 'mars-meeting-planner': 'mars sol rover light delay',
@@ -164,6 +164,8 @@
         calculators.forEach(function (calc) {
             var li = document.createElement('li');
             li.className = 'list-group-item list-group-item-action p-0';
+            li.setAttribute('data-find', words(calc[1] + ' ' + calc[2] + ' ' + (calc[3] || '') + ' ' + (keys[pageName(calc[0])] || '')));
+            li.setAttribute('data-name', words(calc[1]));
             var a = document.createElement('a');
             a.href = calc[0];
             a.className = 'd-flex flex-column px-1 py-3 text-body text-decoration-none';
@@ -175,5 +177,35 @@
     }
     if (index) {                                                  /* each page's icon beside its name on the contents page */
         Array.prototype.forEach.call(index.querySelectorAll('a[href] .fw-medium'), function (t) { t.insertAdjacentHTML('afterbegin', icon(t.parentNode.getAttribute('href'))); });
+    }
+
+    /* ── A search box over the list, on the page-not-found page ── */
+    var find = document.getElementById('calcFind');
+    if (find && index) {
+        var fs = searchBox('pageSearch', 'Search calculators');
+        find.appendChild(fs.box);
+        var filter = function () {
+            var shown = 0;
+            Array.prototype.forEach.call(index.children, function (li) {
+                var hit = matches(li.getAttribute('data-find') || '', fs.input.value);
+                li.hidden = !hit; if (hit) { shown++; }
+            });
+            fs.none.hidden = shown > 0;
+            return shown;
+        };
+        fs.input.addEventListener('input', filter);
+        fs.input.addEventListener('keydown', function (e) {
+            if (e.key !== 'Enter') { return; }
+            var shown = index.querySelectorAll('li:not([hidden])'), first = null;   /* a page whose name matches comes before one that only mentions the words */
+            Array.prototype.forEach.call(shown, function (li) { if (!first && matches(li.getAttribute('data-name') || '', fs.input.value)) { first = li; } });
+            var go = (first || shown[0]) ? (first || shown[0]).querySelector('a') : null;
+            if (go && fs.input.value.trim()) { e.preventDefault(); location.href = go.getAttribute('href'); }
+        });
+        var asked = '';                                                /* the address that was not found, as search words */
+        try { asked = words(decodeURIComponent(location.pathname.split('/').pop() || '').replace(/\.html?$/i, '')); } catch (e) { asked = ''; }
+        if (asked && asked !== '404') {
+            fs.input.value = asked;
+            if (!filter()) { fs.input.value = ''; filter(); }        /* no match: show the whole list */
+        }
     }
 })();
