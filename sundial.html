@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=d333643019">
-    <link rel="stylesheet" href="sky.css?v=d333643019">
+    <link rel="stylesheet" href="site.css?v=3cb0c4e3aa">
+    <link rel="stylesheet" href="sky.css?v=3cb0c4e3aa">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -213,7 +213,6 @@
             <li>On an upright dial facing the equator, the cosine of the latitude takes the place of the sine.</li>
             <li>A sundial shows solar time. Clock time differs by the longitude correction, the equation of time and daylight saving. See <a href="sun-analemma.html">Sun Analemma</a>.</li>
             <li>Near the equator a flat dial works poorly, as the hour lines bunch together. An upright dial suits high latitudes less well in winter.</li>
-            <li>Hour lines are for sundial time.</li>
         </ul>
     </section>
 
@@ -271,10 +270,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=d333643019" defer></script>
+<script src="city-top.js?v=3cb0c4e3aa" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=d333643019" defer></script>
+<script src="sky-core.js?v=3cb0c4e3aa" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Sundial: hour-line angles for a flat or upright dial at any latitude, the shadow at the time shown, and a PDF to print and make.
@@ -311,7 +310,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return d < 90;
     }
     function renderFacts() {
-        var corr = S.offset(S.TZ(), state.t) - state.loc.lon * 4, e = eot(state.t);
+        var corr = S.zoneCorr(state.t), e = eot(state.t);
         $('facts').innerHTML = [
             ['Gnomon angle', S.deg(kind() === 'h' ? Math.abs(lat()) : 90 - Math.abs(lat()), 1), kind() === 'h' ? 'Equal to the latitude' : 'From the wall, 90° less the latitude'],
             ['Noon line points', kind() === 'h' ? (south() ? 'True south' : 'True north') : 'Straight down', kind() === 'h' ? 'Gnomon rises towards the pole' : 'Wall faces true ' + (south() ? 'north' : 'south')],
@@ -345,7 +344,7 @@ document.addEventListener('DOMContentLoaded', function () {
         box.innerHTML = o + '</svg>';
     }
     function renderLines() {
-        var hr = hours(), rows = '', d = S.cur(), noon = S.sunDay(d.y, d.m, d.d).noon, e = eot(noon ? noon.t : state.t), corr = S.offset(S.TZ(), state.t) - state.loc.lon * 4;
+        var hr = hours(), rows = '', d = S.cur(), noon = S.sunDay(d.y, d.m, d.d).noon, e = eot(noon ? noon.t : state.t), corr = S.zoneCorr(state.t);
         for (var h = hr[0]; h <= hr[1]; h++) {
             var a = angle(h), clock = h + (corr - e) / 60;
             rows += '<tr' + (h === 12 ? ' class="fw-semibold"' : '') + '><th scope="row" class="fw-normal">' + fH(h) + '</th><td>' + S.deg(Math.abs(a), 1) + (h === 12 ? '' : h < 12 ? ' morning side' : ' afternoon side') + '</td><td>' + fH(clock) + '</td></tr>';
@@ -403,8 +402,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=d333643019" defer></script>
-<script src="site.js?v=d333643019" defer></script>
+<script src="calculators.js?v=3cb0c4e3aa" defer></script>
+<script src="site.js?v=3cb0c4e3aa" defer></script>
 
 </body>
 </html>

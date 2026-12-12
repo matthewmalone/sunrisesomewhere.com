@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=d333643019">
-    <link rel="stylesheet" href="sky.css?v=d333643019">
+    <link rel="stylesheet" href="site.css?v=3cb0c4e3aa">
+    <link rel="stylesheet" href="sky.css?v=3cb0c4e3aa">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -132,6 +132,8 @@
             <li>Your age on a planet is the time since your birth divided by the length of that planet's year.</li>
             <li>A birthday on a planet comes each time a whole number of its years has passed since your birth.</li>
             <li>Year lengths are the sidereal periods, measured against the stars. Ages count from midnight on your date of birth in your own time zone.</li>
+            <li>The Earth row follows the calendar, so its birthdays fall on your date of birth each year. Someone born on 29 February has a birthday on 28 February in most years.</li>
+            <li>Each planet's year is taken as a fixed length. Days to go count calendar days from today.</li>
         </ul>
     </section>
 
@@ -190,7 +192,7 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=d333643019" defer></script>
+<script src="sky-core.js?v=3cb0c4e3aa" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Age on Other Planets: an age in the years of each planet, with the next birthday on each. Shared code: sky-core.js. */
@@ -204,10 +206,20 @@ document.addEventListener('DOMContentLoaded', function () {
     function parse(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); if (!m) { return null; } var t = new Date(+m[1], +m[2] - 1, +m[3]).getTime(); return isFinite(t) ? t : null; }
     function iso(t) { var d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
     function fd(t) { var d = new Date(t); return DAY[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); }
+    function leap(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+    function dayStart(t) { var d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
+    function daysTo(t, now) { return Math.round((dayStart(t) - dayStart(now)) / DAYMS); }          /* whole calendar days from today to the day of t */
+    function inDays(n) { return n <= 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + nf.format(n) + ' days'; }
+    function earthDay(y) { var b = new Date(birth), m = b.getMonth(), d = b.getDate(); return new Date(y, m, m === 1 && d === 29 && !leap(y) ? 28 : d).getTime(); }   /* the calendar birthday in year y. 29 February is kept on 28 February in other years */
+    function cut(v, n) { var k = Math.pow(10, n); return (Math.floor(v * k + 1e-9) / k).toFixed(n); }     /* cut, not rounded, so an age never reaches the next whole number before the birthday */
     function rows(now) {
         return PL.map(function (p) {
             var days = (now - birth) / DAYMS, age = days / p[1], whole = Math.floor(age), next = birth + (whole + 1) * p[1] * DAYMS;
-            return { p: p, age: age, whole: whole, next: next, frac: age - whole, left: (next - now) / DAYMS };
+            if (p[0] === 'Earth') {                                /* Earth birthdays follow the calendar, so they fall on the date of birth each year */
+                var y = new Date(now).getFullYear(), by = new Date(birth).getFullYear(), last = earthDay(y) <= now ? earthDay(y) : earthDay(y - 1);
+                next = earthDay(new Date(last).getFullYear() + 1); whole = new Date(last).getFullYear() - by; age = whole + (now - last) / (next - last);
+            }
+            return { p: p, age: age, whole: whole, next: next, frac: age - whole, left: daysTo(next, now) };
         });
     }
     function render() {
@@ -217,17 +229,17 @@ document.addEventListener('DOMContentLoaded', function () {
         var R = rows(now), soon = R.filter(function (r) { return r.p[0] !== 'Earth'; }).reduce(function (m, r) { return !m || r.next < m.next ? r : m; }, null);
         function g(n) { return R.filter(function (r) { return r.p[0] === n; })[0]; }
         $('facts').innerHTML = [
-            ['On Mercury', g('Mercury').age.toFixed(1) + ' years', 'Next birthday ' + fd(g('Mercury').next)],
-            ['On Mars', g('Mars').age.toFixed(2) + ' years', 'Next birthday ' + fd(g('Mars').next)],
-            ['On Jupiter', g('Jupiter').age.toFixed(2) + ' years', 'Next birthday ' + fd(g('Jupiter').next)],
-            ['Next planet birthday', soon.p[0], fd(soon.next) + ', in ' + nf.format(Math.ceil(soon.left)) + ' days']
+            ['On Mercury', cut(g('Mercury').age, 1) + ' years', 'Next birthday ' + fd(g('Mercury').next)],
+            ['On Mars', cut(g('Mars').age, 2) + ' years', 'Next birthday ' + fd(g('Mars').next)],
+            ['On Jupiter', cut(g('Jupiter').age, 2) + ' years', 'Next birthday ' + fd(g('Jupiter').next)],
+            ['Next planet birthday', soon.p[0], fd(soon.next) + ', ' + inDays(soon.left)]
         ].map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
         $('apOut').innerHTML = '<div class="dc-big">' + g('Mars').whole + ' on Mars, ' + g('Earth').whole + ' on Earth</div><div class="text-body-secondary small">Born ' + esc(fd(birth)) + ', ' + nf.format(Math.floor((now - birth) / DAYMS)) + ' days ago. Your next birthday on another planet is on ' + esc(soon.p[0]) + ', on ' + esc(fd(soon.next)) + '.</div>';
         draw(R);
         $('apTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Planet</th><th scope="col" class="text-end">Year in Earth Days</th><th scope="col" class="text-end">Age</th><th scope="col">Next Birthday</th><th scope="col" class="text-end">Days to Go</th></tr></thead><tbody>' +
-            R.map(function (r) { return '<tr><th scope="row" class="fw-normal"><span class="sm-dot me-2" style="background:' + colour(r.p) + '"></span>' + r.p[0] + '</th><td class="text-end">' + nf.format(r.p[1]) + '</td><td class="text-end fw-semibold">' + r.age.toFixed(r.age < 10 ? 2 : 1) + '</td><td>' + fd(r.next) + '</td><td class="text-end">' + nf.format(Math.ceil(r.left)) + '</td></tr>'; }).join('') + '</tbody>';
+            R.map(function (r) { return '<tr><th scope="row" class="fw-normal"><span class="sm-dot me-2" style="background:' + colour(r.p) + '"></span>' + r.p[0] + '</th><td class="text-end">' + nf.format(r.p[1]) + '</td><td class="text-end fw-semibold">' + cut(r.age, r.age < 10 ? 2 : 1) + '</td><td>' + fd(r.next) + '</td><td class="text-end">' + (r.left <= 0 ? 'Today' : nf.format(r.left)) + '</td></tr>'; }).join('') + '</tbody>';
         $('planetsNote').textContent = 'Ages on ' + fd(now) + '. A planet year is one trip around the Sun.';
-        lastText = 'Born ' + fd(birth) + '\n' + R.map(function (r) { return r.p[0] + ': ' + r.age.toFixed(2) + ' years, next birthday ' + fd(r.next); }).join('\n');
+        lastText = 'Born ' + fd(birth) + '\n' + R.map(function (r) { return r.p[0] + ': ' + cut(r.age, 2) + ' years, next birthday ' + fd(r.next); }).join('\n');
         try { localStorage.setItem(KEY, JSON.stringify({ b: iso(birth) })); } catch (e) { /* storage unavailable */ }
     }
     function draw(R) {                                             /* one bar for each planet: how far through the current year */
@@ -237,8 +249,8 @@ document.addEventListener('DOMContentLoaded', function () {
             var y = 10 + i * row, w = W - L - Rt;
             o += '<text x="' + (L - 8) + '" y="' + (y + 15) + '" text-anchor="end" class="jm-t">' + r.p[0] + '</text>';
             o += '<rect x="' + L + '" y="' + (y + 4) + '" width="' + w + '" height="14" rx="3" fill="#f1f3f5"/>';
-            o += '<rect x="' + L + '" y="' + (y + 4) + '" width="' + Math.max(2, w * r.frac).toFixed(1) + '" height="14" rx="3" fill="' + colour(r.p) + '" data-tip="' + esc(r.p[0] + '\nAge ' + r.age.toFixed(2) + ' years\n' + Math.round(r.frac * 100) + '% of the way to the next birthday') + '"/>';
-            o += '<text x="' + (W - Rt + 8) + '" y="' + (y + 15) + '" class="jm-t">' + r.age.toFixed(r.age < 10 ? 2 : 1) + ' years</text>';
+            o += '<rect x="' + L + '" y="' + (y + 4) + '" width="' + Math.max(2, w * r.frac).toFixed(1) + '" height="14" rx="3" fill="' + colour(r.p) + '" data-tip="' + esc(r.p[0] + '\nAge ' + cut(r.age, 2) + ' years\n' + Math.round(r.frac * 100) + '% of the way to the next birthday') + '"/>';
+            o += '<text x="' + (W - Rt + 8) + '" y="' + (y + 15) + '" class="jm-t">' + cut(r.age, r.age < 10 ? 2 : 1) + ' years</text>';
         });
         box.innerHTML = o + '</svg>';
     }
@@ -256,8 +268,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=d333643019" defer></script>
-<script src="site.js?v=d333643019" defer></script>
+<script src="calculators.js?v=3cb0c4e3aa" defer></script>
+<script src="site.js?v=3cb0c4e3aa" defer></script>
 
 </body>
 </html>

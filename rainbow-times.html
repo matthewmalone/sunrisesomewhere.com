@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=d333643019">
-    <link rel="stylesheet" href="sky.css?v=d333643019">
+    <link rel="stylesheet" href="site.css?v=3cb0c4e3aa">
+    <link rel="stylesheet" href="sky.css?v=3cb0c4e3aa">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -197,7 +197,6 @@
             <li>Stand with the sun at your back. The top of the bow sits 42&deg; above the point opposite the sun, less the sun's height.</li>
             <li>A fainter second bow sits at about 51&deg;, with its colours the other way round. It needs the sun under 51&deg;.</li>
             <li>Rain is needed too, with clear sky towards the sun. Showers late in the day give the best rainbows.</li>
-            <li>Rainbows need the sun under 42 degrees.</li>
         </ul>
     </section>
 
@@ -255,10 +254,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=d333643019" defer></script>
+<script src="city-top.js?v=3cb0c4e3aa" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=d333643019" defer></script>
+<script src="sky-core.js?v=3cb0c4e3aa" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Rainbow Times: when the sun is low enough for a rainbow, and where the bow sits in the sky.
@@ -285,7 +284,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var am = W.allDay ? W.list[0] : W.list[0], pm = W.allDay ? null : W.list[1];
         $('facts').innerHTML = [
             [W.allDay ? 'Rainbow hours' : 'Morning', W.none ? 'None' : am ? span(am) : 'None', W.allDay ? 'The sun stays under 42° all day' : am ? S.fLen(am[1] - am[0]) : 'The sun does not rise'],
-            ['Evening', W.allDay ? 'All day' : pm ? span(pm) : 'None', pm ? S.fLen(pm[1] - pm[0]) : ''],
+            [W.allDay ? 'How long' : 'Evening', W.allDay ? S.fLen(am[1] - am[0]) : pm ? span(pm) : 'None', W.allDay ? 'From sunrise to sunset' : pm ? S.fLen(pm[1] - pm[0]) : ''],
             ['Look towards', sp.alt > 0 ? S.dir(anti) : '–', sp.alt > 0 ? 'Away from the sun' : 'The sun is down'],
             ['Top of the bow', sp.alt > 0 && top > 0 ? S.deg(top, 0) + ' up' : '–', sp.alt <= 0 ? 'No sun, no rainbow' : top > 0 ? 'Above the horizon' : 'Below the horizon now']
         ].map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
@@ -365,8 +364,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=d333643019" defer></script>
-<script src="site.js?v=d333643019" defer></script>
+<script src="calculators.js?v=3cb0c4e3aa" defer></script>
+<script src="site.js?v=3cb0c4e3aa" defer></script>
 
 </body>
 </html>

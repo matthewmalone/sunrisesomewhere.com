@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=d333643019">
-    <link rel="stylesheet" href="sky.css?v=d333643019">
+    <link rel="stylesheet" href="site.css?v=3cb0c4e3aa">
+    <link rel="stylesheet" href="sky.css?v=3cb0c4e3aa">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -248,10 +248,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=d333643019" defer></script>
+<script src="city-top.js?v=3cb0c4e3aa" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=d333643019" defer></script>
+<script src="sky-core.js?v=3cb0c4e3aa" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Mars Meeting Planner: a meeting planner for Earth and Mars, Mars time, rover sols and the planets right now. Shared code: sky-core.js.
@@ -311,16 +311,16 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     /* ── Places on Mars ── */
-    var SITES = [
+    var SITES = [   /* lastSol: the sol of last contact, from each mission's own records */
         { id: 'jezero', name: 'Jezero crater', who: 'Perseverance', kind: 'Rover', lat: 18.4447, lon: 77.4508, land: Date.UTC(2021, 1, 18, 20, 43, 49), base: 0 },
         { id: 'gale', name: 'Gale crater', who: 'Curiosity', kind: 'Rover', lat: -4.5895, lon: 137.4417, land: Date.UTC(2012, 7, 6, 5, 14, 39), base: 0 },
-        { id: 'elysium', name: 'Elysium Planitia', who: 'InSight', kind: 'Lander', lat: 4.502, lon: 135.623, land: Date.UTC(2018, 10, 26, 19, 44, 52), base: 0, end: Date.UTC(2022, 11, 15) },
-        { id: 'meridiani', name: 'Meridiani Planum', who: 'Opportunity', kind: 'Rover', lat: -1.9462, lon: -5.5266, land: Date.UTC(2004, 0, 25, 4, 54), base: 1, end: Date.UTC(2018, 5, 10) },
-        { id: 'gusev', name: 'Gusev crater', who: 'Spirit', kind: 'Rover', lat: -14.5684, lon: 175.4726, land: Date.UTC(2004, 0, 4, 4, 26), base: 1, end: Date.UTC(2010, 2, 22) },
-        { id: 'phoenix', name: 'Vastitas Borealis', who: 'Phoenix', kind: 'Lander', lat: 68.219, lon: -125.749, land: Date.UTC(2008, 4, 25, 23, 38, 24), base: 0, end: Date.UTC(2008, 10, 2) },
-        { id: 'aresvallis', name: 'Ares Vallis', who: 'Pathfinder and Sojourner', kind: 'Lander and rover', lat: 19.13, lon: -33.22, land: Date.UTC(1997, 6, 4, 16, 56, 55), base: 1, end: Date.UTC(1997, 8, 27) },
-        { id: 'utopia', name: 'Utopia Planitia', who: 'Viking 2', kind: 'Lander', lat: 47.64, lon: 134.29, land: Date.UTC(1976, 8, 3, 22, 37, 50), base: 0, end: Date.UTC(1980, 3, 11) },
-        { id: 'chryse', name: 'Chryse Planitia', who: 'Viking 1', kind: 'Lander', lat: 22.27, lon: -47.95, land: Date.UTC(1976, 6, 20, 11, 53, 6), base: 0, end: Date.UTC(1982, 10, 11) },
+        { id: 'elysium', name: 'Elysium Planitia', who: 'InSight', kind: 'Lander', lat: 4.502, lon: 135.623, land: Date.UTC(2018, 10, 26, 19, 44, 52), base: 0, end: Date.UTC(2022, 11, 15), lastSol: 1440 },
+        { id: 'meridiani', name: 'Meridiani Planum', who: 'Opportunity', kind: 'Rover', lat: -1.9462, lon: -5.5266, land: Date.UTC(2004, 0, 25, 4, 54), base: 1, end: Date.UTC(2018, 5, 10), lastSol: 5111 },
+        { id: 'gusev', name: 'Gusev crater', who: 'Spirit', kind: 'Rover', lat: -14.5684, lon: 175.4726, land: Date.UTC(2004, 0, 4, 4, 26), base: 1, end: Date.UTC(2010, 2, 22), lastSol: 2210 },
+        { id: 'phoenix', name: 'Vastitas Borealis', who: 'Phoenix', kind: 'Lander', lat: 68.219, lon: -125.749, land: Date.UTC(2008, 4, 25, 23, 38, 24), base: 0, end: Date.UTC(2008, 10, 2), lastSol: 157 },
+        { id: 'aresvallis', name: 'Ares Vallis', who: 'Pathfinder and Sojourner', kind: 'Lander and rover', lat: 19.13, lon: -33.22, land: Date.UTC(1997, 6, 4, 16, 56, 55), base: 1, end: Date.UTC(1997, 8, 27), lastSol: 83 },
+        { id: 'utopia', name: 'Utopia Planitia', who: 'Viking 2', kind: 'Lander', lat: 47.64, lon: 134.29, land: Date.UTC(1976, 8, 3, 22, 37, 50), base: 0, end: Date.UTC(1980, 3, 12), lastSol: 1281 },
+        { id: 'chryse', name: 'Chryse Planitia', who: 'Viking 1', kind: 'Lander', lat: 22.27, lon: -47.95, land: Date.UTC(1976, 6, 20, 11, 53, 6), base: 0, end: Date.UTC(1982, 10, 11), lastSol: 2245 },
         { id: 'olympus', name: 'Olympus Mons', who: '', kind: '', lat: 18.65, lon: -133.80 },
         { id: 'marineris', name: 'Valles Marineris', who: '', kind: '', lat: -13.9, lon: -59.2 },
         { id: 'hellas', name: 'Hellas Planitia', who: '', kind: '', lat: -42.4, lon: 70.5 },
@@ -458,7 +458,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var rise = ev.filter(function (e) { return e.rise; })[0], set = ev.filter(function (e) { return !e.rise; })[0];
             return '<tr><th scope="row" class="fw-semibold">' + esc(s.who) + '<span class="sm-sub">' + esc(s.kind) + (s.end ? ', ended' : '') + '. Landed ' + (function (p) { return p.d + ' ' + MON[p.m - 1] + ' ' + p.y; })(S.parts('UTC', s.land)) + '</span></th>' +
                 '<td>' + esc(s.name) + '<span class="sm-sub">' + Math.abs(s.lat).toFixed(2) + '°' + (s.lat >= 0 ? 'N' : 'S') + ', ' + Math.abs(s.lon).toFixed(2) + '°' + (s.lon >= 0 ? 'E' : 'W') + '</span></td>' +
-                '<td class="fw-semibold">Sol ' + sol.toLocaleString('en-AU') + '<span class="sm-sub">' + (s.end ? 'Last contact on sol ' + solOf(s.end, s).toLocaleString('en-AU') : 'Mission sol today') + '</span></td>' +
+                '<td class="fw-semibold">Sol ' + sol.toLocaleString('en-AU') + '<span class="sm-sub">' + (s.end ? 'Last contact on sol ' + s.lastSol.toLocaleString('en-AU') : 'Mission sol today') + '</span></td>' +
                 '<td>' + fMars(ltst(m, s.lon)) + '<span class="sm-sub">' + (alt >= 0 ? 'Sun ' + alt.toFixed(0) + '° up' : 'Night') + '. Mean time ' + fMars(lmst(m, s.lon)) + '</span></td>' +
                 '<td>' + (rise ? esc(whenDay(tz, rise.t, now)) : '–') + '</td><td>' + (set ? esc(whenDay(tz, set.t, now)) : '–') + '</td></tr>';
         });
@@ -654,8 +654,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=d333643019" defer></script>
-<script src="site.js?v=d333643019" defer></script>
+<script src="calculators.js?v=3cb0c4e3aa" defer></script>
+<script src="site.js?v=3cb0c4e3aa" defer></script>
 
 </body>
 </html>

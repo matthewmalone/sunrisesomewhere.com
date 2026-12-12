@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=d333643019">
-    <link rel="stylesheet" href="sky.css?v=d333643019">
+    <link rel="stylesheet" href="site.css?v=3cb0c4e3aa">
+    <link rel="stylesheet" href="sky.css?v=3cb0c4e3aa">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -245,7 +245,7 @@
             <li>On the equinoxes the shadow tip moves in a straight line. Through the rest of the year it traces a curve.</li>
             <li>The sun is half a degree wide, so the tip of a shadow is soft. The lower the sun, the softer and longer the tip.</li>
             <li>This assumes level ground. A slope down away from the sun makes the shadow longer.</li>
-            <li>Shadows are for level ground. Sun heights allow for refraction at sea level.</li>
+            <li>Sun heights allow for the bending of light by the air at sea level.</li>
         </ul>
     </section>
 
@@ -303,10 +303,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=d333643019" defer></script>
+<script src="city-top.js?v=3cb0c4e3aa" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=d333643019" defer></script>
+<script src="sky-core.js?v=3cb0c4e3aa" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Shadow Length: how long a shadow is at any time and place, which way it points, the path of its tip through the day, and noon shadows through the year.
@@ -353,7 +353,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return S.memo('shy' + y, function () {
             var n = Math.round((Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1)) / DAYMS), lat = state.loc.lat, out = [];
             for (var i = 0; i < n; i++) {
-                var t = Date.UTC(y, 0, 1 + i, 12) - state.loc.lon / 15 * HOUR, e = A.Equator('Sun', S.AT(t), S.obs(), true, true), alt = 90 - Math.abs(lat - e.dec);
+                var cd = new Date(Date.UTC(y, 0, 1 + i)), t = S.meanNoon(y, cd.getUTCMonth() + 1, cd.getUTCDate()), e = A.Equator('Sun', S.AT(t), S.obs(), true, true), alt = 90 - Math.abs(lat - e.dec);
                 if (alt > -1 && typeof A.Refraction === 'function') { alt += A.Refraction('normal', alt); }
                 out.push({ i: i, t: t, alt: alt, k: alt > LOW ? 1 / Math.tan(alt * RAD) : null, dir: lat > e.dec ? 0 : 180, side: lat - e.dec });
             }
@@ -607,8 +607,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=d333643019" defer></script>
-<script src="site.js?v=d333643019" defer></script>
+<script src="calculators.js?v=3cb0c4e3aa" defer></script>
+<script src="site.js?v=3cb0c4e3aa" defer></script>
 
 </body>
 </html>

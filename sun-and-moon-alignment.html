@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=d333643019">
-    <link rel="stylesheet" href="sky.css?v=d333643019">
+    <link rel="stylesheet" href="site.css?v=3cb0c4e3aa">
+    <link rel="stylesheet" href="sky.css?v=3cb0c4e3aa">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -262,10 +262,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=d333643019" defer></script>
+<script src="city-top.js?v=3cb0c4e3aa" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=d333643019" defer></script>
+<script src="sky-core.js?v=3cb0c4e3aa" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Sun and Moon Alignment: the dates in the next year when the sun or moon rises or sets in line with a landmark.
@@ -281,13 +281,14 @@ document.addEventListener('DOMContentLoaded', function () {
     function alignWork(A, q) {
         var obs = new A.Observer(q.lat, q.lon, q.h), DAY = 86400000, out = [], sun = [1e9, -1e9, 1e9, -1e9], moon = [1e9, -1e9, 1e9, -1e9], all = { Sun1: [], Sun0: [], Moon1: [], Moon0: [] };
         function T(ms) { return A.MakeTime(new Date(ms)); }
+        var airless = q.alt + A.InverseRefraction('normal', q.alt);     /* the height asked for is as seen, so the search uses the height it would have with no air */
         function azOf(body, ms) { var t = T(ms), e = A.Equator(body, t, obs, true, true); return A.Horizon(t, obs, e.ra, e.dec, 'normal').azimuth; }
         q.bodies.forEach(function (b) {
             [1, -1].forEach(function (dir) {
                 var s = q.from, end = q.from + q.days * DAY, guard = 0;
                 while (s < end && guard++ < 900) {
                     var r = null;
-                    try { r = A.SearchAltitude(b, obs, dir, T(s), (end - s) / DAY, q.alt); } catch (e) { r = null; }
+                    try { r = A.SearchAltitude(b, obs, dir, T(s), (end - s) / DAY, airless); } catch (e) { r = null; }
                     if (!r) { break; }
                     var m = r.date.getTime(), az = azOf(b, m), d = ((az - q.az) % 360 + 540) % 360 - 180, rng = b === 'Sun' ? sun : moon;
                     if (dir === 1) { rng[0] = Math.min(rng[0], az); rng[1] = Math.max(rng[1], az); } else { rng[2] = Math.min(rng[2], az); rng[3] = Math.max(rng[3], az); }
@@ -332,7 +333,7 @@ document.addEventListener('DOMContentLoaded', function () {
         $('alTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Date</th><th scope="col">Event</th><th scope="col">Time</th><th scope="col">Direction</th><th scope="col">Off Line</th><th scope="col">Moon Lit</th></tr></thead><tbody>' +
             list.slice(0, 200).map(function (x) {
                 var p = P(x.t);
-                return '<tr data-ymd="' + p.y + '-' + p.m + '-' + p.d + '"><td>' + S.fDayY(p) + '</td><td>' + word(x) + '</td><td>' + tm(x.t) + '</td><td>' + S.dir(x.az) + '</td><td>' + (x.off >= 0 ? '+' : '−') + Math.abs(x.off).toFixed(1) + '°</td><td>' + (x.b === 'Moon' ? S.pct(x.k) : '–') + '</td></tr>';
+                return '<tr data-ymd="' + p.y + '-' + p.m + '-' + p.d + '"><td>' + S.fDayY(p) + '</td><td>' + word(x) + '</td><td>' + tm(x.t) + '</td><td>' + S.dir(x.az) + '</td><td>' + (Math.abs(x.off) < 0.05 ? '' : x.off > 0 ? '+' : '−') + Math.abs(x.off).toFixed(1) + '°</td><td>' + (x.b === 'Moon' ? S.pct(x.k) : '–') + '</td></tr>';
             }).join('') + '</tbody>';
         draw();
         S.bar(state.loc.name, ns ? 'Sun in line on ' + S.fDay(P(ns.t)) + '.' : nm ? 'Moon in line on ' + S.fDay(P(nm.t)) + '.' : 'No alignments in the next year.');
@@ -470,8 +471,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=d333643019" defer></script>
-<script src="site.js?v=d333643019" defer></script>
+<script src="calculators.js?v=3cb0c4e3aa" defer></script>
+<script src="site.js?v=3cb0c4e3aa" defer></script>
 
 </body>
 </html>

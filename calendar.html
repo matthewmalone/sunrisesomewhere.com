@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=d333643019">
-    <link rel="stylesheet" href="sky.css?v=d333643019">
+    <link rel="stylesheet" href="site.css?v=3cb0c4e3aa">
+    <link rel="stylesheet" href="sky.css?v=3cb0c4e3aa">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -266,6 +266,7 @@
         <h2 class="border-top pt-4 mt-5">How It Works</h2>
         <ul class="mb-0">
             <li>Moon phases, seasons and clock changes are worked out for your location and time zone.</li>
+            <li>A clock change is shown at the time on the clock just before it.</li>
             <li>Week numbers follow ISO 8601, where weeks start on Monday and week 1 holds the first Thursday of the year.</li>
             <li>Choose what it shows, then save it as a PDF to print.</li>
             <li>Moon phases, equinoxes and solstices are on the local date of the location.</li>
@@ -327,10 +328,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=d333643019" defer></script>
+<script src="city-top.js?v=3cb0c4e3aa" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=d333643019" defer></script>
+<script src="sky-core.js?v=3cb0c4e3aa" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Calendar: months for any year with moon phases, equinoxes and solstices, clock changes and your own dates, on the page
@@ -371,7 +372,7 @@ document.addEventListener('DOMContentLoaded', function () {
     /* ── What happens on each day ── */
     function events() {
         var M = months(), a0 = M[0], b0 = M[M.length - 1], tz = S.TZ(), a = S.zoned(tz, a0.y, a0.m, 1, 0, 0), b = S.zoned(tz, b0.y, b0.m + 1, 1, 0, 0), ev = {}, seen = {};
-        function add(t, e) { var p = P(t); e.t = t; e.p = p; (ev[key(p.y, p.m, p.d)] = ev[key(p.y, p.m, p.d)] || []).push(e); }
+        function add(t, e, p0) { var p = p0 || P(t); e.t = t; e.p = p; (ev[key(p.y, p.m, p.d)] = ev[key(p.y, p.m, p.d)] || []).push(e); }
         for (var y = a0.y; y <= b0.y; y++) {
             if (opt.moon) { S.quarters(y).forEach(function (q) { if (q.t >= a && q.t < b && !seen[q.t]) { seen[q.t] = 1; add(q.t, { kind: 'moon', q: q.q, text: QN[q.q] }); } }); }
             if (opt.season) {
@@ -379,7 +380,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 [s.mar_equinox, s.jun_solstice, s.sep_equinox, s.dec_solstice].forEach(function (x, i) { var t = S.MS(x); if (t >= a && t < b) { add(t, { kind: 'season', i: i, text: S.seasonName(i) }); } });
             }
         }
-        if (opt.clock) { S.transitions(tz, a, b).forEach(function (x) { add(x.t, { kind: 'clock', fwd: x.to > x.from, text: x.to > x.from ? 'Clocks go forward' : 'Clocks go back' }); }); }
+        if (opt.clock) { S.transitions(tz, a, b).forEach(function (x) { var w = new Date(x.t + x.from * S.MIN); add(x.t, { kind: 'clock', fwd: x.to > x.from, text: x.to > x.from ? 'Clocks go forward' : 'Clocks go back' }, { y: w.getUTCFullYear(), m: w.getUTCMonth() + 1, d: w.getUTCDate(), h: w.getUTCHours(), mi: w.getUTCMinutes(), s: 0, wd: w.getUTCDay() }); });   /* the time on the clock just before the change */ }
         M.forEach(function (mo) {
             mine.forEach(function (d) {
                 if (d.m !== mo.m || (!d.yearly && d.y !== mo.y)) { return; }
@@ -872,8 +873,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=d333643019" defer></script>
-<script src="site.js?v=d333643019" defer></script>
+<script src="calculators.js?v=3cb0c4e3aa" defer></script>
+<script src="site.js?v=3cb0c4e3aa" defer></script>
 
 </body>
 </html>

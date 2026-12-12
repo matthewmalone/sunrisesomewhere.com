@@ -230,6 +230,11 @@ body.sm-noscroll { overflow: hidden; }
 .wc-bw .wc-card { border-color: #6c757d; }
 .wc-bw .wc-card.wc-dark { --wc-hour: #ffffff; --wc-min: #ffffff; --wc-sec: #adb5bd; --wc-dial: #000000; --wc-mark: #ffffff; color: #ffffff; }
 .wc-bw .wc-card .wc-country, .wc-bw .wc-card .wc-band, .wc-bw .wc-card .wc-foot { opacity: 1; }
+/* Black and white and high contrast: the whole screen is black in full screen, with light text and button */
+.wc-stage.wc-bw:fullscreen, .wc-stage.wc-bw.sm-full, .wc-stage.wc-contrast:fullscreen, .wc-stage.wc-contrast.sm-full { background: #000000; color: #ffffff; --bs-body-bg: #000000; --bs-body-color: #ffffff; --bs-secondary-color: #ced4da; --bs-border-color: #6c757d; }
+.wc-stage.wc-bw:fullscreen .btn-outline-secondary, .wc-stage.wc-bw.sm-full .btn-outline-secondary, .wc-stage.wc-contrast:fullscreen .btn-outline-secondary, .wc-stage.wc-contrast.sm-full .btn-outline-secondary {
+    --bs-btn-color: #ffffff; --bs-btn-border-color: #adb5bd; --bs-btn-hover-color: #000000; --bs-btn-hover-bg: #ffffff; --bs-btn-hover-border-color: #ffffff; --bs-btn-active-color: #000000; --bs-btn-active-bg: #ffffff; --bs-btn-active-border-color: #ffffff;
+}
 .wc-card.wc-mid .wc-country, .wc-card.wc-mid .wc-band, .wc-card.wc-mid .wc-foot { opacity: 1; }
 .sm-stage.wc-stage:fullscreen, .sm-stage.wc-stage.sm-full { justify-content: flex-start; }
 .wc-stage:fullscreen .wc-board, .wc-stage.sm-full .wc-board { flex: 1 1 auto; }

@@ -105,9 +105,11 @@
         var p = parts(tz, ms);
         return Math.round((UTC(p.y, p.m - 1, p.d, p.h, p.mi, p.s) - Math.floor(ms / 1000) * 1000) / MIN);
     }
-    function zoned(tz, y, m, d, h, mi) {
-        var guess = UTC(y, m - 1, d, h, mi), o1 = offset(tz, guess), t = guess - o1 * MIN, o2 = offset(tz, t);
-        return o2 === o1 ? t : guess - o2 * MIN;
+    function zoned(tz, y, m, d, h, mi) {                           /* the moment of a clock time in a zone. A time skipped when clocks go forward moves on by the size of the change. A time that happens twice when clocks go back is the first of the two */
+        var guess = UTC(y, m - 1, d, h, mi), oa = offset(tz, guess - 864e5), ob = offset(tz, guess + 864e5);
+        if (oa === ob) { return guess - oa * MIN; }
+        var ta = guess - oa * MIN, tb = guess - ob * MIN;
+        return offset(tz, ta) === oa ? ta : offset(tz, tb) === ob ? tb : ta;
     }
     var abbrCache = {};
     function abbr(tz, ms) {
@@ -181,7 +183,7 @@
     function fChange(ms) { return Math.abs(ms) < 500 ? 'Same as the day before' : fDiff(ms).slice(1) + (ms > 0 ? ' longer' : ' shorter') + ' than the day before'; }
     function fMS(ms) { var s = Math.round(Math.abs(ms) / 1000); return s >= 3600 ? fLen(ms) : (Math.floor(s / 60) ? Math.floor(s / 60) + '\u00a0min ' : '') + (s % 60) + '\u00a0s'; }
     function fKm(km) { return Math.round(km).toLocaleString('en-AU') + '\u00a0km'; }
-    function fMag(m) { return (m < 0 ? '\u2212' : '') + Math.abs(m).toFixed(1); }
+    function fMag(m) { var v = Math.abs(m).toFixed(1); return (m < 0 && +v ? '\u2212' : '') + v; }
     function pct(k) { var v = k * 100; return (v >= 0.05 && v < 1 ? v.toFixed(1) : v > 99 && v < 99.95 ? v.toFixed(1) : Math.round(v)) + '%'; }
     function shift(min) { var a = Math.abs(min), h = Math.floor(a / 60), m = a % 60; return (h ? h + (h === 1 ? ' hour' : ' hours') : '') + (h && m ? ' ' : '') + (m ? m + ' minutes' : ''); }
 
@@ -1495,6 +1497,61 @@
     }
     S.work = work;
 
+    /* ── The Umm al-Qura calendar of Saudi Arabia, 1343 to 1500 AH (1 August 1924 to 16 November 2077). Month lengths are from the published
+       tables (R.H. van Gent, as packaged by the hijridate project, MIT licence), two months to a hex digit, each 28 to 31 days less 28.
+       Browsers carry their own tables, which differ from these by a day in many months before 1999 and after 2029 ── */
+    var UQ_LEN = '9a6a2a59999999d8a65a69695a69a5999a5c999a8e6659a69995a69999999a66966669999999a6599a5999999aa65969a9965999999a99999999999999999a9998a999999a99999999999999999a999a6999999999666a66659a666666999a5a99996965a99996669a9999996666669999999a65999a69666699999999999a59a9a5999a59999a69999999999a999a6599999a59999a99599a9999699a65999a9966669999999a66666669a6599a666599a999666a665969a9965a69999999a66666669999669a66599a9996669a65969a9965a69a5966a66659a699996699a66599a9996669a6659aa6595aa69656a69996669a65999a66996669a6599a69965a9a65969a6966666999966a66659a69996669a59999a66666669a59969a96599a999666a66599a69966669999999a6696666a65966a69659a9999669a66599a69996669a65999a996666a59996a66665a66999666a665969a9965a6a65969a6665a6699999999a6659a6999666a66596a9996669a65999a66665a69a59699a9659a699996699a6599a6996666a65966a69659a6a59669a66599a669666669a6599a69965a6a65969a6965a66a59999a66659a6999666a66599a699666699a5999a69665a6a59666a66599a9996669a59999a666666669a5966a';
+    var UQ_FIRST = -16589, UQ_MONTHS = ['Muharram', 'Safar', 'Rabi\u02bb I', 'Rabi\u02bb II', 'Jumada I', 'Jumada II', 'Rajab', 'Sha\u02bbban', 'Ramadan', 'Shawwal', 'Dhu\u02bbl-Qi\u02bbdah', 'Dhu\u02bbl-Hijjah'], uqStarts = null;
+    S.hijri = function (n) {                                     /* n: days since 1 January 1970. The day, month (1 to 12), year and month name, or null outside the table */
+        if (!uqStarts) {
+            uqStarts = [UQ_FIRST];
+            for (var i = 0; i < UQ_LEN.length; i++) { var h = parseInt(UQ_LEN.charAt(i), 16); uqStarts.push(uqStarts[uqStarts.length - 1] + 28 + (h >> 2)); uqStarts.push(uqStarts[uqStarts.length - 1] + 28 + (h & 3)); }
+        }
+        if (!(n >= uqStarts[0] && n < uqStarts[uqStarts.length - 1])) { return null; }
+        var lo = 0, hi = uqStarts.length - 1;
+        while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (uqStarts[mid] <= n) { lo = mid; } else { hi = mid; } }
+        return { day: n - uqStarts[lo] + 1, month: lo % 12 + 1, year: 1343 + Math.floor(lo / 12), name: UQ_MONTHS[lo % 12] };
+    };
+
+    /* ── The Chinese calendar from the browser, checked. Browsers put some month starts a day out when the new moon is close to midnight
+       in Beijing, and name the leap month wrongly in 1917, 1922 and 1987, when a solar term fell within minutes of midnight ── */
+    /* New moons (Meeus, Astronomical Algorithms, chapter 49). The Chinese month starts on the day of the new moon in Beijing time.
+       Browsers sometimes put that day one day out when the new moon is close to midnight, so the Chinese dates are checked against it. */
+    var NMT = [[-0.40720, 0, 1, 0, 0], [0.17241, 1, 0, 0, 1], [0.01608, 0, 2, 0, 0], [0.01039, 0, 0, 2, 0], [0.00739, -1, 1, 0, 1], [-0.00514, 1, 1, 0, 1], [0.00208, 2, 0, 0, 2],
+        [-0.00111, 0, 1, -2, 0], [-0.00057, 0, 1, 2, 0], [0.00056, 1, 2, 0, 1], [-0.00042, 0, 3, 0, 0], [0.00042, 1, 0, 2, 1], [0.00038, 1, 0, -2, 1], [-0.00024, -1, 2, 0, 1],
+        [-0.00007, 2, 1, 0, 0], [0.00004, 0, 2, -2, 0], [0.00004, 3, 0, 0, 0], [0.00003, 1, 1, -2, 0], [0.00003, 0, 2, 2, 0], [-0.00003, 1, 1, 2, 0], [0.00003, -1, 1, 2, 0],
+        [-0.00002, -1, 1, -2, 0], [-0.00002, 1, 3, 0, 0], [0.00002, 0, 4, 0, 0]];
+    var NMA = [[299.77, 0.107408, 0.000325], [251.88, 0.016321, 0.000165], [251.83, 26.651886, 0.000164], [349.42, 36.412478, 0.000126], [84.66, 18.206239, 0.000110], [141.74, 53.303771, 0.000062],
+        [207.14, 2.453732, 0.000060], [154.84, 7.306860, 0.000056], [34.52, 27.261239, 0.000047], [207.19, 0.121824, 0.000042], [291.34, 1.844379, 0.000040], [161.72, 24.198154, 0.000037],
+        [239.56, 25.513099, 0.000035], [331.55, 3.592518, 0.000023]];
+    var nmCache = {};
+    function nmDay(k) {                                            /* the Beijing date of new moon number k (k = 0 on 6 January 2000), as a day number */
+        if (k in nmCache) { return nmCache[k]; }
+        var R = Math.PI / 180, T = k / 1236.85, T2 = T * T, E = 1 - 0.002516 * T - 0.0000074 * T2;
+        var jde = 2451550.09766 + 29.530588861 * k + 0.00015437 * T2 - 0.000000150 * T2 * T + 0.00000000073 * T2 * T2;
+        var M = (2.5534 + 29.10535670 * k - 0.0000014 * T2) * R, Mp = (201.5643 + 385.81693528 * k + 0.0107582 * T2 + 0.00001238 * T2 * T) * R;
+        var F = (160.7108 + 390.67050284 * k - 0.0016118 * T2 - 0.00000227 * T2 * T) * R, Om = (124.7746 - 1.56375588 * k + 0.0020672 * T2) * R;
+        NMT.forEach(function (t) { jde += t[0] * Math.pow(E, t[4]) * Math.sin(t[1] * M + t[2] * Mp + t[3] * F); });
+        jde += -0.00017 * Math.sin(Om);
+        NMA.forEach(function (a) { jde += a[2] * Math.sin((a[0] + a[1] * k - (a === NMA[0] ? 0.009173 * T2 : 0)) * R); });
+        var y = 2000 + k / 12.3685, u = y - 2000, dT = y >= 2005 ? 62.92 + 0.32217 * u + 0.005589 * u * u : y >= 1900 ? 63.86 + 0.3345 * u - 0.060374 * u * u : -20 + 32 * Math.pow((y - 1820) / 100, 2);
+        return (nmCache[k] = Math.floor(jde - dT / 86400 + 8 / 24 - 2440587.5));
+    }
+    var CH_LEAP = [[-19277, -19248, '2bis'], [-19248, -19218, '3'], [-17357, -17328, '5bis'], [-17328, -17298, '6'], [6415, 6444, '6bis'], [6444, 6474, '7']];   /* first day, day after the last, and the right month: 'bis' marks a leap month */
+    S.chineseFix = function (n, o, f) {                          /* n: days since 1 January 1970. o: the browser's parts for that day. f: the formatter they came from */
+        var k = Math.floor((n - 10962) / 29.530588861);
+        while (nmDay(k) > n) { k--; }
+        while (nmDay(k + 1) <= n) { k++; }
+        var day = n - nmDay(k) + 1, q = o;
+        if (day !== +o.day) {                                      /* the browser's month starts a day out: take the month from the middle of this one */
+            q = {};
+            f.formatToParts(new Date((nmDay(k) + 14) * 86400000)).forEach(function (x) { q[x.type] = x.value; });
+            q.day = String(day); q.y = +(q.relatedYear || q.year);
+        }
+        for (var i = 0; i < CH_LEAP.length; i++) { if (n >= CH_LEAP[i][0] && n < CH_LEAP[i][1]) { q.month = CH_LEAP[i][2]; } }
+        return q;
+    };
+
     /* ── Rocket fuel: every engine side by side for one speed change and mass delivered (Launch to Earth Orbit, Launch to the Planets) ── */
     var ENGINES = [   /* name, specific impulse in seconds, fuel [name, density kg/m³], oxidiser [name, density], oxidiser to fuel by mass */
         ['Solid rocket', 280, ['Aluminium and binder', 1800], ['Ammonium perchlorate', 1800], 7 / 3],
@@ -1766,6 +1823,15 @@
             }
             return '"' + fam + '", ' + (fallback || S.FONTCSS.helvetica);
         });
+    };
+    S.zoneCorr = function (t) {                                  /* minutes the clock runs ahead of local mean time at the place: within 12 hours either way, so a place such as
+                                                                    Kiritimati (UTC+14, 157° W) gives +30 minutes and not a day and 30 minutes */
+        var c = offset(TZ(), t) - state.loc.lon * 4;
+        return ((c % 1440) + 2160) % 1440 - 720;
+    };
+    S.meanNoon = function (y, m, d) {                            /* the moment of local mean noon on a calendar date at the place */
+        var civil = zoned(TZ(), y, m, d, 12, 0);
+        return civil + S.zoneCorr(civil) * MIN;
     };
     S.sunAltAz = function (lat, lon, ms) {                       /* degrees, azimuth from north */
         var s = sunLP(ms), phi = lat * RAD, d = s.dec * RAD, H = (((lon - s.lon) % 360 + 540) % 360 - 180) * RAD;

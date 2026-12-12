@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=d333643019">
-    <link rel="stylesheet" href="sky.css?v=d333643019">
+    <link rel="stylesheet" href="site.css?v=3cb0c4e3aa">
+    <link rel="stylesheet" href="sky.css?v=3cb0c4e3aa">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -202,10 +202,11 @@
     <section id="how">
         <h2 class="border-top pt-4 mt-5">How It Works</h2>
         <ul class="mb-0">
-            <li>Your body clock moves about an hour a day on its own. Light at the right time speeds this up, and light at the wrong time slows it down.</li>
+            <li>The plan moves your body clock about 1 hour a day flying east and about 1 hour 30 minutes a day flying west. Light at the wrong time slows this down.</li>
             <li>Flying east, seek morning light and avoid evening light. Flying west, do the opposite.</li>
             <li>The plan shifts your sleep and light times step by step until your body clock matches the new time zone.</li>
-            <li>This is general guidance, not medical advice.</li>
+            <li>The shorter way round is chosen. A change of more than 9 hours east is treated as a later shift the other way, which is easier.</li>
+            <li>This is general guidance, not medical advice. People adjust at different rates.</li>
         </ul>
     </section>
 
@@ -264,9 +265,9 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=d333643019" defer></script>
+<script src="city-top.js?v=3cb0c4e3aa" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=d333643019" defer></script>
+<script src="sky-core.js?v=3cb0c4e3aa" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Jet Lag Planner. The body clock is followed as a time zone of its own. It moves toward the new zone about an hour
@@ -491,7 +492,7 @@ document.addEventListener('DOMContentLoaded', function () {
             ['Time difference', !pl.raw ? 'None' : Math.abs(pl.raw) >= 24 ? 'Same clock time' : hrs(pl.raw) + (pl.raw > 0 ? ' ahead' : ' behind'), Math.abs(pl.raw) >= 24 ? B.name + ' is a day ' + (pl.raw > 0 ? 'ahead' : 'behind') : B.name + ' compared with ' + A.name],
             ['Body clock', pl.need ? (pl.dir > 0 ? hrs(pl.need) + ' earlier' : hrs(pl.need) + ' later') : 'No change', !pl.need ? (Math.abs(pl.raw) >= 24 ? 'Same time of day' : 'Same time zone') : pl.dir < 0 && pl.diff > 0 ? 'Easier than ' + hrs(pl.diff) + ' earlier' : 'About ' + hrs(pl.rate) + ' a day'],
             ['Arrive', t(B.tz, pl.arr), wd(B.tz, pl.arr) + ', ' + B.name],
-            ['Adjusted', !pl.need ? 'On arrival' : after <= 0 ? 'On arrival' : after + (after === 1 ? ' day' : ' days') + ' after', pl.need ? 'About ' + none + (none === 1 ? ' day' : ' days') + ' with no plan' : ''],
+            ['Adjusted', !pl.need ? 'On arrival' : after <= 0 ? 'On arrival' : after + (after === 1 ? ' day' : ' days') + ' after', pl.need ? 'About ' + none + (none === 1 ? ' day' : ' days') + ' if you start on arrival' : ''],
             ['Light', !pl.need ? 'As usual' : pl.dir > 0 ? 'Mornings' : 'Evenings', !pl.need ? 'No body clock change' : pl.dir > 0 ? 'Seek light after waking, dim the evenings' : 'Seek evening light, dim the mornings']
         ];
         $('facts').innerHTML = facts.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '<small>' + esc(x[2]) + '</small></dd></div>'; }).join('');
@@ -625,8 +626,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=d333643019" defer></script>
-<script src="site.js?v=d333643019" defer></script>
+<script src="calculators.js?v=3cb0c4e3aa" defer></script>
+<script src="site.js?v=3cb0c4e3aa" defer></script>
 
 </body>
 </html>

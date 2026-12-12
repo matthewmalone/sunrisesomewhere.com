@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=d333643019">
-    <link rel="stylesheet" href="sky.css?v=d333643019">
+    <link rel="stylesheet" href="site.css?v=3cb0c4e3aa">
+    <link rel="stylesheet" href="sky.css?v=3cb0c4e3aa">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -255,11 +255,11 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=d333643019" defer></script>
+<script src="city-top.js?v=3cb0c4e3aa" defer></script>
 <script src="astronomy.min.js" defer></script>
-<script src="starchart-data.js?v=d333643019" defer></script>
+<script src="starchart-data.js?v=3cb0c4e3aa" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=d333643019" defer></script>
+<script src="sky-core.js?v=3cb0c4e3aa" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Star Chart: the whole sky for a place, date and time, drawn for paper. Shared code: sky-core.js. */
@@ -473,10 +473,15 @@ document.addEventListener('DOMContentLoaded', function () {
             }).join('') + '</tbody>';
         $('brightNote').textContent = 'The brightest stars on the night of ' + S.fDay(p0) + ', in ' + state.loc.name + ' time. Each row is one pass across the sky, from rising to setting. Brightness is the magnitude: lower numbers are brighter.';
     }
-    function nightSpan() {                                         /* dusk to dawn on the night of the time shown */
-        var p = P(state.t), d = p.h < 12 ? S.ymd(p.y, p.m, p.d - 1) : S.ymd(p.y, p.m, p.d), a = S.sunDay(d.y, d.m, d.d), b = S.sunDay(d.y, d.m, d.d + 1), mid = S.zoned(S.TZ(), d.y, d.m, d.d + 1, 0, 0);
-        var t0 = a.set.length ? a.set[a.set.length - 1] : mid - 6 * HOUR, t1 = b.rise.length ? b.rise[0] : mid + 6 * HOUR;
-        return t1 - t0 > 2 * HOUR && t1 - t0 < 20 * HOUR ? [t0, t1] : [mid - 6 * HOUR, mid + 6 * HOUR];
+    function nightSpan() {                                         /* dusk to dawn on the night of the time shown: before noon, the night just ending, until its sunrise */
+        var p = P(state.t);
+        function of(d) {
+            var a = S.sunDay(d.y, d.m, d.d), b = S.sunDay(d.y, d.m, d.d + 1), mid = S.zoned(S.TZ(), d.y, d.m, d.d + 1, 0, 0);
+            var t0 = a.set.length ? a.set[a.set.length - 1] : mid - 6 * HOUR, t1 = b.rise.length ? b.rise[0] : mid + 6 * HOUR;
+            return t1 - t0 > 2 * HOUR && t1 - t0 < 20 * HOUR ? [t0, t1] : [mid - 6 * HOUR, mid + 6 * HOUR];
+        }
+        if (p.h < 12) { var prev = of(S.ymd(p.y, p.m, p.d - 1)); if (state.t <= prev[1]) { return prev; } }
+        return of(S.ymd(p.y, p.m, p.d));
     }
     S.play($('playBtn'), { step: 4 * S.MIN, from: function () { return nightSpan()[0]; }, until: function () { return nightSpan()[1]; } });
     var stage = $('skyStage');
@@ -492,8 +497,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=d333643019" defer></script>
-<script src="site.js?v=d333643019" defer></script>
+<script src="calculators.js?v=3cb0c4e3aa" defer></script>
+<script src="site.js?v=3cb0c4e3aa" defer></script>
 
 </body>
 </html>

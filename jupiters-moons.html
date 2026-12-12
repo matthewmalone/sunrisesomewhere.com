@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=d333643019">
-    <link rel="stylesheet" href="sky.css?v=d333643019">
+    <link rel="stylesheet" href="site.css?v=3cb0c4e3aa">
+    <link rel="stylesheet" href="sky.css?v=3cb0c4e3aa">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -220,6 +220,7 @@
             <li>Galileo found these four moons in 1610. Binoculars held steady show them as faint stars in a line.</li>
             <li>Io goes round Jupiter in under two days, Europa in three and a half, Ganymede in about a week and Callisto in about 17 days.</li>
             <li>When a moon crosses in front of Jupiter, its shadow can fall on the planet as a black dot.</li>
+            <li>The list of events runs from an hour before sunset to an hour after sunrise. An event is seen from here when Jupiter is more than 8&deg; up and the sun is more than 6&deg; below the horizon. Times are for the centre of each moon.</li>
             <li>Positions come from Astronomy Engine, within a few seconds of time.</li>
             <li>Shadow times treat Jupiter's shadow as a cylinder.</li>
         </ul>
@@ -280,11 +281,11 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=d333643019" defer></script>
+<script src="city-top.js?v=3cb0c4e3aa" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script src="planet-view.lib.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=d333643019" defer></script>
+<script src="sky-core.js?v=3cb0c4e3aa" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Jupiter's Moons: Io, Europa, Ganymede and Callisto beside Jupiter at any time, tonight's crossings and shadows, and the next eight days.
@@ -295,8 +296,12 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!S.ok || !window.PlanetView) { $('libAlert').hidden = false; return; }
     var state = S.state, A = S.A, MIN = S.MIN, HOUR = S.HOUR, DAYMS = S.DAYMS, RAD = S.RAD, AT = S.AT, tm = S.tm, P = S.P, esc = S.esc;
     var V = window.PlanetView(S), dot = V.dot, cross = V.cross, unit = V.unit, view = V.view, globe = V.globe, scaleBar = V.scaleBar, compass = V.compass, viewNote = V.viewNote, viewTag = V.viewTag, fPeriod = V.fPeriod, AU_KM = V.AU_KM, LIGHT_S = V.LIGHT_S;
-    function night() {                                            /* tonight: an hour before sunset to an hour after sunrise */
-        var p = P(state.t), base = p.h < 12 ? S.ymd(p.y, p.m, p.d - 1) : S.ymd(p.y, p.m, p.d);
+    function night() {                                            /* tonight: an hour before sunset to an hour after sunrise. Before noon it is the night just ending, until that hour is up */
+        var p = P(state.t);
+        if (p.h < 12) { var prev = nightOf(S.ymd(p.y, p.m, p.d - 1)); if (state.t <= prev.b) { return prev; } }
+        return nightOf(S.ymd(p.y, p.m, p.d));
+    }
+    function nightOf(base) {
         return S.memo('jnight' + base.y + '.' + base.m + '.' + base.d, function () {
             var sd = S.sunDay(base.y, base.m, base.d), nx = S.sunDay(base.y, base.m, base.d + 1), tz = S.TZ();
             var set = sd.set.length ? sd.set[sd.set.length - 1] : null, rise = nx.rise.length ? nx.rise[0] : null, mid = S.zoned(tz, base.y, base.m, base.d + 1, 0, 0);
@@ -571,8 +576,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=d333643019" defer></script>
-<script src="site.js?v=d333643019" defer></script>
+<script src="calculators.js?v=3cb0c4e3aa" defer></script>
+<script src="site.js?v=3cb0c4e3aa" defer></script>
 
 </body>
 </html>

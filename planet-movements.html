@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=d333643019">
-    <link rel="stylesheet" href="sky.css?v=d333643019">
+    <link rel="stylesheet" href="site.css?v=3cb0c4e3aa">
+    <link rel="stylesheet" href="sky.css?v=3cb0c4e3aa">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -222,7 +222,6 @@
             <li>Opposition is when a planet is opposite the sun, up all night and at its brightest. Elongation is when Mercury or Venus is farthest from the sun in the sky.</li>
             <li>Magnitude measures brightness. Lower numbers are brighter, and the brightest stars are near 0.</li>
             <li>Times are local and include daylight saving.</li>
-            <li>Rise and set times allow for refraction at sea level.</li>
         </ul>
     </section>
 
@@ -283,10 +282,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=d333643019" defer></script>
+<script src="city-top.js?v=3cb0c4e3aa" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=d333643019" defer></script>
+<script src="sky-core.js?v=3cb0c4e3aa" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Planet Movements: tonight's timeline and sky dial, the table and coming events. Shared code: sky-core.js. */
@@ -310,8 +309,12 @@ document.addEventListener('DOMContentLoaded', function () {
         '<li class="d-print-none">Bars show when each is above the horizon. Brighter bars are higher. On the dial, the dashed curve is the ecliptic and bright stars show once the sky is dark.</li><li class="d-print-none">Click the chart to choose a time</li>';
 
     /* ── Tonight: sunset to sunrise, with an hour either side ── */
-    function night() {
-        var p = P(state.t), base = p.h < 12 ? S.ymd(p.y, p.m, p.d - 1) : S.ymd(p.y, p.m, p.d);
+    function night() {                                             /* before noon, the night just ending, until an hour after sunrise: after that, the night to come */
+        var p = P(state.t);
+        if (p.h < 12) { var prev = nightOf(S.ymd(p.y, p.m, p.d - 1)); if (state.t <= prev.b) { return prev; } }
+        return nightOf(S.ymd(p.y, p.m, p.d));
+    }
+    function nightOf(base) {
         return S.memo('night' + base.y + '.' + base.m + '.' + base.d, function () {
             var sd = S.sunDay(base.y, base.m, base.d), nx = S.sunDay(base.y, base.m, base.d + 1), tz = S.TZ();
             var set = sd.set.length ? sd.set[sd.set.length - 1] : null, rise = nx.rise.length ? nx.rise[0] : null, mid = S.zoned(tz, base.y, base.m, base.d + 1, 0, 0);
@@ -763,8 +766,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=d333643019" defer></script>
-<script src="site.js?v=d333643019" defer></script>
+<script src="calculators.js?v=3cb0c4e3aa" defer></script>
+<script src="site.js?v=3cb0c4e3aa" defer></script>
 
 </body>
 </html>

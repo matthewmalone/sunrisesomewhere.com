@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=d333643019">
-    <link rel="stylesheet" href="sky.css?v=d333643019">
+    <link rel="stylesheet" href="site.css?v=3cb0c4e3aa">
+    <link rel="stylesheet" href="sky.css?v=3cb0c4e3aa">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -164,6 +164,7 @@
         <ul class="mb-0">
             <li>Dates come from the time zone database that phones and computers use.</li>
             <li>Times are local, just before the change. Clocks go forward in spring and back in autumn.</li>
+            <li>Parts of a country that change at different dates or times have a row each.</li>
             <li>Many countries no longer change their clocks, and some change on dates set each year.</li>
             <li>Southern countries change in the opposite months to northern ones.</li>
         </ul>
@@ -224,9 +225,9 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-data.js?v=d333643019" defer></script>
+<script src="city-data.js?v=3cb0c4e3aa" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=d333643019" defer></script>
+<script src="sky-core.js?v=3cb0c4e3aa" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Daylight Saving Dates. Every time zone the browser knows is checked for the year. Zones are matched to countries
@@ -310,7 +311,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var g = {};
         yearData(y).forEach(function (r) {
             var fwd = r.ch.filter(function (x) { return x.to > x.from; }), back = r.ch.filter(function (x) { return x.to < x.from; });
-            var sig = r.ch.length ? r.ch.map(function (x) { var p = local(x.t, x.from); return p.m + '.' + p.d + (x.to > x.from ? '+' : '-') + (x.to - x.from); }).join(',') : 'none';
+            var sig = r.ch.length ? r.ch.map(function (x) { var p = local(x.t, x.from); return p.m + '.' + p.d + '.' + p.h + '.' + p.mi + (x.to > x.from ? '+' : '-') + (x.to - x.from); }).join(',') : 'none';
             r.z.list.forEach(function (country) {
                 var k = country + '|' + sig, o = g[k];
                 if (!o) { o = g[k] = { country: country, zones: [], fwd: fwd, back: back, ch: r.ch, none: !r.ch.length, offs: {}, region: {} }; }
@@ -438,7 +439,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
         if (!rows.length) { html += '<tr><td colspan="7" class="text-body-secondary">No place by that name. Try another.</td></tr>'; }
         $('dsTable').innerHTML = html + '</tbody>';
-        $('tableNote').textContent = rows.length + (rows.length === 1 ? ' row' : ' rows') + '. A country with more than one set of dates has a row for each. Shaded bars show the months on the later clock.';
+        $('tableNote').textContent = rows.length + (rows.length === 1 ? ' row' : ' rows') + '. A country with more than one set of dates or times has a row for each. Shaded bars show the months on the later clock.';
         renderSoon();
         $('topClock').textContent = 'Clock changes ' + y;
         try { localStorage.setItem(KEY, JSON.stringify({ reg: st.reg, sort: st.sort, none: st.none, y: st.y })); } catch (e) { /* storage unavailable */ }
@@ -513,8 +514,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=d333643019" defer></script>
-<script src="site.js?v=d333643019" defer></script>
+<script src="calculators.js?v=3cb0c4e3aa" defer></script>
+<script src="site.js?v=3cb0c4e3aa" defer></script>
 
 </body>
 </html>

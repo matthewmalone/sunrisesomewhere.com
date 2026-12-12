@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=d333643019">
-    <link rel="stylesheet" href="sky.css?v=d333643019">
+    <link rel="stylesheet" href="site.css?v=3cb0c4e3aa">
+    <link rel="stylesheet" href="sky.css?v=3cb0c4e3aa">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -185,6 +185,7 @@
         <ul class="mb-0">
             <li>The countdown runs to the exact time of the event in its own time zone, with daylight saving.</li>
             <li>Moon phases, solstices, eclipses and clock changes are worked out for your place.</li>
+            <li>A clock change is shown at the time on the clock just before it.</li>
             <li>It keeps counting if you close or reload the page.</li>
             <li>Days left count whole days, then hours, minutes and seconds.</li>
             <li>Eclipses are listed when some of the eclipse is above the horizon here.</li>
@@ -245,10 +246,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=d333643019" defer></script>
+<script src="city-top.js?v=3cb0c4e3aa" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=d333643019" defer></script>
+<script src="sky-core.js?v=3cb0c4e3aa" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Countdown. Sky events come from Astronomy Engine for the chosen place: moon phases, solstices and equinoxes,
@@ -307,7 +308,7 @@ document.addEventListener('DOMContentLoaded', function () {
         add('sunrise', 'Sunrise', rise, rise ? riseSet(1, rise - 26 * HOUR) : null, ICON.rise, rise ? '' : 'No sunrise in the next two days');
         add('sunset', 'Sunset', set, set ? riseSet(-1, set - 26 * HOUR) : null, ICON.set, set ? '' : 'No sunset in the next two days');
         var tr = S.transitions(tz, now, now + 400 * DAYMS)[0], trPrev = S.transitions(tz, now - 400 * DAYMS, now);
-        if (tr) { add('clock', tr.to > tr.from ? 'Clocks go forward' : 'Clocks go back', tr.t, trPrev.length ? trPrev[trPrev.length - 1].t : null, ICON.clock, S.fOff(tr.from) + ' to ' + S.fOff(tr.to) + ' in ' + state.loc.name); }
+        if (tr) { add('clock', tr.to > tr.from ? 'Clocks go forward' : 'Clocks go back', tr.t, trPrev.length ? trPrev[trPrev.length - 1].t : null, ICON.clock, S.fOff(tr.from) + ' to ' + S.fOff(tr.to) + ' in ' + state.loc.name); out[out.length - 1].from = tr.from; }
         mine.forEach(function (m, i) {
             var t = S.zoned(tz, m.y, m.m, m.d, m.h, m.mi), st = m.start ? S.zoned(tz, m.start.y, m.start.m, m.start.d, 0, 0) : null;
             out.push({ key: 'my' + i, title: m.title, t: t, prev: st || m.made || null, start: st, icon: ICON.star, note: 'Your event' + (st ? ', counted from ' + dayText(m.start) : ''), mine: true });
@@ -338,15 +339,15 @@ document.addEventListener('DOMContentLoaded', function () {
         if (past && !e.mine && left < -2000) { refresh(); return; }       /* sky events roll on to the next one */
         $('cdIcon').innerHTML = e.icon;
         $('cdTitle').textContent = (past && e.mine ? 'Since ' : '') + e.title;
-        var p = P(e.t);
-        $('cdWhen').textContent = S.fDayLong(p) + ', ' + S.fTime(p) + ' ' + S.zoneAbbr(e.t) + (e.note ? '. ' + e.note + '.' : '.');
+        var w = wall(e), p = w.p;
+        $('cdWhen').textContent = S.fDayLong(p) + ', ' + S.fTime(p) + ' ' + w.ab + (e.note ? '. ' + e.note + '.' : '.');
         $('cdD').textContent = nf.format(d);
         if (tick % 10 === 0 || $('facts').getAttribute('data-for') !== e.title + e.t + S.state.h12) {   /* and at once when the clock setting changes */
             var wk = Math.floor(d / 7);
             $('facts').setAttribute('data-for', e.title + e.t + S.state.h12);
             $('facts').innerHTML = [
                 [past ? 'Since' : 'Event', e.title, S.fDayY(p)],
-                ['Time', S.fTime(p), S.zoneAbbr(e.t)],
+                ['Time', S.fTime(p), w.ab],
                 [past ? 'Days since' : 'Days left', nf.format(d), wk ? nf.format(wk) + (wk === 1 ? ' week' : ' weeks') + (d % 7 ? ' and ' + (d % 7) + (d % 7 === 1 ? ' day' : ' days') : '') : 'Under a week'],
                 [past ? 'Hours since' : 'Hours left', nf.format(Math.floor(s / 3600)), nf.format(Math.floor(s / 60)) + ' minutes']
             ].map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '<small>' + esc(x[2]) + '</small></dd></div>'; }).join('');
@@ -364,12 +365,17 @@ document.addEventListener('DOMContentLoaded', function () {
         if (tick % 60 === 0) { $('topClock').textContent = e.title + ' in ' + (d ? nf.format(d) + (d === 1 ? ' day' : ' days') : pad(Math.floor(s / 3600) % 24) + ':' + pad(Math.floor(s / 60) % 60)); }
         document.title = (past ? (d ? d + 'd ' : '') + pad(Math.floor(s / 3600) % 24) + ':' + pad(Math.floor(s / 60) % 60) + ' since – ' : (d ? d + 'd ' : '') + pad(Math.floor(s / 3600) % 24) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60) + ' – ') + e.title + ' | Event Countdown';
     }
+    function wall(e) {                                             /* the clock time of an event. A clock change is given as the time on the clock just before it */
+        if (e.key !== 'clock' || e.from === undefined) { return { p: P(e.t), ab: S.zoneAbbr(e.t) }; }
+        var d = new Date(e.t + e.from * MIN);
+        return { p: { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes(), s: 0, wd: d.getUTCDay() }, ab: S.zoneAbbr(e.t - HOUR) };
+    }
     function renderTable() {
         var now = Date.now(), rows = events.map(function (e) {
-            var p = P(e.t);
+            var w = wall(e), p = w.p;
             var left = e.t < now ? leftText(now - e.t) + ' ago' : 'In ' + leftText(e.t - now);
             return '<tr' + (e.key === pick ? ' class="table-primary"' : '') + '><th scope="row" class="fw-normal"><span class="cd-ticon" aria-hidden="true">' + e.icon + '</span>' + esc(e.title) + (e.note ? '<span class="sm-sub">' + esc(e.note) + '</span>' : '') + '</th>' +
-                '<td>' + S.fDayY(p) + '<span class="sm-sub">' + S.fTime(p) + ' ' + S.zoneAbbr(e.t) + '</span></td><td>' + left + '</td>' +
+                '<td>' + S.fDayY(p) + '<span class="sm-sub">' + S.fTime(p) + ' ' + w.ab + '</span></td><td>' + left + '</td>' +
                 '<td class="text-end"><button type="button" class="btn ' + (e.key === pick ? 'btn-primary' : 'btn-outline-primary') + '" data-pick="' + e.key + '">' + (e.key === pick ? 'Showing' : 'Count down') + '</button></td></tr>';
         });
         $('eventTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Event</th><th scope="col">When</th><th scope="col">Time Left</th><th scope="col"><span class="visually-hidden">Choose</span></th></tr></thead><tbody>' + rows.join('') + '</tbody>';
@@ -490,8 +496,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=d333643019" defer></script>
-<script src="site.js?v=d333643019" defer></script>
+<script src="calculators.js?v=3cb0c4e3aa" defer></script>
+<script src="site.js?v=3cb0c4e3aa" defer></script>
 
 </body>
 </html>

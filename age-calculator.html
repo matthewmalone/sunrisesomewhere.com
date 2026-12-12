@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=d333643019">
-    <link rel="stylesheet" href="sky.css?v=d333643019">
+    <link rel="stylesheet" href="site.css?v=3cb0c4e3aa">
+    <link rel="stylesheet" href="sky.css?v=3cb0c4e3aa">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -83,6 +83,7 @@
         <a href="#milestones">Birthdays and Milestones</a>
         <a href="#calendars">Birthdays in Other Calendars</a>
         <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
         <a href="#share">Share</a>
         <a href="#related">Related</a>
     </div>
@@ -151,6 +152,13 @@
         </ul>
     </section>
 
+    <section id="sources">
+        <h2 class="border-top pt-4 mt-5">Data Sources</h2>
+        <ul class="mb-0">
+            <li>Islamic calendar: Umm al-Qura tables by R.H. van Gent, as packaged by the hijridate project (MIT licence).</li>
+        </ul>
+    </section>
+
     <section id="share" class="d-print-none">
         <h2 class="border-top pt-4 mt-5">Share</h2>
         <div class="d-flex flex-wrap gap-2 my-3">
@@ -198,7 +206,7 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=d333643019" defer></script>
+<script src="sky-core.js?v=3cb0c4e3aa" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Age Calculator. Dates are counted on the Gregorian calendar. Times are clock times, so daylight saving changes play
@@ -286,8 +294,11 @@ document.addEventListener('DOMContentLoaded', function () {
     var ALIAS = { 'Adar': ['Adar II'], 'Adar I': ['Adar'], 'Adar II': ['Adar'] }, cfmt = {};
     function calOk(c) { try { return new Intl.DateTimeFormat('en-u-ca-' + c, { timeZone: 'UTC' }).resolvedOptions().calendar === c; } catch (e) { return false; } }
     function cparts(c, n) {
+        var hj = c === 'islamic-umalqura' ? S.hijri(n) : null;       /* the published Umm al-Qura tables, where they reach */
+        if (hj) { return { day: String(hj.day), month: hj.name, year: String(hj.year), y: hj.year, d: hj.day, name: hj.name, base: hj.name }; }
         var f = cfmt[c] || (cfmt[c] = new Intl.DateTimeFormat('en-u-ca-' + c, { timeZone: 'UTC', year: 'numeric', month: c === 'chinese' ? 'numeric' : 'long', day: 'numeric' })), o = {};
         f.formatToParts(new Date(n * DAYMS)).forEach(function (x) { o[x.type] = x.value; });
+        if (c === 'chinese') { o = S.chineseFix(n, o, f); }           /* month starts and leap months, checked against the new moon */
         o.y = +(o.relatedYear || o.year); o.d = +o.day;
         o.name = c === 'chinese' ? (/bis/.test(o.month) ? 'Leap month ' : 'Month ') + (/\d+/.exec(o.month) || [o.month])[0] : o.month;
         o.base = c === 'chinese' ? o.month.replace(/bis$/, '') : o.month;
@@ -415,8 +426,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=d333643019" defer></script>
-<script src="site.js?v=d333643019" defer></script>
+<script src="calculators.js?v=3cb0c4e3aa" defer></script>
+<script src="site.js?v=3cb0c4e3aa" defer></script>
 
 </body>
 </html>

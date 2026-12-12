@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=d333643019">
-    <link rel="stylesheet" href="sky.css?v=d333643019">
+    <link rel="stylesheet" href="site.css?v=3cb0c4e3aa">
+    <link rel="stylesheet" href="sky.css?v=3cb0c4e3aa">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -243,10 +243,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=d333643019" defer></script>
+<script src="city-top.js?v=3cb0c4e3aa" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=d333643019" defer></script>
+<script src="sky-core.js?v=3cb0c4e3aa" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Sun Analemma: the analemma, with apparent and mean solar time and the equation of time.
@@ -263,13 +263,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     function fH(h) { var m = Math.round(((h % 24) + 24) % 24 * 60) % 1440; return S.fTime({ h: Math.floor(m / 60), mi: m % 60 }); }
     function fEot(m) { var s = Math.round(Math.abs(m) * 60); return Math.floor(s / 60) + ' min ' + pad(s % 60) + ' s ' + (m >= 0 ? 'fast' : 'slow'); }
-    function zoneCorr(t) { return S.offset(S.TZ(), t) - state.loc.lon * 4; }   /* minutes the clock runs ahead of local mean time */
+    function zoneCorr(t) { return S.zoneCorr(t); }                 /* minutes the clock runs ahead of local mean time */
     function year() {
         var y = S.cur().y;
         return S.memo('st' + y, function () {
-            var n = Math.round((Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1)) / DAYMS), out = [], noonUT = 12 - state.loc.lon / 15;
+            var n = Math.round((Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1)) / DAYMS), out = [];
             for (var i = 0; i < n; i++) {
-                var t = Date.UTC(y, 0, 1 + i) + noonUT * HOUR, e = A.Equator('Sun', S.AT(t), S.obs(), true, true);
+                var cd = new Date(Date.UTC(y, 0, 1 + i)), t = S.meanNoon(y, cd.getUTCMonth() + 1, cd.getUTCDate()), e = A.Equator('Sun', S.AT(t), S.obs(), true, true);   /* local mean noon on that calendar date here */
                 out.push({ i: i, t: t, eot: solar(t).eot, dec: e.dec });
             }
             return out;
@@ -395,8 +395,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=d333643019" defer></script>
-<script src="site.js?v=d333643019" defer></script>
+<script src="calculators.js?v=3cb0c4e3aa" defer></script>
+<script src="site.js?v=3cb0c4e3aa" defer></script>
 
 </body>
 </html>
