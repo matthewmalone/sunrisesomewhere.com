@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=4381806212">
-    <link rel="stylesheet" href="sky.css?v=4381806212">
+    <link rel="stylesheet" href="site.css?v=52b4a0e474">
+    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -111,9 +111,10 @@
             <dl class="sm-facts sm-5" id="facts"></dl>
             <div class="ev-fig" id="mdFig" role="img" aria-label="A compass showing true north and magnetic north, and a dip needle"></div>
             <ul class="sm-legend small text-body-secondary mt-2">
-                <li><span class="sm-ln" style="border-top-color: #212529"></span>True north</li>
+                <li><span class="sm-ln" style="border-top-color: #495057; border-top-style: dashed"></span>True north, fixed</li>
                 <li><span class="sm-ln" style="border-top-color: #e03131"></span>Compass needle, north end</li>
                 <li><span class="sm-sw" style="background: rgba(224, 49, 49, 0.18)"></span>Declination</li>
+                <li><span class="sm-ln" style="border-top-color: #1c7ed6; border-top-width: 3px"></span>Magnetic field, and its dip</li>
             </ul>
             <p class="small text-body-secondary mb-0" id="mdNote"></p>
         </div>
@@ -283,13 +284,13 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=4381806212" defer></script>
+<script src="city-top.js?v=52b4a0e474" defer></script>
 <script src="astronomy.min.js" defer></script>
-<script src="planner-data.js?v=4381806212" defer></script>
+<script src="planner-data.js?v=52b4a0e474" defer></script>
 <script src="map.lib.js" defer></script>
-<script src="wmmhr-data.js?v=4381806212" defer></script>
+<script src="wmmhr-data.js?v=52b4a0e474" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=4381806212" defer></script>
+<script src="sky-core.js?v=52b4a0e474" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Magnetic Declination: the World Magnetic Model High Resolution 2025 (WMMHR2025, NOAA NCEI and the British Geological Survey), degree and order 133,
@@ -381,38 +382,45 @@ document.addEventListener('DOMContentLoaded', function () {
     function zone(H) { return H < 2000 ? 'blackout' : H < 6000 ? 'caution' : 'ok'; }
 
     /* ── The compass and the dip needle ── */
-    function figure(f) {
-        var W = Math.round(Math.max(300, Math.min(760, $('mdFig').clientWidth || 640))), side = W >= 520, R = side ? 112 : 104, cy = R + 30, cx = side ? W / 4 + 10 : W / 2;
-        var o = '<svg viewBox="0 0 ' + W + ' ' + (side ? 2 * R + 70 : 4 * R + 150) + '" width="' + W + '" height="' + (side ? 2 * R + 70 : 4 * R + 150) + '" xmlns="http://www.w3.org/2000/svg">';
-        function pt(a, rr, x0, y0) { return [x0 + rr * Math.sin(a * RAD), y0 - rr * Math.cos(a * RAD)]; }
+    function figure(f) {                                           /* two panels: the compass seen from above, and the field seen from the side */
+        var W = Math.round(Math.max(300, Math.min(760, $('mdFig').clientWidth || 640))), side = W >= 520, R = side ? 112 : 104, cy = R + 64, cx = side ? W / 4 + 10 : W / 2;
+        var rr = R - 10, dx = side ? 3 * W / 4 - 10 : W / 2, t2 = side ? 16 : cy + R + 44, dy = side ? cy : t2 + 18 + rr + 10, H = Math.max(cy + R + 20, dy + rr + 44);
+        var o = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg">';
+        function pt(a, rr2, x0, y0) { return [x0 + rr2 * Math.sin(a * RAD), y0 - rr2 * Math.cos(a * RAD)]; }
+        function title(x, y, t) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" class="td-t" font-weight="700">' + esc(t) + '</text>'; }
+        o += title(cx, 16, 'Compass, seen from above');
         o += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.5"/>';
         for (var a = 0; a < 360; a += 10) { var p1 = pt(a, R, cx, cy), p2 = pt(a, R - (a % 90 === 0 ? 12 : a % 30 === 0 ? 8 : 4), cx, cy); o += '<line x1="' + p1[0].toFixed(1) + '" y1="' + p1[1].toFixed(1) + '" x2="' + p2[0].toFixed(1) + '" y2="' + p2[1].toFixed(1) + '" stroke="#868e96"/>'; }
         [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(function (c) { var q = pt(c[1], R - 24, cx, cy); o += '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] + 4).toFixed(1) + '" text-anchor="middle" class="td-t" font-weight="700">' + c[0] + '</text>'; });
         var d = f.D, big = Math.abs(d) < 4 ? 4 * Math.sign(d || 1) : d;   /* a tiny angle is drawn a little wider so it shows */
         var a0 = pt(0, R - 34, cx, cy), a1 = pt(big, R - 34, cx, cy);
         if (Math.abs(d) >= 0.05) { o += '<path d="M' + cx + ' ' + cy + 'L' + a0[0].toFixed(1) + ' ' + a0[1].toFixed(1) + 'A' + (R - 34) + ' ' + (R - 34) + ' 0 ' + (Math.abs(big) > 180 ? 1 : 0) + ' ' + (big > 0 ? 1 : 0) + ' ' + a1[0].toFixed(1) + ' ' + a1[1].toFixed(1) + 'Z" fill="rgba(224, 49, 49, 0.18)"/>'; }
-        var tn = pt(0, R + 6, cx, cy);
-        o += '<line x1="' + cx + '" y1="' + cy + '" x2="' + tn[0] + '" y2="' + tn[1] + '" stroke="#212529" stroke-width="2"/><path d="M' + cx + ' ' + (cy - R - 14) + 'l-6 10h12z" fill="#212529"/>';
-        o += '<text x="' + cx + '" y="' + (cy - R - 18) + '" text-anchor="middle" class="td-t" font-weight="600">True north</text>';
+        /* true north: a faint guide inside the dial that stops short of the N, and an arrow outside the ring. It never moves */
+        o += '<line x1="' + cx + '" y1="' + cy + '" x2="' + cx + '" y2="' + (cy - R + 36) + '" stroke="#495057" stroke-width="1.5" stroke-dasharray="4 3"/>';
+        o += '<line x1="' + cx + '" y1="' + (cy - R - 3) + '" x2="' + cx + '" y2="' + (cy - R - 12) + '" stroke="#212529" stroke-width="2"/><path d="M' + cx + ' ' + (cy - R - 20) + 'l-6 10h12z" fill="#212529"/>';
+        o += '<text x="' + cx + '" y="' + (cy - R - 25) + '" text-anchor="middle" class="td-t" font-weight="600">True north</text>';
         var nN = pt(d, R - 18, cx, cy), nS = pt(d + 180, R - 18, cx, cy), w1 = pt(d + 90, 7, cx, cy), w2 = pt(d - 90, 7, cx, cy);
         o += '<path d="M' + nN[0].toFixed(1) + ' ' + nN[1].toFixed(1) + 'L' + w1[0].toFixed(1) + ' ' + w1[1].toFixed(1) + 'L' + w2[0].toFixed(1) + ' ' + w2[1].toFixed(1) + 'Z" fill="#e03131"/>';
         o += '<path d="M' + nS[0].toFixed(1) + ' ' + nS[1].toFixed(1) + 'L' + w1[0].toFixed(1) + ' ' + w1[1].toFixed(1) + 'L' + w2[0].toFixed(1) + ' ' + w2[1].toFixed(1) + 'Z" fill="#adb5bd"/>';
         o += '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="#495057"/>';
         o += '<text x="' + cx + '" y="' + (cy + 44) + '" text-anchor="middle" class="td-t" font-weight="600" fill="#c92a2a" stroke="#f8f9fa" stroke-width="5" stroke-linejoin="round" paint-order="stroke">' + esc(Math.abs(d) < 0.05 ? 'No declination' : 'Declination ' + fD(d)) + '</text>';
-        o += '<text x="' + cx + '" y="' + (cy + R + 24) + '" text-anchor="middle" class="td-t">Seen from above, north at the top</text>';
-        /* the dip needle: a side view facing magnetic north */
-        var dx = side ? 3 * W / 4 - 10 : W / 2, dy = side ? cy : cy + 2 * R + 80, rr = R - 10, inc = f.I;
-        o += '<line x1="' + (dx - rr - 10) + '" y1="' + dy + '" x2="' + (dx + rr + 10) + '" y2="' + dy + '" stroke="#868e96" stroke-dasharray="5 4"/>';
-        o += '<rect x="' + (dx - rr - 10) + '" y="' + (dy + 1) + '" width="' + (2 * rr + 20) + '" height="10" fill="#e9ecef"/>';
-        var e1 = [dx + rr * Math.cos(inc * RAD), dy + rr * Math.sin(inc * RAD)], e2 = [dx - rr * Math.cos(inc * RAD), dy - rr * Math.sin(inc * RAD)];
-        var an = Math.min(Math.abs(inc), 89.5), ar = 46, q1 = [dx + ar, dy], q2 = [dx + ar * Math.cos(inc * RAD), dy + ar * Math.sin(inc * RAD)];
-        if (an >= 0.5) { o += '<path d="M' + dx + ' ' + dy + 'L' + q1[0] + ' ' + q1[1] + 'A' + ar + ' ' + ar + ' 0 0 ' + (inc > 0 ? 1 : 0) + ' ' + q2[0].toFixed(1) + ' ' + q2[1].toFixed(1) + 'Z" fill="rgba(224, 49, 49, 0.18)"/>'; }
-        o += '<line x1="' + e2[0].toFixed(1) + '" y1="' + e2[1].toFixed(1) + '" x2="' + dx + '" y2="' + dy + '" stroke="#adb5bd" stroke-width="5" stroke-linecap="round"/>';
-        o += '<line x1="' + dx + '" y1="' + dy + '" x2="' + e1[0].toFixed(1) + '" y2="' + e1[1].toFixed(1) + '" stroke="#e03131" stroke-width="5" stroke-linecap="round"/><circle cx="' + dx + '" cy="' + dy + '" r="4" fill="#495057"/>';
-        var dl = [dx + (ar + 16) * Math.cos(inc / 2 * RAD), dy + (ar + 16) * Math.sin(inc / 2 * RAD)];
-        o += '<text x="' + (dl[0] + 4).toFixed(1) + '" y="' + (dl[1] + 4).toFixed(1) + '" class="td-t" font-weight="600" fill="#c92a2a" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Dip ' + esc(fI(inc)) + '</text>';
-        o += '<text x="' + (dx + rr + 10) + '" y="' + (dy + (inc > 0 ? -12 : 28)) + '" text-anchor="end" class="td-t" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Facing magnetic north \u2192</text>';
-        o += '<text x="' + dx + '" y="' + (dy + rr + 24) + '" text-anchor="middle" class="td-t">Side view: ' + (inc > 0 ? 'the north end dips down' : inc < 0 ? 'the north end tips up' : 'level') + '</text>';
+        /* the field seen from the side, facing north: sky above, ground below, and one arrow along the field */
+        var inc = f.I, x0 = dx - rr - 10, x1 = dx + rr + 10, top = dy - rr - 10, ci = Math.cos(inc * RAD), si = Math.sin(inc * RAD), L = rr - 6, BL = '#1c7ed6';
+        o += title(dx, t2, 'Magnetic field, seen from the side');
+        o += '<rect x="' + x0 + '" y="' + top + '" width="' + (x1 - x0) + '" height="' + (dy - top) + '" fill="#e7f1fb"/>';
+        o += '<rect x="' + x0 + '" y="' + dy + '" width="' + (x1 - x0) + '" height="' + (rr + 10) + '" fill="#efe4d3"/>';
+        o += '<line x1="' + x0 + '" y1="' + dy + '" x2="' + x1 + '" y2="' + dy + '" stroke="#8c6d46" stroke-width="2"/>';
+        o += '<text x="' + (x0 + 8) + '" y="' + (top + 16) + '" class="td-t" fill="#495057">Sky</text><text x="' + (x0 + 8) + '" y="' + (dy + rr) + '" class="td-t" fill="#495057">Ground</text>';
+        o += '<text x="' + (x1 - 8) + '" y="' + (inc < 0 ? dy + 18 : dy - 8) + '" text-anchor="end" class="td-t" font-weight="600">North \u2192</text>';
+        var ar = 46, q2 = [dx + ar * ci, dy + ar * si];
+        if (Math.abs(inc) >= 0.5) { o += '<path d="M' + dx + ' ' + dy + 'L' + (dx + ar) + ' ' + dy + 'A' + ar + ' ' + ar + ' 0 0 ' + (inc > 0 ? 1 : 0) + ' ' + q2[0].toFixed(1) + ' ' + q2[1].toFixed(1) + 'Z" fill="rgba(28, 126, 214, 0.2)"/>'; }
+        var fa = [dx - L * ci, dy - L * si], fb = [dx + L * ci, dy + L * si], h1 = [fb[0] - 14 * ci + 6 * si, fb[1] - 14 * si - 6 * ci], h2 = [fb[0] - 14 * ci - 6 * si, fb[1] - 14 * si + 6 * ci];
+        o += '<line x1="' + fa[0].toFixed(1) + '" y1="' + fa[1].toFixed(1) + '" x2="' + (fb[0] - 10 * ci).toFixed(1) + '" y2="' + (fb[1] - 10 * si).toFixed(1) + '" stroke="' + BL + '" stroke-width="4" stroke-linecap="round"/>';
+        o += '<path d="M' + fb[0].toFixed(1) + ' ' + fb[1].toFixed(1) + 'L' + h1[0].toFixed(1) + ' ' + h1[1].toFixed(1) + 'L' + h2[0].toFixed(1) + ' ' + h2[1].toFixed(1) + 'Z" fill="' + BL + '"/>';
+        o += '<circle cx="' + dx + '" cy="' + dy + '" r="4" fill="#495057"/>';
+        /* the dip label goes in the empty quarter on the left: below the ground when the arrow points down, above it when the arrow points up */
+        o += '<text x="' + (x0 + 10) + '" y="' + (inc > 0 ? dy + 24 : dy - 14) + '" class="td-t" font-weight="600" fill="#1864ab" stroke="' + (inc > 0 ? '#efe4d3' : '#e7f1fb') + '" stroke-width="5" stroke-linejoin="round" paint-order="stroke">' + esc('Dip ' + Math.abs(inc).toFixed(1) + '° ' + (inc > 0 ? 'down' : inc < 0 ? 'up' : '')) + '</text>';
+        o += '<text x="' + dx + '" y="' + (dy + rr + 32) + '" text-anchor="middle" class="td-t">' + esc(inc > 0.5 ? 'The field dips into the ground' : inc < -0.5 ? 'The field rises out of the ground' : 'The field runs level with the ground') + '</text>';
         return o + '</svg>';
     }
 
@@ -568,8 +576,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=4381806212" defer></script>
-<script src="site.js?v=4381806212" defer></script>
+<script src="calculators.js?v=52b4a0e474" defer></script>
+<script src="site.js?v=52b4a0e474" defer></script>
 
 </body>
 </html>
