@@ -68,6 +68,24 @@
         });
     });
 
+    /* ── The / key goes to the calculator search box, as on many sites. Not while typing in a box or in full screen ── */
+    document.addEventListener('keydown', function (e) {
+        if (e.key !== '/' || e.defaultPrevented) { return; }
+        var altGr = e.getModifierState && e.getModifierState('AltGraph');
+        if (!altGr && (e.ctrlKey || e.metaKey || e.altKey)) { return; }
+        var el = e.target, tag = el && el.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (el && el.isContentEditable)) { return; }
+        if (document.fullscreenElement || document.webkitFullscreenElement || document.querySelector('.sm-full')) { return; }
+        var box = document.getElementById('menuSearch');
+        if (!box) { return; }
+        e.preventDefault();
+        if (mobileQuery.matches && sidebar && !sidebar.classList.contains('open')) { setSidebar(true); }
+        var btn = document.getElementById('calcMenuBtn');
+        if (btn && btn.getAttribute('aria-expanded') !== 'true') { btn.click(); }
+        box.focus();
+        box.select();
+    });
+
     /* ── Scrollspy ── */
     var sections = document.querySelectorAll('main section[id]');
     var tocLinks = document.querySelectorAll('.sidebar .toc a');

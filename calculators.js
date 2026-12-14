@@ -76,7 +76,7 @@
     function searchBox(id, label) {
         var box = document.createElement('div'), input = document.createElement('input'), none = document.createElement('p');
         box.className = 'calc-search';
-        input.type = 'search'; input.id = id; input.className = 'form-control'; input.placeholder = 'Search'; input.setAttribute('aria-label', label); input.autocomplete = 'off';
+        input.type = 'search'; input.id = id; input.className = 'form-control'; input.placeholder = 'Search'; input.setAttribute('aria-label', label); input.setAttribute('aria-keyshortcuts', '/'); input.autocomplete = 'off';
         none.className = 'small text-body-secondary calc-search-none mb-0 mt-2'; none.textContent = 'Nothing found. Try another word.'; none.hidden = true; none.setAttribute('aria-live', 'polite');
         box.appendChild(input); box.appendChild(none);
         return { box: box, input: input, none: none };
