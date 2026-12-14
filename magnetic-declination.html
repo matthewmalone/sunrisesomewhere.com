@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9WG7BFZ"></script>
+<script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magnetic Declination Calculator: True North vs Compass North</title>
+    <meta name="description" content="Magnetic declination at any place and date from the high-resolution World Magnetic Model 2025, with dip, field strength, grid north and a bearing converter.">
+    <meta name="author" content="Matthew Malone">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.sunrisesomewhere.com/magnetic-declination.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sunrise Somewhere">
+    <meta property="og:title" content="Magnetic Declination Calculator: True North vs Compass North">
+    <meta property="og:description" content="Magnetic declination at any place and date from the high-resolution World Magnetic Model 2025, with dip, field strength, grid north and a bearing converter.">
+    <meta property="og:url" content="https://www.sunrisesomewhere.com/magnetic-declination.html">
+    <meta property="og:image" content="https://www.sunrisesomewhere.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sunrise Somewhere: World time, sun and sky calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Magnetic Declination Calculator: True North vs Compass North">
+    <meta name="twitter:description" content="Magnetic declination at any place and date from the high-resolution World Magnetic Model 2025, with dip, field strength, grid north and a bearing converter.">
+    <meta name="twitter:image" content="https://www.sunrisesomewhere.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/magnetic-declination.html#app", "name": "Magnetic Declination", "url": "https://www.sunrisesomewhere.com/magnetic-declination.html", "description": "Magnetic declination at any place and date from the high-resolution World Magnetic Model 2025, with dip, field strength, grid north and a bearing converter.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-14", "dateModified": "2026-12-14", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Magnetic Declination", "item": "https://www.sunrisesomewhere.com/magnetic-declination.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free calculators for time zones, dates, the sun and the night sky. Plan meetings, count days, find sunrise and moon phases, and print a star chart.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="site.css?v=4381806212">
+    <link rel="stylesheet" href="sky.css?v=4381806212">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+    <span class="ms-auto small fw-semibold text-truncate calc-num" id="topClock"></span>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.5 20a6.5 6.5 0 0 1 13 0z" fill="#ff8a1f"/><path d="M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51" stroke="#ff8a1f" stroke-width="1.9" stroke-linecap="round"/><path d="M4.5 22.6h23" stroke="#1c2f55" stroke-width="1.9" stroke-linecap="round"/></svg>Sunrise Somewhere</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#magnetic-declination">Magnetic Declination</a>
+        <a href="#world">Declination Around the World</a>
+        <a href="#place">Settings</a>
+        <a href="#bearings">Converting Bearings</a>
+        <a href="#years">Change Over the Years</a>
+        <a href="#field">Your Magnetic Field</a>
+        <a href="#how">How It Works</a>
+        <a href="#assumptions">Assumptions</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="magnetic-declination">
+        <h1 class="mb-3">Magnetic Declination</h1>
+        <p>The angle between true north and the way a compass needle points, at any place and date, from the high-resolution World Magnetic Model 2025. Includes the dip of the field, its strength, a bearing converter and a world map.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The astronomy library did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate sm-stage" id="skyStage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#place" class="small d-print-none" id="changePlace">Change</a>
+            </div>
+            <p class="fs-5 fw-semibold mb-2" id="mdTitle" aria-live="polite"></p>
+            <dl class="sm-facts sm-5" id="facts"></dl>
+            <div class="ev-fig" id="mdFig" role="img" aria-label="A compass showing true north and magnetic north, and a dip needle"></div>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-ln" style="border-top-color: #212529"></span>True north</li>
+                <li><span class="sm-ln" style="border-top-color: #e03131"></span>Compass needle, north end</li>
+                <li><span class="sm-sw" style="background: rgba(224, 49, 49, 0.18)"></span>Declination</li>
+            </ul>
+            <p class="small text-body-secondary mb-0" id="mdNote"></p>
+        </div>
+    </section>
+    <section id="world">
+        <h2 class="border-top pt-4 mt-5">Declination Around the World</h2>
+        <p id="mdMapNote"></p>
+        <figure class="sm-map" id="mdMapBox"><canvas id="mdMap" class="md-pick" role="img" aria-label="World map of magnetic declination"></canvas></figure>
+        <p class="small text-body-secondary mt-1 mb-0 d-print-none" id="mdMapRead" aria-live="off"></p>
+        <ul class="sm-legend small text-body-secondary mt-2">
+            <li><span class="sm-ln" style="border-top-color: #c92a2a"></span>East of true north</li>
+            <li><span class="sm-ln" style="border-top-color: #1971c2"></span>West of true north</li>
+            <li><span class="sm-ln" style="border-top-color: #2b8a3e; border-top-width: 3px"></span>No declination: compass points true north</li>
+            <li><span class="sm-dot" style="background: #f76707"></span>Your place</li>
+        </ul>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate>
+    <section id="place" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Settings</h2>
+
+        <div class="calc-row">
+            <label for="mdHeight">Height above sea level<span class="calc-hint">The field weakens a little with height</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="mdHeight" min="-500" max="100000" step="1" inputmode="numeric"><span class="input-group-text">m</span></div>
+        </div>
+
+        <div class="calc-row">
+            <label for="placeInput">Location<span class="calc-hint" id="placeHint">City or town</span></label>
+            <div class="d-flex flex-wrap gap-2 sm-place-row">
+                <div class="position-relative sm-place-box">
+                    <input type="search" class="form-control" id="placeInput" placeholder="Sydney or Tokyo" autocomplete="off" spellcheck="false"
+                        role="combobox" aria-expanded="false" aria-controls="placeList" aria-autocomplete="list">
+                    <div class="list-group position-absolute w-100 shadow sm-results" id="placeList" role="listbox" aria-label="Matching places" hidden></div>
+                </div>
+                <button type="button" class="btn btn-outline-primary text-nowrap" id="geoBtn" data-host-only>Use my location</button>
+            </div>
+        </div>
+
+        <div class="calc-row">
+            <label for="date">Date<span class="calc-hint" id="dateHint"></span></label>
+            <div class="input-group">
+                <button type="button" class="btn btn-outline-secondary" id="prevDay" aria-label="Previous day">&lsaquo;</button>
+                <input type="date" class="form-control" id="date" data-unit="day">
+                <button type="button" class="btn btn-outline-secondary" id="nextDay" aria-label="Next day">&rsaquo;</button>
+                <button type="button" class="btn btn-outline-secondary" id="todayBtn">Today</button>
+            </div>
+        </div>
+    </section>
+    </form>
+
+    <form id="mdBearForm" autocomplete="off" novalidate>
+    <section id="bearings">
+        <h2 class="border-top pt-4 mt-5">Converting Bearings</h2>
+        <p id="mdRule"></p>
+        <div class="calc-row">
+            <label for="mdBear">Bearing<span class="calc-hint">0° to 360°, clockwise from north</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="mdBear" min="0" max="360" step="0.5" inputmode="decimal"><span class="input-group-text">&deg;</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="mdFromLabel">This bearing is from</span>
+            <div class="btn-group sm-stack" role="group" aria-labelledby="mdFromLabel">
+                <input type="radio" class="btn-check" name="mdFrom" id="mdFromMap" value="map" autocomplete="off"><label class="btn btn-outline-secondary" for="mdFromMap">A map, from true north</label>
+                <input type="radio" class="btn-check" name="mdFrom" id="mdFromGrid" value="grid" autocomplete="off"><label class="btn btn-outline-secondary" for="mdFromGrid" id="mdFromGridLabel">A map, from UTM grid north</label>
+                <input type="radio" class="btn-check" name="mdFrom" id="mdFromCompass" value="compass" autocomplete="off"><label class="btn btn-outline-secondary" for="mdFromCompass">A compass</label>
+            </div>
+        </div>
+        <div class="dc-answer mt-3" id="mdBearOut" aria-live="polite"></div>
+        <div class="table-responsive mt-3">
+            <table class="table table-sm align-middle mb-0 sm-table" id="mdBearTable"></table>
+        </div>
+    </section>
+    </form>
+
+    <section id="years">
+        <h2 class="border-top pt-4 mt-5">Change Over the Years</h2>
+        <p id="mdYearNote"></p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="mdYearTable"></table>
+        </div>
+    </section>
+
+    <section id="field">
+        <h2 class="border-top pt-4 mt-5">Your Magnetic Field</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="mdFieldTable" aria-label="The magnetic field here and how fast it changes"></table>
+        </div>
+    </section>
+
+    <section id="how">
+        <h2 class="border-top pt-4 mt-5">How It Works</h2>
+        <ul class="mb-0">
+            <li>The high-resolution World Magnetic Model (WMMHR2025) describes Earth's magnetic field as 9,044 pairs of numbers for a series of spherical harmonics up to degree and order 133. Degrees 1 to 15 are the field from Earth's core, and each has a yearly rate of change. Degrees 16 to 133 add the fixed field of magnetised rocks in the crust, with features down to about 300 km across.</li>
+            <li>For your place and date, the page finds your distance from Earth's centre on the WGS 84 ellipsoid, adds up the series and turns the result into the field's north, east and down parts.</li>
+            <li>Declination = the angle of the horizontal field from true north, east positive. Inclination, or dip = the angle of the field below the horizontal. A compass needle lines up with the horizontal part.</li>
+            <li>A map bearing from true north = the compass bearing + the declination, with east declination counted positive and west negative.</li>
+            <li>UTM grid convergence, how far grid north lies from true north, comes from the standard transverse Mercator series on the WGS 84 ellipsoid, using the distance in longitude from the zone's centre line. The grid magnetic angle = the declination − the grid convergence.</li>
+            <li>The typical error of the declination comes from the model's error model: √(0.25² + (5205 ÷ H)²) degrees, where H is the horizontal strength in nT. It grows near the magnetic poles, where H is small.</li>
+            <li>The page's own sums match NOAA's published test values for the model, and its grid convergence matches the PROJ map projection library to 0.000001°.</li>
+            <li>The world map draws the field from the core, degrees 1 to 15, so its lines stay smooth. Your place, the tables and the bearings use all 133 degrees.</li>
+        </ul>
+    </section>
+
+    <section id="assumptions">
+        <h2 class="border-top pt-4 mt-5">Assumptions</h2>
+        <ul class="mb-0">
+            <li>The model includes large bodies of magnetised rock, but not features smaller than about 300 km, nor buildings, cars, power lines or metal you carry. Any of these can turn a compass needle by several degrees.</li>
+            <li>The field also shifts from hour to hour with solar activity, by more near the poles and during magnetic storms. The model is a long-term average.</li>
+            <li>The model is made for 1 January 2025 to 31 December 2029. Dates outside that range use the same yearly rates, and grow less accurate the further they are.</li>
+            <li>Where the horizontal pull is under 6,000 nT, compasses grow sluggish and the model less reliable. Under 2,000 nT, the model's makers advise against relying on a compass at all.</li>
+            <li>Grid north is for the UTM grid, with its wider zones in Norway and Svalbard. UTM stops at 84° N and 80° S. Some national grids, such as the British National Grid on Ordnance Survey maps, have their own grid north, so check the map's margin for its grid magnetic angle.</li>
+            <li>Typical errors are root mean square figures from the model's makers: about 0.19° for inclination, 134 nT for total strength and 130 nT for horizontal strength, with the declination error growing near the magnetic poles. Local rocks can add more.</li>
+        </ul>
+    </section>
+
+    <section id="sources">
+        <h2 class="border-top pt-4 mt-5">Data Sources</h2>
+        <ul class="mb-0">
+            <li>Magnetic field: World Magnetic Model High Resolution 2025 (WMMHR2025), by NOAA National Centers for Environmental Information and the British Geological Survey.</li>
+            <li>Error model: The US/UK World Magnetic Model for 2025-2030, technical report by NOAA and the British Geological Survey.</li>
+            <li>City data and map: Natural Earth (public domain).</li>
+        </ul>
+    </section>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink" data-host-only>Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn" data-host-only>Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same place, date and height.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="sun-path.html">Sun Path</a><span class="text-body-secondary">The sun's angle and direction at any time, with a sun path diagram for every month.</span></li>
+            <li><a href="sun-glare-on-the-road.html">Sun Glare on the Road</a><span class="text-body-secondary">When the low sun lines up with a road you drive, through the year.</span></li>
+            <li><a href="solar-panel-best-tilt.html">Solar Panel Best Tilt</a><span class="text-body-secondary">The best solar panel tilt for the year, each season or each month.</span></li>
+            <li><a href="sun-and-moon-alignment.html">Sun and Moon Alignment</a><span class="text-body-secondary">When the sun or moon rises or sets behind a landmark, for photographers.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#magnetic-declination" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-14">14 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Sunrise Somewhere. All rights reserved.</p>
+    </footer>
+
+</main>
+
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script src="city-top.js?v=4381806212" defer></script>
+<script src="astronomy.min.js" defer></script>
+<script src="planner-data.js?v=4381806212" defer></script>
+<script src="map.lib.js" defer></script>
+<script src="wmmhr-data.js?v=4381806212" defer></script>
+<script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
+<script src="sky-core.js?v=4381806212" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Magnetic Declination: the World Magnetic Model High Resolution 2025 (WMMHR2025, NOAA NCEI and the British Geological Survey), degree and order 133,
+   with yearly change to degree 15. Coefficients in wmmhr-data.js. Geodetic place to geocentric on WGS 84, Schmidt semi-normalised Legendre functions
+   by recursion, field summed in geocentric axes and turned back to geodetic north, east and down. Checked against NOAA's published WMMHR2025 test values.
+   The world map uses degrees 1 to 15, the field from the core. Shared code: sky-core.js. */
+(function () {
+    'use strict';
+    var S = window.SKY, $ = S.$;
+    if (!S.ok) { $('libAlert').hidden = false; return; }
+    var state = S.state, RAD = S.RAD, esc = S.esc, M = window.WMAP;
+    var HR = window.MD_HR;
+    if (!HR) { $('libAlert').textContent = 'The magnetic model did not load. Reload the page to try again.'; $('libAlert').hidden = false; return; }
+    var EPOCH = HR.epoch, NMAX = HR.nmax, NSV = HR.nsv, GH = HR.gh, SV = HR.sv, MAPN = 15, A_REF = 6371.2, WA = 6378.137, WF = 1 / 298.257223563, E2 = WF * (2 - WF);
+    var NT = (NMAX + 1) * (NMAX + 2) / 2, RA = new Float64Array(NT), RB = new Float64Array(NT), RD = new Float64Array(NMAX + 1), P = new Float64Array(NT), DP = new Float64Array(NT), CM = new Float64Array(NMAX + 1), SM = new Float64Array(NMAX + 1);
+    (function () {                                                 /* the recursion's constants, once */
+        for (var n = 1; n <= NMAX; n++) {
+            RD[n] = Math.sqrt((2 * n - 1) / (2 * n));
+            for (var m = 0; m < n; m++) { var c = Math.sqrt(n * n - m * m), k = n * (n + 1) / 2 + m; RA[k] = (2 * n - 1) / c; RB[k] = n - 2 >= m ? Math.sqrt((n - 1) * (n - 1) - m * m) / c : 0; }
+        }
+    })();
+    var nf = new Intl.NumberFormat('en-US');
+
+    /* ── The model ── */
+    function legendre(x, y, nmax) {                                /* Schmidt semi-normalised P(n, m) of sin(latitude), and their slope with colatitude, into P and DP */
+        P[0] = 1; DP[0] = 0;
+        for (var n = 1; n <= nmax; n++) {
+            var b = n * (n + 1) / 2, a = (n - 1) * n / 2, a2 = (n - 2) * (n - 1) / 2;
+            for (var m = 0; m < n; m++) {
+                var p2 = n - 2 >= m ? P[a2 + m] : 0, d2 = n - 2 >= m ? DP[a2 + m] : 0;
+                P[b + m] = RA[b + m] * x * P[a + m] - RB[b + m] * p2;
+                DP[b + m] = RA[b + m] * (x * DP[a + m] - y * P[a + m]) - RB[b + m] * d2;
+            }
+            if (n === 1) { P[b + 1] = y; DP[b + 1] = x; }
+            else { P[b + n] = RD[n] * y * P[a + n - 1]; DP[b + n] = RD[n] * (y * DP[a + n - 1] + x * P[a + n - 1]); }
+        }
+    }
+    function field(lat, lon, hkm, year, nmax) {                    /* nT and degrees, with yearly rates. nmax: the highest degree used, all 133 unless given */
+        nmax = nmax || NMAX;
+        var phi = Math.max(-89.9999, Math.min(89.9999, lat)) * RAD, lam = lon * RAD, sp = Math.sin(phi), cp = Math.cos(phi);
+        var rc = WA / Math.sqrt(1 - E2 * sp * sp), p = (rc + hkm) * cp, z = (rc * (1 - E2) + hkm) * sp, r = Math.sqrt(p * p + z * z), phic = Math.asin(z / r);
+        var x = Math.sin(phic), y = Math.cos(phic), dt = year - EPOCH, ar = A_REF / r, k = ar * ar, c1 = Math.cos(lam), s1 = Math.sin(lam);
+        legendre(x, y, nmax);
+        CM[0] = 1; SM[0] = 0;
+        for (var mm = 1; mm <= nmax; mm++) { CM[mm] = CM[mm - 1] * c1 - SM[mm - 1] * s1; SM[mm] = SM[mm - 1] * c1 + CM[mm - 1] * s1; }
+        var X = 0, Y = 0, Z = 0, Xd = 0, Yd = 0, Zd = 0, j = 0;
+        for (var n = 1; n <= nmax; n++) {
+            k *= ar;                                               /* (a / r) to the power n + 2 */
+            var b = n * (n + 1) / 2, sx = 0, sy = 0, sz = 0, tx = 0, ty = 0, tz = 0;
+            for (var m = 0; m <= n; m++, j++) {
+                var g = GH[2 * j], h = GH[2 * j + 1], gd = 0, hd = 0, Pm = P[b + m], dPm = DP[b + m], cm = CM[m], sm = SM[m];
+                if (n <= NSV) { gd = SV[2 * j]; hd = SV[2 * j + 1]; g += dt * gd; h += dt * hd; }
+                var gc = g * cm + h * sm;
+                sx += gc * dPm; sy += m * (g * sm - h * cm) * Pm; sz += gc * Pm;
+                if (n <= NSV) { var gdc = gd * cm + hd * sm; tx += gdc * dPm; ty += m * (gd * sm - hd * cm) * Pm; tz += gdc * Pm; }
+            }
+            X += k * sx; Y += k * sy / y; Z -= (n + 1) * k * sz; Xd += k * tx; Yd += k * ty / y; Zd -= (n + 1) * k * tz;
+        }
+        var ps = phic - phi, cs = Math.cos(ps), ss = Math.sin(ps);
+        var Xg = X * cs - Z * ss, Zg = X * ss + Z * cs, Xgd = Xd * cs - Zd * ss, Zgd = Xd * ss + Zd * cs;
+        var H = Math.sqrt(Xg * Xg + Y * Y), F = Math.sqrt(H * H + Zg * Zg), Hd = (Xg * Xgd + Y * Yd) / H, Fd = (Xg * Xgd + Y * Yd + Zg * Zgd) / F;
+        return { X: Xg, Y: Y, Z: Zg, H: H, F: F, I: Math.atan2(Zg, H) / RAD, D: Math.atan2(Y, Xg) / RAD,
+            Xd: Xgd, Yd: Yd, Zd: Zgd, Hd: Hd, Fd: Fd, Dd: (Xg * Yd - Y * Xgd) / (H * H) / RAD, Id: (H * Zgd - Zg * Hd) / (F * F) / RAD };
+    }
+    S.wmm = field;                                                  /* for checking */
+    function utmZone(lat, lon) {                                   /* the UTM zone, with the wider zones in Norway and Svalbard. None beyond 84° N and 80° S */
+        if (lat < -80 || lat >= 84) { return 0; }
+        var z = Math.floor((lon + 180) / 6) % 60 + 1;
+        if (lat >= 56 && lat < 64 && lon >= 3 && lon < 12) { z = 32; }
+        if (lat >= 72 && lat < 84) { z = lon >= 0 && lon < 9 ? 31 : lon >= 9 && lon < 21 ? 33 : lon >= 21 && lon < 33 ? 35 : lon >= 33 && lon < 42 ? 37 : z; }
+        return z;
+    }
+    function gridConv(lat, lon, z) {                               /* degrees that UTM grid north lies east of true north: the transverse Mercator series on WGS 84 */
+        var L = (((lon - ((z - 1) * 6 - 177)) + 540) % 360 - 180) * RAD, p = lat * RAD, c = Math.cos(p), t = Math.tan(p), n2 = E2 / (1 - E2) * c * c;
+        return L * Math.sin(p) * (1 + L * L * c * c / 3 * (1 + 3 * n2 + 2 * n2 * n2) + Math.pow(L, 4) * Math.pow(c, 4) / 15 * (2 - t * t)) / RAD;
+    }
+    function grid(l, D) { var z = utmZone(l.lat, l.lon); if (!z) { return null; } var g = gridConv(l.lat, l.lon, z); return { z: z, g: g, gma: D - g }; }
+    function errD(H) { return Math.sqrt(0.25 * 0.25 + Math.pow(5205 / H, 2)); }   /* the WMMHR2025 error model for declination, degrees */
+    S.utmGrid = function (lat, lon) { var z = utmZone(lat, lon); return z ? { z: z, g: gridConv(lat, lon, z) } : null; };   /* for checking */
+    function yearOf(t) { var d = new Date(t), y = d.getUTCFullYear(), a = Date.UTC(y, 0, 1), b = Date.UTC(y + 1, 0, 1); return y + (t - a) / (b - a); }
+
+    /* ── Words ── */
+    function fD(d, n) { var v = Math.abs(d).toFixed(n === undefined ? 1 : n); return +v === 0 ? '0°' : v + '° ' + (d > 0 ? 'E' : 'W'); }
+    function fDlong(d) { var v = Math.abs(d).toFixed(1); return +v === 0 ? 'true north' : v + '° ' + (d > 0 ? 'east' : 'west') + ' of true north'; }
+    function fI(i) { return (i < 0 ? '−' : '') + Math.abs(i).toFixed(1) + '°'; }
+    function fnT(v) { return nf.format(Math.round(v)).replace('-', '\u2212') + ' nT'; }
+    function fRate(v, unit, n) { var a = Math.abs(v); return (v < 0 ? '−' : '+') + (unit === '°' ? (a * 60 < 10 ? (a * 60).toFixed(1) : Math.round(a * 60)) + '′' : nf.format(Math.round(a)) + ' nT') + ' a year'; }
+    function bear(b) { b = ((b % 360) + 360) % 360; return (Math.round(b * 10) / 10 === 360 ? 0 : Math.round(b * 10) / 10).toFixed(1).replace(/\.0$/, '') + '°'; }
+    function zone(H) { return H < 2000 ? 'blackout' : H < 6000 ? 'caution' : 'ok'; }
+
+    /* ── The compass and the dip needle ── */
+    function figure(f) {
+        var W = Math.round(Math.max(300, Math.min(760, $('mdFig').clientWidth || 640))), side = W >= 520, R = side ? 112 : 104, cy = R + 30, cx = side ? W / 4 + 10 : W / 2;
+        var o = '<svg viewBox="0 0 ' + W + ' ' + (side ? 2 * R + 70 : 4 * R + 150) + '" width="' + W + '" height="' + (side ? 2 * R + 70 : 4 * R + 150) + '" xmlns="http://www.w3.org/2000/svg">';
+        function pt(a, rr, x0, y0) { return [x0 + rr * Math.sin(a * RAD), y0 - rr * Math.cos(a * RAD)]; }
+        o += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1.5"/>';
+        for (var a = 0; a < 360; a += 10) { var p1 = pt(a, R, cx, cy), p2 = pt(a, R - (a % 90 === 0 ? 12 : a % 30 === 0 ? 8 : 4), cx, cy); o += '<line x1="' + p1[0].toFixed(1) + '" y1="' + p1[1].toFixed(1) + '" x2="' + p2[0].toFixed(1) + '" y2="' + p2[1].toFixed(1) + '" stroke="#868e96"/>'; }
+        [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(function (c) { var q = pt(c[1], R - 24, cx, cy); o += '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] + 4).toFixed(1) + '" text-anchor="middle" class="td-t" font-weight="700">' + c[0] + '</text>'; });
+        var d = f.D, big = Math.abs(d) < 4 ? 4 * Math.sign(d || 1) : d;   /* a tiny angle is drawn a little wider so it shows */
+        var a0 = pt(0, R - 34, cx, cy), a1 = pt(big, R - 34, cx, cy);
+        if (Math.abs(d) >= 0.05) { o += '<path d="M' + cx + ' ' + cy + 'L' + a0[0].toFixed(1) + ' ' + a0[1].toFixed(1) + 'A' + (R - 34) + ' ' + (R - 34) + ' 0 ' + (Math.abs(big) > 180 ? 1 : 0) + ' ' + (big > 0 ? 1 : 0) + ' ' + a1[0].toFixed(1) + ' ' + a1[1].toFixed(1) + 'Z" fill="rgba(224, 49, 49, 0.18)"/>'; }
+        var tn = pt(0, R + 6, cx, cy);
+        o += '<line x1="' + cx + '" y1="' + cy + '" x2="' + tn[0] + '" y2="' + tn[1] + '" stroke="#212529" stroke-width="2"/><path d="M' + cx + ' ' + (cy - R - 14) + 'l-6 10h12z" fill="#212529"/>';
+        o += '<text x="' + cx + '" y="' + (cy - R - 18) + '" text-anchor="middle" class="td-t" font-weight="600">True north</text>';
+        var nN = pt(d, R - 18, cx, cy), nS = pt(d + 180, R - 18, cx, cy), w1 = pt(d + 90, 7, cx, cy), w2 = pt(d - 90, 7, cx, cy);
+        o += '<path d="M' + nN[0].toFixed(1) + ' ' + nN[1].toFixed(1) + 'L' + w1[0].toFixed(1) + ' ' + w1[1].toFixed(1) + 'L' + w2[0].toFixed(1) + ' ' + w2[1].toFixed(1) + 'Z" fill="#e03131"/>';
+        o += '<path d="M' + nS[0].toFixed(1) + ' ' + nS[1].toFixed(1) + 'L' + w1[0].toFixed(1) + ' ' + w1[1].toFixed(1) + 'L' + w2[0].toFixed(1) + ' ' + w2[1].toFixed(1) + 'Z" fill="#adb5bd"/>';
+        o += '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="#495057"/>';
+        o += '<text x="' + cx + '" y="' + (cy + 44) + '" text-anchor="middle" class="td-t" font-weight="600" fill="#c92a2a" stroke="#f8f9fa" stroke-width="5" stroke-linejoin="round" paint-order="stroke">' + esc(Math.abs(d) < 0.05 ? 'No declination' : 'Declination ' + fD(d)) + '</text>';
+        o += '<text x="' + cx + '" y="' + (cy + R + 24) + '" text-anchor="middle" class="td-t">Seen from above, north at the top</text>';
+        /* the dip needle: a side view facing magnetic north */
+        var dx = side ? 3 * W / 4 - 10 : W / 2, dy = side ? cy : cy + 2 * R + 80, rr = R - 10, inc = f.I;
+        o += '<line x1="' + (dx - rr - 10) + '" y1="' + dy + '" x2="' + (dx + rr + 10) + '" y2="' + dy + '" stroke="#868e96" stroke-dasharray="5 4"/>';
+        o += '<rect x="' + (dx - rr - 10) + '" y="' + (dy + 1) + '" width="' + (2 * rr + 20) + '" height="10" fill="#e9ecef"/>';
+        var e1 = [dx + rr * Math.cos(inc * RAD), dy + rr * Math.sin(inc * RAD)], e2 = [dx - rr * Math.cos(inc * RAD), dy - rr * Math.sin(inc * RAD)];
+        var an = Math.min(Math.abs(inc), 89.5), ar = 46, q1 = [dx + ar, dy], q2 = [dx + ar * Math.cos(inc * RAD), dy + ar * Math.sin(inc * RAD)];
+        if (an >= 0.5) { o += '<path d="M' + dx + ' ' + dy + 'L' + q1[0] + ' ' + q1[1] + 'A' + ar + ' ' + ar + ' 0 0 ' + (inc > 0 ? 1 : 0) + ' ' + q2[0].toFixed(1) + ' ' + q2[1].toFixed(1) + 'Z" fill="rgba(224, 49, 49, 0.18)"/>'; }
+        o += '<line x1="' + e2[0].toFixed(1) + '" y1="' + e2[1].toFixed(1) + '" x2="' + dx + '" y2="' + dy + '" stroke="#adb5bd" stroke-width="5" stroke-linecap="round"/>';
+        o += '<line x1="' + dx + '" y1="' + dy + '" x2="' + e1[0].toFixed(1) + '" y2="' + e1[1].toFixed(1) + '" stroke="#e03131" stroke-width="5" stroke-linecap="round"/><circle cx="' + dx + '" cy="' + dy + '" r="4" fill="#495057"/>';
+        var dl = [dx + (ar + 16) * Math.cos(inc / 2 * RAD), dy + (ar + 16) * Math.sin(inc / 2 * RAD)];
+        o += '<text x="' + (dl[0] + 4).toFixed(1) + '" y="' + (dl[1] + 4).toFixed(1) + '" class="td-t" font-weight="600" fill="#c92a2a" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Dip ' + esc(fI(inc)) + '</text>';
+        o += '<text x="' + (dx + rr + 10) + '" y="' + (dy + (inc > 0 ? -12 : 28)) + '" text-anchor="end" class="td-t" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Facing magnetic north \u2192</text>';
+        o += '<text x="' + dx + '" y="' + (dy + rr + 24) + '" text-anchor="middle" class="td-t">Side view: ' + (inc > 0 ? 'the north end dips down' : inc < 0 ? 'the north end tips up' : 'level') + '</text>';
+        return o + '</svg>';
+    }
+
+    /* ── The world map: lines of equal declination ── */
+    var mapCache = { key: '', nx: 0, ny: 0, f: null };
+    function drawMap(year) {
+        var box = $('mdMapBox'), W = box.clientWidth;
+        if (W < 10 || !M) { return; }
+        var v = M.view(W), nx = W > 700 ? 240 : 160, ny = W > 700 ? 95 : 64, key = nx + '|' + year.toFixed(2);
+        box.style.height = v.H + 'px';
+        if (mapCache.key !== key) {
+            var f = new Float32Array(nx * ny);
+            for (var j = 0; j < ny; j++) { var lat = M.PN - (j + 0.5) * (M.PN - M.PS) / ny; for (var i = 0; i < nx; i++) { f[j * nx + i] = field(lat, M.LON0 - 180 + (i + 0.5) * 360 / nx, 0, year, MAPN).D; } }
+            mapCache = { key: key, nx: nx, ny: ny, f: f };
+        }
+        var cv = $('mdMap'), c = S.prep(cv, W, v.H), dpr = cv.width / W, fld = mapCache.f;
+        M.drawBase(c, v, dpr);
+        c.save(); c.beginPath(); c.rect(0, 0, v.W, v.H); c.clip(); c.lineJoin = 'round';
+        var labels = [];
+        for (var L = -70; L <= 70; L += 10) {
+            var rings = M.smooth(M.contours(fld, nx, ny, L), 1);
+            if (!rings.length) { continue; }
+            M.ringStroke(c, v, nx, ny, rings);
+            c.strokeStyle = L === 0 ? '#2b8a3e' : L > 0 ? 'rgba(201, 42, 42, 0.8)' : 'rgba(25, 113, 194, 0.8)'; c.lineWidth = L === 0 ? 2.4 : 1; c.stroke();
+            labels.push(L);
+        }
+        c.restore();
+        var j0 = Math.round((M.PN - 0) / (M.PN - M.PS) * ny - 0.5), j1 = Math.round((M.PN - 45) / (M.PN - M.PS) * ny - 0.5), used = [];
+        c.font = '600 11px ' + S.font();
+        labels.forEach(function (L) {                              /* a label where each line crosses the equator, or 45° N */
+            [j0, j1].some(function (j) {
+                for (var i = 0; i < nx; i++) {
+                    var a = fld[j * nx + i], b = fld[j * nx + (i + 1) % nx];
+                    if ((a - L) * (b - L) <= 0 && a !== b && i < nx - 1) {
+                        var xy = M.gridXY(v, nx, ny, i + (L - a) / (b - a), j);
+                        if (used.some(function (u) { return Math.abs(u[0] - xy[0]) < 34 && Math.abs(u[1] - xy[1]) < 14; })) { continue; }
+                        used.push(xy);
+                        S.label(c, L === 0 ? '0°' : Math.abs(L) + '° ' + (L > 0 ? 'E' : 'W'), xy[0], xy[1], 'center', 600, 11);
+                        return true;
+                    }
+                }
+                return false;
+            });
+        });
+        var here = M.project(v, state.loc.lon, state.loc.lat);
+        c.beginPath(); c.arc(here[0], here[1], 5, 0, 2 * Math.PI); c.fillStyle = '#f76707'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#ffffff'; c.stroke();
+        $('mdMap').setAttribute('aria-label', 'World map of magnetic declination in ' + Math.floor(year) + ', with lines every 10 degrees, and your place marked.');
+    }
+
+    /* ── Pointing at the map reads the declination there. Clicking it makes that point the place ── */
+    function mapPoint(e) {
+        var box = $('mdMapBox'), W = box.clientWidth, rc = $('mdMap').getBoundingClientRect(), v = M.view(W), x = e.clientX - rc.left, y = e.clientY - rc.top;
+        if (x < 0 || y < 0 || x > v.W || y > v.H) { return null; }
+        var lon = ((M.LON0 + (x - v.cx) / v.k / RAD) + 540) % 360 - 180, lat = M.rowLat(v, y);
+        return { lat: Math.max(M.PS, Math.min(M.PN, lat)), lon: lon };
+    }
+    $('mdMap').addEventListener('mousemove', function (e) {
+        var q = mapPoint(e); if (!q) { return; }
+        var f = field(q.lat, q.lon, 0, yearOf(state.t));
+        $('mdMapRead').textContent = S.fLatLon(q.lat, q.lon) + ': declination ' + fD(f.D) + '. Click to choose this place.';
+    });
+    $('mdMap').addEventListener('mouseleave', function () { $('mdMapRead').textContent = MAPHINT; });
+    $('mdMap').addEventListener('click', function (e) { var q = mapPoint(e); if (q) { S.placeAt(q.lat, q.lon); } });
+    var MAPHINT = 'Point at the map to read the declination anywhere. Click or tap to choose that place.';
+    $('mdMapRead').textContent = MAPHINT;
+
+    /* ── The page ── */
+    function hkm() { return S.prefs.mdHeight / 1000; }
+    function render() {
+        var l = state.loc, yr = yearOf(state.t), f = field(l.lat, l.lon, hkm(), yr), z = zone(f.H);
+        $('mdTitle').textContent = Math.abs(f.D) < 0.05 ? 'A compass points to true north here' : 'A compass points ' + fDlong(f.D) + ' here';
+        $('facts').innerHTML = [
+            ['Declination', fD(f.D), 'Typical error ±' + (errD(f.H) >= 10 ? Math.round(errD(f.H)) : errD(f.H).toFixed(1)) + '°'],
+            ['Change', fRate(f.Dd, '°'), Math.abs(f.Dd) * 60 < 0.05 ? 'Steady' : 'Moving ' + (f.Dd > 0 ? 'east' : 'west') + ' each year'],
+            ['Inclination', fI(f.I), f.I > 0 ? 'Field dips into the ground' : f.I < 0 ? 'Field points up out of the ground' : 'Level'],
+            ['Field strength', fnT(f.F), 'About ' + Math.round(f.F / 1000) + ' microtesla'],
+            ['Compass pull', fnT(f.H), z === 'ok' ? 'Strong enough for a compass' : z === 'caution' ? 'Weak: take care' : 'Too weak to trust']
+        ].map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '<small>' + esc(x[2]) + '</small></dd></div>'; }).join('');
+        $('mdFig').innerHTML = figure(f);
+        $('mdFig').setAttribute('aria-label', 'A compass with the needle ' + fDlong(f.D) + ', and a side view with the field dipping ' + fI(f.I) + '.');
+        var out = yr < 2025 || yr >= 2030;
+        $('mdNote').textContent = (out ? 'The World Magnetic Model 2025 is made for 2025 to 2029, so this date is less accurate. ' : '') + (z === 'blackout' ? 'Near a magnetic pole the horizontal pull is too weak for a compass to be trusted. ' : z === 'caution' ? 'The horizontal pull is weak here, so a compass may be slow and less reliable. ' : '') + (Math.abs(l.lat) > 89.5 ? 'At a geographic pole every way is north or south, so the declination here is measured from the line of longitude ' + Math.round(l.lon) + '°. ' : '') + 'From the high-resolution World Magnetic Model 2025, for ' + S.fDayY(S.parts(l.tz, state.t)) + (S.prefs.mdHeight ? ', ' + nf.format(S.prefs.mdHeight) + ' m above sea level' : ', at sea level') + '.';
+        bearings(f);
+        years(l);
+        fieldTable(f, yr);
+        $('mdMapNote').textContent = 'Lines join places with the same declination in ' + Math.floor(yr) + ', every 10°, from the field of Earth\u2019s core. Along the green line a compass points true north. Magnetised rocks in the crust shift the declination from these lines by usually less than 0.25°, and by more than 1° in a few places near the magnetic poles. The figures for your place include them. The map stops short of the magnetic poles, where the lines crowd together.';
+        drawMap(yr);
+    }
+    function bearings(f) {
+        var D = f.D, G = grid(state.loc, D), b = parseFloat($('mdBear').value), from = $('mdFromCompass').checked ? 'compass' : $('mdFromGrid').checked && G ? 'grid' : 'map';
+        $('mdFromGrid').hidden = $('mdFromGridLabel').hidden = !G;
+        var rule = Math.abs(D) < 0.05 ? 'Here a compass points to true north, so compass and map bearings are the same.'
+            : 'Here the needle points ' + fDlong(D) + '. To turn a map bearing into a compass bearing, ' + (D > 0 ? 'take off ' : 'add ') + Math.abs(D).toFixed(1) + '°. To turn a compass bearing into a map bearing, ' + (D > 0 ? 'add ' : 'take off ') + Math.abs(D).toFixed(1) + '°.';
+        if (G) { rule += ' On a map with a UTM grid (zone ' + G.z + '), grid north is ' + (Math.abs(G.g) < 0.05 ? 'the same as true north' : Math.abs(G.g).toFixed(1) + '° ' + (G.g > 0 ? 'east' : 'west') + ' of true north') + ', so the grid magnetic angle is ' + fD(G.gma) + '.'; }
+        $('mdRule').textContent = rule;
+        if (!isFinite(b)) { $('mdBearOut').innerHTML = '<span class="text-body-secondary">Enter a bearing.</span>'; }
+        else {
+            var T = from === 'map' ? b : from === 'grid' ? b + G.g : b + D, M = T - D, words = [];
+            if (from !== 'map') { words.push(bear(T) + ' from true north'); }
+            if (G && from !== 'grid') { words.push(bear(T - G.g) + ' from UTM grid north'); }
+            $('mdBearOut').innerHTML = from === 'compass' ? '<div class="dc-big">' + esc(bear(T)) + ' on the map</div><div class="text-body-secondary small">From true north. ' + esc(bear(b) + ' by compass' + (G ? ' is ' + bear(T - G.g) + ' from UTM grid north' : '')) + ', with a declination of ' + esc(fD(D)) + '.</div>'
+                : '<div class="dc-big">' + esc(bear(M)) + ' by compass</div><div class="text-body-secondary small">' + esc(bear(b) + ' from ' + (from === 'grid' ? 'UTM grid north' : 'true north') + ' on the map. ' + (words.length ? 'That is ' + words.join(' and ') + '. ' : '')) + 'Declination ' + esc(fD(D)) + '.</div>';
+        }
+        var dirs = [['North', 0], ['North-east', 45], ['East', 90], ['South-east', 135], ['South', 180], ['South-west', 225], ['West', 270], ['North-west', 315]];
+        $('mdBearTable').innerHTML = '<thead class="table-light"><tr><th scope="col">To head</th><th scope="col" class="text-end">Map bearing</th><th scope="col" class="text-end">Set the compass to</th></tr></thead><tbody>' +
+            dirs.map(function (x) { return '<tr><th scope="row" class="fw-normal">' + x[0] + '</th><td class="text-end">' + x[1] + '°</td><td class="text-end fw-semibold">' + esc(bear(x[1] - D)) + '</td></tr>'; }).join('') + '</tbody>';
+    }
+    function years(l) {
+        var rows = '', now = new Date(state.t).getUTCFullYear();
+        for (var y = 2025; y <= 2030; y++) {
+            var f = field(l.lat, l.lon, hkm(), y);
+            rows += '<tr' + (y === now ? ' class="table-primary"' : '') + '><th scope="row">1 Jan ' + y + (y === 2030 ? '<span class="sm-sub">The end of the model’s range</span>' : '') + '</th><td class="text-end">' + esc(fD(f.D, 2)) + '</td><td class="text-end">' + esc(fI(f.I)) + '</td><td class="text-end">' + esc(fnT(f.F)) + '</td></tr>';
+        }
+        $('mdYearTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Date</th><th scope="col" class="text-end">Declination</th><th scope="col" class="text-end">Inclination</th><th scope="col" class="text-end">Field strength</th></tr></thead><tbody>' + rows + '</tbody>';
+        var f0 = field(l.lat, l.lon, hkm(), 2025), f1 = field(l.lat, l.lon, hkm(), 2030), dd = f1.D - f0.D;
+        $('mdYearNote').textContent = 'At ' + l.name + ' the declination moves ' + (Math.abs(dd) < 0.05 ? 'very little' : Math.abs(dd).toFixed(1) + '° ' + (dd > 0 ? 'east' : 'west')) + ' from 2025 to 2030. The magnetic poles wander, so old maps show old declinations.';
+    }
+    function fieldTable(f, yr) {
+        var out = [];
+        function row(k, v, rate, sub) { out.push('<tr><th scope="row" class="fw-normal">' + esc(k) + (sub ? '<span class="sm-sub">' + esc(sub) + '</span>' : '') + '</th><td class="text-end">' + esc(v) + '</td><td class="text-end">' + esc(rate) + '</td></tr>'); }
+        row('Declination', fD(f.D, 2), fRate(f.Dd, '°'), 'East or west of true north. Typical error ±' + errD(f.H).toFixed(2) + '°');
+        row('Inclination', fI(f.I), fRate(f.Id, '°'), 'Below the horizontal, minus when it points up');
+        row('North part', fnT(f.X), fRate(f.Xd, 'nT'), 'Towards true north');
+        row('East part', fnT(f.Y), fRate(f.Yd, 'nT'), 'Minus is west');
+        row('Down part', fnT(f.Z), fRate(f.Zd, 'nT'), 'Minus is up');
+        row('Horizontal strength', fnT(f.H), fRate(f.Hd, 'nT'), 'What turns a compass needle');
+        row('Total strength', fnT(f.F), fRate(f.Fd, 'nT'), 'One nanotesla is a billionth of a tesla');
+        var G = grid(state.loc, f.D);
+        if (G) {
+            row('UTM grid convergence', fD(G.g, 2), '', 'Zone ' + G.z + '. How far grid north lies ' + (G.g >= 0 ? 'east' : 'west') + ' of true north');
+            row('Grid magnetic angle', fD(G.gma, 2), '', 'How far magnetic north lies ' + (G.gma >= 0 ? 'east' : 'west') + ' of UTM grid north');
+        } else { row('UTM grid', 'Not used here', '', 'The UTM grid stops at 84° N and 80° S'); }
+        $('mdFieldTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Part</th><th scope="col" class="text-end">Value</th><th scope="col" class="text-end">Change</th></tr></thead><tbody>' + out.join('') + '</tbody>';
+    }
+    $('mdHeight').addEventListener('change', function () { var v = parseFloat(this.value); S.prefs.mdHeight = isFinite(v) ? Math.round(Math.max(-500, Math.min(100000, v))) : 0; this.value = S.prefs.mdHeight; S.save(); render(); });
+    ['mdBear', 'mdFromMap', 'mdFromGrid', 'mdFromCompass'].forEach(function (id) { $(id).addEventListener(id === 'mdBear' ? 'input' : 'change', function () { var v = parseFloat($('mdBear').value); S.prefs.mdBear = isFinite(v) ? v : 0; S.prefs.mdFrom = $('mdFromCompass').checked ? 'compass' : $('mdFromGrid').checked ? 'grid' : 'map'; S.save(); render(); }); });
+    $('mdBearForm').addEventListener('submit', function (e) { e.preventDefault(); });
+    S.start({
+        stage: $('skyStage'),
+        prefs: { mdHeight: 0, mdBear: 90, mdFrom: 'map' },
+        sandboxNote: 'Copy link and Print work on your own site, not in this preview.',
+        init: function () {
+            var pf = S.prefs;
+            if (!(pf.mdHeight >= -500 && pf.mdHeight <= 100000)) { pf.mdHeight = 0; }
+            if (!(pf.mdBear >= 0 && pf.mdBear <= 360)) { pf.mdBear = 90; }
+            if (['compass', 'grid'].indexOf(pf.mdFrom) < 0) { pf.mdFrom = 'map'; }
+            $('mdHeight').value = pf.mdHeight; $('mdBear').value = pf.mdBear; $(pf.mdFrom === 'compass' ? 'mdFromCompass' : pf.mdFrom === 'grid' ? 'mdFromGrid' : 'mdFromMap').checked = true;
+        },
+        render: function () { render(); },
+        renderTime: function () { render(); },
+        onResize: function () { render(); }
+    });
+})();
+});
+</script>
+<script src="calculators.js?v=4381806212" defer></script>
+<script src="site.js?v=4381806212" defer></script>
+
+</body>
+</html>

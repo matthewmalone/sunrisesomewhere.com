@@ -1317,6 +1317,15 @@
         while (m > 12) { m -= 12; y++; }
         moveTo(y, m, Math.min(p.d, monthDays(y, m)));
     }
+    S.placeAt = function (lat, lon) {                            /* a point picked on a map: the nearest city if it is within 20 km, otherwise the point itself, with that city's time zone */
+        loadCities(function () {
+            var best = null, bd = 1e9;
+            CITIES.forEach(function (c) { var dd = Math.pow(c.lat - lat, 2) + Math.pow(((c.lon - lon + 540) % 360 - 180) * Math.cos(lat * RAD), 2); if (dd < bd) { bd = dd; best = c; } });
+            var km = best ? Math.sqrt(bd) * 111.2 : 1e9, n = Math.round(lon / 15), sea = n === 0 ? 'Etc/GMT' : 'Etc/GMT' + (n > 0 ? '-' : '+') + Math.abs(n);   /* far from any town: sea time for the longitude */
+            var loc = km < 20 ? cleanLoc(fromCity(best)) : cleanLoc({ name: fLatLon(lat, lon), sub: km < 300 ? 'Near ' + best.name + ', ' + best.country : 'Picked on the map', tz: km < 300 ? best.tz : sea, lat: lat, lon: lon });
+            if (loc) { setPlace(loc); }
+        });
+    };
     function setPlace(loc) {
         var p = P(state.t), keepLive = state.live;
         state.loc = loc;

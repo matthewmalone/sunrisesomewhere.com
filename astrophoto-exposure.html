@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K9WG7BFZ"></script>
+<script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astrophotography Exposure Calculator: 500 Rule and NPF Rule</title>
+    <meta name="description" content="Find the longest exposure before stars trail for your camera, lens and aperture, by the 500 rule and the NPF rule, allowing for where you point.">
+    <meta name="author" content="Matthew Malone">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.sunrisesomewhere.com/astrophoto-exposure.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sunrise Somewhere">
+    <meta property="og:title" content="Astrophotography Exposure Calculator: 500 Rule and NPF Rule">
+    <meta property="og:description" content="Find the longest exposure before stars trail for your camera, lens and aperture, by the 500 rule and the NPF rule, allowing for where you point.">
+    <meta property="og:url" content="https://www.sunrisesomewhere.com/astrophoto-exposure.html">
+    <meta property="og:image" content="https://www.sunrisesomewhere.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sunrise Somewhere: World time, sun and sky calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Astrophotography Exposure Calculator: 500 Rule and NPF Rule">
+    <meta name="twitter:description" content="Find the longest exposure before stars trail for your camera, lens and aperture, by the 500 rule and the NPF rule, allowing for where you point.">
+    <meta name="twitter:image" content="https://www.sunrisesomewhere.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.sunrisesomewhere.com/astrophoto-exposure.html#app", "name": "Astrophoto Exposure", "url": "https://www.sunrisesomewhere.com/astrophoto-exposure.html", "description": "Find the longest exposure before stars trail for your camera, lens and aperture, by the 500 rule and the NPF rule, allowing for where you point.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-14", "dateModified": "2026-12-14", "image": "https://www.sunrisesomewhere.com/img/og-image.png", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "isPartOf": {"@id": "https://www.sunrisesomewhere.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sunrise Somewhere", "item": "https://www.sunrisesomewhere.com/"}, {"@type": "ListItem", "position": 2, "name": "Astrophoto Exposure", "item": "https://www.sunrisesomewhere.com/astrophoto-exposure.html"}]}, {"@type": "WebSite", "@id": "https://www.sunrisesomewhere.com/#website", "name": "Sunrise Somewhere", "url": "https://www.sunrisesomewhere.com/", "description": "Free calculators for time zones, dates, the sun and the night sky. Plan meetings, count days, find sunrise and moon phases, and print a star chart.", "inLanguage": "en-AU", "author": {"@id": "https://www.sunrisesomewhere.com/#author"}, "publisher": {"@id": "https://www.sunrisesomewhere.com/#author"}}, {"@type": "Person", "@id": "https://www.sunrisesomewhere.com/#author", "name": "Matthew Malone"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link rel="stylesheet" href="site.css?v=4381806212">
+    <link rel="stylesheet" href="sky.css?v=4381806212">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+    <span class="ms-auto small fw-semibold text-truncate calc-num" id="topClock"></span>
+</div>
+
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.5 20a6.5 6.5 0 0 1 13 0z" fill="#ff8a1f"/><path d="M24.41 18.21L27.74 17.51M21.41 13.32L23.55 10.67M16.00 11.40L16.00 8.00M10.59 13.32L8.45 10.67M7.59 18.21L4.26 17.51" stroke="#ff8a1f" stroke-width="1.9" stroke-linecap="round"/><path d="M4.5 22.6h23" stroke="#1c2f55" stroke-width="1.9" stroke-linecap="round"/></svg>Sunrise Somewhere</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#astrophoto-exposure">Astrophoto Exposure</a>
+        <a href="#place">Settings</a>
+        <a href="#aim">Where You Point</a>
+        <a href="#lenses">Other Focal Lengths</a>
+        <a href="#targets">Targets Compared</a>
+        <a href="#camera">Your Camera</a>
+        <a href="#how">How It Works</a>
+        <a href="#assumptions">Assumptions</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="astrophoto-exposure">
+        <h1 class="mb-3">Astrophoto Exposure</h1>
+        <p>The longest exposure on a fixed tripod before the stars start to trail, by the 500 rule and the NPF rule. Set your camera, your lens and where you point it.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The astronomy library did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate sm-stage" id="skyStage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#place" class="small d-print-none" id="changePlace">Change</a>
+            </div>
+            <p class="fs-5 fw-semibold mb-2" id="axTitle" aria-live="polite"></p>
+            <dl class="sm-facts sm-5" id="facts"></dl>
+            <div class="ev-fig" id="axStars" role="img" aria-label="One star enlarged at 100%, at the NPF rule and the 500 rule exposures"></div>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-sw" style="background: #0b1220"></span>One pixel of dark sky</li>
+                <li><span class="sm-sw" style="background: #fff4dc"></span>Pixels lit by the star</li>
+            </ul>
+            <p class="small text-body-secondary mb-0" id="axNote"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate>
+    <section id="place" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Settings</h2>
+
+        <div class="calc-row">
+            <label for="axFmt">Camera sensor<span class="calc-hint">Sets the sensor size</span></label>
+            <select class="form-select" id="axFmt">
+                <option value="ff">Full frame, 36 × 24 mm</option>
+                <option value="apsc">APS-C, 23.5 × 15.6 mm (Nikon, Sony, Fujifilm)</option>
+                <option value="canon">APS-C, 22.3 × 14.9 mm (Canon)</option>
+                <option value="mft">Micro Four Thirds, 17.3 × 13.0 mm</option>
+                <option value="one">1-inch, 13.2 × 8.8 mm</option>
+                <option value="mf">Medium format, 43.8 × 32.9 mm</option>
+                <option value="own">Your own size</option>
+            </select>
+        </div>
+        <div class="calc-row" id="axWRow">
+            <label for="axW">Sensor width</label>
+            <div class="input-group"><input type="number" class="form-control" id="axW" min="3" max="100" step="0.1" inputmode="decimal"><span class="input-group-text">mm</span></div>
+        </div>
+        <div class="calc-row" id="axHRow">
+            <label for="axH">Sensor height</label>
+            <div class="input-group"><input type="number" class="form-control" id="axH" min="2" max="100" step="0.1" inputmode="decimal"><span class="input-group-text">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="axMp">Megapixels<span class="calc-hint">From the camera's specifications. Sets the pixel size</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="axMp" min="1" max="200" step="0.1" inputmode="decimal"><span class="input-group-text">MP</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="axF">Focal length<span class="calc-hint">The real focal length marked on the lens</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="axF" min="4" max="2000" step="1" inputmode="decimal"><span class="input-group-text">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="axN">Aperture<span class="calc-hint">The f-number, such as 2.8</span></label>
+            <div class="input-group"><span class="input-group-text">f/</span><input type="number" class="form-control" id="axN" min="0.95" max="32" step="0.1" inputmode="decimal"></div>
+        </div>
+        <div class="calc-row">
+            <label for="axK">Star sharpness<span class="calc-hint">For the NPF rule, with the photo viewed at 100%</span></label>
+            <select class="form-select" id="axK">
+                <option value="1">Pin-point stars</option>
+                <option value="2">Barely noticeable trails</option>
+                <option value="3">Short trails</option>
+            </select>
+        </div>
+
+        <div class="calc-row">
+            <label for="placeInput">Location<span class="calc-hint" id="placeHint">City or town</span></label>
+            <div class="d-flex flex-wrap gap-2 sm-place-row">
+                <div class="position-relative sm-place-box">
+                    <input type="search" class="form-control" id="placeInput" placeholder="Sydney or Tokyo" autocomplete="off" spellcheck="false"
+                        role="combobox" aria-expanded="false" aria-controls="placeList" aria-autocomplete="list">
+                    <div class="list-group position-absolute w-100 shadow sm-results" id="placeList" role="listbox" aria-label="Matching places" hidden></div>
+                </div>
+                <button type="button" class="btn btn-outline-primary text-nowrap" id="geoBtn" data-host-only>Use my location</button>
+            </div>
+        </div>
+
+    </section>
+    </form>
+
+    <form id="axAimForm" autocomplete="off" novalidate>
+    <section id="aim">
+        <h2 class="border-top pt-4 mt-5">Where You Point</h2>
+        <p>Stars turn around the celestial pole once a day. They move fastest near the celestial equator and slowest near the pole, so pointing near the pole allows a longer exposure.</p>
+        <div class="calc-row">
+            <label for="axAim">Point at<span class="calc-hint">A target is taken at its highest, due north or due south</span></label>
+            <select class="form-select" id="axAim"></select>
+        </div>
+        <div class="calc-row" id="axAzRow">
+            <label for="axAz">Direction</label>
+            <select class="form-select" id="axAz"></select>
+        </div>
+        <div class="calc-row" id="axAltRow">
+            <label for="axAlt">Height above the horizon<span class="calc-hint">0° is the horizon, 90° is straight up</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="axAlt" min="0" max="90" step="1" inputmode="numeric"><span class="input-group-text">&deg;</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="axHoldLabel">Camera held<span class="calc-hint">Level with the horizon</span></span>
+            <div class="btn-group" role="group" aria-labelledby="axHoldLabel">
+                <input type="radio" class="btn-check" name="axHold" id="axHoldL" value="land" autocomplete="off"><label class="btn btn-outline-secondary" for="axHoldL">Landscape</label>
+                <input type="radio" class="btn-check" name="axHold" id="axHoldP" value="port" autocomplete="off"><label class="btn btn-outline-secondary" for="axHoldP">Portrait</label>
+            </div>
+        </div>
+        <p class="mt-3" id="axAimNote" aria-live="polite"></p>
+        <figure class="mb-0 jm-fig"><div id="axSky" role="img" aria-label="The sky overhead with the celestial equator, the celestial pole and your frame"></div></figure>
+        <ul class="sm-legend small text-body-secondary mt-2">
+            <li><span class="sm-ln" style="border-top-color: #ffd43b"></span>Celestial equator, where stars move fastest</li>
+            <li><span class="sm-ln" style="border-top-color: #8da2c8; border-top-style: dashed"></span>Declination 30° and 60°</li>
+            <li><span class="sm-sw" style="background: rgba(255, 140, 0, 0.45); border-color: #ff8c00"></span>Your frame</li>
+            <li>Looking up, with north at the top and east on the left</li>
+        </ul>
+    </section>
+    </form>
+
+    <section id="lenses">
+        <h2 class="border-top pt-4 mt-5">Other Focal Lengths</h2>
+        <p id="axLensNote"></p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="axLensTable"></table>
+        </div>
+    </section>
+
+    <section id="targets">
+        <h2 class="border-top pt-4 mt-5">Targets Compared</h2>
+        <p id="axTargetNote"></p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="axTargetTable"></table>
+        </div>
+    </section>
+
+    <section id="camera">
+        <h2 class="border-top pt-4 mt-5">Your Camera</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="axCamTable" aria-label="Sensor and lens figures"></table>
+        </div>
+    </section>
+
+    <section id="how">
+        <h2 class="border-top pt-4 mt-5">How It Works</h2>
+        <ul class="mb-0">
+            <li>The 500 rule: exposure in seconds = 500 ÷ (focal length × crop factor). The crop factor is 43.3 mm, the diagonal of a full-frame sensor, ÷ your sensor's diagonal. The rule dates from film, and on today's sensors it lets stars trail by several pixels.</li>
+            <li>The NPF rule, by Frédéric Michaud: exposure = k × (16.856 N + 0.0997 f + 13.713 p) ÷ (f × cos δ). N is the f-number, f the focal length in mm, p the pixel size in µm, and δ the declination nearest the celestial equator anywhere in the frame. k is 1 for pin-point stars, 2 for barely noticeable trails and 3 for short trails.</li>
+            <li>Pixel size = sensor width ÷ the number of pixels across. The pixels across come from the megapixels and the shape of the sensor.</li>
+            <li>A star crosses the sky at 15.04 arcseconds a second times cos δ, one turn in a sidereal day. One pixel covers 206.3 × p ÷ f arcseconds. The trail in pixels is the star's speed × the exposure ÷ the arcseconds in one pixel.</li>
+            <li>The frame is worked out from where you point, the camera held level and your latitude. The declination of every point around its edge is found, and the one nearest the equator sets the NPF time. Any part of the frame below the horizon is left out, as the ground hides its stars.</li>
+        </ul>
+    </section>
+
+    <section id="assumptions">
+        <h2 class="border-top pt-4 mt-5">Assumptions</h2>
+        <ul class="mb-0">
+            <li>The camera sits on a fixed tripod, with no tracking mount.</li>
+            <li>The lens is rectilinear, so straight lines stay straight. Fisheye lenses spread the stars differently.</li>
+            <li>The sensor's pixels are square and fill the sensor size given. The megapixels are the effective pixels.</li>
+            <li>The photo is judged at 100%, one screen pixel for each sensor pixel. A photo shown smaller, or printed small, hides short trails, so a longer exposure can look sharp.</li>
+            <li>The NPF rule takes light of 550 nm, a sharp lens and steady air. A soft lens, or a lens wide open at the edges of the frame, blurs stars more and hides some trailing.</li>
+            <li>The pixel size in the sky is taken at the centre of the frame. Towards the edges of a wide lens each pixel covers a little less sky, so trails there are a little longer.</li>
+            <li>The bending of light by the air near the horizon is left out.</li>
+            <li>A named target is taken at its highest, when it crosses due north or due south, with the camera level and centred on it. Target positions are fixed catalogue values for the year 2000.</li>
+        </ul>
+    </section>
+
+    <section id="sources">
+        <h2 class="border-top pt-4 mt-5">Data Sources</h2>
+        <ul class="mb-0">
+            <li>Exposure rules: the 500 rule from the film era, and the NPF rule by Frédéric Michaud of the Société Astronomique du Havre (2010).</li>
+            <li>Target positions: J2000 catalogue values.</li>
+            <li>City data: Natural Earth (public domain).</li>
+        </ul>
+    </section>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink" data-host-only>Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn" data-host-only>Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same place, camera, lens and aim.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="stargazing-nights.html">Stargazing Nights</a><span class="text-body-secondary">A dark sky calendar of the best moonless nights for stargazing.</span></li>
+            <li><a href="star-chart.html">Star Chart</a><span class="text-body-secondary">A printable star chart of the night sky for any place and time.</span></li>
+            <li><a href="meteor-showers.html">Meteor Showers</a><span class="text-body-secondary">This year's meteor showers, with peak dates and the best time to watch.</span></li>
+            <li><a href="golden-hour.html">Golden Hour</a><span class="text-body-secondary">Golden hour and blue hour times for photographers, with sun directions.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#astrophoto-exposure" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-14">14 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Sunrise Somewhere. All rights reserved.</p>
+    </footer>
+
+</main>
+
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script src="city-top.js?v=4381806212" defer></script>
+<script src="astronomy.min.js" defer></script>
+<script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
+<script src="sky-core.js?v=4381806212" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Astrophoto Exposure. The longest exposure on a fixed tripod before stars trail.
+   500 rule: t = 500 / (f × crop), with crop = 43.27 mm / sensor diagonal.
+   NPF rule (Frédéric Michaud, Société Astronomique du Havre, 2010): t = k (16.856 N + 0.0997 f + 13.713 p) / (f cos δ), with N the f-number,
+   f the focal length in mm, p the pixel size in µm and δ the declination nearest the celestial equator anywhere in the frame.
+   A star moves 15.041 cos δ arcseconds a second, and one pixel covers 206.265 p / f arcseconds. Shared code: sky-core.js. */
+(function () {
+    'use strict';
+    var S = window.SKY, $ = S.$;
+    if (!S.ok) { $('libAlert').hidden = false; return; }
+    var state = S.state, RAD = S.RAD, esc = S.esc;
+    var SID = 15.041, ARC = 206.265, FF_DIAG = Math.sqrt(36 * 36 + 24 * 24);   /* a star's speed on the celestial equator in arcseconds a second, arcseconds in a radian ÷ 1000, and the full-frame diagonal in mm */
+    var FORMATS = { ff: ['Full frame', 36, 24], apsc: ['APS-C', 23.5, 15.6], canon: ['APS-C (Canon)', 22.3, 14.9], mft: ['Micro Four Thirds', 17.3, 13.0], one: ['1-inch', 13.2, 8.8], mf: ['Medium format', 43.8, 32.9], own: ['Your sensor', 0, 0] };
+    var TARGETS = [   /* key, name, declination in degrees (J2000), and how it reads in a sentence */
+        ['mw', 'Milky Way centre', -29.0, 'the Milky Way centre'], ['crux', 'Southern Cross', -60.0, 'the Southern Cross'], ['lmc', 'Large Magellanic Cloud', -69.8, 'the Large Magellanic Cloud'],
+        ['orion', 'Orion’s Belt', -1.2, 'Orion’s Belt'], ['pleiades', 'Pleiades', 24.1, 'the Pleiades'], ['m31', 'Andromeda Galaxy', 41.3, 'the Andromeda Galaxy'],
+        ['dipper', 'Big Dipper', 56.0, 'the Big Dipper'], ['scp', 'South celestial pole', -90, 'the south celestial pole'], ['ncp', 'North celestial pole', 90, 'the north celestial pole'],
+        ['own', 'Your own direction', null, '']
+    ];
+    var KS = { 1: 'pin-point stars', 2: 'barely noticeable trails', 3: 'short trails' };
+    var POINTS = ['North', 'North-north-east', 'North-east', 'East-north-east', 'East', 'East-south-east', 'South-east', 'South-south-east', 'South', 'South-south-west', 'South-west', 'West-south-west', 'West', 'West-north-west', 'North-west', 'North-north-west'];
+    var STOPS = [['1/8 s', 0.125], ['1/6 s', 1 / 6], ['1/5 s', 0.2], ['1/4 s', 0.25], ['0.3 s', 0.3], ['0.4 s', 0.4], ['0.5 s', 0.5], ['0.6 s', 0.6], ['0.8 s', 0.8], ['1 s', 1], ['1.3 s', 1.3], ['1.6 s', 1.6], ['2 s', 2], ['2.5 s', 2.5], ['3.2 s', 3.2],
+        ['4 s', 4], ['5 s', 5], ['6 s', 6], ['8 s', 8], ['10 s', 10], ['13 s', 13], ['15 s', 15], ['20 s', 20], ['25 s', 25], ['30 s', 30]];   /* a camera's shutter speeds in third stops */
+    var LENSES = [8, 10, 12, 14, 16, 20, 24, 28, 35, 50, 85, 105, 135, 200, 300];
+    var PREF0 = { axFmt: 'ff', axMp: 24, axW: 36, axH: 24, axF: 24, axN: 2.8, axK: 1, axAim: 'mw', axAz: 180, axAlt: 30, axHold: 'land' };
+    var nf = new Intl.NumberFormat('en-US');
+
+    /* ── Vectors in the local sky: x east, y north, z up ── */
+    function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+    function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+    function norm(a) { var l = Math.sqrt(dot(a, a)); return [a[0] / l, a[1] / l, a[2] / l]; }
+    function vec(alt, az) { var c = Math.cos(alt * RAD); return [c * Math.sin(az * RAD), c * Math.cos(az * RAD), Math.sin(alt * RAD)]; }
+    function pole(lat) { return [0, Math.cos(lat * RAD), Math.sin(lat * RAD)]; }   /* the north celestial pole */
+    function decOf(v, P) { return Math.asin(Math.max(-1, Math.min(1, dot(v, P)))) / RAD; }
+
+    /* ── The camera ── */
+    function target(key) { for (var i = 0; i < TARGETS.length; i++) { if (TARGETS[i][0] === key) { return TARGETS[i]; } } return null; }
+    function sensor() {
+        var pf = S.prefs, f = FORMATS[pf.axFmt] || FORMATS.ff, w = pf.axFmt === 'own' ? pf.axW : f[1], h = pf.axFmt === 'own' ? pf.axH : f[2];
+        var nx = Math.sqrt(pf.axMp * 1e6 * w / h), diag = Math.sqrt(w * w + h * h);
+        return { w: w, h: h, nx: nx, ny: nx * h / w, p: w * 1000 / nx, diag: diag, crop: FF_DIAG / diag, name: pf.axFmt === 'own' ? 'Your sensor' : f[0] };
+    }
+    function aimAt(key) {                                          /* where the centre of the frame points: a target at its highest, due north or south */
+        var pf = S.prefs, lat = state.loc.lat, t = target(key);
+        if (!t || t[2] === null) { return { alt: pf.axAlt, az: pf.axAz, own: true }; }
+        var dec = t[2], alt = 90 - Math.abs(lat - dec);
+        return { alt: alt, az: dec < lat ? 180 : 0, dec: dec, t: t };
+    }
+    function frame(A, f, sn, hold) {                               /* the frame's edge as directions in the sky, and the declinations it spans */
+        var lat = state.loc.lat, P = pole(lat), c = vec(A.alt, A.az), az = A.az * RAD;
+        var r = [Math.cos(az), -Math.sin(az), 0], u = cross(r, c), a = sn.w / 2 / f, b = sn.h / 2 / f;
+        if (hold === 'port') { var x = a; a = b; b = x; }
+        function at(sx, sy) { return norm([c[0] + sx * a * r[0] + sy * b * u[0], c[1] + sx * a * r[1] + sy * b * u[1], c[2] + sx * a * r[2] + sy * b * u[2]]); }
+        function inside(q) { var z = dot(q, c); return z > 0 && Math.abs(dot(q, r) / z) <= a && Math.abs(dot(q, u) / z) <= b; }
+        var N = 48, edge = [], all = [], vis = [], Q = [-P[0], -P[1], -P[2]];
+        for (var s = 0; s < 4; s++) {
+            for (var k = 0; k < N; k++) {
+                var g = -1 + 2 * k / N, pt = s === 0 ? at(g, -1) : s === 1 ? at(1, g) : s === 2 ? at(-g, 1) : at(-1, -g), d = decOf(pt, P);
+                edge.push(pt); all.push(d); if (pt[2] >= 0) { vis.push(d); }
+            }
+        }
+        for (var z = 0; z < 360; z += 0.25) { var hz = vec(0, z); if (inside(hz)) { vis.push(decOf(hz, P)); } }   /* the horizon, where it crosses the frame: the ground hides the stars below it */
+        var use = vis.length ? vis : all, lo = Math.min.apply(null, use), hi = Math.max.apply(null, use);
+        if (inside(P) && (P[2] >= 0 || !vis.length)) { hi = 90; }
+        if (inside(Q) && (Q[2] >= 0 || !vis.length)) { lo = -90; }
+        var dmin = lo <= 0 && hi >= 0 ? 0 : lo > 0 ? lo : -hi;     /* the declination nearest the equator anywhere in the frame */
+        return { edge: edge, lo: lo, hi: hi, dmin: dmin, dc: decOf(c, P), hx: 2 * Math.atan(a) / RAD, hy: 2 * Math.atan(b) / RAD, P: P, cut: vis.length > 0 && edge.some(function (q) { return q[2] < 0; }) };
+    }
+    function npf(N, f, p, k, dmin) { var c = Math.cos(dmin * RAD); return c < 1e-9 ? Infinity : k * (16.856 * N + 0.0997 * f + 13.713 * p) / (f * c); }
+    function rule500(f, crop) { return 500 / (f * crop); }
+    function rate(f, p, dec) { return SID * Math.cos(dec * RAD) * f / (ARC * p); }   /* pixels a second on the sensor */
+    function solve(f, key) {                                       /* every result for one focal length and aim */
+        var pf = S.prefs, sn = sensor(), A = aimAt(key || pf.axAim), F = frame(A, f, sn, pf.axHold), t5 = rule500(f, sn.crop), tn = npf(pf.axN, f, sn.p, pf.axK, F.dmin);
+        return { sn: sn, A: A, F: F, f: f, t5: t5, tn: tn, tr5: rate(f, sn.p, F.dmin) * t5, trn: rate(f, sn.p, F.dmin) * tn };
+    }
+
+    /* ── Words and numbers ── */
+    function fT(t) {
+        if (!isFinite(t) || t >= 3600) { return 'Over an hour'; }
+        if (t >= 60) { var m = Math.floor(t / 60), s = Math.round(t - m * 60); if (s === 60) { m++; s = 0; } return m + ' min' + (s ? ' ' + s + ' s' : ''); }
+        return (t >= 10 ? String(Math.round(t)) : t >= 1 ? t.toFixed(1) : t.toFixed(2)) + ' s';
+    }
+    function setting(t) {                                          /* the longest camera shutter speed that is no longer than t */
+        if (t > 30) { return 'Bulb'; }
+        if (t < 0.125) { return 'Under 1/8 s'; }
+        var best = STOPS[0][0];
+        STOPS.forEach(function (s) { if (s[1] <= t * 1.005) { best = s[0]; } });
+        return best;
+    }
+    function fPx(n) { return !isFinite(n) ? 'Endless' : (n < 10 ? n.toFixed(1) : String(Math.round(n))) + (Math.abs(n - 1) < 0.05 ? ' pixel' : ' pixels'); }
+    function fDec(d) { var r = Math.round(d); return r === 0 ? '0°' : (r < 0 ? '−' : '+') + Math.abs(r) + '°'; }
+    function fDeg(d, n) { return d.toFixed(n === undefined ? 1 : n) + '°'; }
+    function point(az) { return POINTS[Math.round(((az % 360) + 360) % 360 / 22.5) % 16]; }
+    function where(A) { return A.alt >= 89.5 ? 'straight up' : point(A.az).toLowerCase() + ', ' + Math.round(A.alt) + '° up'; }
+    function highest(A) { return A.alt < 0 ? 'Never rises' : A.alt >= 89.5 ? 'Straight up' : Math.round(A.alt) + '° ' + (A.az === 180 ? 'south' : 'north'); }
+
+    /* ── One star enlarged at 100%: each pixel lit by a star that moves across it during the exposure ── */
+    function starPanel(x0, y0, cell, L, title, sub) {
+        var C = 15, R = 7, sig2 = 0.55 * 0.55 + 1 / 12, n = Math.max(2, Math.ceil(Math.min(L, 40) * 6)), v = [], mx = 0, i, j, q;
+        var Lc = Math.min(L, C + 4), o = '<rect x="' + x0 + '" y="' + y0 + '" width="' + C * cell + '" height="' + R * cell + '" fill="#0b1220"/>';
+        for (j = 0; j < R; j++) {
+            for (i = 0; i < C; i++) {
+                var px = i + 0.5 - C / 2, py = j + 0.5 - R / 2, s = 0;
+                for (q = 0; q <= n; q++) { var sx = -Lc / 2 + Lc * q / n; s += Math.exp(-((px - sx) * (px - sx) + py * py) / (2 * sig2)); }
+                v.push(s); if (s > mx) { mx = s; }
+            }
+        }
+        for (j = 0; j < R; j++) {
+            for (i = 0; i < C; i++) {
+                var lum = v[j * C + i] / mx;
+                if (lum > 0.015) { o += '<rect x="' + (x0 + i * cell) + '" y="' + (y0 + j * cell) + '" width="' + cell + '" height="' + cell + '" fill="#fff4dc" fill-opacity="' + Math.pow(lum, 0.6).toFixed(3) + '"/>'; }
+            }
+        }
+        for (i = 1; i < C; i++) { o += '<line x1="' + (x0 + i * cell) + '" y1="' + y0 + '" x2="' + (x0 + i * cell) + '" y2="' + (y0 + R * cell) + '" stroke="#ffffff" stroke-opacity="0.08"/>'; }
+        for (j = 1; j < R; j++) { o += '<line x1="' + x0 + '" y1="' + (y0 + j * cell) + '" x2="' + (x0 + C * cell) + '" y2="' + (y0 + j * cell) + '" stroke="#ffffff" stroke-opacity="0.08"/>'; }
+        o += '<rect x="' + x0 + '" y="' + y0 + '" width="' + C * cell + '" height="' + R * cell + '" fill="none" stroke="var(--bs-border-color)"/>';
+        o += '<text x="' + (x0 + C * cell / 2) + '" y="' + (y0 + R * cell + 18) + '" text-anchor="middle" class="td-t" font-weight="600">' + esc(title) + '</text>';
+        o += '<text x="' + (x0 + C * cell / 2) + '" y="' + (y0 + R * cell + 34) + '" text-anchor="middle" class="td-t">' + esc(sub) + '</text>';
+        return { svg: o, w: C * cell, h: R * cell + 40 };
+    }
+    function stars(X) {
+        var W = Math.round(Math.max(300, Math.min(900, $('axStars').clientWidth || 700))), side = W >= 560, pw = side ? (W - 24) / 2 : W, cell = Math.floor(Math.min(30, pw / 15));
+        var a = starPanel(0, 0, cell, X.trn, 'NPF rule, ' + fT(X.tn), 'Trail ' + fPx(X.trn)), b;
+        var gx = side ? a.w + 24 : 0, gy = side ? 0 : a.h + 16;
+        b = starPanel(gx, gy, cell, X.tr5, '500 rule, ' + fT(X.t5), 'Trail ' + fPx(X.tr5) + (X.tr5 > 19 ? ', longer than shown' : ''));
+        var w = side ? gx + b.w : a.w, h = side ? a.h : gy + b.h;
+        return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" xmlns="http://www.w3.org/2000/svg">' + a.svg + b.svg + '</svg>';
+    }
+
+    /* ── The sky overhead: zenith in the middle, horizon round the edge, north up and east on the left as seen looking up ── */
+    function sky(X) {
+        var D = Math.round(Math.max(300, Math.min(560, $('axSky').clientWidth || 520))), pad = 26, R = D / 2 - pad, cx = D / 2, cy = D / 2, lat = state.loc.lat;
+        var P = X.F.P, A = [0, -Math.sin(lat * RAD), Math.cos(lat * RAD)], B = [-1, 0, 0];   /* the pole, the equator's highest point, and west */
+        function pr(v) { var alt = Math.asin(Math.max(-1, Math.min(1, v[2]))), az = Math.atan2(v[0], v[1]), rho = R * (Math.PI / 2 - alt) / (Math.PI / 2); return [cx - rho * Math.sin(az), cy - rho * Math.cos(az)]; }
+        function path(pts, close) { return pts.map(function (p, i) { var q = pr(p); return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('') + (close ? 'Z' : ''); }
+        function circle(dec) { var pts = [], cd = Math.cos(dec * RAD), sd = Math.sin(dec * RAD); for (var h = 0; h <= 360; h += 3) { var ch = Math.cos(h * RAD), sh = Math.sin(h * RAD); pts.push([cd * ch * A[0] + cd * sh * B[0] + sd * P[0], cd * ch * A[1] + cd * sh * B[1] + sd * P[1], cd * ch * A[2] + cd * sh * B[2] + sd * P[2]]); } return pts; }
+        function onDec(dec, h) { var cd = Math.cos(dec * RAD), sd = Math.sin(dec * RAD), ch = Math.cos(h * RAD), sh = Math.sin(h * RAD); return [cd * ch * A[0] + cd * sh * B[0] + sd * P[0], cd * ch * A[1] + cd * sh * B[1] + sd * P[1], cd * ch * A[2] + cd * sh * B[2] + sd * P[2]]; }
+        var o = '<svg viewBox="0 0 ' + D + ' ' + D + '" width="' + D + '" height="' + D + '" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="axClip"><circle cx="' + cx + '" cy="' + cy + '" r="' + R + '"/></clipPath></defs>';
+        o += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#0e1a33"/>';
+        o += '<g clip-path="url(#axClip)">';
+        [30, 60].forEach(function (a) { o += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R * (90 - a) / 90).toFixed(1) + '" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>'; });
+        [-60, -30, 30, 60].forEach(function (d) { o += '<path d="' + path(circle(d)) + '" fill="none" stroke="#8da2c8" stroke-opacity="0.7" stroke-dasharray="4 4"/>'; });
+        o += '<path d="' + path(circle(0)) + '" fill="none" stroke="#ffd43b" stroke-width="2"/>';
+        for (var h = -90; h <= 90; h += 45) {                      /* arrows on the equator: stars move west */
+            var p1 = pr(onDec(0, h)), p2 = pr(onDec(0, h + 4)), dx = p2[0] - p1[0], dy = p2[1] - p1[1], l = Math.sqrt(dx * dx + dy * dy);
+            if (onDec(0, h)[2] < 0.03 || l < 0.5) { continue; }
+            dx /= l; dy /= l;
+            o += '<path d="M' + (p1[0] + dx * 7).toFixed(1) + ' ' + (p1[1] + dy * 7).toFixed(1) + 'L' + (p1[0] - dy * 5).toFixed(1) + ' ' + (p1[1] + dx * 5).toFixed(1) + 'L' + (p1[0] + dy * 5).toFixed(1) + ' ' + (p1[1] - dx * 5).toFixed(1) + 'Z" fill="#ffd43b"/>';
+        }
+        o += '<path d="' + path(X.F.edge, true) + '" fill="#ff8c00" fill-opacity="0.35" stroke="#ff8c00" stroke-width="2" stroke-linejoin="round"/>';
+        var up = lat >= 0 ? P : [-P[0], -P[1], -P[2]], pp = pr(up);
+        if (up[2] > -0.001) { o += '<path d="M' + (pp[0] - 6) + ' ' + pp[1] + 'h12M' + pp[0] + ' ' + (pp[1] - 6) + 'v12" stroke="#ffffff" stroke-width="2"/><text x="' + pp[0] + '" y="' + (pp[1] - 10) + '" text-anchor="middle" font-size="12" fill="#ffffff">' + (lat >= 0 ? 'North' : 'South') + ' celestial pole</text>'; }
+        var eq = onDec(0, 0);
+        if (eq[2] > 0.05) { var ep = pr(eq); o += '<text x="' + (ep[0] + 6) + '" y="' + (ep[1] - 8) + '" font-size="12" fill="#ffd43b">Equator 0°</text>'; }
+        var fc = pr(vec(X.A.alt, X.A.az));
+        if (X.A.alt > -2) { o += '<text x="' + fc[0] + '" y="' + (fc[1] + 4) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">Your frame</text>'; }
+        o += '<circle cx="' + cx + '" cy="' + cy + '" r="2.5" fill="#ffffff" fill-opacity="0.6"/></g>';
+        o += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="var(--bs-border-color)" stroke-width="1.5"/>';
+        [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(function (c) { var a = c[1] * RAD; o += '<text x="' + (cx - (R + 13) * Math.sin(a)).toFixed(1) + '" y="' + (cy - (R + 13) * Math.cos(a) + 4).toFixed(1) + '" text-anchor="middle" class="td-t" font-weight="600">' + c[0] + '</text>'; });
+        return o + '</svg>';
+    }
+
+    /* ── Tables ── */
+    function lensTable(X) {
+        var pf = S.prefs, list = LENSES.slice(), sn = X.sn;
+        if (list.indexOf(pf.axF) < 0) { list.push(pf.axF); list.sort(function (a, b) { return a - b; }); }
+        $('axLensTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Focal length</th><th scope="col">Field of view</th><th scope="col" class="text-end">500 rule</th><th scope="col" class="text-end">Trail at 500 rule</th><th scope="col" class="text-end">NPF rule</th></tr></thead><tbody>' +
+            list.map(function (f) {
+                var r = solve(f);
+                return '<tr' + (f === pf.axF ? ' class="table-primary"' : '') + '><th scope="row">' + f + ' mm' + (Math.abs(sn.crop - 1) > 0.02 ? '<span class="sm-sub">Like ' + Math.round(f * sn.crop) + ' mm on full frame</span>' : '') + '</th>' +
+                    '<td>' + esc(fDeg(r.F.hx, 0) + ' × ' + fDeg(r.F.hy, 0)) + '</td><td class="text-end">' + esc(fT(r.t5)) + '</td><td class="text-end">' + esc(fPx(r.tr5)) + '</td>' +
+                    '<td class="text-end">' + esc(fT(r.tn)) + '<span class="sm-sub">Set ' + esc(setting(r.tn)) + '</span></td></tr>';
+            }).join('') + '</tbody>';
+        $('axLensNote').textContent = 'The same camera at f/' + pf.axN + ', pointing ' + (X.A.own ? where(X.A) : 'at ' + X.A.t[3]) + ', for ' + KS[pf.axK] + '. A longer lens takes in less sky, so its frame reaches less far towards the equator.';
+    }
+    function targetTable(X) {
+        var pf = S.prefs;
+        $('axTargetTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Target</th><th scope="col">Declination</th><th scope="col">Highest here</th><th scope="col" class="text-end">NPF rule</th><th scope="col" class="text-end">Trail at 500 rule</th></tr></thead><tbody>' +
+            TARGETS.filter(function (t) { return t[2] !== null; }).map(function (t) {
+                var r = solve(pf.axF, t[0]);
+                return '<tr' + (t[0] === pf.axAim ? ' class="table-primary"' : '') + '><th scope="row" class="fw-normal">' + esc(t[1]) + '</th><td>' + esc(fDec(t[2])) + '</td><td>' + esc(highest(r.A)) + '</td>' +
+                    '<td class="text-end">' + esc(fT(r.tn)) + '<span class="sm-sub">Set ' + esc(setting(r.tn)) + '</span></td><td class="text-end">' + esc(fPx(r.tr5)) + '</td></tr>';
+            }).join('') + '</tbody>';
+        $('axTargetNote').textContent = 'Your camera and ' + pf.axF + ' mm lens at f/' + pf.axN + ', pointing at each target when it is highest at ' + state.loc.name + '. The 500 rule gives ' + fT(X.t5) + ' for all of them.';
+    }
+    function camTable(X) {
+        var pf = S.prefs, sn = X.sn, out = [], r0 = rate(pf.axF, sn.p, X.F.dmin), airy = 2.44 * 0.55 * pf.axN;
+        function row(k, v, sub) { out.push('<tr><th scope="row" class="fw-normal">' + esc(k) + (sub ? '<span class="sm-sub">' + esc(sub) + '</span>' : '') + '</th><td class="text-end">' + esc(v) + '</td></tr>'); }
+        row('Sensor', sn.w.toFixed(1) + ' × ' + sn.h.toFixed(1) + ' mm', sn.name + ', ' + sn.diag.toFixed(1) + ' mm across the diagonal');
+        row('Pixels', nf.format(Math.round(sn.nx)) + ' × ' + nf.format(Math.round(sn.ny)), pf.axMp + ' megapixels');
+        row('Pixel size', sn.p.toFixed(2) + ' µm', 'Sensor width ÷ pixels across');
+        row('Crop factor', sn.crop.toFixed(2), Math.abs(sn.crop - 1) > 0.02 ? 'Your ' + pf.axF + ' mm lens frames like ' + Math.round(pf.axF * sn.crop) + ' mm on full frame' : 'Full frame');
+        row('Field of view', fDeg(X.F.hx) + ' × ' + fDeg(X.F.hy), (pf.axHold === 'port' ? 'Portrait' : 'Landscape') + ', across × up');
+        row('Sky in one pixel', (ARC * sn.p / pf.axF).toFixed(1) + ' arcseconds', 'At the centre of the frame');
+        row('Star speed on the sensor', r0 < 0.001 ? 'Almost still' : r0.toFixed(2) + ' pixels a second', r0 < 0.001 ? '' : 'Where the frame is nearest the equator. One pixel every ' + fT(1 / r0));
+        row('Star size from the lens alone', airy.toFixed(1) + ' µm', 'The diffraction spot at f/' + pf.axN + ', ' + (airy / sn.p).toFixed(1) + ' pixels across');
+        $('axCamTable').innerHTML = '<tbody>' + out.join('') + '</tbody>';
+    }
+
+    /* ── The page ── */
+    function render() {
+        var pf = S.prefs, X = solve(pf.axF), A = X.A, F = X.F;
+        $('axTitle').textContent = 'Up to ' + fT(X.tn) + ' for ' + KS[pf.axK];
+        $('facts').innerHTML = [
+            ['NPF rule', fT(X.tn), 'Set ' + setting(X.tn)],
+            ['500 rule', fT(X.t5), 'Trails ' + fPx(X.tr5)],
+            ['Declination in frame', fDec(F.lo) + ' to ' + fDec(F.hi), 'Nearest the equator ' + fDec(F.lo > 0 ? F.lo : F.hi < 0 ? F.hi : 0)],
+            ['Pixel size', X.sn.p.toFixed(1) + ' µm', pf.axMp + ' MP ' + X.sn.name.toLowerCase().replace('aps-c', 'APS-C')],
+            ['Field of view', fDeg(F.hx, 0) + ' × ' + fDeg(F.hy, 0), pf.axF + ' mm at f/' + pf.axN]
+        ].map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        $('axStars').innerHTML = stars(X);
+        $('axStars').setAttribute('aria-label', 'One star enlarged at 100%. At the NPF rule time of ' + fT(X.tn) + ' it trails ' + fPx(X.trn) + '. At the 500 rule time of ' + fT(X.t5) + ' it trails ' + fPx(X.tr5) + '.');
+        $('axNote').textContent = 'One star enlarged at 100%, where the frame is nearest the celestial equator and stars move fastest. A fixed tripod, with no tracking.';
+        var t = A.t, note;
+        if (A.own) { note = 'Pointing ' + where(A) + ', the frame reaches from declination ' + fDec(F.lo) + ' to ' + fDec(F.hi) + (F.cut ? ' above the horizon. The part below the horizon is left out, as the ground hides its stars.' : '.'); }
+        else if (A.alt < 0) { note = 'From ' + state.loc.name + ', ' + t[3] + ' never rises. At best it is ' + Math.round(-A.alt) + '° below the horizon due ' + (A.az === 180 ? 'south' : 'north') + '. The times are worked out as if you could see it there.'; }
+        else { note = 'From ' + state.loc.name + ', ' + t[3] + ' is highest ' + (A.alt >= 89.5 ? 'straight overhead' : 'due ' + (A.az === 180 ? 'south' : 'north') + ', ' + Math.round(A.alt) + '° up') + '. Centred on it, the frame reaches from declination ' + fDec(F.lo) + ' to ' + fDec(F.hi) + (F.cut ? ' above the horizon.' : '.') + (A.alt < 10 ? ' That is low, so haze and buildings may get in the way.' : ''); }
+        $('axAimNote').textContent = note;
+        $('axSky').innerHTML = sky(X);
+        $('axSky').setAttribute('aria-label', 'The sky overhead at ' + state.loc.name + ', with the celestial equator, the celestial pole and your frame pointing ' + where(A) + '.');
+        lensTable(X); targetTable(X); camTable(X);
+    }
+
+    /* ── The form ── */
+    function num(id, lo, hi, def) { var v = parseFloat($(id).value); return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : def; }
+    function syncForm() {
+        var pf = S.prefs;
+        $('axFmt').value = pf.axFmt; $('axW').value = pf.axW; $('axH').value = pf.axH; $('axMp').value = pf.axMp; $('axF').value = pf.axF; $('axN').value = pf.axN; $('axK').value = String(pf.axK);
+        $('axAim').value = pf.axAim; $('axAz').value = String(pf.axAz); $('axAlt').value = pf.axAlt; $(pf.axHold === 'port' ? 'axHoldP' : 'axHoldL').checked = true;
+        $('axWRow').hidden = $('axHRow').hidden = pf.axFmt !== 'own';
+        $('axAzRow').hidden = $('axAltRow').hidden = pf.axAim !== 'own';
+    }
+    function read() {
+        var pf = S.prefs;
+        pf.axFmt = FORMATS[$('axFmt').value] ? $('axFmt').value : 'ff';
+        pf.axW = Math.round(num('axW', 3, 100, pf.axW) * 10) / 10; pf.axH = Math.round(num('axH', 2, 100, pf.axH) * 10) / 10;
+        pf.axMp = Math.round(num('axMp', 1, 200, pf.axMp) * 10) / 10; pf.axF = Math.round(num('axF', 4, 2000, pf.axF) * 10) / 10; pf.axN = Math.round(num('axN', 0.95, 32, pf.axN) * 100) / 100;
+        pf.axK = [1, 2, 3].indexOf(+$('axK').value) >= 0 ? +$('axK').value : 1;
+        pf.axAim = target($('axAim').value) ? $('axAim').value : 'mw';
+        pf.axAz = Math.round(num('axAz', 0, 359.9, 180) * 10) / 10; pf.axAlt = Math.round(num('axAlt', 0, 90, 30));
+        pf.axHold = $('axHoldP').checked ? 'port' : 'land';
+        syncForm(); S.save(); render();
+    }
+    $('axAim').innerHTML = TARGETS.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + (t[2] === null ? '' : ', declination ' + fDec(t[2])) + '</option>'; }).join('');
+    $('axAz').innerHTML = POINTS.map(function (p, i) { return '<option value="' + (i * 22.5) + '">' + p + '</option>'; }).join('');
+    ['axFmt', 'axW', 'axH', 'axMp', 'axF', 'axN', 'axK', 'axAim', 'axAz', 'axAlt', 'axHoldL', 'axHoldP'].forEach(function (id) { $(id).addEventListener('change', read); });
+    $('axAimForm').addEventListener('submit', function (e) { e.preventDefault(); });
+    S.start({
+        stage: $('skyStage'),
+        prefs: PREF0,
+        swipe: false,
+        sandboxNote: 'Copy link and Print work on your own site, not in this preview.',
+        init: function () {
+            var pf = S.prefs;
+            if (!FORMATS[pf.axFmt]) { pf.axFmt = 'ff'; }
+            if (!(pf.axW >= 3 && pf.axW <= 100)) { pf.axW = 36; }
+            if (!(pf.axH >= 2 && pf.axH <= 100)) { pf.axH = 24; }
+            if (!(pf.axMp >= 1 && pf.axMp <= 200)) { pf.axMp = 24; }
+            if (!(pf.axF >= 4 && pf.axF <= 2000)) { pf.axF = 24; }
+            if (!(pf.axN >= 0.95 && pf.axN <= 32)) { pf.axN = 2.8; }
+            if ([1, 2, 3].indexOf(pf.axK) < 0) { pf.axK = 1; }
+            if (!target(pf.axAim)) { pf.axAim = 'mw'; }
+            if (!(pf.axAz >= 0 && pf.axAz < 360) || Math.abs(pf.axAz / 22.5 - Math.round(pf.axAz / 22.5)) > 1e-6) { pf.axAz = 180; }
+            if (!(pf.axAlt >= 0 && pf.axAlt <= 90)) { pf.axAlt = 30; }
+            if (pf.axHold !== 'port') { pf.axHold = 'land'; }
+            syncForm();
+        },
+        render: function () { syncForm(); render(); },
+        renderTime: function () { },
+        onResize: function () { render(); }
+    });
+})();
+});
+</script>
+<script src="calculators.js?v=4381806212" defer></script>
+<script src="site.js?v=4381806212" defer></script>
+
+</body>
+</html>

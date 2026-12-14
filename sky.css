@@ -921,3 +921,5 @@ body.sm-noscroll { overflow: hidden; }
 .sm-table.lw-about th, .sm-table.lw-about td { white-space: normal; }
 #bdTable td.fw-semibold { white-space: nowrap; }
 .lw-about th[scope="row"] { width: 30%; }
+.wp-in { max-width: 10rem; }
+.md-pick { cursor: crosshair; }
