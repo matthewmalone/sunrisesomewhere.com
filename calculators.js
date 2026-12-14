@@ -74,11 +74,14 @@
     function words(t) { return (t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
     function matches(text, q) { return words(q).split(' ').every(function (w) { return !w || (' ' + text).indexOf(' ' + w) >= 0; }); }
     function searchBox(id, label) {
-        var box = document.createElement('div'), input = document.createElement('input'), none = document.createElement('p');
-        box.className = 'calc-search';
+        var box = document.createElement('div'), field = document.createElement('div'), input = document.createElement('input'), none = document.createElement('p');
+        box.className = 'calc-search'; field.className = 'calc-search-field';
         input.type = 'search'; input.id = id; input.className = 'form-control'; input.placeholder = 'Search'; input.setAttribute('aria-label', label); input.setAttribute('aria-keyshortcuts', '/'); input.autocomplete = 'off';
         none.className = 'small text-body-secondary calc-search-none mb-0 mt-2'; none.textContent = 'Nothing found. Try another word.'; none.hidden = true; none.setAttribute('aria-live', 'polite');
-        box.appendChild(input); box.appendChild(none);
+        field.appendChild(input);                                  /* a magnifier on the left, and the / key on the right while the box is empty */
+        field.insertAdjacentHTML('afterbegin', '<svg class="calc-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="7"/><path d="M21 21l-6 -6"/></svg>');
+        field.insertAdjacentHTML('beforeend', '<kbd class="calc-search-key" aria-hidden="true">/</kbd>');
+        box.appendChild(field); box.appendChild(none);
         return { box: box, input: input, none: none };
     }
     var current = pageName(location.pathname), currentCalc = -1;

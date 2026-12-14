@@ -278,7 +278,13 @@ section[id] { scroll-margin-top: 1rem; }
 
 /* Search boxes in the menu and on the contents page */
 .calc-search-menu { padding: 0 13px 0.4rem; }
-.calc-search-menu .form-control { font-size: 0.85rem; padding: 0.35rem 0.6rem; }
+.calc-search-menu .form-control { font-size: 0.85rem; padding: 0.35rem 2.2rem 0.35rem 2rem; }
+/* The search box: a magnifier on the left and the / key on the right. The key mark hides while typing, and on touch screens */
+.calc-search-field { position: relative; }
+.calc-search-icon { position: absolute; left: 0.65rem; top: 50%; transform: translateY(-50%); color: var(--bs-secondary-color); pointer-events: none; }
+.calc-search-key { position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); padding: 0.05rem 0.4rem; font-family: var(--bs-font-sans-serif); font-size: 0.75rem; line-height: 1.3; color: var(--bs-secondary-color); background: var(--bs-body-bg); border: 1px solid var(--bs-border-color); border-radius: 0.25rem; pointer-events: none; }
+.calc-search-field input:focus ~ .calc-search-key, .calc-search-field input:not(:placeholder-shown) ~ .calc-search-key { display: none; }
+@media (hover: none) and (pointer: coarse) { .calc-search-key { display: none; } .calc-search-menu .form-control { padding-right: 0.6rem; } }
 .chapter-menu a[hidden], .chapter-menu .chapter-group[hidden] { display: none !important; }
 
 /* The automatic result bar shows on phones and tablets only */
