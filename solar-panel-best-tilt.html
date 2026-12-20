@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -167,6 +167,7 @@
         <h2 class="border-top pt-4 mt-5">How It Works</h2>
         <ul class="mb-0">
             <li>For each month the page works out clear-sky sunlight on a typical day, every 10 minutes, at every tilt from flat to upright. Each plan uses the tilt that collects the most over its months.</li>
+            <li>The best tilt is the one that collects the most sunlight on the panel. Heat losses, inverter limits, row shading, land and cost are not weighed, and these can favour a flatter tilt. A month with no direct sun, as in a polar winter, has no best tilt.</li>
             <li>Cloud, dust and shade are not included, so real output is lower. Where one season is much cloudier, the best real tilt leans towards the sunnier season.</li>
             <li>Clear-sky sunlight: ASHRAE clear-sky model, with an isotropic sky and 20% ground reflection, at sea level.</li>
         </ul>
@@ -226,10 +227,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Solar Panel Best Tilt. Clear-sky sunlight from the ASHRAE model (monthly A, B and C, with B and C moved six months in the
@@ -299,21 +300,28 @@ document.addEventListener('DOMContentLoaded', function () {
         c.strokeStyle = sub; c.setLineDash([5, 4]); c.lineWidth = 1.5; c.beginPath(); c.moveTo(L, Y(Pl.fixed.tilt)); c.lineTo(R, Y(Pl.fixed.tilt)); c.stroke(); c.setLineDash([]);
         c.strokeStyle = '#1c7ed6'; c.lineWidth = 2.5;
         Pl.two.forEach(function (g) { g.months.forEach(function (m) { c.beginPath(); c.moveTo(L + m / 12 * pw, Y(g.tilt)); c.lineTo(L + (m + 1) / 12 * pw, Y(g.tilt)); c.stroke(); }); });
-        /* a smooth curve through the months, running on round the year at both edges */
-        var pts = [];
-        for (var k = -2; k <= 13; k++) { var o = months[(k + 12) % 12]; pts.push([X(k), Y(o.best)]); }
+        /* a smooth curve through the months, running on round the year at both edges. A month with no sun, as in a polar winter, has no best tilt, so it gets no point */
+        function lit(o) { return o.byTilt[o.best] >= 0.005; }
+        var dim = months.some(function (o) { return !lit(o); });
         c.save(); c.beginPath(); c.rect(L, T - 4, pw, ph + 8); c.clip();
-        c.strokeStyle = '#e8590c'; c.lineWidth = 2.5; c.lineJoin = 'round'; c.beginPath(); c.moveTo(pts[1][0], pts[1][1]);
-        for (var i = 1; i < pts.length - 2; i++) {
-            var p0 = pts[i - 1], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2];
-            c.bezierCurveTo(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]);
+        c.strokeStyle = '#e8590c'; c.lineWidth = 2.5; c.lineJoin = 'round'; c.beginPath();
+        if (!dim) {
+            var pts = [];
+            for (var k = -2; k <= 13; k++) { var o = months[(k + 12) % 12]; pts.push([X(k), Y(o.best)]); }
+            c.moveTo(pts[1][0], pts[1][1]);
+            for (var i = 1; i < pts.length - 2; i++) {
+                var p0 = pts[i - 1], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2];
+                c.bezierCurveTo(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]);
+            }
+        } else {
+            months.forEach(function (o, k) { if (!lit(o)) { return; } if (k > 0 && lit(months[k - 1])) { c.lineTo(X(o.m), Y(o.best)); } else { c.moveTo(X(o.m), Y(o.best)); } });
         }
         c.stroke(); c.restore();
-        months.forEach(function (o) { c.beginPath(); c.arc(X(o.m), Y(o.best), 4, 0, 2 * Math.PI); c.fillStyle = '#e8590c'; c.fill(); c.strokeStyle = S.css('--bs-body-bg'); c.lineWidth = 1.5; c.stroke(); });
+        months.forEach(function (o) { if (!lit(o)) { return; } c.beginPath(); c.arc(X(o.m), Y(o.best), 4, 0, 2 * Math.PI); c.fillStyle = '#e8590c'; c.fill(); c.strokeStyle = S.css('--bs-body-bg'); c.lineWidth = 1.5; c.stroke(); });
         S.label(c, 'Year ' + Pl.fixed.tilt + '°', R - 4, Y(Pl.fixed.tilt) - 9, 'right', 600, 11);
         var HT = S.hits($('tiltCanvas')).reset();                 /* tooltips: each month's best tilt and its sunlight */
-        months.forEach(function (o) { HT.box(L + o.m / 12 * pw, T, pw / 12, ph, MONL[o.m] + '\nBest tilt ' + o.best + '°, ' + o.byTilt[o.best].toFixed(1) + ' sun hours a day\nAt ' + Pl.fixed.tilt + '°: ' + o.byTilt[Pl.fixed.tilt].toFixed(1) + ' sun hours a day'); });
-        $('tiltCanvas').setAttribute('aria-label', 'Best tilt by month, from ' + Math.min.apply(null, months.map(function (o) { return o.best; })) + ' to ' + Math.max.apply(null, months.map(function (o) { return o.best; })) + ' degrees. Best fixed tilt for the year ' + Pl.fixed.tilt + ' degrees.');
+        months.forEach(function (o) { HT.box(L + o.m / 12 * pw, T, pw / 12, ph, !lit(o) ? MONL[o.m] + '\nNo direct sun this month' : MONL[o.m] + '\nBest tilt ' + o.best + '°, ' + o.byTilt[o.best].toFixed(1) + ' sun hours a day\nAt ' + Pl.fixed.tilt + '°: ' + o.byTilt[Pl.fixed.tilt].toFixed(1) + ' sun hours a day'); });
+        $('tiltCanvas').setAttribute('aria-label', 'Best tilt by month, from ' + Math.min.apply(null, months.filter(lit).map(function (o) { return o.best; })) + ' to ' + Math.max.apply(null, months.filter(lit).map(function (o) { return o.best; })) + ' degrees. Best fixed tilt for the year ' + Pl.fixed.tilt + ' degrees.');
     }
     function render() {
         var months = year(), Pl = plans(months), base = Pl.fixed.total;
@@ -356,8 +364,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

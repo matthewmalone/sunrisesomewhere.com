@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -284,13 +284,13 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script src="astronomy.min.js" defer></script>
-<script src="planner-data.js?v=52b4a0e474" defer></script>
+<script src="planner-data.js?v=1e8b8a424a" defer></script>
 <script src="map.lib.js" defer></script>
-<script src="wmmhr-data.js?v=52b4a0e474" defer></script>
+<script src="wmmhr-data.js?v=1e8b8a424a" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Magnetic Declination: the World Magnetic Model High Resolution 2025 (WMMHR2025, NOAA NCEI and the British Geological Survey), degree and order 133,
@@ -367,7 +367,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var L = (((lon - ((z - 1) * 6 - 177)) + 540) % 360 - 180) * RAD, p = lat * RAD, c = Math.cos(p), t = Math.tan(p), n2 = E2 / (1 - E2) * c * c;
         return L * Math.sin(p) * (1 + L * L * c * c / 3 * (1 + 3 * n2 + 2 * n2 * n2) + Math.pow(L, 4) * Math.pow(c, 4) / 15 * (2 - t * t)) / RAD;
     }
-    function grid(l, D) { var z = utmZone(l.lat, l.lon); if (!z) { return null; } var g = gridConv(l.lat, l.lon, z); return { z: z, g: g, gma: D - g }; }
+    function grid(l, D) { var z = utmZone(l.lat, l.lon); if (!z) { return null; } var g = gridConv(l.lat, l.lon, z); return { z: z, g: g, gma: ((D - g) % 360 + 540) % 360 - 180 }; }
     function errD(H) { return Math.sqrt(0.25 * 0.25 + Math.pow(5205 / H, 2)); }   /* the WMMHR2025 error model for declination, degrees */
     S.utmGrid = function (lat, lon) { var z = utmZone(lat, lon); return z ? { z: z, g: gridConv(lat, lon, z) } : null; };   /* for checking */
     function yearOf(t) { var d = new Date(t), y = d.getUTCFullYear(), a = Date.UTC(y, 0, 1), b = Date.UTC(y + 1, 0, 1); return y + (t - a) / (b - a); }
@@ -535,7 +535,7 @@ document.addEventListener('DOMContentLoaded', function () {
             rows += '<tr' + (y === now ? ' class="table-primary"' : '') + '><th scope="row">1 Jan ' + y + (y === 2030 ? '<span class="sm-sub">The end of the model’s range</span>' : '') + '</th><td class="text-end">' + esc(fD(f.D, 2)) + '</td><td class="text-end">' + esc(fI(f.I)) + '</td><td class="text-end">' + esc(fnT(f.F)) + '</td></tr>';
         }
         $('mdYearTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Date</th><th scope="col" class="text-end">Declination</th><th scope="col" class="text-end">Inclination</th><th scope="col" class="text-end">Field strength</th></tr></thead><tbody>' + rows + '</tbody>';
-        var f0 = field(l.lat, l.lon, hkm(), 2025), f1 = field(l.lat, l.lon, hkm(), 2030), dd = f1.D - f0.D;
+        var f0 = field(l.lat, l.lon, hkm(), 2025), f1 = field(l.lat, l.lon, hkm(), 2030), dd = ((f1.D - f0.D) % 360 + 540) % 360 - 180;   /* the short way round: near a pole the declination can pass from 179° W to 179° E */
         $('mdYearNote').textContent = 'At ' + l.name + ' the declination moves ' + (Math.abs(dd) < 0.05 ? 'very little' : Math.abs(dd).toFixed(1) + '° ' + (dd > 0 ? 'east' : 'west')) + ' from 2025 to 2030. The magnetic poles wander, so old maps show old declinations.';
     }
     function fieldTable(f, yr) {
@@ -576,8 +576,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

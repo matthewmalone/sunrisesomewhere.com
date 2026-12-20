@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -195,6 +195,7 @@
             <li>Distances are in astronomical units, the distance from Earth to the Sun, about 150 million km.</li>
             <li>Distances from the Sun are drawn on a square-root scale so all eight planets fit.</li>
             <li>Light delay is the time light takes to cross from the Sun or from Earth.</li>
+            <li>Seasons turn at each world's own solstices and equinoxes. Day or night at a landing site comes from the Sun's height there.</li>
             <li>Seasons use each planet's tilt and its place in its orbit.</li>
         </ul>
     </section>
@@ -253,10 +254,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Solar System: the planets around the Sun from above on any date, their distances, and the day, year, season and sunlight on each world now.
@@ -362,9 +363,14 @@ document.addEventListener('DOMContentLoaded', function () {
         return { lon: Math.atan2(dot(v, Y), dot(v, X)) / RAD, lat: Math.asin(dot(v, N) / r) / RAD };
     }
     function localTime(w, t) { var ss = subsolar(w.b, t), H = (w.retro ? ss.lon - w.site[2] : w.site[2] - ss.lon); return mod(12 + H / 15, 24); }
+    function sunAlt(w, t, lt) {                                   /* the Sun's height at the site, from its latitude, the Sun's latitude there and the local time, so a dark winter morning is night */
+        var la = w.site[1] * RAD, d = subsolar(w.b, t).lat * RAD, H = (lt - 12) * 15 * RAD;
+        return Math.asin(Math.max(-1, Math.min(1, Math.sin(la) * Math.sin(d) + Math.cos(la) * Math.cos(d) * Math.cos(H)))) / RAD;
+    }
     function season(w, ms) {
         if (w.tilt < 5) { return ['Almost none', 'Its axis is nearly upright'] ; }
-        var t = AT(ms), a = subsolar(w.b, t).lat, b = subsolar(w.b, AT(ms + w.year * DAYMS / 60)).lat, n = a >= 0 ? (b >= a ? 'spring' : 'summer') : (b <= a ? 'autumn' : 'winter');
+        var h = w.year * DAYMS / 4000, a = subsolar(w.b, AT(ms)).lat, up = subsolar(w.b, AT(ms + h)).lat >= subsolar(w.b, AT(ms - h)).lat;   /* is the Sun heading north now? Looked at a moment either side, so the season turns at the solstice itself */
+        var n = a >= 0 ? (up ? 'spring' : 'summer') : (up ? 'winter' : 'autumn');
         var opp = { spring: 'autumn', summer: 'winter', autumn: 'spring', winter: 'summer' };
         return ['Northern ' + n, 'Southern ' + opp[n] + '. Sun overhead at ' + Math.abs(a).toFixed(1) + '°' + (a >= 0 ? 'N' : 'S')];
     }
@@ -382,7 +388,7 @@ document.addEventListener('DOMContentLoaded', function () {
             var ang = 2 * Math.atan(695700 / (hd * AU_KM)) / RAD, flux = 1361 / (hd * hd), home = w.b === 'Earth' || w.b === 'Moon';
             var gd = w.b === 'Earth' ? 0 : w.b === 'Moon' ? A.GeoMoon(t).Length() : A.GeoVector(w.b, t, false).Length();
             var se = season(w, now), local = ['', ''];
-            if (w.site) { var lt = localTime(w, t); local = [fMars(lt), w.site[0].split(',')[0] + (lt >= 6 && lt < 18 ? ', day' : ', night')]; }
+            if (w.site) { var lt = localTime(w, t); local = [fMars(lt), w.site[0].split(',')[0] + (sunAlt(w, t, lt) > 0 ? ', day' : ', night')]; }
             else if (w.gas) { local = ['No surface', 'A gas or ice giant']; }
             else { local = ['', 'Your own clock']; }
             rows.push('<tr><th scope="row" class="text-nowrap"><span class="sm-dot me-2" style="background:' + w.c + '" aria-hidden="true"></span>' + w.b + '</th>' +
@@ -480,8 +486,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

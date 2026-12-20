@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -282,10 +282,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Planet Movements: tonight's timeline and sky dial, the table and coming events. Shared code: sky-core.js. */
@@ -319,14 +319,14 @@ document.addEventListener('DOMContentLoaded', function () {
             var sd = S.sunDay(base.y, base.m, base.d), nx = S.sunDay(base.y, base.m, base.d + 1), tz = S.TZ();
             var set = sd.set.length ? sd.set[sd.set.length - 1] : null, rise = nx.rise.length ? nx.rise[0] : null, mid = S.zoned(tz, base.y, base.m, base.d + 1, 0, 0);
             var a = set ? set - HOUR : S.zoned(tz, base.y, base.m, base.d, 17, 0), b = rise ? rise + HOUR : S.zoned(tz, base.y, base.m, base.d + 1, 7, 0);
-            if (b - a < 8 * HOUR || b - a > 20 * HOUR) { a = mid - 7 * HOUR; b = mid + 7 * HOUR; }
+            if (b - a < 8 * HOUR || b - a > 26 * HOUR) { a = mid - 7 * HOUR; b = mid + 7 * HOUR; }   /* a long winter night near the poles is shown whole, up to a full day */
             a = Math.floor(a / (5 * MIN)) * 5 * MIN;
             b = Math.ceil(b / (5 * MIN)) * 5 * MIN;
             var o = { base: base, baseP: P(S.zoned(tz, base.y, base.m, base.d, 12, 0)), a: a, b: b, set: set, rise: rise, ts: [], sun: [], rows: {} };
             ROWS.forEach(function (r) { o.rows[r.name] = []; });
             for (var t = a; t <= b; t += 10 * MIN) {
                 o.ts.push(t);
-                o.sun.push(S.pos('Sun', t).alt);
+                o.sun.push(S.pos('Sun', t).galt);
                 ROWS.forEach(function (r) { var q = S.pos(r.name, t); o.rows[r.name].push({ alt: q.alt, az: q.az }); });
             }
             o.dark = o.ts.filter(function (t, i) { return o.sun[i] < -6; });
@@ -496,7 +496,7 @@ document.addEventListener('DOMContentLoaded', function () {
         ['Cassiopeia', [['Caph', 'Schedar'], ['Schedar', 'Navi'], ['Navi', 'Ruchbah'], ['Ruchbah', 'Segin']]]
     ];
     function drawStars(D, vt, items) {                           /* stars fade in as the sky darkens; returns their labels for placing */
-        var sun = S.pos('Sun', vt).alt, a = S.clamp((-4 - sun) / 8, 0, 1);
+        var sun = S.pos('Sun', vt).galt, a = S.clamp((-4 - sun) / 8, 0, 1);
         if (a <= 0) { return []; }
         var c = D.c, t = S.AT(vt), obs = S.obs(), at = {}, out = [];
         Object.keys(STARS).forEach(function (n) { var s = STARS[n], h = A.Horizon(t, obs, s[0], s[1], 'normal'); at[n] = { alt: h.altitude, az: h.azimuth, mag: s[2] }; });
@@ -590,7 +590,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var o = night(), vt = viewT(o), p = P(vt), list = [];
         ROWS.forEach(function (r) { var q = S.pos(r.name, vt); if (q.alt > 0) { list.push(r.name + ' ' + S.deg(q.alt, 0) + ' ' + S.dir(q.az).split(' ')[1]); } });
         $('skyTime').textContent = 'Night of ' + S.fDay(o.baseP) + '. ' + S.fDayLong(p) + ', ' + S.fTime(p) + ' ' + S.zoneAbbr(vt);
-        $('skyPos').textContent = (list.length ? 'Up at this time: ' + list.join(', ') + '.' : 'No planets above the horizon at this time.') + ' ' + BANDS[S.bandOf(S.pos('Sun', vt).alt)].name + '.';
+        $('skyPos').textContent = (list.length ? 'Up at this time: ' + list.join(', ') + '.' : 'No planets above the horizon at this time.') + ' ' + BANDS[S.bandOf(S.pos('Sun', vt).galt)].name + '.';
     }
 
     /* ── Tonight's table ── */
@@ -766,8 +766,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

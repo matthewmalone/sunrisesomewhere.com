@@ -52,7 +52,7 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
     <style>
         .mp-fair-row { cursor: pointer; }
         /* Meeting planner page: only what Bootstrap's classes and site.css do not cover */
@@ -401,6 +401,7 @@
         <h2 class="border-top pt-4 mt-5">How It Works</h2>
         <ul class="mb-0">
             <li>Each place uses its own time zone, with daylight saving on the date you choose.</li>
+            <li>On a day the clocks change in the first place, the grid has 23 or 25 hours. A time skipped when clocks go forward moves on by the size of the change. A time that happens twice is taken as the first of the two.</li>
             <li>Each hour is marked as working hours, early or late, or night at each place, from the working hours you set.</li>
             <li>Fair means the fewest people meeting at night, then the most in working hours.</li>
             <li>Sunrise and sunset come from the position of the sun at each place.</li>
@@ -472,9 +473,9 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-data.js?v=52b4a0e474"></script>
-<script src="planner-data.js?v=52b4a0e474"></script>
-<script src="planner-zones.js?v=52b4a0e474"></script>
+<script src="city-data.js?v=1e8b8a424a"></script>
+<script src="planner-data.js?v=1e8b8a424a"></script>
+<script src="planner-zones.js?v=1e8b8a424a"></script>
 <script>
 /* World Meeting Planner. Plain JavaScript; time zone rules come from the browser's Intl API (IANA database).
    Instants are held in milliseconds UTC. The first location is the reference: its local day sets the planner columns.
@@ -546,9 +547,11 @@
         var p = parts(tz, ms);
         return Math.round((Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi, p.s) - Math.floor(ms / 1000) * 1000) / MIN);
     }
-    function zoned(tz, y, m, d, h, mi) {                         /* the instant of a local wall time */
-        var guess = Date.UTC(y, m - 1, d, h, mi), o1 = offset(tz, guess), t = guess - o1 * MIN, o2 = offset(tz, t);
-        return o2 === o1 ? t : guess - o2 * MIN;
+    function zoned(tz, y, m, d, h, mi) {                         /* the instant of a local wall time, by the same rule as the other pages: a time skipped when clocks go forward moves on by the size of the change, and a time that happens twice is the first of the two */
+        var guess = Date.UTC(y, m - 1, d, h, mi), oa = offset(tz, guess - 864e5), ob = offset(tz, guess + 864e5);
+        if (oa === ob) { return guess - oa * MIN; }
+        var ta = guess - oa * MIN, tb = guess - ob * MIN;
+        return offset(tz, ta) === oa ? ta : offset(tz, tb) === ob ? tb : ta;
     }
     var abbrCache = {};
     function abbr(tz, ms) {                                      /* a common abbreviation, where the browser knows one */
@@ -636,12 +639,12 @@
             return (a + b) / 2;
         }
         var rise = null, set = null, prev = alt(t0), up = 0, maxAlt = prev;
-        for (var t = t0 + step; t <= t1; t += step) {
-            var a = alt(t);
+        for (var t = t0 + step; t <= t1; t += step) {               /* day length to the refined sunrise and sunset, not to the nearest step */
+            var a = alt(t), x;
             maxAlt = Math.max(maxAlt, a);
-            if (prev < H0 && a >= H0 && rise === null) { rise = refine(t - step, t, true); }
-            if (prev >= H0 && a < H0 && set === null) { set = refine(t - step, t, false); }
-            if (a >= H0) { up += step; }
+            if (prev >= H0 && a >= H0) { up += step; }
+            else if (prev < H0 && a >= H0) { x = refine(t - step, t, true); if (rise === null) { rise = x; } up += t - x; }
+            else if (prev >= H0 && a < H0) { x = refine(t - step, t, false); if (set === null) { set = x; } up += x - (t - step); }
             prev = a;
         }
         return (sunCache[key] = { tz: loc.tz, rise: rise, set: set, len: up, polar: rise === null && set === null ? (maxAlt >= H0 ? 'day' : 'night') : '' });
@@ -727,7 +730,7 @@
     /* ── The reference day, and a good first time for a new plan ── */
     function refDay(ms) {
         var ref = state.locs[0], p = parts(ref.tz, ms), t0 = zoned(ref.tz, p.y, p.m, p.d, 0, 0), t1 = zoned(ref.tz, p.y, p.m, p.d + 1, 0, 0);
-        return { t0: t0, t1: t1, n: Math.max(1, Math.round((t1 - t0) / HOUR)), p: p };
+        return { t0: t0, t1: t1, n: Math.max(1, Math.ceil((t1 - t0) / HOUR - 1e-9)), p: p };   /* 23, 24 or 25 hours, and 24.5 on Lord Howe Island, covered to the end */
     }
     function firstGoodTime() {                                   /* the next half hour with the most locations in working hours, today or tomorrow */
         var now = Date.now(), d0 = refDay(now), d1 = refDay(d0.t1 + HOUR), list = [], dur = state.dur * MIN;
@@ -1171,7 +1174,7 @@
         }
         cv.setAttribute('aria-label', 'World map of day and night at ' + fTime(parts(ref.tz, t)) + ' ' + ref.name + ' time. ' + marks.map(function (m) {
             return m.l.name + ' ' + fTime(m.p) + ', ' + TIER[m.tier].label.toLowerCase() + ', ' + sunWord(altitude(s, m.l.lat, m.l.lon)).toLowerCase();
-        }).join('; ') + '.');
+        }).join('. ') + '.');
         if (hover) { showHover(hover.x, hover.y); }
     }
 
@@ -1685,8 +1688,8 @@
     scrollGrid();
 })();
 </script>
-<script src="calculators.js?v=52b4a0e474"></script>
-<script src="site.js?v=52b4a0e474"></script>
+<script src="calculators.js?v=1e8b8a424a"></script>
+<script src="site.js?v=1e8b8a424a"></script>
 
 </body>
 </html>

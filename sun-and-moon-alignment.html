@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -262,10 +262,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Sun and Moon Alignment: the dates in the next year when the sun or moon rises or sets in line with a landmark.
@@ -302,6 +302,8 @@ document.addEventListener('DOMContentLoaded', function () {
         return { list: out, sun: sun, moon: moon, all: all };
     }
 
+    function cdist(a, b) { return Math.abs(((a - b) % 360 + 540) % 360 - 180); }   /* degrees between two directions, the short way round, so 359° and 1° are 2° apart */
+    function inArc(az, lo, hi) { return ((az - lo) % 360 + 360) % 360 <= hi - lo; }
     function prefs() { var p = S.prefs; return { az: (+p.alAz % 360 + 360) % 360, alt: Math.max(-2, Math.min(30, +p.alAlt)), tol: Math.max(0.2, Math.min(5, +p.alTol)), body: p.alBody }; }
     function bodies() { var b = prefs().body; return b === 'Sun' ? ['Sun'] : b === 'Moon' ? ['Moon'] : ['Sun', 'Moon']; }
     var anchor = null;                                             /* after a click on the chart or the table, the year shown stays put while the date moves within it */
@@ -341,7 +343,7 @@ document.addEventListener('DOMContentLoaded', function () {
     /* Which events to chart: rises when the landmark is nearer the rise directions, sets when nearer the set directions */
     function side() {
         var r = found, az = prefs().az;
-        function gap(lo, hi) { return lo < 1e8 ? (az >= lo && az <= hi ? 0 : Math.min(Math.abs(az - lo), Math.abs(az - hi))) : 1e9; }
+        function gap(lo, hi) { return lo < 1e8 ? (inArc(az, lo, hi) ? 0 : Math.min(cdist(az, lo), cdist(az, hi))) : 1e9; }
         var a = r.sun[0] < 1e8 ? r.sun : r.moon, rise = gap(a[0], a[1]), set = gap(a[2], a[3]);
         return rise === 1e9 && set === 1e9 ? (az < 180 ? 1 : 0) : rise <= set ? 1 : 0;
     }
@@ -393,7 +395,7 @@ document.addEventListener('DOMContentLoaded', function () {
         o += '<line x1="' + cx + '" y1="' + cy + '" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '" stroke="#e03131" stroke-width="3" stroke-linecap="round" data-tip="' + esc('Landmark\n' + S.dir(q.az) + ', top ' + S.deg(q.alt) + ' up') + '"/>';
         /* where the line meets a band: a ring, so you can see it will line up */
         if (r) {
-            var hit = function (lo, hi) { return lo < 1e8 && q.az >= lo - q.tol && q.az <= hi + q.tol; };
+            var hit = function (lo, hi) { return lo < 1e8 && (inArc(q.az, lo, hi) || Math.min(cdist(q.az, lo), cdist(q.az, hi)) <= q.tol); };
             if (hit(r.sun[0], r.sun[1]) || hit(r.sun[2], r.sun[3])) { var hs = at(q.az, (sR[0] + sR[1]) / 2); o += '<circle cx="' + hs[0].toFixed(1) + '" cy="' + hs[1].toFixed(1) + '" r="9" fill="none" stroke="#e03131" stroke-width="2"/>'; }
             if (hit(r.moon[0], r.moon[1]) || hit(r.moon[2], r.moon[3])) { var hm = at(q.az, (mR[0] + mR[1]) / 2); o += '<circle cx="' + hm[0].toFixed(1) + '" cy="' + hm[1].toFixed(1) + '" r="9" fill="none" stroke="#e03131" stroke-width="2"/>'; }
         }
@@ -471,8 +473,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

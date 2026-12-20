@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -230,9 +230,9 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* World Clock Board: large clocks shaded by the sun's height at each place. Shared code: sky-core.js. */
@@ -349,7 +349,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (isFull()) { layoutFull(); } else { layoutNormal(); }
         board.locs.forEach(function (l, i) {                     /* only text and hands change, so the page does not move */
             var el = grid.children[i], p = S.parts(l.tz, now), sh = shade(l, now), dark = sh.band >= 0 && sh.band <= 2, rp = ref ? S.parts(ref.tz, now) : p;
-            var off = S.offset(l.tz, now), diff = ref ? (off - S.offset(ref.tz, now)) / 60 : 0, st = office(p, l), work = board.work && st.open;
+            var off = S.offset(l.tz, now), diff = ref ? (off - S.offset(ref.tz, now)) / 60 : 0, st = office(p, l, now), work = board.work && st.open;
             var time = state.h12 ? (p.h % 12 || 12) + ':' + pad(p.mi) : pad(p.h) + ':' + pad(p.mi), ap = p.h < 12 ? 'am' : 'pm';
             var col = colours(sh.band), strip = col.strip ? 'inset 0.55rem 0 0 ' + col.strip : '';
             if (el.dataset.bg !== col.bg) { el.style.background = col.bg; el.dataset.bg = col.bg; }
@@ -379,7 +379,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!l || !cell) { return; }
             var p = S.parts(l.tz, now), t = (state.h12 ? (p.h % 12 || 12) + ':' + pad(p.mi) + (board.sec ? ':' + pad(p.s) : '') + ' ' + (p.h < 12 ? 'am' : 'pm') : pad(p.h) + ':' + pad(p.mi) + (board.sec ? ':' + pad(p.s) : '')) + ' ' + DAY[p.wd];
             if (cell.textContent !== t) { cell.textContent = t; }
-            var oc = tr.querySelector('.wc-row-open'), ot = office(p, l).text;
+            var oc = tr.querySelector('.wc-row-open'), ot = office(p, l, now).text;
             if (oc && oc.textContent !== ot) { oc.textContent = ot; }
         });
         $('topClock').textContent = (ref ? ref.name + ' ' : '') + (ref ? S.fTime(S.parts(ref.tz, now)) : '');
@@ -388,14 +388,15 @@ document.addEventListener('DOMContentLoaded', function () {
     function hmText(m) { var h = Math.floor(m / 60), r = m % 60; return h ? h + ' h' + (r ? ' ' + r + ' min' : '') : r + ' min'; }
     function clockText(m) { var h = Math.floor(m / 60) % 24, mi = m % 60; return state.h12 ? (h % 12 || 12) + (mi ? ':' + pad(mi) : '') + '\u00a0' + (h < 12 ? 'am' : 'pm') : pad(h) + ':' + pad(mi); }
     function hoursText() { return 'In the office hours and days set for each clock'; }
-    function office(p, l) {                                     /* each clock has its own office hours */
+    function office(p, l, now) {                                /* each clock has its own office hours. The wait is real time, so a clock change on the way counts */
         var m = p.h * 60 + p.mi, from = l.from, to = l.to;
+        function until(k, at) { return Math.max(0, Math.floor((S.zoned(l.tz, p.y, p.m, p.d + k, Math.floor(at / 60), at % 60) - now) / 60000)); }   /* minutes to that clock time, k days on. 24:00 rolls into the next day */
         if (!l.days.length || to <= from) { return { open: false, text: '' }; }
-        if (l.days.indexOf(p.wd) >= 0 && m >= from && m < to) { return { open: true, text: 'Open, closes in ' + hmText(to - m) }; }
+        if (l.days.indexOf(p.wd) >= 0 && m >= from && m < to) { return { open: true, text: 'Open, closes in ' + hmText(until(0, to)) }; }
         for (var k = 0; k < 8; k++) {
             var wd = (p.wd + k) % 7;
             if (l.days.indexOf(wd) < 0 || (k === 0 && m >= from)) { continue; }
-            var wait = k * 1440 + from - m;
+            var wait = until(k, from);
             return { open: false, text: 'Closed, opens ' + (wait < 1440 ? 'in ' + hmText(wait) : DAY[wd] + ' ' + clockText(from)) };
         }
         return { open: false, text: '' };
@@ -563,8 +564,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

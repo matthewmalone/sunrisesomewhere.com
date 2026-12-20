@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -196,6 +196,7 @@
         <ul class="mb-0">
             <li>Hold the chart overhead with N towards north. The centre is straight overhead and the edge is the horizon, so east is on the left. Dashed rings are 30&deg; and 60&deg; up. The orange dashes are the path of the sun and planets.</li>
             <li>Stars are shown to magnitude 5, which is about what you can see from a dark suburb. Planets are drawn in colour and the moon in grey.</li>
+            <li>Star places are moved from the catalogue's year 2000 to the date shown, as Earth's axis slowly swings round.</li>
             <li>The shaded band is the Milky Way, our own galaxy seen from inside. It is brightest towards Sagittarius and Scorpius, where its centre lies. It needs a dark sky away from city lights.</li>
         </ul>
     </section>
@@ -256,11 +257,11 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script src="astronomy.min.js" defer></script>
-<script src="starchart-data.js?v=52b4a0e474" defer></script>
+<script src="starchart-data.js?v=1e8b8a424a" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Star Chart: the whole sky for a place, date and time, drawn for paper. Shared code: sky-core.js. */
@@ -282,7 +283,21 @@ document.addEventListener('DOMContentLoaded', function () {
     /* ── Star chart: the whole sky at the time on the dial, drawn for paper. North is at the top and east on the
        left, as seen when the chart is held overhead. Data: d3-celestial (stars to magnitude 5, figures and names). ── */
     var SC = window.SC_STARS ? { stars: SC_STARS, names: SC_NAMES, lines: SC_LINES, cons: SC_CONS } : null;
-    function altAz(lst, raDeg, decDeg) {                         /* local sidereal time in degrees */
+    var ROT = null;                                              /* from the star catalogue's J2000 equator to the equator of the date drawn: precession and nutation */
+    function ofDate(raDeg, decDeg) {
+        if (!ROT) { return [raDeg, decDeg]; }
+        var r = raDeg * RAD, d = decDeg * RAD, x = Math.cos(d) * Math.cos(r), y = Math.cos(d) * Math.sin(r), z = Math.sin(d), M = ROT;
+        var X = M[0][0] * x + M[1][0] * y + M[2][0] * z, Y = M[0][1] * x + M[1][1] * y + M[2][1] * z, Z = M[0][2] * x + M[1][2] * y + M[2][2] * z;
+        return [Math.atan2(Y, X) / RAD, Math.asin(clamp(Z, -1, 1)) / RAD];
+    }
+    function toJ2000(raDeg, decDeg) {                            /* the other way, for naming the constellation under the pointer */
+        if (!ROT) { return [raDeg, decDeg]; }
+        var r = raDeg * RAD, d = decDeg * RAD, x = Math.cos(d) * Math.cos(r), y = Math.cos(d) * Math.sin(r), z = Math.sin(d), M = ROT;
+        var X = M[0][0] * x + M[0][1] * y + M[0][2] * z, Y = M[1][0] * x + M[1][1] * y + M[1][2] * z, Z = M[2][0] * x + M[2][1] * y + M[2][2] * z;
+        return [(Math.atan2(Y, X) / RAD + 360) % 360, Math.asin(clamp(Z, -1, 1)) / RAD];
+    }
+    function altAz(lst, raJ, decJ) {                             /* J2000 right ascension and declination in degrees, local sidereal time of date in degrees */
+        var q = ofDate(raJ, decJ), raDeg = q[0], decDeg = q[1];
         var phi = state.loc.lat * RAD, H = (lst - raDeg) * RAD, d = decDeg * RAD;
         var alt = Math.asin(clamp(Math.sin(phi) * Math.sin(d) + Math.cos(phi) * Math.cos(d) * Math.cos(H), -1, 1));
         var az = Math.atan2(-Math.cos(d) * Math.sin(H), Math.sin(d) * Math.cos(phi) - Math.cos(d) * Math.sin(phi) * Math.cos(H));
@@ -308,6 +323,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function drawStarChart(c, W, H, t, mode) {
         mode = mode || 'print';
         var f = S.font(), k = W / 640, head = mode === 'print' ? 74 * k : 6 * k, foot = mode === 'full' ? 20 * k : 34 * k, R = Math.min(W / 2 - 34 * k, (H - head - foot) / 2 - 24 * k), cx = W / 2, cy = head + 24 * k + R, lst = lstDeg(t), p = P(t);
+        ROT = A.Rotation_EQJ_EQD(S.AT(t)).rot;
         function at(alt, az) { var r = (90 - alt) / 90 * R, a = az * RAD; return [cx - r * Math.sin(a), cy - r * Math.cos(a)]; }
         c.fillStyle = '#ffffff'; c.fillRect(0, 0, W, H);
         c.fillStyle = '#1c2f55'; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
@@ -378,8 +394,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 var h = spot(x, y);
                 if (h.r > 1) { return null; }
                 var a = h.alt * RAD, z = h.az * RAD, sd = Math.sin(phi) * Math.sin(a) + Math.cos(phi) * Math.cos(a) * Math.cos(z), d = Math.asin(clamp(sd, -1, 1));
-                var H0 = Math.atan2(-Math.cos(a) * Math.sin(z), Math.sin(a) * Math.cos(phi) - Math.cos(a) * Math.sin(phi) * Math.cos(z)) / RAD, ra = ((lst - H0) % 360 + 360) % 360;
-                return 'In ' + A.Constellation(ra / 15, d / RAD).name + '\n' + S.deg(h.alt, 0) + ' up, ' + S.dir(h.az);
+                var H0 = Math.atan2(-Math.cos(a) * Math.sin(z), Math.sin(a) * Math.cos(phi) - Math.cos(a) * Math.sin(phi) * Math.cos(z)) / RAD, ra = ((lst - H0) % 360 + 360) % 360, j = toJ2000(ra, d / RAD);
+                return 'In ' + A.Constellation(j[0] / 15, j[1]).name + '\n' + S.deg(h.alt, 0) + ' up, ' + S.dir(h.az);
             });
         }
         S.placeLabels(c, items, W, H, function (text, x, y, it) { c.font = it.font; c.textAlign = 'left'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.strokeStyle = 'rgba(255, 255, 255, 0.92)'; c.lineWidth = 3 * k; c.strokeText(text, x, y); c.fillStyle = it.col; c.fillText(text, x, y); },
@@ -409,11 +425,11 @@ document.addEventListener('DOMContentLoaded', function () {
         drawStarChart(c, W, H, state.t, mode);
         $('skyTime').textContent = S.fDayLong(p) + ', ' + S.fTime(p) + ' ' + S.zoneAbbr(state.t);
         syncSlider();
-        $('starNote').textContent = sun.alt > -6 ? 'The sun is ' + (sun.alt > 0 ? 'up' : 'just below the horizon') + ' at this time, so only the brightest planets would show. Try a time after dark.' : sun.alt > -18 ? 'Twilight. The brighter stars and planets are out.' : 'Full dark. Change the time with the buttons or the time box below.';
+        $('starNote').textContent = sun.galt > -6 ? 'The sun is ' + (sun.galt > S.H0 ? 'up' : 'just below the horizon') + ' at this time, so only the brightest planets would show. Try a time after dark.' : sun.alt > -18 ? 'Twilight. The brighter stars and planets are out.' : 'Full dark. Change the time with the buttons or the time box below.';
         var mn = S.moonNow(state.t), mp = S.pos('Moon', state.t), up = ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'].filter(function (b) { return S.pos(b, state.t).alt > 0; });
         var core = A.Horizon(S.AT(state.t), S.obs(), 17.761, -29.008, 'normal').altitude;
         $('facts').innerHTML = [
-            ['Sky', sun.alt > 0 ? 'Daylight' : sun.alt > -6 ? 'Civil twilight' : sun.alt > -12 ? 'Nautical twilight' : sun.alt > -18 ? 'Astronomical twilight' : 'Fully dark', 'Sun ' + S.upDown(sun.alt)],
+            ['Sky', S.BANDS[S.bandOf(sun.galt)].name, 'Sun ' + S.upDown(sun.alt)],
             ['Moon', mp.alt > 0 ? 'Up' : 'Down', S.pct(mn.k) + ' lit' + (mp.alt > 0 ? ', ' + S.deg(mp.alt, 0) + ' up' : '')],
             ['Planets up', String(up.length), up.length ? up.join(', ') : 'None above the horizon'],
             ['Milky Way centre', core > 0 ? S.deg(core, 0) + ' up' : 'Down', core > 20 ? 'Well placed' : core > 0 ? 'Low' : 'Below the horizon']
@@ -451,7 +467,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var d = S.cur();
         return S.memo('bright' + d.key, function () {
             var l = state.loc, t0 = S.zoned(S.TZ(), d.y, d.m, d.d, 12, 0), at0 = S.AT(t0), obs = new A.Observer(l.lat, l.lon, 0), dark = [];
-            for (var t = t0; t <= t0 + 24 * HOUR; t += 10 * S.MIN) { if (S.pos('Sun', t).alt < -12) { dark.push(t); } }
+            for (var t = t0; t <= t0 + 24 * HOUR; t += 10 * S.MIN) { if (S.pos('Sun', t).galt < -12) { dark.push(t); } }
             return BRIGHT.map(function (b) {
                 A.DefineStar(A.Body.Star1, b[1], b[2], b[3]);
                 var top = A.SearchHourAngle(A.Body.Star1, obs, 0, at0), rise = A.SearchRiseSet(A.Body.Star1, obs, +1, top.time, -0.75), set = A.SearchRiseSet(A.Body.Star1, obs, -1, top.time, 0.75);   /* the rise and set either side of its highest point */
@@ -498,8 +514,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

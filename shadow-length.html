@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -244,6 +244,7 @@
             <li>The shadow points directly away from the sun. It is shortest at solar noon, when the sun is highest.</li>
             <li>On the equinoxes the shadow tip moves in a straight line. Through the rest of the year it traces a curve.</li>
             <li>The sun is half a degree wide, so the tip of a shadow is soft. The lower the sun, the softer and longer the tip.</li>
+            <li>With the sun under half a degree the shadow runs out of sight, so no length is given.</li>
             <li>This assumes level ground. A slope down away from the sun makes the shadow longer.</li>
             <li>Sun heights allow for the bending of light by the air at sea level.</li>
         </ul>
@@ -303,10 +304,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Shadow Length: how long a shadow is at any time and place, which way it points, the path of its tip through the day, and noon shadows through the year.
@@ -324,8 +325,9 @@ document.addEventListener('DOMContentLoaded', function () {
     function u() { return S.units() === 'ft' ? 1 / 0.3048 : 1; }   /* metres to the unit shown */
     function shadowAt(t) {
         var q = S.pos('Sun', t);
-        return q.alt <= LOW ? { t: t, alt: q.alt, az: q.az, none: true } : { t: t, alt: q.alt, az: q.az, k: 1 / Math.tan(q.alt * RAD), dir: (q.az + 180) % 360 };
+        return q.alt <= LOW ? { t: t, alt: q.alt, galt: q.galt, az: q.az, none: true } : { t: t, alt: q.alt, galt: q.galt, az: q.az, k: 1 / Math.tan(q.alt * RAD), dir: (q.az + 180) % 360 };
     }
+    function noneWhy(q) { return q.galt > S.H0 ? 'The sun is on the horizon, so the shadow runs out of sight' : 'The sun is down'; }   /* under half a degree the sun can still be up*/
     function n1(v) { return v.toFixed(1); }
 
     /* ── The sun through the day shown, the four season days of its year, and noon through the year ── */
@@ -371,10 +373,10 @@ document.addEventListener('DOMContentLoaded', function () {
     function renderFacts() {
         var d = S.cur(), sd = S.sunDay(d.y, d.m, d.d), s = shadowAt(state.t), n = sd.noon && sd.noon.alt > LOW ? shadowAt(sd.noon.t) : null, H = ht();
         var f = !good() ? [['Height', 'Enter a height', S.units() === 'ft' ? 'From 0.03 to 3,280 ft' : 'From 0.01 to 1,000 m']] : [
-            ['Shadow now', s.none ? 'None' : fM(s.k * H), s.none ? 'The sun is down' : s.k.toFixed(2) + ' times the height'],
+            ['Shadow now', s.none ? 'None' : fM(s.k * H), s.none ? noneWhy(s) : s.k.toFixed(2) + ' times the height'],
             ['Points', s.none ? '–' : S.dir(s.dir), s.none ? '' : 'Away from the sun'],
             ['Shortest today', n ? fM(n.k * H) : 'None', n ? 'At ' + tm(n.t) + ', solar noon' : 'The sun does not rise'],
-            ['Sun height', S.deg(s.alt, 1), s.alt > -0.83 ? 'Sun at ' + S.dir(s.az) : 'Below the horizon']
+            ['Sun height', S.deg(s.alt, 1), s.galt > S.H0 ? 'Sun at ' + S.dir(s.az) : 'Below the horizon']
         ];
         $('facts').innerHTML = f.map(function (v) { return '<div><dt>' + esc(v[0]) + '</dt><dd>' + esc(v[1]) + '<small>' + esc(v[2]) + '</small></dd></div>'; }).join('');
     }
@@ -428,7 +430,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 o += '<text x="' + n1(tx + 8) + '" y="' + (gy + 30) + '" class="jm-t">' + esc(fM(k * H0)) + '</text>';
             }
         } else {
-            o += '<text x="' + n1((x0 + right) / 2) + '" y="' + n1(top - 22) + '" text-anchor="middle" class="jm-t jm-dim">The sun is down. No shadow.</text>';
+            o += '<text x="' + n1((x0 + right) / 2) + '" y="' + n1(top - 22) + '" text-anchor="middle" class="jm-t jm-dim">' + (s.galt > S.H0 ? 'The sun is on the horizon. The shadow runs out of sight.' : 'The sun is down. No shadow.') + '</text>';
         }
         var pw = Math.max(4, Math.min(12, sc * 0.04));                /* a post of the height set */
         o += '<rect x="' + n1(x0 - pw / 2) + '" y="' + n1(ty) + '" width="' + n1(pw) + '" height="' + n1(sc) + '" rx="' + n1(pw / 2) + '" fill="#343a40" data-tip="' + esc('Post\n' + fM(H0) + ' tall') + '"/>';
@@ -507,7 +509,7 @@ document.addEventListener('DOMContentLoaded', function () {
             marks: n ? [{ x: n.t, y: n.k * H0 * u(), color: col('sun'), label: 'Shortest ' + fM(n.k * H0) + ' at ' + tm(n.t), tip: 'Solar noon, ' + tm(n.t) + '\nShadow ' + fM(n.k * H0) + ', ' + S.dir(n.dir) }] : [],
             now: { x: state.t, label: tm(state.t) },
             click: function (v) { S.setT(Math.round(v / (5 * MIN)) * 5 * MIN, 'time'); },
-            tip: function (v) { var q = shadowAt(v); return tm(v) + '\n' + (q.none ? 'The sun is down' : 'Shadow ' + fM(q.k * H0) + ', ' + S.dir(q.dir) + '\nSun ' + S.deg(q.alt) + ' up'); },
+            tip: function (v) { var q = shadowAt(v); return tm(v) + '\n' + (q.none ? noneWhy(q) : 'Shadow ' + fM(q.k * H0) + ', ' + S.dir(q.dir) + '\nSun ' + S.deg(q.alt) + ' up'); },
             label: 'Shadow length through ' + S.fDayLong(d.p)
         });
         $('dayNote').textContent = 'For an object ' + fM(H0) + ' tall on level ground on ' + S.fDayY(d.p) + '. ' + (n ? 'The shadow is shortest at solar noon, ' + tm(n.t) + ', when it is ' + fM(n.k * H0) + ' long and points ' + S.dir(n.dir) + '.' : '') + ' The chart is cut off at the top when the sun is low and shadows run long.';
@@ -607,8 +609,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -265,6 +265,7 @@
         </figure>
         <ul class="mb-0">
             <li>L1 gives an unbroken view of the Sun and about an hour's warning of solar storms. At L2 the Sun, Earth and Moon are all on one side, so one sunshield keeps a telescope cold.</li>
+            <li>Heights in your sky are from where you stand, not from Earth's centre. For the Earth-Moon points that makes up to a degree of difference.</li>
             <li>Leonhard Euler found the three points on the line in 1767. Joseph-Louis Lagrange found all five in 1772.</li>
         </ul>
     </section>
@@ -324,10 +325,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Lagrange Points: the five points of the Sun and Earth, of the Earth and Moon, and the L4 and L5 points of other planets, on any date.
@@ -364,7 +365,8 @@ document.addEventListener('DOMContentLoaded', function () {
     function fLight(km) { var s = km / LIGHT_KM_S; if (s < 60) { return s.toFixed(s < 10 ? 2 : 1) + ' s'; } var m = Math.floor(s / 60); return m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : m + ' min ' + Math.round(s % 60) + ' s'; }
     function sky(v, t, sunLon, ref) {                              /* where a geocentric direction sits in our sky: constellation, angle from the Sun, height here now */
         var e = ecl(v, t), eq = A.EquatorFromVector(new A.Vector(v[0], v[1], v[2], t)), con = A.Constellation(eq.ra, eq.dec).name;
-        var obs = new A.Observer(state.loc.lat, state.loc.lon, 0), h = A.HorizonFromVector(A.RotateVector(A.Rotation_EQJ_HOR(t, obs), new A.Vector(v[0], v[1], v[2], t)), 'normal');
+        var obs = new A.Observer(state.loc.lat, state.loc.lon, 0), ov = A.ObserverVector(t, obs, false);   /* seen from where you stand, not from the Earth's centre: for the Earth-Moon points that moves them up to a degree */
+        var h = A.HorizonFromVector(A.RotateVector(A.Rotation_EQJ_HOR(t, obs), new A.Vector(v[0] - ov.x, v[1] - ov.y, v[2] - ov.z, t)), 'normal');
         var d = ((e.lon - sunLon) % 360 + 540) % 360 - 180, side = Math.abs(d) < 3 ? 'beside the Sun' : Math.abs(d) > 177 ? 'opposite the Sun' : Math.round(Math.abs(d)) + '° ' + (d > 0 ? 'east' : 'west') + ' of the Sun';
         var o = { con: con, alt: h.lat, az: h.lon, d: d, side: side, lon: e.lon };
         if (ref !== undefined) { var dm = ((e.lon - ref) % 360 + 540) % 360 - 180; o.moonSide = Math.abs(dm) < 3 ? 'in line with the Moon' : Math.abs(dm) > 177 ? 'opposite the Moon' : Math.round(Math.abs(dm)) + '° ' + (dm > 0 ? 'east' : 'west') + ' of the Moon'; }
@@ -555,8 +557,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

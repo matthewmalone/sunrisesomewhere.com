@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -255,10 +255,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Conjunctions: two bright planets close together in the sky over the next year, and the moon passing the planets, with a close-up of how each looks from here.
@@ -300,17 +300,17 @@ document.addEventListener('DOMContentLoaded', function () {
         var obs = new A.Observer(q.lat, q.lon, q.h), MN = 60000, HR = 3600000, DY = 86400000, R = Math.PI / 180, BR = ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'];
         function T(ms) { return A.MakeTime(new Date(ms)); }
         function ang(a, b) { return Math.acos(Math.max(-1, Math.min(1, (a.x * b.x + a.y * b.y + a.z * b.z) / (a.Length() * b.Length())))) / R; }
-        function pos(body, ms) { var t = T(ms), e = A.Equator(body, t, obs, true, true), h = A.Horizon(t, obs, e.ra, e.dec, 'normal'); return { alt: h.altitude, az: h.azimuth }; }
+        function pos(body, ms) { var t = T(ms), e = A.Equator(body, t, obs, true, true), h = A.Horizon(t, obs, e.ra, e.dec, 'normal'); return { alt: h.altitude, galt: A.Horizon(t, obs, e.ra, e.dec, '').altitude, az: h.azimuth }; }
         function bestLook(p, q2, t) {
             var best = null;
             for (var u = t - 14 * HR; u <= t + 14 * HR; u += 20 * MN) {
-                if (pos('Sun', u).alt > -6) { continue; }
+                if (pos('Sun', u).galt > -6) { continue; }
                 var pa = pos(p, u), qa = pos(q2, u), sc = Math.min(pa.alt, qa.alt);
                 if (sc > 5 && (!best || sc > best.sc)) { best = { t: u, sc: sc, alt: (p === 'Moon' ? qa : pa).alt, az: (p === 'Moon' ? qa : pa).az }; }
             }
             return best;
         }
-        var a = q.a, n = 366, vec = {}, pairsOut = [];
+        var a = q.na - 2 * DY, n = 370, end = q.na + 365 * DY, vec = {}, pairsOut = [];   /* from two days before the day shown, so a pair on that day has a sample either side, then kept to the year from that day */
         BR.forEach(function (p) { vec[p] = []; for (var i = 0; i < n; i++) { vec[p].push(A.GeoVector(p, T(a + i * DY), true)); } });
         function sep(p, q2, t) { var at = T(t); return ang(A.GeoVector(p, at, true), A.GeoVector(q2, at, true)); }
         for (var i = 0; i < BR.length; i++) {
@@ -321,12 +321,13 @@ document.addEventListener('DOMContentLoaded', function () {
                     var lo = a + (k - 1) * DY, hi = a + (k + 1) * DY;
                     while (hi - lo > 10 * MN) { var m1 = lo + (hi - lo) / 3, m2 = hi - (hi - lo) / 3; if (sep(p, q2, m1) < sep(p, q2, m2)) { hi = m2; } else { lo = m1; } }
                     var t = (lo + hi) / 2, at = T(t);
+                    if (t < q.na || t >= end) { continue; }
                     pairsOut.push({ t: t, p: p, q: q2, sep: sep(p, q2, t), elong: Math.min(A.AngleFromSun(p, at), A.AngleFromSun(q2, at)), best: bestLook(p, q2, t) });
                 }
             }
         }
         var na = q.na, nb = na + 60 * DY, step = 3 * HR, ts = [], moons = [], nearOut = [];
-        for (var tt = na; tt <= nb; tt += step) { ts.push(tt); moons.push(A.GeoMoon(T(tt))); }
+        for (var tt = na - step; tt <= nb + step; tt += step) { ts.push(tt); moons.push(A.GeoMoon(T(tt))); }
         function msep(name, t2) { var at = T(t2); return ang(A.GeoMoon(at), A.GeoVector(name, at, true)); }
         BR.forEach(function (name) {
             var s2 = ts.map(function (t2, i2) { return ang(moons[i2], A.GeoVector(name, T(t2), true)); });
@@ -335,6 +336,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 var lo2 = ts[i2] - step, hi2 = ts[i2] + step;
                 while (hi2 - lo2 > MN) { var n1 = lo2 + (hi2 - lo2) / 3, n2 = hi2 - (hi2 - lo2) / 3; if (msep(name, n1) < msep(name, n2)) { hi2 = n2; } else { lo2 = n1; } }
                 var tmin = (lo2 + hi2) / 2;
+                if (tmin < na || tmin >= nb) { continue; }
                 nearOut.push({ t: tmin, name: name, sep: msep(name, tmin), best: bestLook('Moon', name, tmin), elong: A.AngleFromSun(name, T(tmin)) });
             }
         });
@@ -484,8 +486,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

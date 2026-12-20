@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -206,7 +206,7 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Age Calculator. Dates are counted on the Gregorian calendar. Times are clock times, so daylight saving changes play
@@ -223,7 +223,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function parse(v) { var m = /^(\d{4,})-(\d{2})-(\d{2})$/.exec(v || ''); if (!m) { return null; } var n = dn(+m[1], +m[2], +m[3]), p = ymd(n); return p.m === +m[2] && p.d === +m[3] ? n : null; }
     function parseT(v) { var m = /^(\d{1,2}):(\d{2})(?::(\d{2}))?/.exec(v || ''); return m && +m[1] < 24 && +m[2] < 60 && +(m[3] || 0) < 60 ? +m[1] * 3600 + +m[2] * 60 + +(m[3] || 0) : null; }
     function fmtT(x) { return pad(Math.floor(x / 3600)) + ':' + pad(Math.floor(x / 60) % 60) + (x % 60 ? ':' + pad(x % 60) : ''); }
-    function iso(n) { var p = ymd(n); return p.y + '-' + pad(p.m) + '-' + pad(p.d); }
+    function iso(n) { var p = ymd(n); return String(p.y).padStart(4, '0') + '-' + pad(p.m) + '-' + pad(p.d); }   /* four digits, as date boxes and links need, also before the year 1000 */
     function today() { var t = new Date(); return dn(t.getFullYear(), t.getMonth() + 1, t.getDate()); }
     function nowSec() { var t = new Date(); return t.getHours() * 3600 + t.getMinutes() * 60 + t.getSeconds(); }
     function long(n) { var p = ymd(n); return DAYS[p.wd] + ' ' + p.d + ' ' + MONTHS[p.m - 1] + ' ' + p.y; }
@@ -270,13 +270,13 @@ document.addEventListener('DOMContentLoaded', function () {
         if (nb && timed && nb.n * 86400 + (bt || 0) <= Os) { nb = nextBirthday(b, nb.n + 1); }
         var nbs = nb ? nb.n * 86400 + (bt || 0) : 0, left = nb ? nbs - Os : 0;
         $('facts').innerHTML = [
-            ['Age', plural(x.r.y, 'year'), x.r.m || x.r.d ? 'and ' + joinParts([x.r.m ? plural(x.r.m, 'month') : '', x.r.d ? plural(x.r.d, 'day') : '']) : 'Exactly'],
+            ['Age', plural(x.r.y, 'year'), x.r.m || x.r.d || (timed && x.rest) ? 'and ' + joinParts([x.r.m ? plural(x.r.m, 'month') : '', x.r.d ? plural(x.r.d, 'day') : ''].concat(timed ? hms(x.rest) : [])) : 'Exactly'],
             ['Days old', nf.format(days), timed ? plural(Math.floor(total / 3600), 'hour') : 'Since the day of birth'],
             ['Next birthday', nb ? (timed && left < 86400 ? until(left) : 'In ' + plural(nb.n - oDay, 'day')) : '', nb ? 'Turning ' + (nb.y - pb.y) + ' on ' + DAYS[ymd(nb.n).wd] : ''],
             ['Born on a', DAYS[pb.wd], pb.d + ' ' + MONTHS[pb.m - 1] + ' ' + pb.y]
         ].map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
         var cake = '<svg class="ss-cake" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true" focusable="false"><rect x="7" y="17" width="22" height="13" rx="3" fill="#f4a6b8"/><rect x="7" y="21" width="22" height="3" fill="#ffffff" opacity="0.85"/><rect x="16.8" y="9" width="2.4" height="8" rx="1" fill="#74c0fc"/><path d="M18 3Q20.4 6 18 8.2Q15.6 6 18 3Z" fill="#f59f00"/></svg>';
-        var party = birthdayToday && x.r.y > 0 ? '<div class="ss-bday">' + cake + '<span>Happy birthday! ' + (live ? 'You are ' + x.r.y + ' today.' : x.r.y + ' on this day.') + '</span></div>' : '';
+        var turns = po.y - pb.y, party = birthdayToday && turns > 0 ? '<div class="ss-bday">' + cake + '<span>Happy birthday! ' + (live ? 'You turn ' + turns + ' today.' : 'Turning ' + turns + ' on this day.') + '</span></div>' : '';   /* the age reached on this day, also in the hours before the birth time */
         $('ageOut').innerHTML = party + '<div class="dc-big">' + esc(words(x, timed).replace(/^0 days$/, timed ? '0 seconds' : '0 days')) + '</div><div class="text-body-secondary small">' + (live ? (timed ? 'Now, ' : 'Today, ') : 'On ') + esc(timed ? when(Os, true) : long(on)) + '</div>';
         var units = [['Years', plural(x.r.y, 'year')], ['Months', plural(x.r.months, 'month') + (x.r.d ? ' and ' + plural(x.r.d, 'day') : '')], ['Weeks', plural(Math.floor(days / 7), 'week') + (days % 7 ? ' and ' + plural(days % 7, 'day') : '')],
             ['Days', plural(days, 'day')], ['Hours', plural(Math.floor(total / 3600), 'hour')], ['Minutes', plural(Math.floor(total / 60), 'minute')], ['Seconds', plural(total, 'second')],
@@ -426,8 +426,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

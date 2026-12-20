@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -328,10 +328,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Calendar: months for any year with moon phases, equinoxes and solstices, clock changes and your own dates, on the page
@@ -371,10 +371,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /* ── What happens on each day ── */
     function events() {
-        var M = months(), a0 = M[0], b0 = M[M.length - 1], tz = S.TZ(), a = S.zoned(tz, a0.y, a0.m, 1, 0, 0), b = S.zoned(tz, b0.y, b0.m + 1, 1, 0, 0), ev = {}, seen = {};
+        var M = months(), a0 = M[0], b0 = M[M.length - 1], tz = S.TZ(), a = S.zoned(tz, a0.y, a0.m, 1, 0, 0), b = S.zoned(tz, b0.y, b0.m + 1, 1, 0, 0), ev = {};
         function add(t, e, p0) { var p = p0 || P(t); e.t = t; e.p = p; (ev[key(p.y, p.m, p.d)] = ev[key(p.y, p.m, p.d)] || []).push(e); }
         for (var y = a0.y; y <= b0.y; y++) {
-            if (opt.moon) { S.quarters(y).forEach(function (q) { if (q.t >= a && q.t < b && !seen[q.t]) { seen[q.t] = 1; add(q.t, { kind: 'moon', q: q.q, text: QN[q.q] }); } }); }
+            if (opt.moon && y === a0.y) { S.qBetween(a, b).forEach(function (q) { add(q.t, { kind: 'moon', q: q.q, text: QN[q.q] }); }); }   /* once, for all the months shown, with each moon phase only once */
             if (opt.season) {
                 var s = A.Seasons(y);
                 [s.mar_equinox, s.jun_solstice, s.sep_equinox, s.dec_solstice].forEach(function (x, i) { var t = S.MS(x); if (t >= a && t < b) { add(t, { kind: 'season', i: i, text: S.seasonName(i) }); } });
@@ -873,8 +873,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

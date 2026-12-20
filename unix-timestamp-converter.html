@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -170,6 +170,7 @@
             <li>A Unix timestamp counts seconds since 1 January 1970 at midnight UTC, not counting leap seconds.</li>
             <li>Seconds, milliseconds, microseconds and nanoseconds are told apart by the number of digits.</li>
             <li>Dates are shown in your time zone and in UTC.</li>
+            <li>Excel counts a 29 February 1900 that never was, so its date numbers before March 1900 are one less. Before standard time zones, places kept local mean time, so an old offset can have seconds, such as +10:04:52 for Sydney before 1895.</li>
             <li>Signed 32-bit timestamps run out on 19 January 2038.</li>
             <li>Unix time ignores leap seconds.</li>
         </ul>
@@ -229,7 +230,7 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Unix Timestamp Converter. Long inputs are read with BigInt so nanoseconds keep their digits. Dates use the
@@ -268,14 +269,22 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /* ── Formats ── */
     function off(tz, ms) { return S.offset(tz, ms); }
-    function offStr(min, colon) { var a = Math.abs(min); return (min < 0 ? '-' : '+') + pad(Math.floor(a / 60)) + (colon ? ':' : '') + pad(a % 60); }
+    function offSec(tz, ms) {                                      /* the offset to the second. Old local mean times have seconds, as Sydney's +10:04:52 before 1895 */
+        if (tz === 'UTC') { return 0; }
+        var p = S.parts(tz, ms); return Math.round((S.UTC(p.y, p.m - 1, p.d, p.h, p.mi, p.s) - Math.floor(ms / 1000) * 1000) / 1000);
+    }
+    function offStr(sec, colon) {
+        var a = Math.abs(sec), h = Math.floor(a / 3600), m = Math.floor(a / 60) % 60, s = a % 60;
+        if (!colon && s) { m = Math.round(a / 60) % 60; h = Math.floor(Math.round(a / 60) / 60); s = 0; }   /* email dates have no seconds */
+        return (sec < 0 ? '-' : '+') + pad(h) + (colon ? ':' : '') + pad(m) + (s ? ':' + pad(s) : '');
+    }
     function yyyy(y) { return y < 0 ? '-' + String(-y).padStart(6, '0') : y > 9999 ? '+' + String(y).padStart(6, '0') : String(y).padStart(4, '0'); }
-    function P(tz, ms) { var d = new Date(ms + off(tz, ms) * 60000); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes(), s: d.getUTCSeconds(), ms: d.getUTCMilliseconds(), wd: d.getUTCDay() }; }
+    function P(tz, ms) { var d = new Date(ms + offSec(tz, ms) * 1000); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes(), s: d.getUTCSeconds(), ms: d.getUTCMilliseconds(), wd: d.getUTCDay() }; }
     function isoIn(tz, ms, sub) {
-        var p = P(tz, ms), o = off(tz, ms), frac = p.ms || sub ? '.' + pad(p.ms, 3) + (sub || '') : '';
+        var p = P(tz, ms), o = offSec(tz, ms), frac = p.ms || sub ? '.' + String(p.ms).padStart(3, '0') + (sub || '') : '';
         return yyyy(p.y) + '-' + pad(p.m) + '-' + pad(p.d) + 'T' + pad(p.h) + ':' + pad(p.mi) + ':' + pad(p.s) + frac + (tz === 'UTC' ? 'Z' : offStr(o, true));
     }
-    function rfc2822(tz, ms) { var p = P(tz, ms); return SD[p.wd] + ', ' + pad(p.d) + ' ' + SM[p.m - 1] + ' ' + p.y + ' ' + pad(p.h) + ':' + pad(p.mi) + ':' + pad(p.s) + ' ' + offStr(off(tz, ms), false); }
+    function rfc2822(tz, ms) { var p = P(tz, ms); return SD[p.wd] + ', ' + pad(p.d) + ' ' + SM[p.m - 1] + ' ' + p.y + ' ' + pad(p.h) + ':' + pad(p.mi) + ':' + pad(p.s) + ' ' + offStr(offSec(tz, ms), false); }
     function httpDate(ms) { var p = P('UTC', ms); return SD[p.wd] + ', ' + pad(p.d) + ' ' + SM[p.m - 1] + ' ' + p.y + ' ' + pad(p.h) + ':' + pad(p.mi) + ':' + pad(p.s) + ' GMT'; }
     function human(tz, ms) { var p = P(tz, ms); return DL[p.wd] + ' ' + p.d + ' ' + S.MONL[p.m - 1] + ' ' + p.y + ', ' + S.fTime({ h: p.h, mi: p.mi }) + ' and ' + p.s + (p.s === 1 ? ' second' : ' seconds'); }
     function rel(ms) {
@@ -304,7 +313,9 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
         var ms = r.ms, p = P(tz, ms), pu = P('UTC', ms), doy = Math.round((S.UTC(p.y, p.m - 1, p.d) - S.UTC(p.y, 0, 1)) / DAYMS) + 1;
-        var secs = Math.floor(ms / 1000), excel = (ms + off(tz, ms) * 60000) / DAYMS + 25569;
+        var secs = Math.floor(ms / 1000), excel = (ms + offSec(tz, ms) * 1000) / DAYMS + 25569;   /* days from 30 December 1899 */
+        var xl = excel >= 61 ? [excel.toFixed(6), 'In ' + zoneLabel(tz)] : excel >= 2 ? [(excel - 1).toFixed(6), 'In ' + zoneLabel(tz) + '. Excel counts a 29 February 1900 that never was, so its numbers before March 1900 are one less']
+            : ['None', 'Excel dates start on 1 January 1900'];
         $('tsHint').textContent = 'Read as ' + UNIT[r.unit][0] + (st.unit === 'auto' ? ', from the number of digits' : '');
         var rows = [
             [zoneLabel(tz), human(tz, ms), S.fOff(off(tz, ms))],
@@ -319,7 +330,7 @@ document.addEventListener('DOMContentLoaded', function () {
             ['Nanoseconds', r.ns !== null ? String(r.ns) : String(ms) + '000000'],
             ['Hexadecimal seconds', (secs < 0 ? '-0x' : '0x') + Math.abs(secs).toString(16).toUpperCase()],
             ['Day of the year', 'Day ' + doy + ', ISO week ' + isoWeek(p)],
-            ['Excel date number', excel.toFixed(6), 'In ' + zoneLabel(tz)],
+            ['Excel date number', xl[0], xl[1]],
             ['Julian day', (ms / DAYMS + 2440587.5).toFixed(6)]
         ];
         if (pu.y < 1970 || ms < 0) { rows.push(['Note', 'Before 1970', 'Negative timestamps count back from 1 January 1970']); }
@@ -349,9 +360,15 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!t) { return null; }
         var r = readStamp(t, 'auto');
         if (r && valid(r.ms)) { return { ms: r.ms, how: UNIT[r.unit][0], sub: r.sub }; }
-        if (/^\d{4}-\d{2}-\d{2}/.test(t)) {
-            var m = Date.parse(/[zZ]|[+-]\d{2}:?\d{2}$/.test(t) || t.length <= 10 ? (t.length <= 10 ? t + 'T00:00:00Z' : t) : t + 'Z');
-            if (isFinite(m)) { return { ms: m, how: 'ISO date' + (/[zZ]|[+-]\d{2}:?\d{2}$/.test(t) ? '' : ', read as UTC'), sub: '', date: true }; }
+        var m = /^(\d{4,})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:[.,](\d{1,9}))?)?)?(Z|[+-]\d{2}(?::?\d{2})?)?$/i.exec(t);
+        if (m) {                                                   /* an ISO date. Impossible dates are not read, and digits below a millisecond are kept */
+            var y = +m[1], mo = +m[2], d = +m[3], h = +(m[4] || 0), mi = +(m[5] || 0), s = +(m[6] || 0), f = (m[7] || '') + '000000000';
+            if (mo < 1 || mo > 12 || d < 1 || d > S.monthDays(y, mo) || h > 23 || mi > 59 || s > 59) { return { err: true }; }
+            var z = m[8] || '', zo = 0;
+            if (z && z.toUpperCase() !== 'Z') { var zm = /^([+-])(\d{2}):?(\d{2})?$/.exec(z); zo = (zm[1] === '-' ? -1 : 1) * (+zm[2] * 60 + +(zm[3] || 0)); if (zo > 1080 || zo < -1080) { return { err: true }; } }
+            var ms = S.UTC(y, mo - 1, d, h, mi, s) + +f.slice(0, 3) - zo * 60000;
+            if (!valid(ms)) { return { err: true }; }
+            return { ms: ms, how: 'ISO date' + (z || !m[4] ? '' : ', read as UTC'), sub: f.slice(3, 9).replace(/0+$/, ''), date: true };
         }
         return { err: true };
     }
@@ -484,8 +501,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

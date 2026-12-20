@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -281,10 +281,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Sun Path: the sun's height and direction at any time, its height through the day, and its track on the 21st of each month
@@ -431,7 +431,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var d = S.cur(), rows = '', sd = S.sunDay(d.y, d.m, d.d);
         for (var h = 0; h < 24; h++) {
             var t = S.zoned(S.TZ(), d.y, d.m, d.d, h, 0), q = S.pos('Sun', t);
-            if (q.alt < -6) { continue; }
+            if (q.galt < -6) { continue; }
             rows += '<tr' + (Math.abs(t - state.t) < 30 * MIN ? ' class="table-primary"' : '') + '><th scope="row" class="fw-normal">' + tm(t) + '</th><td>' + S.deg(q.alt, 1) + '</td><td>' + S.dir(q.az) + '</td><td>' + S.deg(90 - q.alt, 1) + '</td><td>' + ratio(q.alt) + '</td></tr>';
         }
         $('angleTable').innerHTML = '<thead class="table-light"><tr><th scope="col">Time</th><th scope="col">Sun Height</th><th scope="col">Direction</th><th scope="col">Zenith Angle</th><th scope="col">Shadow Ratio</th></tr></thead><tbody>' + (rows || '<tr><td colspan="5">The sun stays more than 6° below the horizon all day.</td></tr>') + '</tbody>';
@@ -476,8 +476,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var stage = $('skyStage');
     S.fullscreen(stage, $('fullBtn'), S.fitSquare(stage));
     function daySpan() {                                           /* sunrise to sunset on the date shown, or the whole day when the sun does not set or rise */
-        var d = S.cur(), sd = S.sunDay(d.y, d.m, d.d), b = S.bounds(d.y, d.m, d.d);
-        return sd.rise.length && sd.set.length ? [sd.rise[0] - 20 * MIN, sd.set[sd.set.length - 1] + 20 * MIN] : [b.t0, b.t1 - 5 * MIN];
+        var d = S.cur(), b = S.bounds(d.y, d.m, d.d), up = S.memo('spup' + d.key, function () { return S.altSpans('Sun', S.H0, null, b.t0, b.t1); });   /* from the first sunrise to the last sunset, also when the sun sets after midnight and rises again */
+        if (!up.length) { return [b.t0, b.t1 - 5 * MIN]; }
+        return [Math.max(b.t0, up[0][0] - 20 * MIN), Math.min(b.t1 - 5 * MIN, up[up.length - 1][1] + 20 * MIN)];
     }
     S.play($('playBtn'), { step: 6 * MIN, from: function () { return daySpan()[0]; }, until: function () { return daySpan()[1]; } });
     S.start({
@@ -495,8 +496,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

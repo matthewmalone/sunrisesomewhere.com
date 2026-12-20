@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -261,8 +261,10 @@
             <li>In summer the noon sun is high, so even a short eave throws its shadow over the whole window. In winter the sun is low and shines in under the eave.</li>
             <li>The height that matters is the sun's height seen side on to the wall, called the profile angle. An eave D deep throws a shadow D &times; tan(profile angle) down the wall.</li>
             <li>The suggested depth shades the whole window from 9 am to 3 pm sun time on the longest day. The winter limit is the deepest eave that still lets full sun in at noon on the shortest day.</li>
+            <li>Depths are rounded up to the next centimetre or inch, so the eave still shades the whole window. The sun is checked every 10 minutes.</li>
             <li>A bigger gap between the top of the window and the eave lets more winter sun in, but needs a deeper eave for summer shade.</li>
-            <li>Side fins block sun that comes from the side. A fin D deep throws a shadow D &times; tan(the sun's angle from straight out) across the window. They help most with early and late sun on windows facing the equator. Low sun from straight in front, as on east and west windows in the morning and afternoon, passes between them, so use vertical louvres, screens or trees there.</li>
+            <li>Where no depth gives both, the note gives the least gap above the window that does. If the summer sun gets as low on the wall as the winter noon sun, as on many east and west walls, no gap gives both.</li>
+            <li>Side fins block sun that comes from the side. They are taken as running the full height of the window. A fin D deep throws a shadow D &times; tan(the sun's angle from straight out) across the window. They help most with early and late sun on windows facing the equator. Low sun from straight in front, as on east and west windows in the morning and afternoon, passes between them, so use vertical louvres, screens or trees there.</li>
             <li>In winter the low sun shines deep into the room and warms the floor. The drawing at the top shows how far it reaches at noon on the shortest day.</li>
             <li>Sun positions use the short solar formula. The overhang is taken to run well past each side of the window.</li>
         </ul>
@@ -322,10 +324,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Eaves and Overhangs. The shadow of a horizontal overhang falls D × tan(profile angle) down the wall, where the
@@ -361,16 +363,29 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     function design() {
         var h = S.prefs.evH, gap = S.prefs.evGap, sol = solstices(), ns = noon(sol.summer.y, sol.summer.m, sol.summer.d), nw = noon(sol.winter.y, sol.winter.m, sol.winter.d);
-        var need = 0, sunny = false;
-        for (var t = ns - 3 * HOUR; t <= ns + 3 * HOUR; t += 10 * MIN) {      /* shade the whole window from 9 am to 3 pm sun time in summer */
+        var need = 0, sunny = false, low = 90;
+        for (var t = ns - 3 * HOUR; t <= ns + 3 * HOUR; t += 10 * MIN) {      /* shade the whole window from 9 am to 3 pm sun time in summer: the lowest sun seen side on sets the depth */
             var pr = profile(t);
-            if (pr !== null) { sunny = true; need = Math.max(need, (gap + h) / Math.tan(pr * RAD)); }
+            if (pr !== null) { sunny = true; low = Math.min(low, pr); need = Math.max(need, (gap + h) / Math.tan(pr * RAD)); }
         }
         var pw = profile(nw), ps = profile(ns), most = pw === null ? Infinity : gap / Math.tan(pw * RAD);
-        var gapNeed = pw !== null && ps !== null && ps > pw ? h * Math.tan(pw * RAD) / (Math.tan(ps * RAD) - Math.tan(pw * RAD)) : null;
-        return { need: need, sunny: sunny, most: most, ps: ps, pw: pw, sol: sol, ns: ns, nw: nw, gapNeed: gapNeed };
+        /* both at once needs (gap + h) / tan(low) <= gap / tan(pw), so a gap of at least h tan(pw) / (tan(low) - tan(pw)). With the summer sun no higher than winter's, no gap works */
+        var gapNeed = !sunny || pw === null ? null : low > pw + 1e-9 ? h * Math.tan(pw * RAD) / (Math.tan(low * RAD) - Math.tan(pw * RAD)) : Infinity;
+        return { need: need, sunny: sunny, low: low, most: most, ps: ps, pw: pw, sol: sol, ns: ns, nw: nw, gapNeed: gapNeed };
     }
-    function depth(D) { return S.prefs.evDepth >= 0 ? S.prefs.evDepth : Math.round(D.need * 1000) / 1000; }
+    function step() { return S.units() === 'm' ? 0.01 : 0.0254; }  /* the step lengths are shown in: 1 cm or 1 inch */
+    function up(v) { return Math.ceil(v / step() - 1e-9) * step(); }     /* a least size, rounded up so it still does its job */
+    function down(v) { return Math.floor(v / step() + 1e-9) * step(); }  /* a most size, rounded down */
+    function depth(D) {                                            /* the summer depth rounded up, unless that would pass the winter limit when the exact depth does not */
+        if (S.prefs.evDepth >= 0) { return S.prefs.evDepth; }
+        var u = up(D.need);
+        return D.most !== Infinity && u > D.most + 1e-9 && D.need <= D.most ? D.need : u;
+    }
+    function gapToUse(D) {                                         /* the least gap, in whole steps, for which the rounded depth still clears the winter limit */
+        var h = S.prefs.evH, g = up(D.gapNeed), k = 0;
+        while (k++ < 500 && up((g + h) / Math.tan(D.low * RAD)) > g / Math.tan(D.pw * RAD) + 1e-9) { g += step(); }
+        return g;
+    }
     function finF(az) {                                            /* the share of the window's width in the shadow of the side fin on the sun's side */
         var g = Math.abs(angDiff(faceAz(), az));
         return S.prefs.evFin > 0 && g < 90 ? Math.min(1, S.prefs.evFin * Math.tan(g * RAD) / Math.max(0.1, S.prefs.evW)) : 0;
@@ -465,8 +480,8 @@ document.addEventListener('DOMContentLoaded', function () {
         var D = design(), P = depth(D), sol = D.sol, sumF = shadeAt(D.ns, P), winF = shadeAt(D.nw, P);
         var face = NAMES[faceAz()];
         $('facts').innerHTML = [
-            ['Eave depth to use', D.sunny ? m2(D.need) : 'None needed', D.sunny ? 'Shades the window 9 am to 3 pm in midsummer' : 'No summer sun reaches the window from 9 am to 3 pm'],
-            ['Deepest for winter sun', D.most === Infinity ? 'No limit' : m2(D.most), D.most === Infinity ? 'No winter noon sun on this wall' : 'Any deeper cuts the winter noon sun'],
+            ['Eave depth to use', D.sunny ? m2(up(D.need)) : 'None needed', D.sunny ? 'Shades the window 9 am to 3 pm in midsummer' : 'No summer sun reaches the window from 9 am to 3 pm'],
+            ['Deepest for winter sun', D.most === Infinity ? 'No limit' : m2(down(D.most)), D.most === Infinity ? 'No winter noon sun on this wall' : 'Any deeper cuts the winter noon sun'],
             ['Midsummer noon sun', D.ps === null ? 'Not on the window' : Math.round(D.ps) + '° high', S.fDay(sol.summer) + ', seen side on to the wall'],
             ['Midwinter noon sun', D.pw === null ? 'Not on the window' : Math.round(D.pw) + '° high', S.fDay(sol.winter) + ', seen side on to the wall']
         ].map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
@@ -474,13 +489,13 @@ document.addEventListener('DOMContentLoaded', function () {
         var ans;                                                   /* the answer in plain words */
         if (!D.sunny) { ans = ['No eave needed for summer shade', 'The summer sun does not reach this window from 9 am to 3 pm.']; }
         else if (S.prefs.evDepth >= 0) { ans = ['Your ' + m2(P) + ' eave', (sumF === null ? 'No direct sun at summer noon' : sumF >= 0.995 ? 'It shades all of the window at summer noon' : 'It shades ' + Math.round(sumF * 100) + '% of the window at summer noon') + ', and ' + (winF === null ? 'no direct sun reaches it at winter noon.' : winF <= 0.005 ? 'lets full sun in at winter noon.' : 'shades ' + Math.round(winF * 100) + '% of it at winter noon.')]; }
-        else if (D.most !== Infinity && D.need > D.most + 0.005) { ans = ['Make the eave ' + m2(D.need) + ' deep', 'That shades the window in summer, but it also shades the top ' + Math.round((winF || 0) * 100) + '% of the glass at winter noon. A bigger gap above the window would let more winter sun in.']; }
-        else { ans = ['Make the eave ' + m2(D.need) + ' deep', 'It shades the whole window from 9 am to 3 pm in midsummer, and lets full sun in at noon in midwinter.']; }
+        else if (D.most !== Infinity && P > D.most + 1e-9) { ans = ['Make the eave ' + m2(P) + ' deep', 'That shades the window in summer, but it also shades the top ' + Math.max(1, Math.round((winF || 0) * 100)) + '% of the glass at winter noon. ' + (D.gapNeed === Infinity ? 'On this wall the summer sun gets as low as the winter noon sun, so no gap above the window gives both.' : 'A bigger gap above the window would let more winter sun in.')]; }
+        else { ans = ['Make the eave ' + (P === D.need && S.units() === 'm' ? S.fLength(P, 3) : m2(P)) + ' deep', 'It shades the whole window from 9 am to 3 pm in midsummer, and lets full sun in at noon in midwinter.']; }
         $('evAnswer').innerHTML = '<div class="dc-big">' + esc(ans[0]) + '</div><div class="text-body-secondary small">' + esc(ans[1]) + '</div>';
         var note = 'A ' + m2(P) + ' overhang on this ' + face + '-facing window: ' + (sumF === null ? 'no direct sun at summer noon' : Math.round(sumF * 100) + '% shaded at summer noon') + ', ' +
             (winF === null ? 'no direct sun at winter noon' : winF <= 0.005 ? 'full sun at winter noon' : Math.round(winF * 100) + '% shaded at winter noon') + '.';
-        if (D.sunny && D.most !== Infinity && D.need > D.most + 0.005) {
-            note += ' No depth gives both full summer shade and full winter sun with this gap.' + (D.gapNeed !== null && D.gapNeed > S.prefs.evGap ? ' A gap of ' + m2(D.gapNeed) + ' above the window would allow both.' : '');
+        if (D.sunny && D.most !== Infinity && up(D.need) > D.most + 1e-9) {
+            note += ' No depth gives both full summer shade and full winter sun with this gap.' + (D.gapNeed === Infinity ? ' No gap would either, as the summer sun from 9 am to 3 pm gets as low on this wall as the winter noon sun.' : D.gapNeed !== null && D.gapNeed > S.prefs.evGap ? ' A gap of at least ' + m2(gapToUse(D)) + ' above the window would allow both.' : '');
         }
         if (D.pw !== null) {                                       /* how far the winter noon sun reaches across the floor */
             var kw = Math.tan(D.pw * RAD), litTop = Math.min(S.prefs.evSill + S.prefs.evH, S.prefs.evSill + S.prefs.evH + S.prefs.evGap - P * kw);
@@ -730,8 +745,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

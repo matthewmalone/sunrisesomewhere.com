@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -198,6 +198,7 @@
             <li>Some places are 30 or 45 minutes off the whole hour, such as India, Nepal and parts of Australia.</li>
             <li>Daylight saving starts and ends on different dates around the world, so the gap between two places can change during the year.</li>
             <li>A time skipped when clocks go forward moves on by the size of the change. A time that happens twice when clocks go back is taken as the first of the two.</li>
+            <li>On a day the clocks change, Times Side by Side has 23 or 25 hours.</li>
         </ul>
     </section>
 
@@ -255,10 +256,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Time Zone Converter: a time in one place shown in other places, with an hour-by-hour planner for meetings. Shared code: sky-core.js. */
@@ -276,9 +277,9 @@ document.addEventListener('DOMContentLoaded', function () {
     function fClock(p) { return S.fTime(p); }
     function fDiff(min) { if (!min) { return 'Same time'; } var a = Math.abs(min), h = Math.floor(a / 60), m = a % 60; return (min > 0 ? '+' : '−') + h + ' h' + (m ? ' ' + m + ' min' : ''); }
     function band(h, mi) { var hf = h + (mi || 0) / 60; return hf >= 9 && hf < 17 ? 2 : hf >= 7 && hf < 22 ? 1 : 0; }   /* the same hours as the World Meeting Planner */
-    function hours() {                                             /* each hour of the chosen day in the first place */
-        var d = S.cur(), out = [];
-        for (var h = 0; h < 24; h++) { out.push(S.zoned(S.TZ(), d.y, d.m, d.d, h, 0)); }
+    function hours() {                                             /* each hour of the chosen day in the first place, as real moments from midnight to midnight: 23 or 25 of them on a day the clocks change */
+        var d = S.cur(), t0 = S.zoned(S.TZ(), d.y, d.m, d.d, 0, 0), t1 = S.zoned(S.TZ(), d.y, d.m, d.d + 1, 0, 0), out = [];   /* day d + 1 rolls into the next month */
+        for (var t = t0; t < t1; t += HOUR) { out.push(t); }
         return out;
     }
     function best() {
@@ -305,7 +306,7 @@ document.addEventListener('DOMContentLoaded', function () {
             all().map(function (l, i) {
                 var p = local(l.tz, t), dd = Math.round((Date.UTC(p.y, p.m - 1, p.d) - Date.UTC(sp.y, sp.m - 1, sp.d)) / 864e5);
                 return '<tr' + (l.src ? ' class="table-primary"' : '') + '><th scope="row" class="fw-normal">' + esc(l.name) + '<span class="sm-sub">' + esc(l.sub || l.tz) + '</span></th><td>' + esc(fClock(p)) + '<span class="sm-sub">' + esc(S.abbr(l.tz, t) || S.fOff(S.offset(l.tz, t))) + '</span></td>' +
-                    '<td>' + S.DAY[p.wd] + ' ' + p.d + ' ' + S.MON[p.m - 1] + (dd ? '<span class="sm-sub">' + (dd > 0 ? 'Next day' : 'Day before') + '</span>' : '') + '</td><td>' + (l.src ? 'Time set here' : fDiff(S.offset(l.tz, t) - src)) + '</td>' +
+                    '<td>' + S.DAY[p.wd] + ' ' + p.d + ' ' + S.MON[p.m - 1] + (dd ? '<span class="sm-sub">' + (dd === 1 ? 'Next day' : dd === -1 ? 'Day before' : Math.abs(dd) + (dd > 0 ? ' days ahead' : ' days behind')) + '</span>' : '') + '</td><td>' + (l.src ? 'Time set here' : fDiff(S.offset(l.tz, t) - src)) + '</td>' +
                     '<td class="text-end d-print-none">' + (l.src ? '' : '<button type="button" class="btn btn-sm btn-outline-secondary" data-del="' + (i - 1) + '" aria-label="Remove ' + esc(l.name) + '">&times;</button>') + '</td></tr>';
             }).join('') + '</tbody>';
     }
@@ -353,7 +354,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (L.length >= MAX) { S.toast('Up to ' + MAX + ' places. Remove one first.'); return; }
         L.push({ name: l.name, sub: l.sub, tz: l.tz }); store(L); renderTime(); S.toast('Added ' + l.name + '.');
     }, { zones: true });
-    S.play($('playBtn'), { step: 15 * MIN, from: function () { return hours()[0]; }, until: function () { return hours()[23] + 45 * MIN; } });
+    S.play($('playBtn'), { step: 15 * MIN, from: function () { return hours()[0]; }, until: function () { var H = hours(); return H[H.length - 1] + 45 * MIN; } });
     S.start({
         stage: $('skyStage'),
         sandboxNote: 'Save image works here. Copy link and Print work on your own site.',
@@ -369,8 +370,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -194,6 +194,7 @@
             <li>Driving the other way along the same road, the glare comes at the other end of the day.</li>
             <li>Hills, trees and buildings can block a low sun, and a road that bends changes direction. Use the stretch that matters to you.</li>
             <li>Sun positions use the short solar formula, within about a minute. Times are local and include daylight saving.</li>
+            <li>The sun is checked every 5 minutes, so glare lasting less than that can be missed. The worst month is the one with the most glare on an average day.</li>
         </ul>
     </section>
 
@@ -251,10 +252,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Sun Glare on the Road: when the low sun lines up with a road, each way along it, by date and time of day.
@@ -294,12 +295,14 @@ document.addEventListener('DOMContentLoaded', function () {
     function total(list) { return list.reduce(function (n, s) { return n + s[1] - s[0]; }, 0); }
     function renderFacts() {
         var d = S.cur(), g = day(d.y, d.m, d.d), hd = heading(), y = d.y, worstA = null, worstB = null;
-        for (var m = 1; m <= 12; m++) { var x = day(y, m, 15), ta = total(x.a), tb = total(x.b); if (!worstA || ta > worstA[1]) { worstA = [m, ta]; } if (!worstB || tb > worstB[1]) { worstB = [m, tb]; } }
+        var sum = [], cnt = [], n = Math.round((Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1)) / DAYMS);   /* every day of the year, the same days as the chart, averaged by month */
+        for (var i = 0; i < n; i++) { var p = S.ymd(y, 1, 1 + i), x = day(p.y, p.m, p.d); if (!sum[p.m]) { sum[p.m] = [0, 0]; cnt[p.m] = 0; } sum[p.m][0] += total(x.a); sum[p.m][1] += total(x.b); cnt[p.m]++; }
+        for (var m = 1; m <= 12; m++) { var ta = sum[m][0] / cnt[m], tb = sum[m][1] / cnt[m]; if (!worstA || ta > worstA[1]) { worstA = [m, ta]; } if (!worstB || tb > worstB[1]) { worstB = [m, tb]; } }
         $('facts').innerHTML = [
             ['Driving ' + name(hd), spans(g.a), g.a.length ? S.fLen(total(g.a)) + ' of glare' : 'No glare on this day'],
             ['Driving ' + name((hd + 180) % 360), spans(g.b), g.b.length ? S.fLen(total(g.b)) + ' of glare' : 'No glare on this day'],
-            ['Worst month, ' + name(hd), worstA[1] ? S.MONL[worstA[0] - 1] : 'None', worstA[1] ? 'About ' + S.fLen(worstA[1]) + ' a day' : 'The low sun never lines up'],
-            ['Worst month, ' + name((hd + 180) % 360), worstB[1] ? S.MONL[worstB[0] - 1] : 'None', worstB[1] ? 'About ' + S.fLen(worstB[1]) + ' a day' : 'The low sun never lines up']
+            ['Worst month, ' + name(hd), worstA[1] ? S.MONL[worstA[0] - 1] : 'None', worstA[1] ? S.fLen(worstA[1]) + ' a day on average' : 'The low sun never lines up'],
+            ['Worst month, ' + name((hd + 180) % 360), worstB[1] ? S.MONL[worstB[0] - 1] : 'None', worstB[1] ? S.fLen(worstB[1]) + ' a day on average' : 'The low sun never lines up']
         ].map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
         $('lgA').textContent = name(hd); $('lgB').textContent = name((hd + 180) % 360);
     }
@@ -406,8 +409,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

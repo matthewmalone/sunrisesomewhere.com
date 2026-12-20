@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -185,6 +185,7 @@
         <ul class="mb-0">
             <li>The countdown runs to the exact time of the event in its own time zone, with daylight saving.</li>
             <li>Moon phases, solstices, eclipses and clock changes are worked out for your place.</li>
+            <li>An eclipse is listed if any of it is seen from here. If its greatest point is below your horizon, the countdown runs to sunset or sunrise, when the most is seen.</li>
             <li>A clock change is shown at the time on the clock just before it.</li>
             <li>It keeps counting if you close or reload the page.</li>
             <li>Days left count whole days, then hours, minutes and seconds.</li>
@@ -246,10 +247,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Countdown. Sky events come from Astronomy Engine for the chosen place: moon phases, solstices and equinoxes,
@@ -272,11 +273,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /* ── Sky and clock events for this place ── */
     function phase(deg, from) { return S.MS(A.SearchMoonPhase(deg, S.AT(from), 40)); }
-    function riseSet(dir, from) { var r = A.SearchRiseSet('Sun', S.obs(), dir, S.AT(from), 2); return r ? S.MS(r) : null; }
+    function riseSet(dir, from, days) { var r = A.SearchRiseSet('Sun', S.obs(), dir, S.AT(from), days || 2); return r ? S.MS(r) : null; }
+    function prevRS(dir, t) { var r = riseSet(dir, t - 26 * HOUR); return r !== null && r < t - MIN ? r : null; }   /* the one before, for the progress bar. None after a polar night or day */
     function solarHere(from) {
         var e = A.SearchLocalSolarEclipse(S.AT(from), S.obs());
         for (var i = 0; i < 40; i++) {
-            if (e.peak.altitude > 0) { return { t: S.MS(e.peak.time), kind: e.kind, cover: e.obscuration }; }
+            if (e.partial_begin.altitude > 0 || e.partial_end.altitude > 0) { var v = S.solarSeen(e); return { t: v.t, kind: e.kind, cover: v.cover, low: v.low }; }   /* seen here for part of it at least, also when the maximum is below the horizon */
             e = A.NextLocalSolarEclipse(e.peak.time, S.obs());
         }
         return null;
@@ -302,11 +304,11 @@ document.addEventListener('DOMContentLoaded', function () {
         add('solstice', S.seasonName(sol.i), sol.t, before(sol), ICON.sun, sol.i === 1 ? 'June solstice' : 'December solstice');
         add('equinox', S.seasonName(eq.i), eq.t, before(eq), ICON.sun, eq.i === 0 ? 'March equinox' : 'September equinox');
         var se = solarHere(now), le = lunarHere(now);
-        if (se) { add('solar', 'Solar eclipse', se.t, null, ICON.solar, (se.kind === 'total' ? 'Total' : se.kind === 'annular' ? 'Annular' : 'Partial') + ' here, ' + S.pct(se.cover) + ' of the sun covered at peak'); }
+        if (se) { add('solar', 'Solar eclipse', se.t, null, ICON.solar, (se.kind === 'total' ? 'Total' : se.kind === 'annular' ? 'Annular' : 'Partial') + ' here, ' + S.pct(se.cover) + ' of the sun covered ' + (se.low ? 'at sun' + se.low + ', the most seen here' : 'at peak')); }
         if (le) { add('lunar', 'Lunar eclipse', le.t, null, ICON.lunar, (le.kind === 'total' ? 'Total' : 'Partial') + ' eclipse of the moon, seen here'); }
-        var rise = riseSet(1, now), set = riseSet(-1, now);
-        add('sunrise', 'Sunrise', rise, rise ? riseSet(1, rise - 26 * HOUR) : null, ICON.rise, rise ? '' : 'No sunrise in the next two days');
-        add('sunset', 'Sunset', set, set ? riseSet(-1, set - 26 * HOUR) : null, ICON.set, set ? '' : 'No sunset in the next two days');
+        var rise = riseSet(1, now, 366), set = riseSet(-1, now, 366);   /* far ahead, for a polar night or midnight sun */
+        add('sunrise', 'Sunrise', rise, rise ? prevRS(1, rise) : null, ICON.rise, rise ? '' : 'No sunrise in the next year');
+        add('sunset', 'Sunset', set, set ? prevRS(-1, set) : null, ICON.set, set ? '' : 'No sunset in the next year');
         var tr = S.transitions(tz, now, now + 400 * DAYMS)[0], trPrev = S.transitions(tz, now - 400 * DAYMS, now);
         if (tr) { add('clock', tr.to > tr.from ? 'Clocks go forward' : 'Clocks go back', tr.t, trPrev.length ? trPrev[trPrev.length - 1].t : null, ICON.clock, S.fOff(tr.from) + ' to ' + S.fOff(tr.to) + ' in ' + state.loc.name); out[out.length - 1].from = tr.from; }
         mine.forEach(function (m, i) {
@@ -387,11 +389,15 @@ document.addEventListener('DOMContentLoaded', function () {
         out.push(mi + ' min');
         return out.join(' ');
     }
-    function ymdSince(t, now) {                                   /* whole years, months and days on the calendar */
-        var a = P(t), b = P(now), y = b.y - a.y, m = b.m - a.m, d = b.d - a.d;
-        if (b.h * 60 + b.mi < a.h * 60 + a.mi) { d--; }
-        if (d < 0) { m--; d += S.monthDays(b.m === 1 ? b.y - 1 : b.y, b.m === 1 ? 12 : b.m - 1); }
-        if (m < 0) { y--; m += 12; }
+    function ymdSince(t, now) {                                   /* whole years, months and days on the calendar. A month on from the 31st is the last day of a shorter month, as on the date pages */
+        var a = P(t), b = P(now);
+        function dnum(y, m, d) { return Math.round(S.UTC(y, m - 1, d) / DAYMS); }
+        function addM(k) { var x = a.y * 12 + a.m - 1 + k, yy = Math.floor(x / 12), mm = x - yy * 12 + 1; return dnum(yy, mm, Math.min(a.d, S.monthDays(yy, mm))); }
+        var bn = dnum(b.y, b.m, b.d);
+        if (b.h * 3600 + b.mi * 60 + (b.s || 0) < a.h * 3600 + a.mi * 60 + (a.s || 0)) { bn--; }
+        var bd = new Date(bn * DAYMS), months = (bd.getUTCFullYear() - a.y) * 12 + (bd.getUTCMonth() + 1 - a.m);
+        if (addM(months) > bn) { months--; }
+        var y = Math.floor(months / 12), m = months - y * 12, d = bn - addM(months);
         var out = [];
         if (y) { out.push(nf.format(y) + (y === 1 ? ' year' : ' years')); }
         if (m) { out.push(m + (m === 1 ? ' month' : ' months')); }
@@ -496,8 +502,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

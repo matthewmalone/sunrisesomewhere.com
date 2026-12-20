@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -274,11 +274,11 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script src="planet-view.lib.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Saturn's Rings: how far the rings are tipped towards us at any time, when they turn edge-on, and the parts of the rings.
@@ -296,9 +296,9 @@ document.addEventListener('DOMContentLoaded', function () {
     ], SBANDS = [[[18, '#dcc286'], [28, '#e7d09c'], [40, '#d2b97f'], [55, '#bfb391'], [72, '#a9a88f']], [[-18, '#dcc286'], [-28, '#e7d09c'], [-40, '#d2b97f'], [-55, '#c3ad7c'], [-72, '#b6a27a']]];
     function ringTilt(ms) { return A.Illumination('Saturn', AT(ms)).ring_tilt; }
     function ringDates() {
-        var y = S.cur().y;
-        return S.gmemo('rings' + y, function () {
-            var t0 = Date.UTC(y, 0, 1), M = 30 * DAYMS, out = { last: null, next: null, wide: null };
+        var d = S.cur(), y = d.y;
+        return S.gmemo('rings' + d.key, function () {
+            var t0 = S.zoned(S.TZ(), d.y, d.m, d.d, 12, 0), M = 30 * DAYMS, out = { last: null, next: null, wide: null };   /* the last and next edge-on from the date shown, not from the start of its year */
             function cross0(a, b) { var fa = ringTilt(a); for (var it = 0; it < 30; it++) { var m = (a + b) / 2, fm = ringTilt(m); if ((fm > 0) === (fa > 0)) { a = m; fa = fm; } else { b = m; } } return (a + b) / 2; }
             for (var t = t0, f = ringTilt(t); t > t0 - 40 * 365 * DAYMS; t -= M) { var g = ringTilt(t - M); if ((g > 0) !== (f > 0)) { out.last = cross0(t - M, t); break; } f = g; }
             for (t = t0, f = ringTilt(t); t < t0 + 40 * 365 * DAYMS; t += M) { var h = ringTilt(t + M); if ((h > 0) !== (f > 0)) { out.next = cross0(t, t + M); break; } f = h; }
@@ -410,8 +410,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

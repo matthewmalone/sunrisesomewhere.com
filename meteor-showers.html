@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -248,10 +248,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Meteor Showers: the peak of each shower, the best dark hour at this place and how much the moon spoils it. Shared code: sky-core.js. */
@@ -274,8 +274,10 @@ document.addEventListener('DOMContentLoaded', function () {
         var obs = new A.Observer(q.lat, q.lon, q.h), MN = 60000, HR = 3600000, R = Math.PI / 180;
         function T(ms) { return A.MakeTime(new Date(ms)); }
         function hz(body, ms) { var t = T(ms), e = A.Equator(body, t, obs, true, true); return A.Horizon(t, obs, e.ra, e.dec, 'normal'); }
-        function altAz(t, ra, dec) {
-            var lst = ((A.SiderealTime(T(t)) * 15 + q.lon) % 360 + 360) % 360, phi = q.lat * R, H = (lst - ra) * R, d = dec * R;
+        function altAz(t, ra, dec) {                               /* a radiant listed on the J2000 grid, moved to the equator of the date */
+            var tt = T(t), e = A.EquatorFromVector(A.RotateVector(A.Rotation_EQJ_EQD(tt), A.VectorFromSphere(new A.Spherical(dec, ra, 1), tt)));
+            ra = e.ra * 15; dec = e.dec;
+            var lst = ((A.SiderealTime(tt) * 15 + q.lon) % 360 + 360) % 360, phi = q.lat * R, H = (lst - ra) * R, d = dec * R;
             return Math.asin(Math.max(-1, Math.min(1, Math.sin(phi) * Math.sin(d) + Math.cos(phi) * Math.cos(d) * Math.cos(H)))) / R;
         }
         return q.showers.map(function (s) {
@@ -351,7 +353,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     /* ── The peak night, hour by hour: meteors an hour with a dark sky and with the moon, every 10 minutes ── */
     var MIN = S.MIN;
-    function radiantAlt(t, ra, dec) {
+    function radiantAlt(t, ra, dec) {                              /* a radiant listed on the J2000 grid, moved to the equator of the date */
+        var A = S.A, tt = S.AT(t), e = A.EquatorFromVector(A.RotateVector(A.Rotation_EQJ_EQD(tt), A.VectorFromSphere(new A.Spherical(dec, ra, 1), tt)));
+        ra = e.ra * 15; dec = e.dec;
         var R = Math.PI / 180, lst = ((S.A.SiderealTime(S.AT(t)) * 15 + state.loc.lon) % 360 + 360) % 360, phi = state.loc.lat * R, H = (lst - ra) * R, d = dec * R;
         return Math.asin(Math.max(-1, Math.min(1, Math.sin(phi) * Math.sin(d) + Math.cos(phi) * Math.cos(d) * Math.cos(H)))) / R;
     }
@@ -369,7 +373,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var k = pickIndex(list), x = list[k], s = x.s, c = x.best ? x.best.t : x.peak, pts = [];
         sel.value = String(k);
         for (var t = c - 14 * HOUR; t <= c + 14 * HOUR; t += 10 * MIN) {
-            var sun = S.pos('Sun', t).alt, mo = S.pos('Moon', t), il = S.A.Illumination('Moon', S.AT(t)).phase_fraction, ra = radiantAlt(t, s[2], s[3]);
+            var sun = S.pos('Sun', t).galt, mo = S.pos('Moon', t), il = S.A.Illumination('Moon', S.AT(t)).phase_fraction, ra = radiantAlt(t, s[2], s[3]);
             var dark = sun < -12 ? (ra > 0 ? s[4] * Math.sin(ra * Math.PI / 180) : 0) : null, mf = mo.alt > 0 ? 1 - 0.75 * il * Math.min(1, (mo.alt + 5) / 25) : 1;
             pts.push({ t: t, sun: sun, moon: mo.alt, il: il, ra: ra, dark: dark, lit: dark === null ? null : dark * mf });
         }
@@ -426,8 +430,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

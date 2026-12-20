@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -141,6 +141,7 @@
             <li>Chinese months start on the day of the new moon in Beijing time. The page checks each month start against the new moon, and corrects the leap month that browsers name wrongly in 1917, 1922 and 1987. Before 1929 the calendar was worked out for Beijing's own local time, so a date then can be a day out.</li>
             <li>A day in the Islamic and Hebrew calendars starts at sunset, so the evening before shows the next date.</li>
             <li>The other calendars come from the calendar data built into your browser, so the same date shows the same way as in your other apps.</li>
+            <li>Japanese eras start on the day a new emperor takes the throne, so the first year of an era can start part way through a month. Taiwan's Minguo years start in 1912. Earlier years count back as Before Minguo.</li>
             <li>Dates run from 1800 to 2200.</li>
         </ul>
     </section>
@@ -201,7 +202,7 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Calendar Converter: a date in other calendars, and back again. The calendars come from the browser's own data
@@ -213,7 +214,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function dn(y, m, d) { return Math.round(S.UTC(y, m - 1, d) / DAYMS); }
     function ymd(n) { var t = new Date(n * DAYMS); return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate(), wd: t.getUTCDay() }; }
     function parse(v) { var m = /^(\d{4,})-(\d{2})-(\d{2})$/.exec(v || ''); if (!m) { return null; } var n = dn(+m[1], +m[2], +m[3]), p = ymd(n); return p.m === +m[2] && p.d === +m[3] ? n : null; }
-    function iso(n) { var p = ymd(n); return p.y + '-' + pad(p.m) + '-' + pad(p.d); }
+    function iso(n) { var p = ymd(n); return String(p.y).padStart(4, '0') + '-' + pad(p.m) + '-' + pad(p.d); }   /* four digits, as date boxes and links need, also before the year 1000 */
     function today() { var t = new Date(); return dn(t.getFullYear(), t.getMonth() + 1, t.getDate()); }
     function long(n) { var p = ymd(n); return DAYS[p.wd] + ' ' + p.d + ' ' + MONTHS[p.m - 1] + ' ' + p.y; }
     var cur = today(), lastText = '';
@@ -252,6 +253,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var o = {};
         f.formatToParts(new Date(n * DAYMS)).forEach(function (x) { o[x.type] = x.value; });
         o.y = +(o.relatedYear || o.year);
+        if (c === 'roc' && !/minguo/i.test(o.era || '')) { o.y = 1 - o.y; }   /* before 1912 the browser counts back from year 1 again, in the era Before R.O.C. Here 1911 is year 0 */
         return c === 'chinese' ? S.chineseFix(n, o, f) : o;
     }
     function chMonth(m) { var leap = /bis/.test(m), k = /\d+/.exec(m); return (leap ? 'Leap month ' : 'Month ') + (k ? +k[0] : m); }
@@ -264,7 +266,7 @@ document.addEventListener('DOMContentLoaded', function () {
         case 'japanese': return plain(o.era) + ' ' + o.year + ', ' + o.day + ' ' + o.month;
         case 'buddhist': return o.day + ' ' + o.month + ' ' + o.year + ' BE';
         case 'indian': return o.day + ' ' + o.month + ' ' + o.year + ' Saka';
-        case 'roc': return 'Minguo ' + o.year + ', ' + o.day + ' ' + o.month;
+        case 'roc': return (o.y >= 1 ? 'Minguo ' + o.y : 'Before Minguo ' + (1 - o.y)) + ', ' + o.day + ' ' + o.month;
         default: return o.day + ' ' + o.month + ' ' + o.year;
         }
     }
@@ -301,13 +303,13 @@ document.addEventListener('DOMContentLoaded', function () {
         for (var n = dn(gy - 1, 1, 1); n <= dn(gy + 1, 12, 31); n++) {
             var o = cparts(c, n);
             if (o.y !== cv.year || (c === 'japanese' && plain(o.era) !== ERAS[cv.era][0])) { if (out.length && o.y > cv.year) { break; } continue; }
-            if (o.month !== key) { key = o.month; out.push({ name: c === 'chinese' ? chMonth(o.month) : o.month, n: n, len: 0 }); }
+            if (o.month !== key) { key = o.month; out.push({ name: c === 'chinese' ? chMonth(o.month) : o.month, n: n, len: 0, d0: +o.day }); }   /* d0: the day number the month starts on here. Heisei 1 began on 8 January */
             out[out.length - 1].len++;
         }
         return out;
     }
     function cvHint() {
-        var hints = { 'chinese': 'The Gregorian year in which the Chinese year begins', 'japanese': 'Year of the era', 'hebrew': 'For example 5787', 'islamic-umalqura': 'For example 1448', 'persian': 'For example 1405' };
+        var hints = { 'chinese': 'The Gregorian year in which the Chinese year begins', 'japanese': 'Year of the era', 'roc': 'Year 1 is 1912. Use 0 for 1911, the year before Minguo', 'hebrew': 'For example 5787', 'islamic-umalqura': 'For example 1448', 'persian': 'For example 1405' };
         $('cvYearHint').textContent = hints[cv.cal] || '';
         $('cvEra').hidden = cv.cal !== 'japanese';
     }
@@ -324,9 +326,9 @@ document.addEventListener('DOMContentLoaded', function () {
     function cvDays() {
         var m = cv.months[cv.month];
         if (!m) { return; }
-        cv.day = Math.min(cv.day, m.len);
+        cv.day = Math.max(m.d0, Math.min(cv.day, m.d0 + m.len - 1));
         var h = '';
-        for (var d = 1; d <= m.len; d++) { h += '<option value="' + d + '">' + d + '</option>'; }
+        for (var d = m.d0; d < m.d0 + m.len; d++) { h += '<option value="' + d + '">' + d + '</option>'; }
         $('cvDay').innerHTML = h;
         $('cvDay').value = String(cv.day);
         cvOut();
@@ -334,7 +336,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function cvOut() {
         var m = cv.months[cv.month];
         if (!m) { return; }
-        var n = m.n + cv.day - 1;
+        var n = m.n + cv.day - m.d0;
         $('cvOut').innerHTML = '<div class="dc-big">' + esc(long(n)) + '</div><div class="text-body-secondary small">' + esc(calText(cv.cal, n)) + ' in the ' + esc(CALS.filter(function (c) { return c[0] === cv.cal; })[0][1]) + ' calendar.</div>' +
             '<button type="button" class="btn btn-outline-secondary mt-2" id="cvUse">Show this date in every calendar</button>';
         $('cvUse').addEventListener('click', function () { setDate(n); $('calendar-converter').scrollIntoView({ behavior: 'smooth' }); });
@@ -403,8 +405,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

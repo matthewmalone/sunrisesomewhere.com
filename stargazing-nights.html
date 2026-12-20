@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -240,10 +240,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Stargazing Nights: a dark sky calendar. For each night, the hours of full darkness with no moon, the Milky Way centre, and the best nights ahead.
@@ -296,7 +296,8 @@ document.addEventListener('DOMContentLoaded', function () {
             var mid = dark.length ? (dark[0][0] + dark[dark.length - 1][1]) / 2 : (a + b) / 2, tmid = T(mid);
             var core = [], on = false, from = a;
             for (var t = a; t <= b; t += 10 * MN) {
-                var up = A.Horizon(T(t), obs, q.core[0], q.core[1], 'normal').altitude > 20;
+                var tt = T(t), ce = A.EquatorFromVector(A.RotateVector(A.Rotation_EQJ_EQD(tt), A.VectorFromSphere(new A.Spherical(q.core[1], q.core[0] * 15, 1), tt)));   /* J2000 to the equator of the date */
+                var up = A.Horizon(tt, obs, ce.ra, ce.dec, 'normal').altitude > 20;
                 if (up && !on) { from = t; on = true; } else if (!up && on) { core.push([from, t]); on = false; }
             }
             if (on) { core.push([from, b]); }
@@ -508,8 +509,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

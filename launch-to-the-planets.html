@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -272,7 +272,7 @@
         <h2 class="border-top pt-4 mt-5">Gravity Assist Routes</h2>
         <p id="gaIntro">Routes that swing past another planet on the way, borrowing some of its speed.</p>
         <div id="gaList" aria-live="polite"></div>
-        <p class="small text-body-secondary mt-2 mb-0">Each route passes one planet, at least 300 km above a rocky planet or half a radius above a giant's cloud tops, with one burn at the closest point if the speeds in and out do not match. Real missions often chain several flybys, which this page does not search, so treat these as a guide.</p>
+        <p class="small text-body-secondary mt-2 mb-0">Each route passes one planet, at least 300 km above a rocky planet or half a radius above a giant's cloud tops, with one burn at the closest point if the speeds in and out do not match. The pass is only as close as the turn needs. Real missions often chain several flybys, which this page does not search, so treat these as a guide.</p>
     </section>
 
     <section id="about">
@@ -313,7 +313,7 @@
             <li>The search covers launch dates over about two windows from the start date, up to five years, and flight times from about half to 1.6 times the slowest, cheapest route. A route outside those ranges is not found.</li>
             <li>Speeds to add and to brake are for circular orbits 300 km up at both ends, or above the cloud tops for the giant planets. Braking into a long, looping orbit needs much less.</li>
             <li>The way home is the cheapest return that leaves after the lowest-energy route arrives.</li>
-            <li>Gravity assist routes pass one planet, at least 300 km above a rocky planet or half a radius above a giant's cloud tops, with one burn at the closest point if the speeds in and out do not match.</li>
+            <li>Gravity assist routes pass one planet, at least 300 km above a rocky planet or half a radius above a giant's cloud tops, with one burn at the closest point if the speeds in and out do not match. The pass is only as close as the turn needs, never closer than that limit.</li>
             <li>Ion engines push gently for months and fly a different route, so their figures here are only a guide.</li>
             <li>Radio delays are straight lines at the speed of light.</li>
             <li>The rocket fuel table is one stage, counting only propellant and the mass delivered.</li>
@@ -375,10 +375,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Launch to the Planets: when to leave Earth for each planet on a direct transfer, how long the trip takes and how much speed it needs, and when to come home.
@@ -431,20 +431,31 @@ document.addEventListener('DOMContentLoaded', function () {
             var z = (lo + hi) / 2, yy = y(z), f = 1 - yy / n1, g = Aq * Math.sqrt(yy / MU), gd = 1 - yy / n2;
             return { v1: [(r2[0] - f * r1[0]) / g, (r2[1] - f * r1[1]) / g, (r2[2] - f * r1[2]) / g], v2: [(gd * r2[0] - r1[0]) / g, (gd * r2[1] - r1[1]) / g, (gd * r2[2] - r1[2]) / g], type: dnu < Math.PI ? 1 : 2 };
         }
-        /* Where a craft is dt days after leaving r0 at v0: Kepler's problem in universal variables. Gives the position and the velocity */
+        /* Where a craft is dt days after leaving r0 at v0: Kepler's problem in universal variables. Gives the position and the velocity,
+           or null if the sums fail their checks. The time grows steadily with the universal anomaly x, so x is first bracketed,
+           then found by Newton's method kept inside the bracket, falling back to halving. That holds for fast hyperbolic paths too */
         function fly(r0, v0, dt) {
-            var n0 = Math.hypot(r0[0], r0[1], r0[2]), vr = (r0[0] * v0[0] + r0[1] * v0[1] + r0[2] * v0[2]) / n0, al = 2 / n0 - (v0[0] * v0[0] + v0[1] * v0[1] + v0[2] * v0[2]) / MU, sm = Math.sqrt(MU);
-            var x = sm * Math.abs(al) * dt;
-            for (var it = 0; it < 60; it++) {
-                var z = al * x * x, cz = C(z), sz = Sf(z);
-                var F = n0 * vr / sm * x * x * cz + (1 - al * n0) * x * x * x * sz + n0 * x - sm * dt, dF = n0 * vr / sm * x * (1 - z * sz) + (1 - al * n0) * x * x * cz + n0, step = F / dF;
-                x -= step;
-                if (Math.abs(step) < 1e-11) { break; }
+            var n0 = Math.hypot(r0[0], r0[1], r0[2]), v2 = v0[0] * v0[0] + v0[1] * v0[1] + v0[2] * v0[2], vr = (r0[0] * v0[0] + r0[1] * v0[1] + r0[2] * v0[2]) / n0, al = 2 / n0 - v2 / MU, sm = Math.sqrt(MU), sdt = sm * dt;
+            if (!(dt > 0)) { return [r0.slice(), v0.slice()]; }
+            function F(x) { var z = al * x * x, cz = C(z), sz = Sf(z); return [n0 * vr / sm * x * x * cz + (1 - al * n0) * x * x * x * sz + n0 * x - sdt, n0 * vr / sm * x * (1 - z * sz) + (1 - al * n0) * x * x * cz + n0]; }
+            var lo = 0, hi = Math.max(1e-9, sdt / n0), fh = F(hi)[0];
+            for (var gr = 0; gr < 200 && isFinite(fh) && fh <= 0; gr++) { lo = hi; hi *= 2; fh = F(hi)[0]; }   /* an overflow counts as past the answer */
+            var x = (lo + hi) / 2;
+            for (var it = 0; it < 200; it++) {
+                var e = F(x), ok = isFinite(e[0]) && isFinite(e[1]);
+                if (!ok || e[0] > 0) { hi = x; } else { lo = x; }
+                if (ok && Math.abs(e[0]) <= 1e-13 * (sdt + n0)) { break; }
+                var xn = ok && e[1] > 0 ? x - e[0] / e[1] : NaN;
+                x = xn > lo && xn < hi ? xn : (lo + hi) / 2;
+                if (hi - lo <= 1e-15 * hi) { break; }
             }
             var z2 = al * x * x, c2 = C(z2), s2 = Sf(z2), f = 1 - x * x / n0 * c2, g = dt - x * x * x / sm * s2;
             var r = [f * r0[0] + g * v0[0], f * r0[1] + g * v0[1], f * r0[2] + g * v0[2]], rn = Math.hypot(r[0], r[1], r[2]);
             var fd = sm / (rn * n0) * (al * x * x * x * s2 - x), gd = 1 - x * x / rn * c2;
-            return [r, [fd * r0[0] + gd * v0[0], fd * r0[1] + gd * v0[1], fd * r0[2] + gd * v0[2]]];
+            var v = [fd * r0[0] + gd * v0[0], fd * r0[1] + gd * v0[1], fd * r0[2] + gd * v0[2]];
+            var en0 = v2 / 2 - MU / n0, en = (v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) / 2 - MU / rn;   /* checks: f gd - fd g = 1, and the orbit's energy is kept */
+            if (!isFinite(rn) || !isFinite(en) || Math.abs(f * gd - fd * g - 1) > 1e-6 || Math.abs(en - en0) > 1e-6 * (Math.abs(en0) + MU / n0)) { return null; }
+            return [r, v];
         }
         function ecl(v) { var c = Math.cos(EPS), s = Math.sin(EPS); return [Math.round(v[0] * 1e5) / 1e5, Math.round((v[1] * c + v[2] * s) * 1e5) / 1e5, Math.round((-v[1] * s + v[2] * c) * 1e5) / 1e5]; }   /* to the plane of Earth's orbit */
         if (q.path) {                                              /* one route of one or more legs: the craft, the planets and their orbits, day by day */
@@ -461,13 +472,15 @@ document.addEventListener('DOMContentLoaded', function () {
                 var tau = T * k / p.n, lg = legs[0];
                 legs.forEach(function (l) { if (tau >= l.start - 1e-9) { lg = l; } });
                 var sv = fly(lg.r0, lg.v0, tau - lg.start), tk = p.legs[0].t + tau * 86400000, e = st('Earth', tk);
+                if (!sv) { return null; }                           /* a point that fails its checks: no drawing rather than a wrong one */
                 res.craft.push(ecl(sv[0]));
                 res.r.push(Math.round(Math.hypot(sv[0][0], sv[0][1], sv[0][2]) * 1e4) / 1e4);
                 res.v.push(Math.round(Math.hypot(sv[1][0], sv[1][1], sv[1][2]) * KMS * 100) / 100);
                 res.dE.push(Math.round(Math.hypot(sv[0][0] - e[0], sv[0][1] - e[1], sv[0][2] - e[2]) * 1e4) / 1e4);
                 p.bodies.forEach(function (b) { res.bodies[b].push(ecl(st(b, tk))); });
             }
-            legs.forEach(function (l) { var end = fly(l.r0, l.v0, l.tof)[0]; res.miss = Math.max(res.miss, Math.hypot(end[0] - l.end[0], end[1] - l.end[1], end[2] - l.end[2])); });   /* AU from the planet at the end of each leg: a check on the sums */
+            legs.forEach(function (l) { var fe = fly(l.r0, l.v0, l.tof), end = fe ? fe[0] : [Infinity, 0, 0]; res.miss = Math.max(res.miss, Math.hypot(end[0] - l.end[0], end[1] - l.end[1], end[2] - l.end[2])); });   /* AU from the planet at the end of each leg: a check on the sums */
+            if (!(res.miss < 1e-5)) { return null; }
             p.bodies.forEach(function (b) { res.orbits[b] = []; for (var m = 0; m <= 180; m++) { res.orbits[b].push(ecl(st(b, p.legs[0].t + p.pers[b] * m / 180 * 86400000))); } });
             return res;
         }
@@ -475,6 +488,13 @@ document.addEventListener('DOMContentLoaded', function () {
             var g = q.assist, DAY = 86400000, nd = Math.floor(g.span / g.step), m1 = [], k2 = [], best = [];
             for (var mm = Math.ceil(g.tof1[0] / g.step); mm <= Math.floor(g.tof1[1] / g.step); mm++) { m1.push(mm); }
             for (var kk = 0; kk < g.n2; kk++) { k2.push(g.tof2[0] + kk * (g.tof2[1] - g.tof2[0]) / (g.n2 - 1)); }
+            var bend = function (rp, a, c) { return Math.asin(1 / (1 + rp * a * a / g.mu)) + Math.asin(1 / (1 + rp * c * c / g.mu)); };
+            var passAt = function (turn, a, c) {                   /* the closest distance that bends the path by turn: the bend shrinks as the pass gets wider, so halve on a log scale */
+                var lo = Math.log(g.rp), hi = Math.log(g.rp * 1e6);
+                if (bend(Math.exp(hi), a, c) >= turn) { return Math.exp(hi); }
+                for (var it2 = 0; it2 < 50; it2++) { var m = (lo + hi) / 2; if (bend(Math.exp(m), a, c) > turn) { lo = m; } else { hi = m; } }
+                return Math.exp((lo + hi) / 2);
+            };
             var leg2 = {};                                         /* from the planet passed to the destination, for each passing day and flight time */
             var second = function (j) {
                 if (leg2[j]) { return leg2[j]; }
@@ -497,9 +517,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     second(di + m).forEach(function (o) {
                         if (!o) { return; }
                         var c = Math.hypot(o.out[0], o.out[1], o.out[2]), turn = Math.acos(Math.max(-1, Math.min(1, (vin[0] * o.out[0] + vin[1] * o.out[1] + vin[2] * o.out[2]) / (a * c))));
-                        var most = Math.asin(1 / (1 + g.rp * a * a / g.mu)) + Math.asin(1 / (1 + g.rp * c * c / g.mu));   /* the most the planet's pull can bend the path, passing as close as allowed */
+                        var most = bend(g.rp, a, c);                   /* the most the planet's pull can bend the path, passing as close as allowed */
                         if (turn > most) { return; }
-                        var burn = Math.abs(Math.sqrt(c * c + 2 * g.mu / g.rp) - Math.sqrt(a * a + 2 * g.mu / g.rp)), cost = launch + burn + o.va;   /* a burn at the closest point makes up any difference in speed */
+                        var least = Math.abs(Math.sqrt(c * c + 2 * g.mu / g.rp) - Math.sqrt(a * a + 2 * g.mu / g.rp));   /* the burn can be no smaller than at the closest pass allowed */
+                        if (b && launch + least + o.va >= b.cost) { return; }
+                        var rp = passAt(turn, a, c), burn = Math.abs(Math.sqrt(c * c + 2 * g.mu / rp) - Math.sqrt(a * a + 2 * g.mu / rp)), cost = launch + burn + o.va;   /* a burn at the closest point, at the distance that gives just the bend needed, makes up any difference in speed */
                         if (!b || cost < b.cost) { b = { i: di, t: t0, tof1: m * g.step, tof2: o.tof, vd: vd, vin: a, burn: burn, va: o.va, cost: cost, dv: launch }; }
                     });
                 });
@@ -1259,8 +1281,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

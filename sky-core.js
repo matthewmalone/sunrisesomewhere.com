@@ -190,9 +190,24 @@
     /* ── Astronomy ── */
     function AT(ms) { return A.MakeTime(new Date(ms)); }
     function MS(t) { return t.date.getTime(); }
-    function pos(body, ms) {                                     /* topocentric, of date, with refraction */
+    function pos(body, ms) {                                     /* topocentric, of date. alt is as seen, with refraction. galt is without it, the altitude that sunrise (-0.833°) and twilight (-6°, -12°, -18°) are measured by */
         var t = AT(ms), e = A.Equator(body, t, obs, true, true), h = A.Horizon(t, obs, e.ra, e.dec, 'normal');
-        return { alt: h.altitude, az: h.azimuth, ra: e.ra, dec: e.dec, dist: e.dist };
+        return { alt: h.altitude, galt: A.Horizon(t, obs, e.ra, e.dec, '').altitude, az: h.azimuth, ra: e.ra, dec: e.dec, dist: e.dist };
+    }
+    function altSpans(body, lo, hi, a, b) {                      /* the spans of [a, b) with the body's altitude, without refraction, above lo and below hi. Either limit can be null. Any number of spans, so a day with the sun setting after midnight and rising again works */
+        var ev = [a, b];
+        [lo, hi].forEach(function (x) { if (x !== null) { ev = ev.concat(crossings(body, 1, a, b, x), crossings(body, -1, a, b, x)); } });
+        ev.sort(function (p, q) { return p - q; });
+        var out = [];
+        for (var i = 0; i + 1 < ev.length; i++) {
+            if (ev[i + 1] - ev[i] < 1000) { continue; }
+            var g = pos(body, (ev[i] + ev[i + 1]) / 2).galt;
+            if ((lo === null || g > lo) && (hi === null || g < hi)) {
+                var last = out[out.length - 1];
+                if (last && ev[i] - last[1] < 1000) { last[1] = ev[i + 1]; } else { out.push([ev[i], ev[i + 1]]); }
+            }
+        }
+        return out;
     }
     function crossings(body, sign, a, b, alt) {                  /* every rise or set, or altitude crossing, in [a, b) */
         var out = [], s = a, guard = 0;
@@ -230,21 +245,22 @@
             TW.forEach(function (w) { o[w.k] = [crossings('Sun', 1, b.t0, b.t1, w.alt), crossings('Sun', -1, b.t0, b.t1, w.alt)]; });
             var n = A.SearchHourAngle('Sun', obs, 0, AT(b.t0), 1);
             o.noon = MS(n.time) < b.t1 ? { t: MS(n.time), alt: n.hor.altitude } : null;
-            o.up0 = pos('Sun', b.t0).alt > H0;
+            var first = o.rise.concat(o.set).sort(function (p, q) { return p - q; })[0];   /* up at midnight if the first event is a sunset. With none, by the altitude without refraction, as the events are */
+            o.up0 = first !== undefined ? o.set.indexOf(first) >= 0 : pos('Sun', b.t0).galt > H0;
             o.len = upTime(o.up0, o.rise, o.set, b.t0, b.t1);
             o.polar = !o.rise.length && !o.set.length ? (o.up0 ? 'up' : 'down') : '';
             o.dist = A.GeoVector('Sun', AT(o.noon ? o.noon.t : (b.t0 + b.t1) / 2), true).Length() * AU;
             return o;
         });
     }
-    function bandOf(alt) { return alt > H0 ? 4 : alt > -6 ? 3 : alt > -12 ? 2 : alt > -18 ? 1 : 0; }
+    function bandOf(alt) {                                       /* alt without refraction: pos().galt, or sunAltAz().alt */ return alt > H0 ? 4 : alt > -6 ? 3 : alt > -12 ? 2 : alt > -18 ? 1 : 0; }
     function periods(o) {                                        /* night, twilight and daylight spans of a day */
         var ev = [];
         function add(list, to) { list.forEach(function (t) { ev.push({ t: t, to: to }); }); }
         add(o.astro[0], 1); add(o.naut[0], 2); add(o.civ[0], 3); add(o.rise, 4);
         add(o.set, 3); add(o.civ[1], 2); add(o.naut[1], 1); add(o.astro[1], 0);
         ev.sort(function (a, b) { return a.t - b.t; });
-        var out = [], band = bandOf(pos('Sun', o.t0).alt), from = o.t0;
+        var out = [], band = bandOf(pos('Sun', o.t0).galt), from = o.t0;
         ev.forEach(function (e) {
             if (e.to === band) { return; }
             out.push({ band: band, a: from, b: e.t });
@@ -261,11 +277,25 @@
             return out;
         });
     }
+    function solarSeen(e) {                                      /* a local solar eclipse from Astronomy Engine: the most of the sun covered while it is up here. With the maximum below the horizon, that is at sunset or sunrise */
+        if (e.peak.altitude > 0) { return { t: MS(e.peak.time), cover: e.obscuration, low: '' }; }
+        var up = e.partial_begin.altitude > 0, a = up ? MS(e.partial_begin.time) : MS(e.peak.time), b = up ? MS(e.peak.time) : MS(e.partial_end.time);
+        for (var i = 0; i < 24; i++) { var m = (a + b) / 2; if ((pos('Sun', m).alt > 0) === up) { a = m; } else { b = m; } }
+        var t = up ? a : b, s = pos('Sun', t), mo = pos('Moon', t), rs = Math.asin(695700 / (s.dist * AU)), rm = Math.asin(1737.4 / (mo.dist * AU)), r = RAD;
+        var d = Math.acos(clamp(Math.sin(s.dec * r) * Math.sin(mo.dec * r) + Math.cos(s.dec * r) * Math.cos(mo.dec * r) * Math.cos((s.ra - mo.ra) * 15 * r), -1, 1)), ov;
+        if (d >= rs + rm) { ov = 0; } else if (d <= Math.abs(rs - rm)) { ov = Math.PI * Math.min(rs, rm) * Math.min(rs, rm); }
+        else { ov = rs * rs * Math.acos((d * d + rs * rs - rm * rm) / (2 * d * rs)) + rm * rm * Math.acos((d * d + rm * rm - rs * rs) / (2 * d * rm)) - 0.5 * Math.sqrt((-d + rs + rm) * (d + rs - rm) * (d - rs + rm) * (d + rs + rm)); }
+        return { t: t, cover: Math.min(e.obscuration, ov / (Math.PI * rs * rs)), low: up ? 'set' : 'rise' };
+    }
+    function qUniq(list) {                                       /* one of each event. Lists for next door years overlap, and the same full moon found from two starting points can differ by a few milliseconds */
+        var out = [];
+        list.slice().sort(function (p, q) { return p.t - q.t; }).forEach(function (q) { var last = out[out.length - 1]; if (!last || last.q !== q.q || q.t - last.t > DAYMS) { out.push(q); } });
+        return out;
+    }
     function qBetween(a, b) {
         var y = new Date(a).getUTCFullYear(), list = quarters(y);
-        if (new Date(b).getUTCFullYear() > y) { list = list.concat(quarters(y + 1)); }
-        var seen = {};
-        return list.filter(function (q) { if (seen[q.t] || q.t < a || q.t >= b) { return false; } seen[q.t] = 1; return true; });
+        for (var yy = y + 1; yy <= new Date(b).getUTCFullYear(); yy++) { list = list.concat(quarters(yy)); }
+        return qUniq(list).filter(function (q) { return q.t >= a && q.t < b; });
     }
     function phaseName(elong, k) { return elong < 180 ? (k < 0.5 ? 'Waxing Crescent' : 'Waxing Gibbous') : (k > 0.5 ? 'Waning Gibbous' : 'Waning Crescent'); }
     function moonDay(y, m, d) {
@@ -336,8 +366,8 @@
             var b = bounds(d.y, d.m, d.d), n = Math.round((b.t1 - b.t0) / (5 * MIN)), sun = [], moon = [];
             for (var i = 0; i <= n; i++) {
                 var t = b.t0 + (b.t1 - b.t0) * i / n, s = pos('Sun', t), m = pos('Moon', t);
-                sun.push({ t: t, alt: s.alt, az: s.az });
-                moon.push({ t: t, alt: m.alt, az: m.az });
+                sun.push({ t: t, alt: s.alt, galt: s.galt, az: s.az });
+                moon.push({ t: t, alt: m.alt, galt: m.galt, az: m.az });
             }
             return { t0: b.t0, t1: b.t1, n: n, Sun: sun, Moon: moon };
         });
@@ -800,7 +830,7 @@
             g.X = X; g.Y = Y; g.s = s;
             var cols = BANDS.map(function (b) { return css(b.css); });
             for (var i = 0; i < s.n; i++) {
-                c.fillStyle = cols[bandOf((s.Sun[i].alt + s.Sun[i + 1].alt) / 2)];
+                c.fillStyle = cols[bandOf((s.Sun[i].galt + s.Sun[i + 1].galt) / 2)];
                 c.fillRect(Math.floor(X(s.Sun[i].t)), G.t, Math.ceil(X(s.Sun[i + 1].t) - X(s.Sun[i].t)) + 1, G.ph);
             }
             c.lineWidth = 1;
@@ -881,7 +911,7 @@
         cv.addEventListener('mousemove', function (e) {
             var h = at(e);
             if (!h) { tip.hidden = true; return; }
-            var s = g.s, lines = [tm(h.t), BANDS[bandOf(s.Sun[h.i].alt)].name];
+            var s = g.s, lines = [tm(h.t), BANDS[bandOf(s.Sun[h.i].galt)].name];
             bodies.forEach(function (b) { var p = s[b][h.i]; lines.push(b + ' ' + deg(p.alt) + ', ' + dir(p.az)); });
             tipAt(tip, box, h.x, h.y, lines.join('\n'));
         });
@@ -897,7 +927,7 @@
         var Sz = Math.min(W, H), cx = W / 2, cy = H / 2, R = Sz / 2 - 18, sp = pos('Sun', t);
         c.beginPath();
         c.arc(cx, cy, R, 0, 2 * Math.PI);
-        c.fillStyle = css(BANDS[bandOf(sp.alt)].css);
+        c.fillStyle = css(BANDS[bandOf(sp.galt)].css);
         c.fill();
         c.lineWidth = 1;
         c.strokeStyle = css('--sm-grid');
@@ -1856,8 +1886,8 @@
         esc: esc, norm: norm, pad: pad, UTC: UTC, clamp: clamp, css: css, font: font, CITIES: CITIES, parts: parts, offset: offset, zoned: zoned, abbr: abbr, transitions: transitions,
         TZ: TZ, P: P, fTime: fTime, fHour: fHour, sameDate: sameDate, tm: tm, fDay: fDay, fDayY: fDayY, fDayLong: fDayLong, fWhen: fWhen, fOff: fOff, zoneText: zoneText, zoneAbbr: zoneAbbr,
         dir: dir, deg: deg, upDown: upDown, fLatLon: fLatLon, fLen: fLen, fHms: fHms, fDiff: fDiff, fChange: fChange, fMS: fMS, fKm: fKm, fMag: fMag, pct: pct, shift: shift,
-        AT: AT, MS: MS, pos: pos, crossings: crossings, bounds: bounds, ymd: ymd, monthDays: monthDays, memo: memo, gmemo: gmemo, sunDay: sunDay, bandOf: bandOf, periods: periods,
-        quarters: quarters, qBetween: qBetween, phaseName: phaseName, moonDay: moonDay, moonNow: moonNow, parallactic: parallactic, sepPa: sepPa, sunLP: sunLP,
+        AT: AT, MS: MS, pos: pos, altSpans: altSpans, crossings: crossings, bounds: bounds, ymd: ymd, monthDays: monthDays, memo: memo, gmemo: gmemo, sunDay: sunDay, bandOf: bandOf, periods: periods,
+        quarters: quarters, qUniq: qUniq, solarSeen: solarSeen, qBetween: qBetween, phaseName: phaseName, moonDay: moonDay, moonNow: moonNow, parallactic: parallactic, sepPa: sepPa, sunLP: sunLP,
         seasonsAfter: seasonsAfter, seasonName: seasonName, cur: cur, weekStart: weekStart, daySamples: daySamples,
         prep: prep, label: label, placeLabels: placeLabels, dirVec: dirVec, drawMoon: drawMoon, paintMoon: paintMoon, moonURL: moonURL, simpleLimb: simpleLimb, svgMoon: svgMoon, tipAt: tipAt, DayChart: DayChart, dial: dial,
         toast: toast, copy: copy, saveFile: saveFile, stem: stem, shareLink: shareLink, ics: ics, csv: csv, hm: hm, saveImage: saveImage, fullscreen: fullscreen, fitSquare: fitSquare,

@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -198,7 +198,7 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Working Hours. Dates are counted on the Gregorian calendar and times are clock times, so daylight saving
@@ -211,7 +211,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function dn(y, m, d) { return Math.round(S.UTC(y, m - 1, d) / DAYMS); }
     function ymd(n) { var t = new Date(n * DAYMS); return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate(), wd: t.getUTCDay() }; }
     function parse(v) { var m = /^(\d{4,})-(\d{2})-(\d{2})$/.exec(v || ''); if (!m) { return null; } var n = dn(+m[1], +m[2], +m[3]), p = ymd(n); return p.m === +m[2] && p.d === +m[3] ? n : null; }
-    function iso(n) { var p = ymd(n); return p.y + '-' + pad(p.m) + '-' + pad(p.d); }
+    function iso(n) { var p = ymd(n); return String(p.y).padStart(4, '0') + '-' + pad(p.m) + '-' + pad(p.d); }   /* four digits, as date boxes and links need, also before the year 1000 */
     function today() { var t = new Date(); return dn(t.getFullYear(), t.getMonth() + 1, t.getDate()); }
     function short(n) { var p = ymd(n); return SD[p.wd] + ' ' + p.d + ' ' + SM[p.m - 1] + ' ' + p.y; }
     function mins(t) { var m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m && +m[1] < 24 && +m[2] < 60 ? +m[1] * 60 + +m[2] : null; }
@@ -227,6 +227,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var a = parse(ex.ws), b = parse(ex.we), at = mins(ex.wsT), bt = mins(ex.weT), f = mins(ex.wFrom), t = mins(ex.wTo), brk = Math.max(0, Math.min(600, +ex.wBreak || 0));
         if (a === null || b === null || at === null || bt === null) { fail('Enter a start and an end.'); return; }
         if (f === null || t === null || t <= f) { fail('The working day must end after it starts.'); return; }
+        if (brk >= t - f) { fail('The break must be shorter than the working day.'); return; }
         var s = a * 1440 + at, e = b * 1440 + bt;
         if (e <= s) { fail('The end must be after the start.'); return; }
         if (b - a > 36600) { fail('Up to 100 years apart.'); return; }
@@ -307,8 +308,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>

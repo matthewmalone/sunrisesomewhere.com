@@ -52,8 +52,8 @@
     })();
     </script>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=52b4a0e474">
-    <link rel="stylesheet" href="sky.css?v=52b4a0e474">
+    <link rel="stylesheet" href="site.css?v=1e8b8a424a">
+    <link rel="stylesheet" href="sky.css?v=1e8b8a424a">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -188,6 +188,7 @@
             <li>A day on Mars, a sol, lasts 24 hours 39 minutes. Mars time here is Coordinated Mars Time, the Mars version of UTC.</li>
             <li>Light takes from 3 to 22 minutes to cross between Earth and Mars, so a reply takes twice that.</li>
             <li>Each rover keeps its own local solar time, and the sol count starts from its landing.</li>
+            <li>On a day the clocks change in the first place, the grid has 23 or 25 hours. A time skipped when clocks go forward moves on by the size of the change. A time that happens twice is taken as the first of the two.</li>
             <li>Positions come from Astronomy Engine.</li>
         </ul>
     </section>
@@ -248,10 +249,10 @@
 </div>
 
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=52b4a0e474" defer></script>
+<script src="city-top.js?v=1e8b8a424a" defer></script>
 <script src="astronomy.min.js" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=52b4a0e474" defer></script>
+<script src="sky-core.js?v=1e8b8a424a" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Mars Meeting Planner: a meeting planner for Earth and Mars, Mars time, rover sols and the planets right now. Shared code: sky-core.js.
@@ -471,7 +472,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var grid = { t0: 0, cols: [] };
     function dayStart() {
         var tz = ref().tz, d = cfg.day || S.parts(tz, Date.now());
-        return { y: d.y, m: d.m, d: d.d, t0: S.zoned(tz, d.y, d.m, d.d, 0, 0) };
+        var t0 = S.zoned(tz, d.y, d.m, d.d, 0, 0), t1 = S.zoned(tz, d.y, d.m, d.d + 1, 0, 0);
+        return { y: d.y, m: d.m, d: d.d, t0: t0, n: Math.max(1, Math.ceil((t1 - t0) / HOUR - 1e-9)) };   /* 23 or 25 hours on a day the clocks change */
     }
     function tier(l, t) {
         var p = S.parts(l.tz, t), mins = p.h * 60 + p.mi, weekday = p.wd >= 1 && p.wd <= 5;
@@ -483,11 +485,11 @@ document.addEventListener('DOMContentLoaded', function () {
     function renderGrid() {
         var d = dayStart(), s = site(cfg.site), now = Date.now(), places = cfg.places, tz = ref().tz;
         grid.t0 = d.t0; grid.cols = [];
-        for (var k = 0; k < 24; k++) {
+        for (var k = 0; k < d.n; k++) {
             var t = d.t0 + k * HOUR, m = mars(t), alt = sunAlt(m, s), tiers = places.map(function (l) { return tier(l, t); });
             grid.cols.push({ t: t, m: m, alt: alt, tiers: tiers, good: alt > 0 && tiers.every(function (x) { return x === 'work'; }) });
         }
-        if (cfg.pick === null || cfg.pick < 0 || cfg.pick > 23) { cfg.pick = firstGood(); }
+        if (cfg.pick === null || cfg.pick < 0 || cfg.pick > d.n - 1) { cfg.pick = firstGood(); }
         var h = '<thead><tr><th scope="col" class="oe-loc"><span class="visually-hidden">Place</span></th>' + grid.cols.map(function (c, k) {
             var p = S.parts(tz, c.t), lab = state.h12 ? (p.h % 12 || 12) + (p.h < 12 ? 'a' : 'p') : pad(p.h), isNow = now >= c.t && now < c.t + HOUR;
             return '<th scope="col" class="oe-colh' + (c.good ? ' oe-good' : '') + (isNow ? ' oe-now' : '') + '"><button type="button" class="oe-colbtn' + (k === cfg.pick ? ' active' : '') + '" data-k="' + k + '" aria-pressed="' + (k === cfg.pick) + '" aria-label="' +
@@ -507,7 +509,7 @@ document.addEventListener('DOMContentLoaded', function () {
             return '<td class="oe-cell ' + marsClass(c.alt) + (c.good ? ' oe-goodc' : '') + (k === cfg.pick ? ' oe-sel' : '') + '" data-k="' + k + '"><span class="oe-h">' + lt.slice(0, 2) + '</span><span class="oe-s">:' + lt.slice(3) + '</span></td>';
         }).join('') + '</tr></tbody>';
         $('oeGrid').innerHTML = h;
-        $('oeGrid').style.setProperty('--cols', 24);
+        $('oeGrid').style.setProperty('--cols', d.n);
         $('oeLegend').innerHTML = [['bg-success-subtle', 'Working hours'], ['bg-warning-subtle', 'Early or late'], ['bg-danger-subtle', 'Night'], ['oe-mday', 'Daylight on Mars'], ['oe-mtwi', 'Twilight on Mars'], ['oe-mnight', 'Night on Mars']]
             .map(function (x) { return '<li><span class="oe-key ' + x[0] + '"></span>' + x[1] + '</li>'; }).join('') + '<li><span class="oe-tick">✓</span>Good time for all</li>';
         $('oeDate').value = d.y + '-' + pad(d.m) + '-' + pad(d.d);
@@ -654,8 +656,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=52b4a0e474" defer></script>
-<script src="site.js?v=52b4a0e474" defer></script>
+<script src="calculators.js?v=1e8b8a424a" defer></script>
+<script src="site.js?v=1e8b8a424a" defer></script>
 
 </body>
 </html>
