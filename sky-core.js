@@ -136,6 +136,7 @@
             if (o2 !== o) {
                 var lo = t, hi = t2;
                 while (hi - lo > MIN) { var m = lo + Math.max(1, Math.floor((hi - lo) / 2 / MIN)) * MIN; if (offset(tz, m) === o) { lo = m; } else { hi = m; } }
+                hi = Math.floor(hi / MIN) * MIN;                   /* clocks change on a whole minute, also when the search started part way through one */
                 out.push({ t: hi, from: o, to: offset(tz, hi) });
             }
             t = t2;
@@ -169,7 +170,7 @@
     function zoneText(ms) { var a = abbr(TZ(), ms), o = fOff(offset(TZ(), ms)); return a === 'UTC' ? 'UTC' : a ? a + ' (' + o + ')' : o; }
     function zoneAbbr(ms) { return abbr(TZ(), ms) || fOff(offset(TZ(), ms)); }
     var POINTS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
-    function dir(az) { return Math.round(az) % 360 + '\u00b0\u00a0' + POINTS[Math.round(az / 22.5) % 16]; }
+    function dir(az) { az = (az % 360 + 360) % 360; return Math.round(az) % 360 + '\u00b0\u00a0' + POINTS[Math.round(az / 22.5) % 16]; }
     function deg(a, d) { return (a < 0 ? '\u2212' : '') + Math.abs(a).toFixed(d === undefined ? 1 : d) + '\u00b0'; }
     function upDown(alt) { return alt >= 0 ? deg(alt) + ' up' : deg(-alt) + ' below the horizon'; }
     function fLatLon(lat, lon) { return Math.abs(lat).toFixed(2) + '\u00b0\u00a0' + (lat < 0 ? 'S' : 'N') + ', ' + Math.abs(lon).toFixed(2) + '\u00b0\u00a0' + (lon < 0 ? 'W' : 'E'); }
@@ -190,9 +191,12 @@
     /* ── Astronomy ── */
     function AT(ms) { return A.MakeTime(new Date(ms)); }
     function MS(t) { return t.date.getTime(); }
+    function seen(g) {                                           /* height as seen, from height without refraction. Below the horizon the bending means nothing, so it fades to none by 3° down and twilight reads as 6°, 12° and 18° */
+        return g <= -3 ? g : g < -1 ? g + A.Refraction('normal', -1) * (g + 3) / 2 : g + A.Refraction('normal', g);
+    }
     function pos(body, ms) {                                     /* topocentric, of date. alt is as seen, with refraction. galt is without it, the altitude that sunrise (-0.833°) and twilight (-6°, -12°, -18°) are measured by */
-        var t = AT(ms), e = A.Equator(body, t, obs, true, true), h = A.Horizon(t, obs, e.ra, e.dec, 'normal');
-        return { alt: h.altitude, galt: A.Horizon(t, obs, e.ra, e.dec, '').altitude, az: h.azimuth, ra: e.ra, dec: e.dec, dist: e.dist };
+        var t = AT(ms), e = A.Equator(body, t, obs, true, true), h = A.Horizon(t, obs, e.ra, e.dec, '');
+        return { alt: seen(h.altitude), galt: h.altitude, az: h.azimuth, ra: e.ra, dec: e.dec, dist: e.dist };
     }
     function altSpans(body, lo, hi, a, b) {                      /* the spans of [a, b) with the body's altitude, without refraction, above lo and below hi. Either limit can be null. Any number of spans, so a day with the sun setting after midnight and rising again works */
         var ev = [a, b];
@@ -208,6 +212,18 @@
             }
         }
         return out;
+    }
+    function goldenHours(y, m, d) {                              /* golden hour (sun from -4° to 6°) and blue hour (-6° to -4°), morning and evening, for one day */
+        var sd = sunDay(y, m, d), a = sd.t0, b = sd.t1, nt = sd.noon ? sd.noon.t : (a + b) / 2;
+        return memo('gh' + sd.y + '.' + sd.m + '.' + sd.d, function () {
+            function split(lo, hi) {                             /* any number of spans. One that runs through noon, as when a winter sun stays low, is the morning and the evening both */
+                var L = altSpans('Sun', lo, hi, a, b), through = L.filter(function (w) { return w[0] < nt && w[1] > nt; })[0];
+                var am = L.filter(function (w) { return w[1] <= nt; }), pm = L.filter(function (w) { return w[0] >= nt; });
+                return { am: through || am[am.length - 1] || [null, null], pm: through || pm[0] || [null, null], through: !!through };
+            }
+            var g = split(-4, 6), bl = split(-6, -4);
+            return { sd: sd, mB: bl.am, eB: bl.pm, mG: g.am, eG: g.pm, gAll: g.through, bAll: bl.through };
+        });
     }
     function crossings(body, sign, a, b, alt) {                  /* every rise or set, or altitude crossing, in [a, b) */
         var out = [], s = a, guard = 0;
@@ -244,7 +260,7 @@
             o.set = crossings('Sun', -1, b.t0, b.t1);
             TW.forEach(function (w) { o[w.k] = [crossings('Sun', 1, b.t0, b.t1, w.alt), crossings('Sun', -1, b.t0, b.t1, w.alt)]; });
             var n = A.SearchHourAngle('Sun', obs, 0, AT(b.t0), 1);
-            o.noon = MS(n.time) < b.t1 ? { t: MS(n.time), alt: n.hor.altitude } : null;
+            o.noon = MS(n.time) < b.t1 ? { t: MS(n.time), alt: pos('Sun', MS(n.time)).alt } : null;
             var first = o.rise.concat(o.set).sort(function (p, q) { return p - q; })[0];   /* up at midnight if the first event is a sunset. With none, by the altitude without refraction, as the events are */
             o.up0 = first !== undefined ? o.set.indexOf(first) >= 0 : pos('Sun', b.t0).galt > H0;
             o.len = upTime(o.up0, o.rise, o.set, b.t0, b.t1);
@@ -306,7 +322,7 @@
             o.rise = crossings('Moon', 1, b.t0, b.t1);
             o.set = crossings('Moon', -1, b.t0, b.t1);
             var tr = A.SearchHourAngle('Moon', obs, 0, AT(b.t0), 1);
-            o.transit = MS(tr.time) < b.t1 ? { t: MS(tr.time), alt: tr.hor.altitude } : null;
+            o.transit = MS(tr.time) < b.t1 ? { t: MS(tr.time), alt: pos('Moon', MS(tr.time)).alt } : null;
             var ref = o.transit ? o.transit.t : zoned(TZ(), y, m, d, 12, 0), at = AT(ref);
             o.k = A.Illumination('Moon', at).phase_fraction;
             o.elong = A.MoonPhase(at);
@@ -324,10 +340,10 @@
         var t = AT(ms), m = A.Equator('Moon', t, obs, true, true), s = A.Equator('Sun', t, obs, true, true);
         var am = m.ra * 15 * RAD, dm = m.dec * RAD, as = s.ra * 15 * RAD, ds = s.dec * RAD;
         var chi = Math.atan2(Math.cos(ds) * Math.sin(as - am), Math.sin(ds) * Math.cos(dm) - Math.cos(ds) * Math.sin(dm) * Math.cos(as - am));
-        var q = parallactic(m, t), ill = A.Illumination('Moon', t), hor = A.Horizon(t, obs, m.ra, m.dec, 'normal');
+        var q = parallactic(m, t), ill = A.Illumination('Moon', t), hor = A.Horizon(t, obs, m.ra, m.dec, '');
         var j2000 = A.Equator('Moon', t, obs, false, true);
         return {
-            k: ill.phase_fraction, elong: A.MoonPhase(t), limb: chi - q, north: -q, alt: hor.altitude, az: hor.azimuth,
+            k: ill.phase_fraction, elong: A.MoonPhase(t), limb: chi - q, north: -q, alt: seen(hor.altitude), az: hor.azimuth,
             dist: A.GeoMoon(t).Length() * AU, con: A.Constellation(j2000.ra, j2000.dec).name
         };
     }
@@ -1553,7 +1569,7 @@
     };
 
     /* ── The Chinese calendar from the browser, checked. Browsers put some month starts a day out when the new moon is close to midnight
-       in Beijing, and name the leap month wrongly in 1917, 1922 and 1987, when a solar term fell within minutes of midnight ── */
+       in Beijing, and name the leap month wrongly in 1814, 1827, 1890, 1917, 1922, 1987, 2147, 2172 and 2199, when a solar term fell close to midnight ── */
     /* New moons (Meeus, Astronomical Algorithms, chapter 49). The Chinese month starts on the day of the new moon in Beijing time.
        Browsers sometimes put that day one day out when the new moon is close to midnight, so the Chinese dates are checked against it. */
     var NMT = [[-0.40720, 0, 1, 0, 0], [0.17241, 1, 0, 0, 1], [0.01608, 0, 2, 0, 0], [0.01039, 0, 0, 2, 0], [0.00739, -1, 1, 0, 1], [-0.00514, 1, 1, 0, 1], [0.00208, 2, 0, 0, 2],
@@ -1563,7 +1579,18 @@
     var NMA = [[299.77, 0.107408, 0.000325], [251.88, 0.016321, 0.000165], [251.83, 26.651886, 0.000164], [349.42, 36.412478, 0.000126], [84.66, 18.206239, 0.000110], [141.74, 53.303771, 0.000062],
         [207.14, 2.453732, 0.000060], [154.84, 7.306860, 0.000056], [34.52, 27.261239, 0.000047], [207.19, 0.121824, 0.000042], [291.34, 1.844379, 0.000040], [161.72, 24.198154, 0.000037],
         [239.56, 25.513099, 0.000035], [331.55, 3.592518, 0.000023]];
-    var nmCache = {};
+    var nmCache = {}, NM_1929 = -14975, NM_LATE = [32048, 46606, 59806];   /* new moons within two minutes of midnight. The Hong Kong Observatory's tables start these months on 28 September 2057 and 7 August 2097. The last is 28 September 2133 */
+    function nmDeltaT(y) {                                         /* terrestrial time less universal time, in seconds (Espenak and Meeus). Before 1900 it stays within 14 seconds of zero */
+        var t;
+        if (y < 1900) { return 4; }
+        if (y < 1920) { t = y - 1900; return -2.79 + 1.494119 * t - 0.0598939 * t * t + 0.0061966 * t * t * t - 0.000197 * t * t * t * t; }
+        if (y < 1941) { t = y - 1920; return 21.20 + 0.84493 * t - 0.076100 * t * t + 0.0020936 * t * t * t; }
+        if (y < 1961) { t = y - 1950; return 29.07 + 0.407 * t - t * t / 233 + t * t * t / 2547; }
+        if (y < 1986) { t = y - 1975; return 45.45 + 1.067 * t - t * t / 260 - t * t * t / 718; }
+        if (y < 2005) { t = y - 2000; return 63.86 + 0.3345 * t - 0.060374 * t * t + 0.0017275 * t * t * t + 0.000651814 * t * t * t * t + 0.00002373599 * t * t * t * t * t; }
+        if (y < 2050) { t = y - 2000; return 62.92 + 0.32217 * t + 0.005589 * t * t; }
+        t = (y - 1820) / 100; return -20 + 32 * t * t - (y < 2150 ? 0.5628 * (2150 - y) : 0);
+    }
     function nmDay(k) {                                            /* the Beijing date of new moon number k (k = 0 on 6 January 2000), as a day number */
         if (k in nmCache) { return nmCache[k]; }
         var R = Math.PI / 180, T = k / 1236.85, T2 = T * T, E = 1 - 0.002516 * T - 0.0000074 * T2;
@@ -1573,10 +1600,11 @@
         NMT.forEach(function (t) { jde += t[0] * Math.pow(E, t[4]) * Math.sin(t[1] * M + t[2] * Mp + t[3] * F); });
         jde += -0.00017 * Math.sin(Om);
         NMA.forEach(function (a) { jde += a[2] * Math.sin((a[0] + a[1] * k - (a === NMA[0] ? 0.009173 * T2 : 0)) * R); });
-        var y = 2000 + k / 12.3685, u = y - 2000, dT = y >= 2005 ? 62.92 + 0.32217 * u + 0.005589 * u * u : y >= 1900 ? 63.86 + 0.3345 * u - 0.060374 * u * u : -20 + 32 * Math.pow((y - 1820) / 100, 2);
-        return (nmCache[k] = Math.floor(jde - dT / 86400 + 8 / 24 - 2440587.5));
+        var y = 2000 + k / 12.3685, dT = nmDeltaT(y);
+        var ut = jde - dT / 86400 - 2440587.5, day = Math.floor(ut + (ut < NM_1929 ? 27940 : 28800) / 86400);   /* Beijing's own local time, UTC+7:45:40, until the end of 1928, then UTC+8 */
+        return (nmCache[k] = NM_LATE.indexOf(day) >= 0 ? day - 1 : day);
     }
-    var CH_LEAP = [[-19277, -19248, '2bis'], [-19248, -19218, '3'], [-17357, -17328, '5bis'], [-17328, -17298, '6'], [6415, 6444, '6bis'], [6444, 6474, '7']];   /* first day, day after the last, and the right month: 'bis' marks a leap month */
+    var CH_LEAP = [[-56987, -56958, '12', 1813], [-56958, -56928, '1', 1814], [-56928, -56898, '2', 1814], [-56898, -56869, '2bis', 1814], [-52056, -52026, '5bis', 1827], [-52026, -51997, '6', 1827], [-29199, -29170, '1', 1890], [-29170, -29140, '2', 1890], [-29140, -29111, '2bis', 1890], [-19277, -19248, '2bis', 1917], [-19248, -19218, '3', 1917], [-17357, -17328, '5bis', 1922], [-17328, -17298, '6', 1922], [6415, 6444, '6bis', 1987], [6444, 6474, '7', 1987], [65004, 65033, '11bis', 2147], [65033, 65063, '12', 2147], [65063, 65092, '1', 2148], [73922, 73951, '5', 2172], [73951, 73981, '5bis', 2172], [83814, 83844, '6', 2199], [83844, 83874, '6bis', 2199]];   /* first day, day after the last, the right month and its Chinese year: 'bis' marks a leap month */
     S.chineseFix = function (n, o, f) {                          /* n: days since 1 January 1970. o: the browser's parts for that day. f: the formatter they came from */
         var k = Math.floor((n - 10962) / 29.530588861);
         while (nmDay(k) > n) { k--; }
@@ -1587,7 +1615,7 @@
             f.formatToParts(new Date((nmDay(k) + 14) * 86400000)).forEach(function (x) { q[x.type] = x.value; });
             q.day = String(day); q.y = +(q.relatedYear || q.year);
         }
-        for (var i = 0; i < CH_LEAP.length; i++) { if (n >= CH_LEAP[i][0] && n < CH_LEAP[i][1]) { q.month = CH_LEAP[i][2]; } }
+        for (var i = 0; i < CH_LEAP.length; i++) { if (n >= CH_LEAP[i][0] && n < CH_LEAP[i][1]) { q.month = CH_LEAP[i][2]; q.y = CH_LEAP[i][3]; q.relatedYear = String(q.y); } }
         return q;
     };
 
@@ -1886,7 +1914,7 @@
         esc: esc, norm: norm, pad: pad, UTC: UTC, clamp: clamp, css: css, font: font, CITIES: CITIES, parts: parts, offset: offset, zoned: zoned, abbr: abbr, transitions: transitions,
         TZ: TZ, P: P, fTime: fTime, fHour: fHour, sameDate: sameDate, tm: tm, fDay: fDay, fDayY: fDayY, fDayLong: fDayLong, fWhen: fWhen, fOff: fOff, zoneText: zoneText, zoneAbbr: zoneAbbr,
         dir: dir, deg: deg, upDown: upDown, fLatLon: fLatLon, fLen: fLen, fHms: fHms, fDiff: fDiff, fChange: fChange, fMS: fMS, fKm: fKm, fMag: fMag, pct: pct, shift: shift,
-        AT: AT, MS: MS, pos: pos, altSpans: altSpans, crossings: crossings, bounds: bounds, ymd: ymd, monthDays: monthDays, memo: memo, gmemo: gmemo, sunDay: sunDay, bandOf: bandOf, periods: periods,
+        AT: AT, MS: MS, pos: pos, seen: seen, altSpans: altSpans, goldenHours: goldenHours, crossings: crossings, bounds: bounds, ymd: ymd, monthDays: monthDays, memo: memo, gmemo: gmemo, sunDay: sunDay, bandOf: bandOf, periods: periods,
         quarters: quarters, qUniq: qUniq, solarSeen: solarSeen, qBetween: qBetween, phaseName: phaseName, moonDay: moonDay, moonNow: moonNow, parallactic: parallactic, sepPa: sepPa, sunLP: sunLP,
         seasonsAfter: seasonsAfter, seasonName: seasonName, cur: cur, weekStart: weekStart, daySamples: daySamples,
         prep: prep, label: label, placeLabels: placeLabels, dirVec: dirVec, drawMoon: drawMoon, paintMoon: paintMoon, moonURL: moonURL, simpleLimb: simpleLimb, svgMoon: svgMoon, tipAt: tipAt, DayChart: DayChart, dial: dial,
