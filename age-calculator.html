@@ -51,9 +51,9 @@
         if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
     })();
     </script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=8b09ce0ef3">
-    <link rel="stylesheet" href="sky.css?v=8b09ce0ef3">
+    <link rel="stylesheet" href="bootstrap.min.css?v=6a7df65a8257ebfa0ff1a63c735b6442">
+    <link rel="stylesheet" href="site.css?v=3be9fe318a38875934e67a8e9495b7e0">
+    <link rel="stylesheet" href="sky.css?v=019d23913c0e22166eb9504fa060a484">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -134,7 +134,7 @@
 
     <section id="calendars">
         <h2 class="border-top pt-4 mt-5">Birthdays in Other Calendars</h2>
-        <p>Your date of birth in other calendars, and when it next comes round in each. In the Islamic and Hebrew calendars the day begins at sunset, so a birth in the evening counts as the next day there. Chinese dates can differ by a day near a new moon.</p>
+        <p>Your date of birth in other calendars, and when it next comes round in each. In the Islamic and Hebrew calendars the day begins at sunset, so a birth in the evening counts as the next day there. Islamic dates before 1924 can differ by a day or two from the dates used at the time.</p>
         <div class="table-responsive">
             <table class="table table-sm align-middle mb-0 sm-table" id="calTable"></table>
         </div>
@@ -155,7 +155,9 @@
     <section id="sources">
         <h2 class="border-top pt-4 mt-5">Data Sources</h2>
         <ul class="mb-0">
-            <li>Islamic calendar: Umm al-Qura tables by R.H. van Gent, as packaged by the hijridate project (MIT licence).</li>
+            <li>Islamic calendar: Umm al-Qura tables and rules by R.H. van Gent, as packaged by the hijridate project (MIT licence).</li>
+            <li>Chinese calendar: Qing almanac months from the Shou Xing calendar by Xu Jianwei, as packaged by 6tail (MIT licence).</li>
+            <li>Later Chinese months: times of new moons and solar terms, checked against the tables of Yuk Tung Liu.</li>
         </ul>
     </section>
 
@@ -204,9 +206,9 @@
     </div>
 </div>
 
-<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script src="bootstrap.bundle.min.js?v=317e81e05e934631e1225cd38c94a9a9" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=8b09ce0ef3" defer></script>
+<script src="sky-core.js?v=514dfd3ead18fafdaec82a7258469edc" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Age Calculator. Dates are counted on the Gregorian calendar. Times are clock times, so daylight saving changes play
@@ -292,29 +294,34 @@ document.addEventListener('DOMContentLoaded', function () {
     /* ── Birthdays in other calendars: the birth date there, and the next day with the same month and day ── */
     var CALS = [['islamic-umalqura', 'Islamic (Hijri)'], ['hebrew', 'Hebrew'], ['chinese', 'Chinese'], ['persian', 'Persian (Solar Hijri)'], ['indian', 'Indian national (Saka)'], ['ethiopic', 'Ethiopian']];
     var ALIAS = { 'Adar': ['Adar II'], 'Adar I': ['Adar'], 'Adar II': ['Adar'] }, cfmt = {};
-    function calOk(c) { try { return new Intl.DateTimeFormat('en-u-ca-' + c, { timeZone: 'UTC' }).resolvedOptions().calendar === c; } catch (e) { return false; } }
+    function calOk(c) { if (c === 'islamic-umalqura' || c === 'chinese') { return true; } try { return new Intl.DateTimeFormat('en-u-ca-' + c, { timeZone: 'UTC' }).resolvedOptions().calendar === c; } catch (e) { return false; } }
     function cparts(c, n) {
-        var hj = c === 'islamic-umalqura' ? S.hijri(n) : null;       /* the published Umm al-Qura tables, where they reach */
-        if (hj) { return { day: String(hj.day), month: hj.name, year: String(hj.year), y: hj.year, d: hj.day, name: hj.name, base: hj.name }; }
-        var f = cfmt[c] || (cfmt[c] = new Intl.DateTimeFormat('en-u-ca-' + c, { timeZone: 'UTC', year: 'numeric', month: c === 'chinese' ? 'numeric' : 'long', day: 'numeric' })), o = {};
+        if (c === 'islamic-umalqura' || c === 'chinese') {           /* from the tables in sky-core.js, as browsers' own differ by a day in places */
+            var t = c === 'chinese' ? S.chinese(n) : S.hijri(n), leap;
+            if (!t) { return null; }
+            if (c === 'chinese') { leap = /bis$/.test(t.month); return { y: t.y, d: +t.day, name: (leap ? 'Leap month ' : 'Month ') + parseInt(t.month, 10), base: String(parseInt(t.month, 10)) }; }
+            return { y: t.year, d: t.day, name: t.name, base: t.name };
+        }
+        var f = cfmt[c] || (cfmt[c] = new Intl.DateTimeFormat('en-u-ca-' + c, { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' })), o = {};
         f.formatToParts(new Date(n * DAYMS)).forEach(function (x) { o[x.type] = x.value; });
-        if (c === 'chinese') { o = S.chineseFix(n, o, f); }           /* month starts and leap months, checked against the new moon */
         o.y = +(o.relatedYear || o.year); o.d = +o.day;
-        o.name = c === 'chinese' ? (/bis/.test(o.month) ? 'Leap month ' : 'Month ') + (/\d+/.exec(o.month) || [o.month])[0] : o.month;
-        o.base = c === 'chinese' ? o.month.replace(/bis$/, '') : o.month;
+        o.name = o.base = o.month;
         return o;
     }
     function calNext(c, bp, from) {                                /* the first day from 'from' with the birth month and day. In a month too short for it, the last day */
         var names = [bp.base].concat(ALIAS[bp.base] || []), p = cparts(c, from), q;
         for (var n = from; n < from + 420; n++, p = q) {
             q = cparts(c, n + 1);
+            if (!p || !q) { return null; }
             if (names.indexOf(p.base) >= 0 && (p.d === bp.d || (p.d < bp.d && q.name !== p.name))) { return { n: n, p: p }; }
         }
         return null;
     }
     function calTable(b, on) {
         var rows = CALS.filter(function (c) { return calOk(c[0]); }).map(function (c) {
-            var bp = cparts(c[0], b), nx = calNext(c[0], bp, on + 1), born = bp.d + ' ' + bp.name + ' ' + bp.y;
+            var bp = cparts(c[0], b), nx, born;
+            if (!bp) { return '<tr><th scope="row" class="fw-normal">' + c[1] + '</th><td colspan="3" class="text-body-secondary">' + (c[0] === 'chinese' ? 'Available for births from 1800 to 2200' : 'Not available for this date') + '</td></tr>'; }
+            nx = calNext(c[0], bp, on + 1); born = bp.d + ' ' + bp.name + ' ' + bp.y;
             if (!nx) { return '<tr><th scope="row" class="fw-normal">' + c[1] + '</th><td>' + esc(born) + '</td><td colspan="2" class="text-body-secondary">Not found</td></tr>'; }
             var turning = nx.p.y - bp.y + (c[0] === 'chinese' && nx.p.y < bp.y ? 60 : 0);
             return '<tr><th scope="row" class="fw-normal">' + c[1] + '</th><td>' + esc(born) + '</td><td>' + esc(long(nx.n)) + '<span class="sm-sub">' + esc(nx.p.d + ' ' + nx.p.name + ' ' + nx.p.y) + ', in ' + plural(nx.n - on, 'day') + '</span></td><td class="text-end">' + turning + '</td></tr>';
@@ -424,8 +431,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=8b09ce0ef3" defer></script>
-<script src="site.js?v=8b09ce0ef3" defer></script>
+<script src="calculators.js?v=0d92d389d8486210ae61e7def1bd1c47" defer></script>
+<script src="site.js?v=9379feccef0f24101d51b979deea8339" defer></script>
 
 </body>
 </html>

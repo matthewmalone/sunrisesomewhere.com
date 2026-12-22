@@ -51,9 +51,9 @@
         if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
     })();
     </script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=8b09ce0ef3">
-    <link rel="stylesheet" href="sky.css?v=8b09ce0ef3">
+    <link rel="stylesheet" href="bootstrap.min.css?v=6a7df65a8257ebfa0ff1a63c735b6442">
+    <link rel="stylesheet" href="site.css?v=3be9fe318a38875934e67a8e9495b7e0">
+    <link rel="stylesheet" href="sky.css?v=019d23913c0e22166eb9504fa060a484">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -159,7 +159,7 @@
         <ul class="mb-0">
             <li>Your mass is the same everywhere. Only the pull on it changes from world to world.</li>
             <li>A bathroom scale measures how hard it pushes back on you, and is set to show your mass under standard Earth gravity, 9.80665 m/s². On another world it shows your Earth weight × that world's pull ÷ 9.80665.</li>
-            <li>The planet figures are NASA's surface acceleration at the equator and at the poles, which allow for each planet's spin. Jupiter, Saturn, Uranus and Neptune have no solid surface, so theirs are at the cloud level where the air pressure is the same as Earth's at sea level.</li>
+            <li>The planet figures are NASA's surface acceleration at the equator and at the poles, which allow for each planet's spin. They agree with each planet's mass, size, shape and spin to within 1.4%. Jupiter, Saturn, Uranus and Neptune have no solid surface, so theirs are at the cloud level where the air pressure is the same as Earth's at sea level.</li>
             <li>For the moons of the outer planets and Charon, the pull is GM ÷ radius², from each moon's mass and mean radius.</li>
             <li>A jump starts with the same push-off speed on every world, so its height is the Earth height × 9.80665 ÷ the pull. A fall from height h takes √(2h ÷ pull).</li>
             <li>Around Earth, the pull at sea level comes from the WGS 84 formula for normal gravity. Higher up it falls with the square of the distance from Earth's centre.</li>
@@ -181,7 +181,7 @@
     <section id="sources">
         <h2 class="border-top pt-4 mt-5">Data Sources</h2>
         <ul class="mb-0">
-            <li>Planet, Moon, Pluto and Sun gravity: NASA Planetary Fact Sheets.</li>
+            <li>Planet, Moon, Pluto and Sun gravity: NASA Planetary Fact Sheets, and NASA JPL for Mars at the equator.</li>
             <li>Moon masses and sizes: NASA JPL Solar System Dynamics, planetary satellite physical parameters.</li>
             <li>Earth gravity: WGS 84 normal gravity formula.</li>
         </ul>
@@ -233,19 +233,20 @@
     </div>
 </div>
 
-<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script src="bootstrap.bundle.min.js?v=317e81e05e934631e1225cd38c94a9a9" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=8b09ce0ef3" defer></script>
+<script src="sky-core.js?v=514dfd3ead18fafdaec82a7258469edc" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Weight on Other Planets: what a bathroom scale set for Earth would show on each world. Reading = Earth weight × pull ÷ 9.80665.
    Planets, the Moon, Pluto and the Sun: NASA Planetary Fact Sheets, surface acceleration at the equator and the poles, with spin, at 1 bar for the giant planets.
+   Mars at the equator: JPL's planetary physical parameters, as the fact sheet's 3.69 is 0.5% below what its mass, size and spin give.
    Other moons: GM ÷ radius² from NASA JPL's planetary satellite physical parameters. Earth: WGS 84 normal gravity. Shared code: sky-core.js. */
 (function () {
     'use strict';
     var S = window.SKY, $ = S.$, esc = S.esc, KEY = 'worldTime.planetWeight.v1', G0 = 9.80665, nf1 = new Intl.NumberFormat('en-AU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), nf0 = new Intl.NumberFormat('en-AU', { maximumFractionDigits: 0 });
     var PLANETS = [   /* name, pull at the equator and at the poles in m/s², colour, has a solid surface */
-        ['Mercury', 3.70, 3.71, '--c-mercury', true], ['Venus', 8.87, 8.87, '--c-venus', true], ['Earth', 9.780, 9.832, '--c-earth', true], ['Mars', 3.69, 3.73, '--c-mars', true],
+        ['Mercury', 3.70, 3.71, '--c-mercury', true], ['Venus', 8.87, 8.87, '--c-venus', true], ['Earth', 9.780, 9.832, '--c-earth', true], ['Mars', 3.71, 3.73, '--c-mars', true],
         ['Jupiter', 23.12, 27.01, '--c-jupiter', false], ['Saturn', 8.96, 12.14, '--c-saturn', false], ['Uranus', 8.69, 9.19, '--c-uranus', false], ['Neptune', 11.00, 11.41, '--c-neptune', false]];
     var OTHERS = [    /* name, what it goes round, pull in m/s² or [GM in km³/s², mean radius in km], has a solid surface */
         ['The Moon', 'Earth', 1.62, true], ['Io', 'Jupiter', [5959.91547, 1821.49], true], ['Europa', 'Jupiter', [3202.71210, 1560.80], true], ['Ganymede', 'Jupiter', [9887.83275, 2631.20], true],
@@ -350,8 +351,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=8b09ce0ef3" defer></script>
-<script src="site.js?v=8b09ce0ef3" defer></script>
+<script src="calculators.js?v=0d92d389d8486210ae61e7def1bd1c47" defer></script>
+<script src="site.js?v=9379feccef0f24101d51b979deea8339" defer></script>
 
 </body>
 </html>

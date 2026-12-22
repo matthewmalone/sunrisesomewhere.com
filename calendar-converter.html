@@ -51,9 +51,9 @@
         if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
     })();
     </script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=8b09ce0ef3">
-    <link rel="stylesheet" href="sky.css?v=8b09ce0ef3">
+    <link rel="stylesheet" href="bootstrap.min.css?v=6a7df65a8257ebfa0ff1a63c735b6442">
+    <link rel="stylesheet" href="site.css?v=3be9fe318a38875934e67a8e9495b7e0">
+    <link rel="stylesheet" href="sky.css?v=019d23913c0e22166eb9504fa060a484">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -136,11 +136,13 @@
     <section id="how">
         <h2 class="border-top pt-4 mt-5">How It Works</h2>
         <ul class="mb-0">
-            <li>The Islamic calendar here is the Umm al-Qura calendar of Saudi Arabia, from its published tables for August 1924 to November 2077. Outside those years the dates come from your browser. The date used locally can differ by a day where months start with the sighting of the new moon.</li>
+            <li>The Islamic calendar here is the Umm al-Qura calendar of Saudi Arabia, from its published tables for August 1924 to November 2077. The date used locally can differ by a day where months start with the sighting of the new moon.</li>
+            <li>After 2077 the page applies the rule that Umm al-Qura has used since 2002. A month starts when the moon sets after the sun in Mecca on the 29th, once the new moon has passed. Before 1924 the page uses the arithmetic calendar of historians, which can be a day or two from the dates used at the time.</li>
             <li>The Hebrew, Chinese and Persian calendars follow their own rules for leap months and years.</li>
-            <li>Chinese months start on the day of the new moon in Beijing time. The page checks each month start against the new moon, and corrects the leap month that browsers name wrongly in 1917, 1922 and 1987. Before 1929 the calendar was worked out for Beijing's own local time, so a date then can be a day out.</li>
+            <li>Chinese months start on the day of the new moon in Beijing time. Dates to 1912 follow the almanacs of the Qing dynasty. Later dates are worked out from the new moons and solar terms.</li>
+            <li>When a new moon falls within three minutes of midnight in Beijing, published tables can start that month a day apart. The table above says so for those months. The first is in September 2057, when the new moon comes 44 seconds after midnight. The Hong Kong Observatory starts that month a day earlier, and marks it as uncertain. It does the same in August 2097.</li>
             <li>A day in the Islamic and Hebrew calendars starts at sunset, so the evening before shows the next date.</li>
-            <li>The other calendars come from the calendar data built into your browser, so the same date shows the same way as in your other apps.</li>
+            <li>The other calendars come from the calendar data built into your browser.</li>
             <li>Japanese eras start on the day a new emperor takes the throne, so the first year of an era can start part way through a month. Taiwan's Minguo years start in 1912. Earlier years count back as Before Minguo.</li>
             <li>Dates run from 1800 to 2200.</li>
         </ul>
@@ -149,9 +151,10 @@
     <section id="sources">
         <h2 class="border-top pt-4 mt-5">Data Sources</h2>
         <ul class="mb-0">
-            <li>Calendars come from your browser (Unicode CLDR and ICU).</li>
-            <li>Islamic calendar: Umm al-Qura tables by R.H. van Gent, as packaged by the hijridate project (MIT licence).</li>
-            <li>Chinese months are checked against the new moon (Meeus, Astronomical Algorithms).</li>
+            <li>Islamic calendar: Umm al-Qura tables and rules by R.H. van Gent, as packaged by the hijridate project (MIT licence).</li>
+            <li>Chinese calendar: Qing almanac months from the Shou Xing calendar by Xu Jianwei, as packaged by 6tail (MIT licence).</li>
+            <li>Later Chinese months: times of new moons and solar terms, checked against the tables of Yuk Tung Liu.</li>
+            <li>Other calendars come from your browser (Unicode CLDR and ICU).</li>
         </ul>
     </section>
 
@@ -200,13 +203,13 @@
     </div>
 </div>
 
-<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script src="bootstrap.bundle.min.js?v=317e81e05e934631e1225cd38c94a9a9" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=8b09ce0ef3" defer></script>
+<script src="sky-core.js?v=514dfd3ead18fafdaec82a7258469edc" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-/* Calendar Converter: a date in other calendars, and back again. The calendars come from the browser's own data
-   (Unicode CLDR and ICU). Chinese month starts are checked against the new moon. Shared code: sky-core.js. */
+/* Calendar Converter: a date in other calendars, and back again. The Islamic and Chinese calendars come from the tables in
+   sky-core.js, and the others from the browser's own data (Unicode CLDR and ICU). */
 (function () {
     'use strict';
     var S = window.SKY, $ = S.$, esc = S.esc, pad = S.pad, KEY = 'worldTime.calconv.v1', DAYMS = 86400000;
@@ -230,7 +233,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /* ── Other calendars, from the browser's own calendar data ── */
     var CALS = [
-        ['islamic-umalqura', 'Islamic (Hijri)', 'Umm al-Qura, as used in Saudi Arabia. Where months start with a sighting of the new moon, the date can differ by a day. The day begins at sunset.'],
+        ['islamic-umalqura', 'Islamic (Hijri)', 'Where months start with a sighting of the new moon, the date can differ by a day. The day begins at sunset.'],
         ['hebrew', 'Hebrew', 'The day begins at sunset on the evening before.'],
         ['chinese', 'Chinese', 'Months begin at the new moon in China. Some years have a leap month.'],
         ['persian', 'Persian (Solar Hijri)', 'The year begins at Nowruz, the March equinox. Used in Iran and Afghanistan.'],
@@ -245,16 +248,16 @@ document.addEventListener('DOMContentLoaded', function () {
     var ERAS = [['Meiji', 1868], ['Taisho', 1912], ['Showa', 1926], ['Heisei', 1989], ['Reiwa', 2019]];
     function plain(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }   /* browsers write the eras with long marks over the o: compare without them */
     var fmts = {};
-    function calOk(c) { try { return new Intl.DateTimeFormat('en-u-ca-' + c, { timeZone: 'UTC' }).resolvedOptions().calendar === c; } catch (e) { return false; } }
+    function calOk(c) { if (c === 'islamic-umalqura' || c === 'chinese') { return true; } try { return new Intl.DateTimeFormat('en-u-ca-' + c, { timeZone: 'UTC' }).resolvedOptions().calendar === c; } catch (e) { return false; } }
     function cparts(c, n) {
-        var hj = c === 'islamic-umalqura' ? S.hijri(n) : null;       /* the published Umm al-Qura tables, where they reach: browsers' own differ by a day in places */
-        if (hj) { return { day: String(hj.day), month: hj.name, year: String(hj.year), y: hj.year, era: 'AH' }; }
-        var f = fmts[c] || (fmts[c] = new Intl.DateTimeFormat('en-u-ca-' + c, { timeZone: 'UTC', year: 'numeric', month: c === 'chinese' ? 'numeric' : 'long', day: 'numeric', era: 'long' }));
+        if (c === 'islamic-umalqura') { var hj = S.hijri(n); return hj && { day: String(hj.day), month: hj.name, year: String(hj.year), y: hj.year, era: 'AH', src: hj.src }; }
+        if (c === 'chinese') { return S.chinese(n); }                /* both from the tables in sky-core.js, as browsers' own differ by a day in places. Null past the end of 2200 */
+        var f = fmts[c] || (fmts[c] = new Intl.DateTimeFormat('en-u-ca-' + c, { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric', era: 'long' }));
         var o = {};
         f.formatToParts(new Date(n * DAYMS)).forEach(function (x) { o[x.type] = x.value; });
         o.y = +(o.relatedYear || o.year);
         if (c === 'roc' && !/minguo/i.test(o.era || '')) { o.y = 1 - o.y; }   /* before 1912 the browser counts back from year 1 again, in the era Before R.O.C. Here 1911 is year 0 */
-        return c === 'chinese' ? S.chineseFix(n, o, f) : o;
+        return o;
     }
     function chMonth(m) { var leap = /bis/.test(m), k = /\d+/.exec(m); return (leap ? 'Leap month ' : 'Month ') + (k ? +k[0] : m); }
     function calText(c, n) {
@@ -270,6 +273,20 @@ document.addEventListener('DOMContentLoaded', function () {
         default: return o.day + ' ' + o.month + ' ' + o.year;
         }
     }
+    function calNote(c, n) {                                      /* what each calendar is, and how far to trust this date */
+        var o;
+        if (c[0] === 'islamic-umalqura') {
+            o = S.hijri(n).src;
+            return (o === 'old' ? 'The arithmetic calendar that historians use, as there is no Umm al-Qura table before August 1924. Dates used at the time can differ by a day or two. The day begins at sunset.' :
+                o === 'rule' ? 'Umm al-Qura, worked out with the rule in use since 2002, as the published tables end in November 2077. Dates can differ by a day. The day begins at sunset.' :
+                    'Umm al-Qura, as used in Saudi Arabia. ' + c[2]);
+        }
+        if (c[0] === 'chinese') {
+            o = S.chinese(n).near;
+            return c[2] + (o ? ' This month\u2019s new moon comes within three minutes of midnight in Beijing, so some tables start the month a day ' + (o > 0 ? 'later' : 'earlier') + '.' : '');
+        }
+        return c[2];
+    }
     function renderCals() {
         var n = cur;
         $('facts').innerHTML = [['islamic-umalqura', 'Islamic (Hijri)'], ['hebrew', 'Hebrew'], ['chinese', 'Chinese'], ['persian', 'Persian']].map(function (c) {
@@ -279,7 +296,7 @@ document.addEventListener('DOMContentLoaded', function () {
         $('calTable').innerHTML = '<caption class="caption-top small">' + esc(long(n)) + '</caption><thead class="table-light"><tr><th scope="col">Calendar</th><th scope="col">Date</th></tr></thead><tbody>' +
             CALS.map(function (c) {
                 var txt = calOk(c[0]) ? calText(c[0], n) : 'Not available in this browser';
-                return '<tr><th scope="row" class="fw-normal">' + esc(c[1]) + '<span class="sm-sub">' + esc(c[2]) + '</span></th><td class="fw-semibold">' + esc(txt) + '</td></tr>';
+                return '<tr><th scope="row" class="fw-normal">' + esc(c[1]) + '<span class="sm-sub">' + esc(calNote(c, n)) + '</span></th><td class="fw-semibold">' + esc(txt) + '</td></tr>';
             }).join('') + '</tbody>';
     }
     /* Converter: list the months of the chosen year by stepping through the Gregorian days it could cover */
@@ -302,6 +319,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!(gy >= 1800 && gy <= 2200)) { return out; }
         for (var n = dn(gy - 1, 1, 1); n <= dn(gy + 1, 12, 31); n++) {
             var o = cparts(c, n);
+            if (!o) { if (out.length) { break; } continue; }          /* outside the tables */
             if (o.y !== cv.year || (c === 'japanese' && plain(o.era) !== ERAS[cv.era][0])) { if (out.length && o.y > cv.year) { break; } continue; }
             if (o.month !== key) { key = o.month; out.push({ name: c === 'chinese' ? chMonth(o.month) : o.month, n: n, len: 0, d0: +o.day }); }   /* d0: the day number the month starts on here. Heisei 1 began on 8 January */
             out[out.length - 1].len++;
@@ -405,8 +423,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=8b09ce0ef3" defer></script>
-<script src="site.js?v=8b09ce0ef3" defer></script>
+<script src="calculators.js?v=0d92d389d8486210ae61e7def1bd1c47" defer></script>
+<script src="site.js?v=9379feccef0f24101d51b979deea8339" defer></script>
 
 </body>
 </html>

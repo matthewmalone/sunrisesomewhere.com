@@ -51,9 +51,9 @@
         if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
     })();
     </script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=8b09ce0ef3">
-    <link rel="stylesheet" href="sky.css?v=8b09ce0ef3">
+    <link rel="stylesheet" href="bootstrap.min.css?v=6a7df65a8257ebfa0ff1a63c735b6442">
+    <link rel="stylesheet" href="site.css?v=3be9fe318a38875934e67a8e9495b7e0">
+    <link rel="stylesheet" href="sky.css?v=019d23913c0e22166eb9504fa060a484">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -205,7 +205,9 @@
             <li>The plan moves your body clock about 1 hour a day flying east and about 1 hour 30 minutes a day flying west. Light at the wrong time slows this down.</li>
             <li>Flying east, seek morning light and avoid evening light. Flying west, do the opposite.</li>
             <li>The plan shifts your sleep and light times step by step until your body clock matches the new time zone.</li>
-            <li>The shorter way round is chosen. A change of more than 9 hours east is treated as a later shift the other way, which is easier.</li>
+            <li>The low point of body temperature, about 3 hours before you usually wake, sets the light times. Light after it moves the clock earlier and light before it moves the clock later. The hours nearest to it count most, so any part of a light block helps.</li>
+            <li>The quicker way round is chosen. A change of more than 9 hours east is treated as a later shift the other way. After 8 or 9 hours east, some people shift later in any case.</li>
+            <li>The plan was tested on two published models of the body clock under light. On most trips both adjust within two days of the plan, and always sooner than with no light advice. Flying west by 7 hours or more with no early start, one model can take a week or more longer.</li>
             <li>This is general guidance, not medical advice. People adjust at different rates.</li>
         </ul>
     </section>
@@ -213,7 +215,8 @@
     <section id="sources">
         <h2 class="border-top pt-4 mt-5">Data Sources</h2>
         <ul class="mb-0">
-            <li>Based on published advice on light and the body clock.</li>
+            <li>Light and sleep advice: CDC Yellow Book, Eastman and Burgess (2009), Roach and Sargent (2019).</li>
+            <li>Body clock models for testing: Forger and others (1999), St Hilaire and others (2007).</li>
             <li>City data: Natural Earth (public domain).</li>
         </ul>
     </section>
@@ -264,19 +267,19 @@
     </div>
 </div>
 
-<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=8b09ce0ef3" defer></script>
+<script src="bootstrap.bundle.min.js?v=317e81e05e934631e1225cd38c94a9a9" defer></script>
+<script src="city-top.js?v=bfd493d083faa29965b0f0e1ecb266e5" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=8b09ce0ef3" defer></script>
+<script src="sky-core.js?v=514dfd3ead18fafdaec82a7258469edc" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Jet Lag Planner. The body clock is followed as a time zone of its own. It moves toward the new zone about an hour
    a day when moving earlier (flying east) and an hour and a half a day when moving later (flying west). Before the
-   trip, sleep can be moved an hour a day. Body temperature is lowest about 2.5 hours before usual waking: light just
+   trip, sleep can be moved an hour a day. Body temperature is lowest about 3 hours before usual waking: light just
    after that moves the clock earlier and light just before it moves the clock later. Shared code: sky-core.js. */
 (function () {
     'use strict';
-    var S = window.SKY, $ = S.$, state = S.state, MIN = S.MIN, HOUR = S.HOUR, DAYMS = S.DAYMS, KEY = 'worldTime.jetlag.v1';
+    var S = window.SKY, $ = S.$, state = S.state, MIN = S.MIN, HOUR = S.HOUR, DAYMS = S.DAYMS, KEY = 'worldTime.jetlag.v1', LOW = 3;   /* LOW: body temperature is lowest about 3 hours before usual waking */
     var esc = S.esc, pad = S.pad, DAY = S.DAY, MON = S.MON;
     var trip = { from: null, to: null, dep: 0, fh: 22, fm: 0, bed: 23, wake: 7, pre: 3, stop: null, f1h: 7, f1m: 0, lh: 2, lm: 0 };
     function travel() { return trip.stop ? ((trip.f1h + trip.lh + trip.fh) * 60 + trip.f1m + trip.lm + trip.fm) * MIN : (trip.fh * 60 + trip.fm) * MIN; }
@@ -295,8 +298,9 @@ document.addEventListener('DOMContentLoaded', function () {
     /* ── The plan ──
        Sleeps before the trip follow the body clock, moved an hour a night over the last nights at home. Sleeps on the
        plane follow the body clock. Sleeps after arrival follow local habits. Each sleep has a Tmin (lowest body
-       temperature, 2.5 hours before body-clock waking). Light in the 8 hours after Tmin moves the clock earlier and light
-       in the 8 hours before it moves the clock later. The advice is the awake part of those zones nearest to Tmin. */
+       temperature, 3 hours before body-clock waking). Light in the 8 hours after Tmin moves the clock earlier and light
+       in the 8 hours before it moves the clock later. The advice is the awake part of those zones nearest to Tmin: up to 6 hours of light
+       to seek and 3 to avoid (Roach and Sargent 2019). Rates: CDC Yellow Book, and Eastman and Burgess 2009. */
     function plan() {
         var A = trip.from, B = trip.to, dep = trip.dep, arr = dep + travel();
         var o1 = S.offset(A.tz, dep) / 60, o2 = S.offset(B.tz, arr) / 60, diff = o2 - o1;
@@ -371,14 +375,14 @@ document.addEventListener('DOMContentLoaded', function () {
         function push(iv, kind) { var a = q(iv[0]), b = q(iv[1]); if (b - a >= 30 * MIN) { out.light.push({ a: a, b: b, kind: kind }); } }
         var lastT = -Infinity;
         out.sleeps.forEach(function (sl) {
-            var mid = (sl.a + sl.b) / 2, off = bodyOff(mid), want = (trip.bed + len - 2.5) * HOUR, loc = mid + off * HOUR;
-            var d = ((want - loc) % DAYMS + DAYMS * 1.5) % DAYMS - DAYMS / 2, tmin = sl.kind === 'away' ? mid + d : sl.bb + (len - 2.5) * HOUR;
+            var mid = (sl.a + sl.b) / 2, off = bodyOff(mid), want = (trip.bed + len - LOW) * HOUR, loc = mid + off * HOUR;
+            var d = ((want - loc) % DAYMS + DAYMS * 1.5) % DAYMS - DAYMS / 2, tmin = sl.kind === 'away' ? mid + d : sl.bb + (len - LOW) * HOUR;
             sl.tmin = tmin;
             if (!sl.active || !need || tmin - lastT < 12 * HOUR) { return; }   /* two sleeps in one body-clock night, as a nap on the plane and the first night after landing, share one low point: advise once */
             lastT = tmin;
             var adv = [tmin, tmin + 8 * HOUR], del = [tmin - 8 * HOUR, tmin];
             var seek = awake(dir > 0 ? adv : del, out.sleeps), avoid = awake(dir > 0 ? del : adv, out.sleeps);
-            nearest(seek, tmin, 4 * HOUR).forEach(function (iv) { push(iv, 'seek'); });
+            nearest(seek, tmin, 6 * HOUR).forEach(function (iv) { push(iv, 'seek'); });
             nearest(avoid, tmin, 3 * HOUR).forEach(function (iv) { push(iv, 'avoid'); });
         });
         out.light.sort(function (x, y) { return x.a - y.a; });
@@ -639,8 +643,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=8b09ce0ef3" defer></script>
-<script src="site.js?v=8b09ce0ef3" defer></script>
+<script src="calculators.js?v=0d92d389d8486210ae61e7def1bd1c47" defer></script>
+<script src="site.js?v=9379feccef0f24101d51b979deea8339" defer></script>
 
 </body>
 </html>

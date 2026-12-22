@@ -51,9 +51,9 @@
         if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
     })();
     </script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=8b09ce0ef3">
-    <link rel="stylesheet" href="sky.css?v=8b09ce0ef3">
+    <link rel="stylesheet" href="bootstrap.min.css?v=6a7df65a8257ebfa0ff1a63c735b6442">
+    <link rel="stylesheet" href="site.css?v=3be9fe318a38875934e67a8e9495b7e0">
+    <link rel="stylesheet" href="sky.css?v=019d23913c0e22166eb9504fa060a484">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -300,7 +300,7 @@
             <li>Where you launch from does not change a window. It depends only on where Earth and the planet are around the Sun. The launch site sets the time of day of a launch, which this page does not cover. Your place here only sets the time zone of the dates.</li>
             <li>The route diagram flies the same route day by day under the Sun's gravity alone, with each planet where it is on that day. The view is from above the plane of Earth's orbit.</li>
             <li>The rocket equation gives the fuel share as 1 minus e to the power of minus the speed change over the exhaust speed. The exhaust speed is the engine's specific impulse times 9.81 m/s².</li>
-            <li>A gravity assist route joins two direct routes at the planet passed. The planet's pull can bend the path but not change the craft's speed relative to it, so any difference is made up with a burn at the closest point.</li>
+            <li>A gravity assist route joins two direct routes at the planet passed. The planet's pull can bend the path but not change the craft's speed relative to it, so any difference is made up with a burn at the closest point. Given the real dates of Voyager 1, Voyager 2 and New Horizons, the same sums put their passes of Jupiter within 4% of the true distance.</li>
         </ul>
     </section>
 
@@ -313,7 +313,7 @@
             <li>The search covers launch dates over about two windows from the start date, up to five years, and flight times from about half to 1.6 times the slowest, cheapest route. A route outside those ranges is not found.</li>
             <li>Speeds to add and to brake are for circular orbits 300 km up at both ends, or above the cloud tops for the giant planets. Braking into a long, looping orbit needs much less.</li>
             <li>The way home is the cheapest return that leaves after the lowest-energy route arrives.</li>
-            <li>Gravity assist routes pass one planet, at least 300 km above a rocky planet or half a radius above a giant's cloud tops, with one burn at the closest point if the speeds in and out do not match. The pass is only as close as the turn needs, never closer than that limit.</li>
+            <li>Gravity assist routes pass one planet, at least 300 km above a rocky planet or half a radius above a giant's cloud tops, with one burn at the closest point if the speeds in and out do not match. The pass is only as close as the turn needs, never closer than that limit. Past Jupiter or Saturn, the second leg takes at most three quarters of the slowest route's time, which keeps the trips shorter.</li>
             <li>Ion engines push gently for months and fly a different route, so their figures here are only a guide.</li>
             <li>Radio delays are straight lines at the speed of light.</li>
             <li>The rocket fuel table is one stage, counting only propellant and the mass delivered.</li>
@@ -374,16 +374,16 @@
     </div>
 </div>
 
-<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-top.js?v=8b09ce0ef3" defer></script>
-<script src="astronomy.min.js" defer></script>
+<script src="bootstrap.bundle.min.js?v=317e81e05e934631e1225cd38c94a9a9" defer></script>
+<script src="city-top.js?v=bfd493d083faa29965b0f0e1ecb266e5" defer></script>
+<script src="astronomy.min.js?v=007e65c53e9f162e2b6ec87ed0c08b96" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=8b09ce0ef3" defer></script>
+<script src="sky-core.js?v=514dfd3ead18fafdaec82a7258469edc" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Launch to the Planets: when to leave Earth for each planet on a direct transfer, how long the trip takes and how much speed it needs, and when to come home.
    Each route is a Lambert transfer between the real positions of the two planets (Astronomy Engine), with the Sun's gravity only.
-   Flybys of other planets are not included. The sums run in the background (S.work). Shared code: sky-core.js. */
+   The gravity assist section adds routes with one flyby on the way. The sums run in the background (S.work). Shared code: sky-core.js. */
 (function () {
     'use strict';
     var S = window.SKY, $ = S.$;
@@ -484,10 +484,7 @@ document.addEventListener('DOMContentLoaded', function () {
             p.bodies.forEach(function (b) { res.orbits[b] = []; for (var m = 0; m <= 180; m++) { res.orbits[b].push(ecl(st(b, p.legs[0].t + p.pers[b] * m / 180 * 86400000))); } });
             return res;
         }
-        if (q.assist) {                                            /* routes that swing past a planet on the way: the best for each launch date */
-            var g = q.assist, DAY = 86400000, nd = Math.floor(g.span / g.step), m1 = [], k2 = [], best = [];
-            for (var mm = Math.ceil(g.tof1[0] / g.step); mm <= Math.floor(g.tof1[1] / g.step); mm++) { m1.push(mm); }
-            for (var kk = 0; kk < g.n2; kk++) { k2.push(g.tof2[0] + kk * (g.tof2[1] - g.tof2[0]) / (g.n2 - 1)); }
+        function swing(g) {                                        /* passing a planet: the bend its pull gives, and the cost of one route */
             var bend = function (rp, a, c) { return Math.asin(1 / (1 + rp * a * a / g.mu)) + Math.asin(1 / (1 + rp * c * c / g.mu)); };
             var passAt = function (turn, a, c) {                   /* the closest distance that bends the path by turn: the bend shrinks as the pass gets wider, so halve on a log scale */
                 var lo = Math.log(g.rp), hi = Math.log(g.rp * 1e6);
@@ -495,6 +492,51 @@ document.addEventListener('DOMContentLoaded', function () {
                 for (var it2 = 0; it2 < 50; it2++) { var m = (lo + hi) / 2; if (bend(Math.exp(m), a, c) > turn) { lo = m; } else { hi = m; } }
                 return Math.exp((lo + hi) / 2);
             };
+            var extra = function (over, a, c) { return over > 0 ? 6 * Math.min(a, c) * Math.sin(over / 2) : 0; };   /* a planet that cannot bend the path enough: a cost that grows with what is missing leads the search back to paths that work */
+            return { bend: bend, passAt: passAt, extra: extra, route: function (t0, f1, f2) {   /* leave at t0, fly f1 days to the planet passed and f2 days on */
+                var hr = function (t) { return Math.round(t / 3600000) * 3600000; }, t1 = hr(t0 + f1 * 86400000), t2 = hr(t1 + f2 * 86400000);
+                t0 = hr(t0);
+                var s0 = st('Earth', t0), sv = st(g.via, t1), s3 = st(g.to, t2), L1 = lambert([s0[0], s0[1], s0[2]], [sv[0], sv[1], sv[2]], (t1 - t0) / 86400000), L2 = L1 && lambert([sv[0], sv[1], sv[2]], [s3[0], s3[1], s3[2]], (t2 - t1) / 86400000);
+                if (!L2) { return null; }
+                var u = [0, 1, 2], len = function (x) { return Math.hypot(x[0], x[1], x[2]) * KMS; }, vin = u.map(function (i) { return L1.v2[i] - sv[i + 3]; }), out = u.map(function (i) { return L2.v1[i] - sv[i + 3]; });
+                var vd = len(u.map(function (i) { return L1.v1[i] - s0[i + 3]; })), va = len(u.map(function (i) { return L2.v2[i] - s3[i + 3]; })), a = len(vin), c = len(out);
+                var turn = Math.acos(Math.max(-1, Math.min(1, (vin[0] * out[0] + vin[1] * out[1] + vin[2] * out[2]) * KMS * KMS / (a * c))));
+                var over = turn - bend(g.rp, a, c), rp = over > 0 ? g.rp : passAt(turn, a, c), burn = Math.abs(Math.sqrt(c * c + 2 * g.mu / rp) - Math.sqrt(a * a + 2 * g.mu / rp)), launch = Math.sqrt(vd * vd + 2 * g.muE / g.rE) - Math.sqrt(g.muE / g.rE);
+                return { t: t0, tof1: (t1 - t0) / 86400000, tof2: (t2 - t1) / 86400000, vd: vd, vin: a, vout: c, turn: turn, rp: rp, burn: burn, va: va, dv: launch, cost: launch + burn + va, extra: extra(over, a, c) };
+            } };
+        }
+        if (q.polish) {                                            /* the routes picked from that grid, moved to their true lowest points with the simplex method of Nelder and Mead, from three starts each */
+            var gp = q.polish, sg = swing(gp), dt2 = (gp.tof2[1] - gp.tof2[0]) / (gp.n2 - 1);
+            var cost = function (x) {
+                var out = x[0] < gp.t0 || x[0] > gp.t0 + gp.span * 86400000 || x[1] < gp.tof1[0] || x[1] > gp.tof1[1] || x[2] < gp.tof2[0] || x[2] > gp.tof2[1], r = out ? null : sg.route(x[0], x[1], x[2]);
+                return { x: x, r: r, c: r ? r.cost + r.extra : 1e6 };
+            };
+            return gp.list.map(function (c0) {
+                var best = cost([c0.t, c0.tof1, c0.tof2]);
+                [1, -2, 4].forEach(function (size) {
+                    var s = [best, [size, 0, 0], [0, size, 0], [0, 0, size]].map(function (d, i) { return i ? cost([best.x[0] + d[0] * gp.step * 86400000, best.x[1] + d[1] * gp.step, best.x[2] + d[2] * dt2]) : d; });
+                    var by = function (u, v) { return u.c - v.c; };
+                    for (var it = 0; it < 160; it++) {
+                        s.sort(by);
+                        if (s[3].c - s[0].c < 1e-5 && Math.abs(s[3].x[0] - s[0].x[0]) < 43200000) { break; }
+                        var mid = [0, 1, 2].map(function (k) { return (s[0].x[k] + s[1].x[k] + s[2].x[k]) / 3; }), to = function (f) { return cost(mid.map(function (m, k) { return m + f * (s[3].x[k] - m); })); };
+                        var ref = to(-1), t2 = null;
+                        if (ref.c < s[0].c) { t2 = to(-2); s[3] = t2.c < ref.c ? t2 : ref; continue; }
+                        if (ref.c < s[2].c) { s[3] = ref; continue; }
+                        t2 = to(ref.c < s[3].c ? -0.5 : 0.5);
+                        if (t2.c < Math.min(ref.c, s[3].c)) { s[3] = t2; continue; }
+                        for (var k = 1; k < 4; k++) { s[k] = cost(s[k].x.map(function (v, i) { return (v + s[0].x[i]) / 2; })); }
+                    }
+                    s.sort(by);
+                    best = s[0];
+                });
+                return best.r && best.r.extra < 0.02 ? best.r : null;
+            }).filter(Boolean);
+        }
+        if (q.assist) {                                            /* routes that swing past a planet on the way: the best for each launch date */
+            var g = q.assist, sw = swing(g), bend = sw.bend, passAt = sw.passAt, DAY = 86400000, nd = Math.floor(g.span / g.step), m1 = [], k2 = [], best = [];
+            for (var mm = Math.ceil(g.tof1[0] / g.step); mm <= Math.floor(g.tof1[1] / g.step); mm++) { m1.push(mm); }
+            for (var kk = 0; kk < g.n2; kk++) { k2.push(g.tof2[0] + kk * (g.tof2[1] - g.tof2[0]) / (g.n2 - 1)); }
             var leg2 = {};                                         /* from the planet passed to the destination, for each passing day and flight time */
             var second = function (j) {
                 if (leg2[j]) { return leg2[j]; }
@@ -518,10 +560,10 @@ document.addEventListener('DOMContentLoaded', function () {
                         if (!o) { return; }
                         var c = Math.hypot(o.out[0], o.out[1], o.out[2]), turn = Math.acos(Math.max(-1, Math.min(1, (vin[0] * o.out[0] + vin[1] * o.out[1] + vin[2] * o.out[2]) / (a * c))));
                         var most = bend(g.rp, a, c);                   /* the most the planet's pull can bend the path, passing as close as allowed */
-                        if (turn > most) { return; }
+                        var ex = sw.extra(turn - most, a, c);
                         var least = Math.abs(Math.sqrt(c * c + 2 * g.mu / g.rp) - Math.sqrt(a * a + 2 * g.mu / g.rp));   /* the burn can be no smaller than at the closest pass allowed */
-                        if (b && launch + least + o.va >= b.cost) { return; }
-                        var rp = passAt(turn, a, c), burn = Math.abs(Math.sqrt(c * c + 2 * g.mu / rp) - Math.sqrt(a * a + 2 * g.mu / rp)), cost = launch + burn + o.va;   /* a burn at the closest point, at the distance that gives just the bend needed, makes up any difference in speed */
+                        if (b && launch + least + o.va + ex >= b.cost) { return; }
+                        var rp = ex > 0 ? g.rp : passAt(turn, a, c), burn = Math.abs(Math.sqrt(c * c + 2 * g.mu / rp) - Math.sqrt(a * a + 2 * g.mu / rp)), cost = launch + burn + o.va + ex;   /* a burn at the closest point, at the distance that gives just the bend needed, makes up any difference in speed */
                         if (!b || cost < b.cost) { b = { i: di, t: t0, tof1: m * g.step, tof2: o.tof, vd: vd, vin: a, burn: burn, va: o.va, cost: cost, dv: launch }; }
                     });
                 });
@@ -1274,23 +1316,29 @@ document.addEventListener('DOMContentLoaded', function () {
         (function next(k) {
             if (k >= vias.length || far.ga !== key) { return; }
             var v = vias[k], a1 = PLANETS[v][0], a2 = PLANETS[name][0], h1 = hohmann(a1), h2 = 0.5 * Math.pow((a1 + a2) / 2, 1.5) * 365.25, giant = PLANETS[v][2] > 20000;
-            var g = { via: v, to: name, t0: start(), span: YEARS20, step: Math.max(3, Math.min(20, Math.round(h1 / 25))), tof1: [0.5 * h1, giant ? 1.3 * h1 : 1.5 * h1], tof2: giant ? [0.15 * h2, 0.75 * h2] : [0.3 * h2, 1.4 * h2], n2: 28, mu: PLANETS[v][1], rp: giant ? 1.5 * PLANETS[v][2] : PLANETS[v][2] + 300, muE: MU_E, rE: R_LEO };
+            var g = { via: v, to: name, t0: start(), span: YEARS20, step: Math.max(3, Math.min(20, Math.round(h1 / 25))), tof1: [(giant ? 0.5 : 0.3) * h1, giant ? 1.3 * h1 : 1.5 * h1], tof2: giant ? [0.15 * h2, 0.75 * h2] : [0.3 * h2, 1.9 * h2], n2: giant ? 28 : 40, mu: PLANETS[v][1], rp: giant ? 1.5 * PLANETS[v][2] : PLANETS[v][2] + 300, muE: MU_E, rE: R_LEO };
             S.work(porkWork, { assist: g }, function (best) {
                 if (far.ga !== key) { return; }
                 var lowest = Math.min.apply(null, best.filter(Boolean).map(function (c) { return c.cost; }).concat([Infinity]));
-                var list = minima(best, function (c) { return c.cost; }, 0.45 * synodic(a1), g.step).filter(function (c) { return c.cost <= lowest * 1.3 + 1; });
-                list.sort(function (x, y) { return x.cost - y.cost; }); list = list.slice(0, 5); list.sort(function (x, y) { return x.t - y.t; });
-                var rows = list.map(function (c) {
-                    var tot = c.dv + c.burn + dvLow(name, c.va), tof = c.tof1 + c.tof2, save = direct - tot;
-                    found.push({ label: 'Past ' + v + ', leave ' + fd(c.t), legs: [{ from: 'Earth', to: v, t: c.t, tof: c.tof1 }, { from: v, to: name, t: c.t + c.tof1 * DAYMS, tof: c.tof2 }], bodies: ['Earth', v, name], from: 'Earth', to: name, via: v, flyAt: c.tof1, t: c.t, tof: tof, total: tot });
-                    return '<tr><td>' + esc(fd(c.t)) + '</td><td>' + esc(fd(c.t + c.tof1 * DAYMS)) + '</td><td>' + esc(fd(c.t + tof * DAYMS)) + '</td><td>' + esc(fTof(tof)) + '</td><td>' + esc(kms(tot)) + '<span class="sm-sub">' + esc(kms(c.burn)) + ' burn at ' + v + '</span></td><td>' +
-                        (save > 0.05 ? esc(kms(save)) + ' less' : esc(kms(-save)) + ' more') + (tof < fastest - 30 ? '<span class="sm-sub">' + esc(fTof(fastest - tof)) + ' quicker</span>' : tof > fastest + 30 ? '<span class="sm-sub">' + esc(fTof(tof - fastest)) + ' slower</span>' : '') + '</td></tr>';
+                var list = minima(best, function (c) { return c.cost; }, 0.08 * synodic(a1), g.step).filter(function (c) { return c.cost <= lowest * 1.5 + 2; });
+                list.sort(function (x, y) { return x.cost - y.cost; }); g.list = list.slice(0, 24);
+                S.work(porkWork, { polish: g }, function (fine) {
+                    if (far.ga !== key) { return; }
+                    fine.sort(function (x, y) { return x.cost - y.cost; });
+                    list = fine.filter(function (c, i) { return c.cost <= fine[0].cost * 1.3 + 1 && !fine.slice(0, i).some(function (d) { return Math.abs(c.t - d.t) < 0.25 * synodic(a1) * DAYMS; }); }).slice(0, 5);   /* two starts can settle on one route */
+                    list.sort(function (x, y) { return x.t - y.t; });
+                    var rows = list.map(function (c) {
+                        var tot = c.dv + c.burn + dvLow(name, c.va), tof = c.tof1 + c.tof2, save = direct - tot;
+                        found.push({ label: 'Past ' + v + ', leave ' + fd(c.t), legs: [{ from: 'Earth', to: v, t: c.t, tof: c.tof1 }, { from: v, to: name, t: c.t + c.tof1 * DAYMS, tof: c.tof2 }], bodies: ['Earth', v, name], from: 'Earth', to: name, via: v, flyAt: c.tof1, t: c.t, tof: tof, total: tot });
+                        return '<tr><td>' + esc(fd(c.t)) + '</td><td>' + esc(fd(c.t + c.tof1 * DAYMS)) + '</td><td>' + esc(fd(c.t + tof * DAYMS)) + '</td><td>' + esc(fTof(tof)) + '</td><td>' + esc(kms(tot)) + '<span class="sm-sub">' + esc(kms(c.burn)) + ' burn at ' + v + '</span></td><td>' +
+                            (save > 0.05 ? esc(kms(save)) + ' less' : esc(kms(-save)) + ' more') + (tof < fastest - 30 ? '<span class="sm-sub">' + esc(fTof(fastest - tof)) + ' quicker</span>' : tof > fastest + 30 ? '<span class="sm-sub">' + esc(fTof(tof - fastest)) + ' slower</span>' : '') + '</td></tr>';
+                    });
+                    $('ga' + v).innerHTML = rows.length ? '<div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table lw-ga"><thead class="table-light"><tr><th scope="col">Leave Earth</th><th scope="col">Pass ' + v + '</th><th scope="col">Arrive</th><th scope="col">Flight Time</th><th scope="col">Speed Change</th><th scope="col">Against Direct</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>'
+                        : '<p class="mb-0">No route past ' + v + ' was found in the next 20 years.</p>';
+                    rt.assists = found.slice();
+                    if (rt.name === name) { setRoutes(name, rt.list); }
+                    next(k + 1);
                 });
-                $('ga' + v).innerHTML = rows.length ? '<div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table lw-ga"><thead class="table-light"><tr><th scope="col">Leave Earth</th><th scope="col">Pass ' + v + '</th><th scope="col">Arrive</th><th scope="col">Flight Time</th><th scope="col">Speed Change</th><th scope="col">Against Direct</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>'
-                    : '<p class="mb-0">No route past ' + v + ' was found in the next 20 years.</p>';
-                rt.assists = found.slice();
-                if (rt.name === name) { setRoutes(name, rt.list); }
-                next(k + 1);
             });
         })(0);
     }
@@ -1337,8 +1385,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=8b09ce0ef3" defer></script>
-<script src="site.js?v=8b09ce0ef3" defer></script>
+<script src="calculators.js?v=0d92d389d8486210ae61e7def1bd1c47" defer></script>
+<script src="site.js?v=9379feccef0f24101d51b979deea8339" defer></script>
 
 </body>
 </html>

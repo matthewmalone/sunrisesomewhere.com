@@ -51,9 +51,9 @@
         if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
     })();
     </script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <link rel="stylesheet" href="site.css?v=8b09ce0ef3">
-    <link rel="stylesheet" href="sky.css?v=8b09ce0ef3">
+    <link rel="stylesheet" href="bootstrap.min.css?v=6a7df65a8257ebfa0ff1a63c735b6442">
+    <link rel="stylesheet" href="site.css?v=3be9fe318a38875934e67a8e9495b7e0">
+    <link rel="stylesheet" href="sky.css?v=019d23913c0e22166eb9504fa060a484">
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9WG7BFZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -229,6 +229,7 @@
             <li>Coverage is the share of the sun's disc hidden by the moon at the greatest point seen from here. If that point is below your horizon, it is the most seen before sunset or after sunrise.</li>
             <li>A lunar eclipse looks the same from anywhere the moon is up, so only the times the moon is above your horizon count.</li>
             <li>A hybrid solar eclipse is total along part of its path and a ring of fire along the rest, as on 14 November 2031. It is listed by its kind at the point of greatest eclipse.</li>
+            <li>Total and annular paths on the map agree with NASA's tables to within about 10 km. Earth's spin changes slowly and cannot be known far ahead, so by 2100 a path could lie up to half a degree of longitude to one side.</li>
             <li>Times are local and include daylight saving. Never look at the sun without proper eclipse glasses.</li>
             <li>Contact times can differ by a minute or two from other sources. Eclipse paths are drawn on a round Earth and are approximate near their edges.</li>
         </ul>
@@ -288,13 +289,13 @@
     </div>
 </div>
 
-<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
-<script src="city-data.js?v=8b09ce0ef3" defer></script>
-<script src="astronomy.min.js" defer></script>
-<script src="planner-data.js?v=8b09ce0ef3" defer></script>
-<script src="map.lib.js" defer></script>
+<script src="bootstrap.bundle.min.js?v=317e81e05e934631e1225cd38c94a9a9" defer></script>
+<script src="city-data.js?v=959686a5a2fdd4b6755427cf1b4d2fff" defer></script>
+<script src="astronomy.min.js?v=007e65c53e9f162e2b6ec87ed0c08b96" defer></script>
+<script src="planner-data.js?v=f1031dd7df8a451a666fa22f14cd070d" defer></script>
+<script src="map.lib.js?v=cb330047127891fb77bd9b825cfbd64c" defer></script>
 <script>var SANDBOX = false; /*MP_SANDBOX*/ window.SKY_SANDBOX = SANDBOX;</script>
-<script src="sky-core.js?v=8b09ce0ef3" defer></script>
+<script src="sky-core.js?v=514dfd3ead18fafdaec82a7258469edc" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Eclipses: the next eclipses seen here, a viewer that steps through one, and the list. Shared code: sky-core.js. */
@@ -615,10 +616,10 @@ document.addEventListener('DOMContentLoaded', function () {
     $('nextEcl').addEventListener('click', function () { step(1); });
 
     /* ── Eclipse maps: where on Earth the eclipse is seen ──
-       Solar: the moon's shadow is followed across a round Earth. Each place keeps the largest share of the sun's
+       Solar: the moon's shadow is followed across the Earth, flattened at the poles as it is (WGS 84). Each place keeps the largest share of the sun's
        width covered while the sun is up, and the central path follows where the shadow's axis meets the ground.
        Lunar: where the moon is above the horizon at maximum, and where it is up for part of the eclipse. */
-    var RS = 696000, RM = 1737.4, RE = 6371, M = window.WMAP;
+    var RS = 696000, RM = 1737.4, RE = 6371, RQ = 6378.137, E2 = 0.00669438, FL = 1 / (1 - E2), M = window.WMAP;   /* km: the sun, the moon, the Earth's mean and its radius at the equator. E2 is the Earth's eccentricity squared */
     function frame(ms) {                                         /* sun and moon in km, turning with the Earth */
         var t = S.AT(ms), rot = A.Rotation_EQJ_EQD(t), sv = A.RotateVector(rot, A.GeoVector('Sun', t, true)), mv = A.RotateVector(rot, A.GeoMoon(t)), g = A.SiderealTime(t) * 15 * RAD, cg = Math.cos(g), sg = Math.sin(g);
         function fix(v) { return [(v.x * cg + v.y * sg) * AU, (-v.x * sg + v.y * cg) * AU, v.z * AU]; }
@@ -648,10 +649,10 @@ document.addEventListener('DOMContentLoaded', function () {
         for (var t = e.peak - 3.6 * HOUR; t <= e.peak + 3.6 * HOUR; t += step) {
             var sh = shadow(t), m = sh.m, u = sh.u, D = sh.D, sx = sh.sh[0], sy = sh.sh[1], sz = sh.sh[2];
             for (var i = 0, o = 0; i < n; i++, o += 3) {
-                var nx1 = cellv[o], ny1 = cellv[o + 1], nz1 = cellv[o + 2], sa = 20 * (nx1 * sx + ny1 * sy + nz1 * sz);
+                var nx1 = cellv[o], ny1 = cellv[o + 1], nz1 = cellv[o + 2], sa = 50 * (nx1 * sx + ny1 * sy + nz1 * sz);
                 if (sa < -1.5) { pg[i] = NaN; continue; }
-                var wx = RE * nx1 - m[0], wy = RE * ny1 - m[1], wz = RE * nz1 - m[2], z = wx * u[0] + wy * u[1] + wz * u[2];
-                var rp = RM + z * kP / D, ru = RM - z * kS / D, dd = Math.sqrt(Math.max(0, wx * wx + wy * wy + wz * wz - z * z)), g = (rp - dd) / (rp + ru);
+                var rq = RQ / Math.sqrt(1 - E2 * nz1 * nz1), wx = rq * nx1 - m[0], wy = rq * ny1 - m[1], wz = rq * (1 - E2) * nz1 - m[2], z = wx * u[0] + wy * u[1] + wz * u[2];
+                var rp = RM + z * kP / D, ru = RM - z * kS / D, dd = Math.sqrt(Math.max(0, wx * wx + wy * wy + wz * wz - z * z)), g = (rp - dd) / (rp - ru);
                 if (g < -0.6) { pg[i] = NaN; continue; }
                 var v = g > 0 ? covered(2 * dd / (rp - ru), (rp + ru) / (rp - ru)) : g;
                 if (pg[i] === pg[i]) { cross(i, pg[i], ps[i], g, sa, mag); cross(i, pv[i], ps[i], v, sa, cov); }
@@ -663,13 +664,13 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         return { cov: cov, mag: mag };
     }
-    function toLL(p) { var r = Math.hypot(p[0], p[1], p[2]); return { lat: Math.asin(p[2] / r) / RAD, lon: Math.atan2(p[1], p[0]) / RAD }; }
+    function toLL(p) { return { lat: Math.atan2(p[2] * FL, Math.hypot(p[0], p[1])) / RAD, lon: Math.atan2(p[1], p[0]) / RAD }; }   /* a point on the ground, as a map latitude and longitude */
     function umbraAt(t) {                                        /* the umbra (or the ring's antumbra) on the ground: its outline, and the axis point */
         var sh = shadow(t), m = sh.m, u = sh.u, D = sh.D, a = Math.abs(u[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
         var e1 = [u[1] * a[2] - u[2] * a[1], u[2] * a[0] - u[0] * a[2], u[0] * a[1] - u[1] * a[0]], l1 = Math.hypot(e1[0], e1[1], e1[2]);
         e1 = [e1[0] / l1, e1[1] / l1, e1[2] / l1];
         var e2 = [u[1] * e1[2] - u[2] * e1[1], u[2] * e1[0] - u[0] * e1[2], u[0] * e1[1] - u[1] * e1[0]];
-        function hit(ox, oy, oz) { var b = ox * u[0] + oy * u[1] + oz * u[2], disc = b * b - (ox * ox + oy * oy + oz * oz - RE * RE); return disc < 0 ? null : -b - Math.sqrt(disc); }
+        function hit(ox, oy, oz) { var a2 = u[0] * u[0] + u[1] * u[1] + u[2] * u[2] * FL, b = ox * u[0] + oy * u[1] + oz * u[2] * FL, disc = b * b - a2 * (ox * ox + oy * oy + oz * oz * FL - RQ * RQ); return disc < 0 ? null : (-b - Math.sqrt(disc)) / a2; }
         var s0 = hit(m[0], m[1], m[2]), ring = [], r0 = Math.abs(sh.ru);
         for (var k = 0; k < 48; k++) {
             var ph = k / 48 * 2 * Math.PI, cx = Math.cos(ph), sx = Math.sin(ph), r = r0, P0 = null;
@@ -706,6 +707,7 @@ document.addEventListener('DOMContentLoaded', function () {
         out.sort(function (x, y) { return x.t - y.t; });
         return out;
     }
+    S.eclUmbra = umbraAt;                                          /* for the tests */
     function pathFrom(track) {                                   /* the middle and half-width of the path, across the track */
         var cs = track.filter(function (f) { return f.c; });
         return cs.map(function (f, k) {
@@ -746,12 +748,12 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
     function magAt(fs, lat, lon) {
-        var cl = Math.cos(lat * RAD), x = cl * Math.cos(lon * RAD), y = cl * Math.sin(lon * RAD), z0 = Math.sin(lat * RAD), best = -1, kS = RS - RM, kP = RS + RM, pg = NaN, ps = 0;
+        var cl = Math.cos(lat * RAD), x = cl * Math.cos(lon * RAD), y = cl * Math.sin(lon * RAD), z0 = Math.sin(lat * RAD), rq = RQ / Math.sqrt(1 - E2 * z0 * z0), best = -1, kS = RS - RM, kP = RS + RM, pg = NaN, ps = 0;
         for (var k = 0; k < fs.length; k++) {
-            var q = fs[k], sa = 20 * (x * q[7] + y * q[8] + z0 * q[9]);
+            var q = fs[k], sa = 50 * (x * q[7] + y * q[8] + z0 * q[9]);
             if (sa < -1.5) { pg = NaN; continue; }
-            var wx = RE * x - q[0], wy = RE * y - q[1], wz = RE * z0 - q[2], z = wx * q[3] + wy * q[4] + wz * q[5];
-            var rp = RM + z * kP / q[6], ru = RM - z * kS / q[6], dd = Math.sqrt(Math.max(0, wx * wx + wy * wy + wz * wz - z * z)), g = (rp - dd) / (rp + ru);
+            var wx = rq * x - q[0], wy = rq * y - q[1], wz = rq * (1 - E2) * z0 - q[2], z = wx * q[3] + wy * q[4] + wz * q[5];
+            var rp = RM + z * kP / q[6], ru = RM - z * kS / q[6], dd = Math.sqrt(Math.max(0, wx * wx + wy * wy + wz * wz - z * z)), g = (rp - dd) / (rp - ru);
             if (pg === pg) { var d0 = pg - ps, d1 = g - sa; if (d0 * d1 < 0) { var tt = d0 / (d0 - d1), cv = pg + tt * (g - pg); if (cv > best) { best = cv; } } }
             pg = g; ps = sa;
             var gm = Math.min(g, sa);
@@ -759,6 +761,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         return best;
     }
+    S.eclMag = function (peak, lat, lon) { return magAt(fineShadows({ peak: peak }), lat, lon); };   /* for the tests */
     function exactEdge(e, nx, ny, rings, L) {
         var fs = fineShadows(e), memo = {};
         function ll(fi, fj) { return [M.LON0 - 180 + (fi + 0.5) * 360 / nx, M.PN - (fj + 0.5) * (M.PN - M.PS) / ny]; }
@@ -1035,8 +1038,8 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 });
 </script>
-<script src="calculators.js?v=8b09ce0ef3" defer></script>
-<script src="site.js?v=8b09ce0ef3" defer></script>
+<script src="calculators.js?v=0d92d389d8486210ae61e7def1bd1c47" defer></script>
+<script src="site.js?v=9379feccef0f24101d51b979deea8339" defer></script>
 
 </body>
 </html>

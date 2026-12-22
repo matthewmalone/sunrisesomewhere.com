@@ -4,10 +4,24 @@
    Each page calls SKY.start(page). The page draws its own sections in page.render(why, changed). */
 (function () {
     'use strict';
-    var VQ = (/\?v=[\w-]+$/.exec((document.currentScript || {}).src || '') || [''])[0];   /* the site version, so files fetched later match this page */
+    var FILES = {'city-data.js': '959686a5a2fdd4b6755427cf1b4d2fff', 'astronomy.min.js': '007e65c53e9f162e2b6ec87ed0c08b96', 'jspdf.min.js': '5224faf1086ff46ffd69a46e0ce4cd13', 'font-caveat.js': 'e0e86b293f4e4a8fb1e371ab201d302f', 'font-dancing.js': 'b4b838c12010a1334ce75d7dd6bf8e35', 'font-lato.js': 'da2aa1a136a19916085ef2dfdc28c1d2', 'font-lora.js': '9b981396f34030eb9d663348f68730eb', 'font-merriweather.js': '9793880adf354181760b9e6b87799b7c', 'font-montserrat.js': '733e2d4e1264af3ce06051e34e5560f8', 'font-nunito.js': 'a13971acab1724a6d214b93cf8799caf', 'font-opensans.js': '27c3dd137c53f06dc12044c1766b70e2', 'font-oswald.js': 'e5b8162442e389cd944a61ff03fa2df4', 'font-playfair.js': '8d3a790b130b125194b5eba6810f5d91', 'font-robotoslab.js': 'b873b3c82675a91a65e28d444a18b545'};                                              /* the MD5 hash of each file fetched later, filled in by the build, so a changed file has a new address and no browser keeps an old copy */
+    function ver(name) { return FILES[name] ? name + '?v=' + FILES[name] : name; }
 
     var A = window.Astronomy, S = window.SKY = { ok: !!(window.Astronomy && (window.MP_CITY || window.MP_CITY_TOP)), A: A, hasCities: !!(window.MP_CITY || window.MP_CITY_TOP) };
     var $ = S.$ = function (id) { return document.getElementById(id); };
+
+    /* Astronomical time runs ahead of clock time by a gap that grew to 69.184 seconds in 2017 and has stayed there since. Leap seconds end on 20 May 2027
+       (General Conference on Weights and Measures, 2026, resolution 5), so the gap is now fixed. Without this, Astronomy Engine adds 5 seconds in 2026
+       and over 2 minutes by 2100, which moves an event near midnight to the wrong date. The same tuning runs inside the workers below */
+    function tune(A) {
+        A.SetDeltaTFunction(function (ut) { var d = A.DeltaT_EspenakMeeus(ut); return ut > 0 ? Math.min(d, 69.184) : d; });   /* ut: days since noon on 1 January 2000 */
+        /* Almanacs time the moon's quarters by where the sun appears, 20.5 arcseconds behind its true place. Astronomy Engine leaves that out, so its quarters come 40 seconds late */
+        ['SearchMoonQuarter', 'NextMoonQuarter'].forEach(function (f) { var was = A[f]; A[f] = function (x) { var q = was(x); q.time = q.time.AddDays(-40.3 / 86400); return q; }; });
+        var phase = A.SearchMoonPhase;
+        A.SearchMoonPhase = function (lon, from, days) { return phase(((lon - 20.5 / 3600) % 360 + 360) % 360, from, days); };
+        return A;
+    }
+    if (A) { tune(A); }
 
     var SANDBOX = S.SANDBOX = !!window.SKY_SANDBOX;
     var RAD = S.RAD = Math.PI / 180, MIN = S.MIN = 60000, HOUR = S.HOUR = 3600000, DAYMS = S.DAYMS = 86400000, AU = S.AU = 149597870.7, H0 = S.H0 = -0.833;
@@ -63,7 +77,7 @@
         function finish() { var w = cityWait; cityWait = null; w.forEach(function (f) { f(); }); }
         sc.onload = function () { if (window.MP_CITY) { var all = cityRows(MP_CITY); CITIES.length = 0; Array.prototype.push.apply(CITIES, all); citiesFull = true; } finish(); };
         sc.onerror = function () { finish(); };
-        sc.src = 'city-data.js' + VQ;
+        sc.src = ver('city-data.js');
         document.head.appendChild(sc);
     }
     S.loadCities = loadCities;
@@ -1538,7 +1552,7 @@
         var url = null, w = null, fin = false;
         function fail() { if (fin) { return; } fin = true; try { w.terminate(); } catch (e) { /* gone */ } workerOK = false; local(); }
         try {
-            var src = 'self.onmessage = function (e) { try { importScripts(e.data.lib); var r = (' + fn.toString() + ')(self.Astronomy, e.data.args); self.postMessage({ ok: true, r: r }); } catch (err) { self.postMessage({ ok: false, err: String(err) }); } };';
+            var src = 'self.onmessage = function (e) { try { importScripts(e.data.lib); var A = (' + tune.toString() + ')(self.Astronomy); var r = (' + fn.toString() + ')(A, e.data.args); self.postMessage({ ok: true, r: r }); } catch (err) { self.postMessage({ ok: false, err: String(err) }); } };';
             url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
             w = new Worker(url);
             w.onmessage = function (e) {
@@ -1547,77 +1561,68 @@
                 fin = true; workerOK = true; w.terminate(); URL.revokeObjectURL(url); done(e.data.r);
             };
             w.onerror = function (e) { if (e && e.preventDefault) { e.preventDefault(); } fail(); };
-            w.postMessage({ lib: new URL('astronomy.min.js' + VQ, location.href).href, args: args });
+            w.postMessage({ lib: new URL(ver('astronomy.min.js'), location.href).href, args: args });
         } catch (e) { fail(); }
     }
     S.work = work;
 
-    /* ── The Umm al-Qura calendar of Saudi Arabia, 1343 to 1500 AH (1 August 1924 to 16 November 2077). Month lengths are from the published
-       tables (R.H. van Gent, as packaged by the hijridate project, MIT licence), two months to a hex digit, each 28 to 31 days less 28.
-       Browsers carry their own tables, which differ from these by a day in many months before 1999 and after 2029 ── */
+    /* ── The Islamic calendar. From 1343 to 1500 AH (1 August 1924 to 16 November 2077) it is the Umm al-Qura calendar of Saudi Arabia: month lengths from the
+       published tables (R.H. van Gent, as packaged by the hijridate project, MIT licence), two months to a hex digit, each 28 to 31 days less 28.
+       From 1501 AH the months follow the rule that calendar has used since 1423 AH: the next day starts a month when, on the 29th, the new moon comes before
+       sunset in Mecca and the moon sets after the sun. Worked out with PyEphem and Astronomy Engine, four months to a hex digit, 1 for 30 days. That rule gives 933 of the 936 months
+       of the published tables from 1423 to 1500 AH. Browsers' own tables start one month in three a day late after 1450 AH.
+       Before 1343 AH it is the arithmetic calendar that historians use (30 years of 10,631 days, leap years 2, 5, 7, 10, 13, 16, 18, 21, 24, 26 and 29) ── */
     var UQ_LEN = '9a6a2a59999999d8a65a69695a69a5999a5c999a8e6659a69995a69999999a66966669999999a6599a5999999aa65969a9965999999a99999999999999999a9998a999999a99999999999999999a999a6999999999666a66659a666666999a5a99996965a99996669a9999996666669999999a65999a69666699999999999a59a9a5999a59999a69999999999a999a6599999a59999a99599a9999699a65999a9966669999999a66666669a6599a666599a999666a665969a9965a69999999a66666669999669a66599a9996669a65969a9965a69a5966a66659a699996699a66599a9996669a6659aa6595aa69656a69996669a65999a66996669a6599a69965a9a65969a6966666999966a66659a69996669a59999a66666669a59969a96599a999666a66599a69966669999999a6696666a65966a69659a9999669a66599a69996669a65999a996666a59996a66665a66999666a665969a9965a6a65969a6665a6699999999a6659a6999666a66596a9996669a65999a66665a69a59699a9659a699996699a6599a6996666a65966a69659a6a59669a66599a669666669a6599a69965a6a65969a6965a66a59999a66659a6999666a66599a699666699a5999a69665a6a59666a66599a9996669a59999a666666669a5966a';
-    var UQ_FIRST = -16589, UQ_MONTHS = ['Muharram', 'Safar', 'Rabi\u02bb I', 'Rabi\u02bb II', 'Jumada I', 'Jumada II', 'Rajab', 'Sha\u02bbban', 'Ramadan', 'Shawwal', 'Dhu\u02bbl-Qi\u02bbdah', 'Dhu\u02bbl-Hijjah'], uqStarts = null;
-    S.hijri = function (n) {                                     /* n: days since 1 January 1970. The day, month (1 to 12), year and month name, or null outside the table */
+    var UQ_RULE = '64bb25b52da95b32b69574a75536a9ad52ea8ed26e936aaab54b6a57527a93b4aba55aa9ae4b729754b6a55d29ea2ed16e4aea56b52b6937497a4bb26b54b6a5ad2ae95752b6956ca6d4aea56d2ad555aaab64bb25d52da95b2ab5956caba53aa9b54aea975476936caad555aa5b52ba8bd45da55aaab555729754baa5b52b695751768b6a56d4ada95b49ba2bd15d4adaa5ad2b6957517a8db4ab5536c5762b6956aaad64bd25d92da55d2ad555acab653b25b62d695754b6a574ab6556a';
+    var UQ_FIRST = -16589, UQ_LAST = 39402, UQ_MONTHS = ['Muharram', 'Safar', 'Rabi\u02bb I', 'Rabi\u02bb II', 'Jumada I', 'Jumada II', 'Rajab', 'Sha\u02bbban', 'Ramadan', 'Shawwal', 'Dhu\u02bbl-Qi\u02bbdah', 'Dhu\u02bbl-Hijjah'], uqStarts = null;
+    function hijri(day, month, year, src) { return { day: day, month: month, year: year, name: UQ_MONTHS[month - 1], src: src }; }
+    S.hijri = function (n) {                                     /* n: days since 1 January 1970. The day, month (1 to 12), year, month name and source: 'old' arithmetic, 'table' published, 'rule' worked out. Null before 622 and after 4 February 2201 */
         if (!uqStarts) {
+            var add = function (len) { uqStarts.push(uqStarts[uqStarts.length - 1] + len); };
             uqStarts = [UQ_FIRST];
-            for (var i = 0; i < UQ_LEN.length; i++) { var h = parseInt(UQ_LEN.charAt(i), 16); uqStarts.push(uqStarts[uqStarts.length - 1] + 28 + (h >> 2)); uqStarts.push(uqStarts[uqStarts.length - 1] + 28 + (h & 3)); }
+            for (var i = 0; i < UQ_LEN.length; i++) { var h = parseInt(UQ_LEN.charAt(i), 16); add(28 + (h >> 2)); add(28 + (h & 3)); }
+            for (i = 0; i < UQ_RULE.length; i++) { h = parseInt(UQ_RULE.charAt(i), 16); add(29 + (h >> 3)); add(29 + (h >> 2 & 1)); add(29 + (h >> 1 & 1)); add(29 + (h & 1)); }
         }
-        if (!(n >= uqStarts[0] && n < uqStarts[uqStarts.length - 1])) { return null; }
-        var lo = 0, hi = uqStarts.length - 1;
-        while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (uqStarts[mid] <= n) { lo = mid; } else { hi = mid; } }
-        return { day: n - uqStarts[lo] + 1, month: lo % 12 + 1, year: 1343 + Math.floor(lo / 12), name: UQ_MONTHS[lo % 12] };
+        if (!(n >= -492148 && n < uqStarts[uqStarts.length - 1])) { return null; }   /* the arithmetic calendar begins on 16 July 622 (Julian) */
+        if (n >= UQ_FIRST) {
+            var lo = 0, hi = uqStarts.length - 1;
+            while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (uqStarts[mid] <= n) { lo = mid; } else { hi = mid; } }
+            return hijri(n - uqStarts[lo] + 1, lo % 12 + 1, 1343 + Math.floor(lo / 12), n < UQ_LAST ? 'table' : 'rule');
+        }
+        if (n >= UQ_FIRST - 29) { return hijri(n - UQ_FIRST + 30, 12, 1342, 'old'); }   /* the last month before the tables, moved a day so that it has its 29 days */
+        var t = n + 492148, y = Math.floor((30 * t + 10646) / 10631), d = t - 354 * (y - 1) - Math.floor((3 + 11 * y) / 30), m = 1;
+        while (m < 12 && d >= Math.ceil(29.5 * m)) { m++; }
+        return hijri(d - Math.ceil(29.5 * (m - 1)) + 1, m, y, 'old');
     };
 
-    /* ── The Chinese calendar from the browser, checked. Browsers put some month starts a day out when the new moon is close to midnight
-       in Beijing, and name the leap month wrongly in 1814, 1827, 1890, 1917, 1922, 1987, 2147, 2172 and 2199, when a solar term fell close to midnight ── */
-    /* New moons (Meeus, Astronomical Algorithms, chapter 49). The Chinese month starts on the day of the new moon in Beijing time.
-       Browsers sometimes put that day one day out when the new moon is close to midnight, so the Chinese dates are checked against it. */
-    var NMT = [[-0.40720, 0, 1, 0, 0], [0.17241, 1, 0, 0, 1], [0.01608, 0, 2, 0, 0], [0.01039, 0, 0, 2, 0], [0.00739, -1, 1, 0, 1], [-0.00514, 1, 1, 0, 1], [0.00208, 2, 0, 0, 2],
-        [-0.00111, 0, 1, -2, 0], [-0.00057, 0, 1, 2, 0], [0.00056, 1, 2, 0, 1], [-0.00042, 0, 3, 0, 0], [0.00042, 1, 0, 2, 1], [0.00038, 1, 0, -2, 1], [-0.00024, -1, 2, 0, 1],
-        [-0.00007, 2, 1, 0, 0], [0.00004, 0, 2, -2, 0], [0.00004, 3, 0, 0, 0], [0.00003, 1, 1, -2, 0], [0.00003, 0, 2, 2, 0], [-0.00003, 1, 1, 2, 0], [0.00003, -1, 1, 2, 0],
-        [-0.00002, -1, 1, -2, 0], [-0.00002, 1, 3, 0, 0], [0.00002, 0, 4, 0, 0]];
-    var NMA = [[299.77, 0.107408, 0.000325], [251.88, 0.016321, 0.000165], [251.83, 26.651886, 0.000164], [349.42, 36.412478, 0.000126], [84.66, 18.206239, 0.000110], [141.74, 53.303771, 0.000062],
-        [207.14, 2.453732, 0.000060], [154.84, 7.306860, 0.000056], [34.52, 27.261239, 0.000047], [207.19, 0.121824, 0.000042], [291.34, 1.844379, 0.000040], [161.72, 24.198154, 0.000037],
-        [239.56, 25.513099, 0.000035], [331.55, 3.592518, 0.000023]];
-    var nmCache = {}, NM_1929 = -14975, NM_LATE = [32048, 46606, 59806];   /* new moons within two minutes of midnight. The Hong Kong Observatory's tables start these months on 28 September 2057 and 7 August 2097. The last is 28 September 2133 */
-    function nmDeltaT(y) {                                         /* terrestrial time less universal time, in seconds (Espenak and Meeus). Before 1900 it stays within 14 seconds of zero */
-        var t;
-        if (y < 1900) { return 4; }
-        if (y < 1920) { t = y - 1900; return -2.79 + 1.494119 * t - 0.0598939 * t * t + 0.0061966 * t * t * t - 0.000197 * t * t * t * t; }
-        if (y < 1941) { t = y - 1920; return 21.20 + 0.84493 * t - 0.076100 * t * t + 0.0020936 * t * t * t; }
-        if (y < 1961) { t = y - 1950; return 29.07 + 0.407 * t - t * t / 233 + t * t * t / 2547; }
-        if (y < 1986) { t = y - 1975; return 45.45 + 1.067 * t - t * t / 260 - t * t * t / 718; }
-        if (y < 2005) { t = y - 2000; return 63.86 + 0.3345 * t - 0.060374 * t * t + 0.0017275 * t * t * t + 0.000651814 * t * t * t * t + 0.00002373599 * t * t * t * t * t; }
-        if (y < 2050) { t = y - 2000; return 62.92 + 0.32217 * t + 0.005589 * t * t; }
-        t = (y - 1820) / 100; return -20 + 32 * t * t - (y < 2150 ? 0.5628 * (2150 - y) : 0);
-    }
-    function nmDay(k) {                                            /* the Beijing date of new moon number k (k = 0 on 6 January 2000), as a day number */
-        if (k in nmCache) { return nmCache[k]; }
-        var R = Math.PI / 180, T = k / 1236.85, T2 = T * T, E = 1 - 0.002516 * T - 0.0000074 * T2;
-        var jde = 2451550.09766 + 29.530588861 * k + 0.00015437 * T2 - 0.000000150 * T2 * T + 0.00000000073 * T2 * T2;
-        var M = (2.5534 + 29.10535670 * k - 0.0000014 * T2) * R, Mp = (201.5643 + 385.81693528 * k + 0.0107582 * T2 + 0.00001238 * T2 * T) * R;
-        var F = (160.7108 + 390.67050284 * k - 0.0016118 * T2 - 0.00000227 * T2 * T) * R, Om = (124.7746 - 1.56375588 * k + 0.0020672 * T2) * R;
-        NMT.forEach(function (t) { jde += t[0] * Math.pow(E, t[4]) * Math.sin(t[1] * M + t[2] * Mp + t[3] * F); });
-        jde += -0.00017 * Math.sin(Om);
-        NMA.forEach(function (a) { jde += a[2] * Math.sin((a[0] + a[1] * k - (a === NMA[0] ? 0.009173 * T2 : 0)) * R); });
-        var y = 2000 + k / 12.3685, dT = nmDeltaT(y);
-        var ut = jde - dT / 86400 - 2440587.5, day = Math.floor(ut + (ut < NM_1929 ? 27940 : 28800) / 86400);   /* Beijing's own local time, UTC+7:45:40, until the end of 1928, then UTC+8 */
-        return (nmCache[k] = NM_LATE.indexOf(day) >= 0 ? day - 1 : day);
-    }
-    var CH_LEAP = [[-56987, -56958, '12', 1813], [-56958, -56928, '1', 1814], [-56928, -56898, '2', 1814], [-56898, -56869, '2bis', 1814], [-52056, -52026, '5bis', 1827], [-52026, -51997, '6', 1827], [-29199, -29170, '1', 1890], [-29170, -29140, '2', 1890], [-29140, -29111, '2bis', 1890], [-19277, -19248, '2bis', 1917], [-19248, -19218, '3', 1917], [-17357, -17328, '5bis', 1922], [-17328, -17298, '6', 1922], [6415, 6444, '6bis', 1987], [6444, 6474, '7', 1987], [65004, 65033, '11bis', 2147], [65033, 65063, '12', 2147], [65063, 65092, '1', 2148], [73922, 73951, '5', 2172], [73951, 73981, '5bis', 2172], [83814, 83844, '6', 2199], [83844, 83874, '6bis', 2199]];   /* first day, day after the last, the right month and its Chinese year: 'bis' marks a leap month */
-    S.chineseFix = function (n, o, f) {                          /* n: days since 1 January 1970. o: the browser's parts for that day. f: the formatter they came from */
-        var k = Math.floor((n - 10962) / 29.530588861);
-        while (nmDay(k) > n) { k--; }
-        while (nmDay(k + 1) <= n) { k++; }
-        var day = n - nmDay(k) + 1, q = o;
-        if (day !== +o.day) {                                      /* the browser's month starts a day out: take the month from the middle of this one */
-            q = {};
-            f.formatToParts(new Date((nmDay(k) + 14) * 86400000)).forEach(function (x) { q[x.type] = x.value; });
-            q.day = String(day); q.y = +(q.relatedYear || q.year);
+    /* ── The Chinese calendar, for the Chinese years 1799 to 2200. Four characters a year in base 32: the leap month (0 for none), then 13 months, 1 for 30 days.
+       To 1912 these are the months of the Qing almanacs. Since then they are worked out from the new moons and solar terms in Beijing time, with UTC 69.184 seconds behind terrestrial
+       time from 2017 on, as leap seconds end in 2027. Two separate sets of tables agree on every month to 1958, and two separate calculations (DE441 and PyEphem) on every month since.
+       Microsoft .NET's table for 1901 to 2100 agrees on every month but the seventh of 2097. The Hong Kong Observatory starts month 9 of 2057 and
+       month 7 of 2097 a day earlier, and marks both as uncertain ── */
+    var CH_YEARS = '03ai15la03ba01bk0klm04je1ihe06hc074m1bai06qi02ra0pbd01as052s0mhd069a1mkl05l405mi12mq02lq015q0t2r052m1t9b059a05kk1dla05da02lm115n015e2ain02im039a1jcl02qk05ba12jd02as055e0qil06ik1v9a06la02qk1daq04lq02as155b054q26ib05ii05la1qml01dk04lq1aan029m054m0tib03ai25d903ba01bc1clm04je029e134m074k2naa06qi02qq1hbd01as04is1e9d069a06kk0uqa05mi1qmq02lm015q1cir04im059a16kl05kk05la0iml02lm1h5n015e02im1d9a079a03ak0tda05ba22bd02as055e1aid06ic06pa13al02mk04qq0iat02as1l4r054q06ia1el505l806mk0kmq04lm1q9n029e054m1dib03aa03d815dl01bc04le0i9f029e1j4m06kk07aa1bd902qq01bc0sje04is1u9d069a06kk1mqa05la02mk15ar015q04iq0m9b059a1tkl03ck05la1all02dk055m0qin02im259a079a03ak1lda05ba02bc155e055e02ic0v9606pa1qql02mk04mq1aat02aq054q16id06ia26l505l805mk1kmq04lm029m154n054m2lib03aa03d81ldk05bc04le1a9f029e034m0raa07aa23b502qo05bc1cjd04is069c16kl06kk06qa0iql02mk1tar015q04iq1e9b059a05kk15la05da2all02bk055m1iin02im059613kl03ak05da0idl02bc1l5e054s06ic1f9606l602qk0rba04mq2qat02aq054q1mib06ia06l41eqk05lk02mq0iar029m1t4n054m05aa1dl503d405dk0qlm04je229f029e034m1jaa07aa03b415bc05as04is0u9e069c1ukl06kk06qa1aql02mk056q12it02iq259b059a05kk1lla05da02lk155q055m02im0t9703961rij03ak05da1adl02bc055e12ie06hc279606l406qk1jba02mq02as154t054q06ha0mp506l41uqi05lk02lq1aar029m054m16ib05aa2dl503d405dc1ilm04je029e134n02km03aa0rd503ak1tba05aq02is1e9e059c06kk17aa06pa2qql02mk056q1iit02iq059a1ekl05ik05la0iml02lk1t5q055m02im1d8n038m03ii15la03ba2pdl02bc055e1ihe06hc078m1bai06qi02ra0pbd01as1t2t052q06ha1mkl05l406mi12qq02lq2har025m052m1l9b059a05kk1dli05da02lm0p5n025e1r2n02im039a1jcl02qk05ba12jd02as055e0iim06ik1n9a06la02qk1dba056q02as0t5b054q1uib05ii05la1iml01dk';
+    var CH_FIRST = -62421, chStarts = null;
+    /* New moons within three minutes of midnight in Beijing: the first day of the month here, and 1 where other tables start it a day later, or -1 a day earlier */
+    var CH_NEAR = [[32048, -1], [43711, 1], [46606, -1], [53014, 1], [53457, 1], [59806, -1], [71560, -1], [74070, -1]];
+    S.chinese = function (n) {                                   /* n: days since 1 January 1970. The Gregorian year in which the Chinese year begins, the month ('6bis' is the leap month after month 6), the day, and near (1 or -1, as above). Null outside the table */
+        if (!chStarts) {
+            chStarts = [CH_FIRST];
+            for (var i = 0; i < CH_YEARS.length; i += 4) { chStarts.push(chStarts[chStarts.length - 1] + chLens(i / 4).reduce(function (a, b) { return a + b; }, 0)); }
         }
-        for (var i = 0; i < CH_LEAP.length; i++) { if (n >= CH_LEAP[i][0] && n < CH_LEAP[i][1]) { q.month = CH_LEAP[i][2]; q.y = CH_LEAP[i][3]; q.relatedYear = String(q.y); } }
-        return q;
+        if (!(n >= CH_FIRST && n < chStarts[chStarts.length - 1])) { return null; }
+        var k = Math.min(chStarts.length - 2, Math.floor((n - CH_FIRST) / 365.2422) + 1), near = 0;
+        while (chStarts[k] > n) { k--; }
+        var L = chLens(k), leap = L.leap, m = 0, d = n - chStarts[k];
+        while (d >= L[m]) { d -= L[m]; m++; }
+        CH_NEAR.forEach(function (c) { if (n - d === c[0] || (c[1] < 0 && n === c[0] - 1)) { near = c[1]; } });   /* d: days since this month began */
+        return { y: 1799 + k, month: leap && m >= leap ? (m === leap ? leap + 'bis' : String(m)) : String(m + 1), day: String(d + 1), near: near };
     };
+    function chLens(k) {
+        var v = parseInt(CH_YEARS.substr(4 * k, 4), 32), out = [], leap = v >> 13;
+        for (var i = 12; i >= (leap ? 0 : 1); i--) { out.push(29 + (v >> i & 1)); }
+        out.leap = leap;
+        return out;
+    }
 
     /* ── Rocket fuel: every engine side by side for one speed change and mass delivered (Launch to Earth Orbit, Launch to the Planets) ── */
     var ENGINES = [   /* name, specific impulse in seconds, fuel [name, density kg/m³], oxidiser [name, density], oxidiser to fuel by mass */
@@ -1855,7 +1860,7 @@
         if (!fontWait[id]) {
             fontWait[id] = new Promise(function (ok, fail) {
                 var sc = document.createElement('script');
-                sc.src = 'font-' + id + '.js' + VQ;
+                sc.src = ver('font-' + id + '.js');
                 sc.onload = function () { if (window.SS_FONTS && window.SS_FONTS[id]) { ok(); } else { fail(); } };
                 sc.onerror = function () { delete fontWait[id]; fail(); };
                 document.head.appendChild(sc);
@@ -1869,7 +1874,7 @@
         if (!libWait[name]) {
             libWait[name] = new Promise(function (ok, fail) {
                 var sc = document.createElement('script');
-                sc.src = name + VQ;
+                sc.src = ver(name);
                 sc.onload = function () { if (ready()) { ok(); } else { fail(); } };
                 sc.onerror = function () { delete libWait[name]; fail(); };
                 document.head.appendChild(sc);
